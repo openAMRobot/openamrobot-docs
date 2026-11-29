@@ -13,13 +13,12 @@ description: Supported capabilities, known limitations, candidate commits, quali
 [openamrobot-manifest](https://github.com/openAMRobot/openamrobot-manifest) for the commits, and the GitHub Actions
 runs linked below for the results.
 
-!!! note "Not yet published"
-    As of 28 November 2026 the candidate commits are frozen. The release metadata is in
-    [openamrobot-release](https://github.com/openAMRobot/openamrobot-release) (final packaging in
-    [pull request 22](https://github.com/openAMRobot/openamrobot-release/pull/22)). The tag `v2.0.0-rc.1` and the
-    release page are not published, so this page links no archive download yet. Valid after publication: the tag, its
-    release page and the archive `OpenAMRobot-v2.0.0-rc.1-source.zip` (SHA-256
-    `a434ca37b0b0e17c9717cb29ddb06a853a0c5d491788f5bb8608d63c30a3750d`, 302515293 bytes, 3057 files).
+!!! note "Published"
+    `v2.0.0-rc.1` was published on 29 November 2026 as a pre-release on the
+    [release page](https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.1). The archive
+    [`OpenAMRobot-v2.0.0-rc.1-source.zip`](https://github.com/openAMRobot/openamrobot-release/releases/download/v2.0.0-rc.1/OpenAMRobot-v2.0.0-rc.1-source.zip)
+    has SHA-256 `a434ca37b0b0e17c9717cb29ddb06a853a0c5d491788f5bb8608d63c30a3750d` and 302515293 bytes. The release
+    metadata was merged in [pull request 23](https://github.com/openAMRobot/openamrobot-release/pull/23).
 
 !!! note "Mechanical CAD"
     The source archive leaves out the legacy SolidWorks archive of the mobile platform

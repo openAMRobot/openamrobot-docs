@@ -26,17 +26,13 @@ that records the exact commits.
 ```bash
 sudo apt-get update && sudo apt-get install -y git
 git clone https://github.com/openAMRobot/openamrobot-manifest.git
-git -C openamrobot-manifest checkout 9c8dec5a83adc55c49d5995f3f41f17e859322cb
+git -C openamrobot-manifest checkout v2.0.0-rc.1
 bash openamrobot-manifest/tools/bootstrap_digital_twin.sh "$HOME/oamr_dt_ws"
 ```
 
-!!! warning "Pre-publication procedure"
-    The release is not published yet. The line `git checkout 9c8dec5...` selects the commit of openamrobot-manifest
-    that pins the release pair, openamr-platform-sw `2ac4070` and openamr-upperbody-sw `6687f65`. It is the head of
-    the manifest's `main` branch since 28 November ([pull request 27](https://github.com/openAMRobot/openamrobot-manifest/pull/27))
-    and the planned target of the tag `v2.0.0-rc.1`. Keep the exact commit rather than `main`, so that a later change
-    to `main` cannot change what you install. After publication this line is replaced by the release tag, and this
-    note is removed.
+The tag `v2.0.0-rc.1` of openamrobot-manifest pins the release pair, openamr-platform-sw `2ac4070` and
+openamr-upperbody-sw `6687f65`. Use the tag rather than `main`, so that a later change to `main` cannot change what
+you install.
 
 The script takes two optional arguments: the workspace (default `~/oamr_dt_ws`) and the profile file (default
 `releases/v2.0.0-rc.1-digital-twin.repos` beside the script). It asks for the `sudo` password for `apt`. Every step

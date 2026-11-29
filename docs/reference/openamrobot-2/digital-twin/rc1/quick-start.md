@@ -37,12 +37,12 @@ the profile the clean-install check in CI starts.
 ```bash
 sudo apt-get update && sudo apt-get install -y git
 git clone https://github.com/openAMRobot/openamrobot-manifest.git
-git -C openamrobot-manifest checkout 9c8dec5a83adc55c49d5995f3f41f17e859322cb
+git -C openamrobot-manifest checkout v2.0.0-rc.1
 bash openamrobot-manifest/tools/bootstrap_digital_twin.sh "$HOME/oamr_dt_ws"
 ```
 
-The release is not published yet. The `git checkout` line selects the version of the installer that installs exactly
-the software this page describes; at publication it is replaced by the release tag. The [Installation](installation.md#install-with-the-bootstrap-script) page explains it and every step.
+The `git checkout` line selects the release tag of the installer, which installs exactly the software this page
+describes. The [Installation](installation.md#install-with-the-bootstrap-script) page explains it and every step.
 
 ## 4. Launch
 

@@ -17,9 +17,9 @@ is needed, and none is covered.
     safety acceptance, and no part of the twin is a safety function.
 
 !!! note "Release status"
-    As of 28 November 2026 the candidate commits are frozen and the release metadata is merged in
-    [openamrobot-release](https://github.com/openAMRobot/openamrobot-release). The tag `v2.0.0-rc.1` and the release
-    page are not published yet. Lines marked "valid after publication" refer to them.
+    `v2.0.0-rc.1` was published on 29 November 2026 as a pre-release:
+    [release page](https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.1). It is a
+    simulation-only release candidate.
 
 ## In one minute
 
