@@ -81,3 +81,18 @@ The roadmap becomes a renderer of the expanded combined_robot.xacro (openamr-upp
 - TZBOT (to solve before the receiver is installed): charging gap (GI-036) and the rear panel and TF-Luna inside the 20 mm margin (GI-121 to GI-123).
 - Wrist cameras are robot-page fittings, not registry parts.
 - Tour and store media were not re-rendered (tour script unchanged).
+
+## #102 final integration after publication (29 November 2026)
+
+Merged main f59cb942eefaa7f332732c9ae06cf5d37d6b5a2c into the published
+rc.1 documentation head 683d7adc50e589eec87bdcd4b426ea2484003a15 without
+rewriting history. The merge adds only .github/dco.yml: the script cleanup
+from main was already present. Existing STATE history and all rc.1 page
+content are preserved. The public pre-release and its tags are available;
+installation/quick-start use v2.0.0-rc.1, with the approved source archive
+SHA-256 a434ca37b0b0e17c9717cb29ddb06a853a0c5d491788f5bb8608d63c30a3750d.
+
+Fresh current-head checks and code-owner review are required before merging.
+After merge, the Documentation push workflow owns Pages deployment and its
+live-domain smoke check. A manual Ubuntu quick-start walkthrough and actual
+robot/safety acceptance remain unverified; publication is not that evidence.
