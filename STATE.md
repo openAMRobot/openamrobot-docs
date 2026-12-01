@@ -96,3 +96,19 @@ Fresh current-head checks and code-owner review are required before merging.
 After merge, the Documentation push workflow owns Pages deployment and its
 live-domain smoke check. A manual Ubuntu quick-start walkthrough and actual
 robot/safety acceptance remain unverified; publication is not that evidence.
+
+
+## Plain-language glossary (1 December 2026)
+
+Populated the existing Foundations glossary with 14 sourced definitions for
+newcomers, linked from Home and the rc.1 start/quick-start pages. Sources are
+project documentation and owning repositories, plus primary upstream SLAM
+Toolbox, ACT and Habitat references. Definitions are original paraphrases;
+linked sources retain their own licences and notices. AI-assisted drafting and
+source checking used Codex. No upstream text or media was copied.
+
+This changes reference content, not rc.1 support, contracts or acceptance.
+The Home introduction is a PR-comment draft for the site owner to apply.
+Buttons, navigation, other stub pages and install commands are unchanged.
+The supplied Slack audit could not be read because Slack requires reauthentication;
+the user-provided approved scope and public primary sources were used instead.

@@ -1,44 +1,119 @@
 ---
 title: Glossary
+tags: [beginner, developer, integrator]
+description: Plain-English definitions of the terms used in the OpenAMRobot documentation.
 ---
 
-<section class="oamr-hero oamr-hero--compact"><div><span class="oamr-status oamr-status--planned">Under development</span><h1>Glossary</h1><p>Explain glossary in plain language and show how it affects OpenAMRobot.</p></div><img src="https://avatars.githubusercontent.com/u/175850144?v=4" alt="OpenAMRobot logo"></section>
+# Glossary
 
-!!! info "Documentation framework"
-    This page is part of the approved OpenAMRobot knowledge architecture. It is intentionally published before full content is complete so contributors can fill it consistently. Do not treat unfinished guidance as a validated build or deployment instruction.
+**For:** newcomers reading the project and rc.1 documentation. These explanations
+describe terms, not additional release capabilities. For what you can run today,
+use the [rc.1 start page](../reference/openamrobot-2/digital-twin/rc1/index.md).
 
-## What this page should contain
+## Nav2
 
-- **Audience and outcome:** who uses this page and what verified state they should reach.
-- **Prerequisites:** required skills, tools, hardware, software, configuration and safety conditions.
-- **Concept or procedure:** concise explanation followed by ordered, reproducible steps where applicable.
-- **Verification:** observable output, measurement, test or acceptance criterion.
-- **Troubleshooting:** likely failures, evidence to collect and safe recovery actions.
-- **Next step:** one clear continuation in the ownership or development path.
+The ROS 2 navigation software that plans a route to a goal and controls the
+mobile base along it, with obstacle handling and recovery behaviours.
+Source: [OpenAMRobot navigation concepts](../reference/openamr-platform-sw/concepts.md#navigation-nav2).
 
-## Content template
+## SLAM
 
-| Field | To complete |
-| --- | --- |
-| For | Name one primary reader: operator, builder, integrator or developer |
-| Before you start | List exact prerequisites or state “nothing” |
-| When you finish | Describe a measurable outcome |
-| Capability status | Stable, beta, experimental, planned, community or partner-supported |
-| Applies to | Release, hardware revision and configuration |
-| Safety | Hazards, limits, stop conditions and required supervision |
-| Verification | What the reader should see, hear, measure or test |
+**Simultaneous localization and mapping:** building a map while estimating
+where the robot is in that map. This differs from locating the robot on an
+already saved map. Source: [SLAM Toolbox](https://github.com/SteveMacenski/slam_toolbox).
 
-### Procedure or explanation
+## ACT
 
-1. Establish the starting state.
-2. Complete one action or concept per subsection.
-3. Record commands, parameters, screenshots or measurements where useful.
-4. Verify the result before continuing.
+**Action Chunking with Transformers:** a method that learns from demonstrations
+and predicts a sequence of robot actions at a time.
+Source: [the ACT authors' project page](https://tonyzhaozh.github.io/aloha/).
+The OpenAMRobot ACT baseline is planned, not a supported rc.1 capability; see
+[project status](../status.md).
 
-### If it did not work
+## Digital twin
 
-Document symptoms separately from causes. Include diagnostic evidence and a safe rollback or escalation path.
+A software model of the robot running in a simulated environment. The rc.1 twin
+includes the mobile base, lift and two arms, so software can be tried without
+robot hardware. Agreement in simulation does not establish physical acceptance.
+Source: [rc.1 Digital Twin](../reference/openamrobot-2/digital-twin/rc1/index.md).
 
-## Contribution note
+## Embodied AI
 
-Replace this framework with tested project-specific content through the normal [contribution workflow](https://github.com/openAMRobot/openamrobot-docs/blob/main/CONTRIBUTING.md). Keep exact parameters and contracts synchronized with the owning repository.
+AI that connects observations of an environment to actions by a robot or other
+agent interacting with that environment. In this project, the work includes
+robot demonstrations, datasets, learning and policy runtime; that is a work
+area, not a claim that learned policies are available in rc.1.
+Sources: [Habitat's embodied-AI project](https://aihabitat.org/) and
+[OpenAMRobot embodied-AI scope and status](https://github.com/openAMRobot/openamrobot-embodied-ai/blob/main/README.md).
+
+## SIL
+
+**Software in the loop:** testing software with simulated or emulated parts of
+the system instead of the corresponding physical devices. In rc.1, Gazebo
+provides the robot dynamics and emulators stand in for devices.
+Source: [rc.1 architecture](../reference/openamrobot-2/digital-twin/rc1/architecture.md).
+
+## firmware_sil
+
+The name of an rc.1 simulation profile: commands cross virtual CAN buses to
+emulated devices. Despite its name, no firmware executes by default: a host
+stand-in fills the base-controller slot. Running a firmware image in Renode is
+a separate, experimental path.
+Source: [where the logic runs](../reference/openamrobot-2/digital-twin/rc1/execution-map.md).
+
+## Ground truth
+
+The simulator's known state, such as a robot or object's position, used as a
+reference for comparison or as an input to a demonstration. It is different
+from a position estimated from sensor readings. rc.1 mission planning uses
+simulation ground truth, so those results do not prove localization-driven
+navigation or camera-based object perception.
+Source: [rc.1 capabilities and limits](../reference/openamrobot-2/digital-twin/rc1/capabilities.md).
+
+## Bullet Featherstone
+
+One of the physics engines Gazebo can use to calculate motion and contact.
+In rc.1 it is used for the qualified left-arm grasp; it does not turn the base.
+The driving demonstrations use DART instead.
+Source: [rc.1 capabilities and limits](../reference/openamrobot-2/digital-twin/rc1/capabilities.md).
+
+## CycloneDDS
+
+A Data Distribution Service (DDS) implementation: the communication layer through which ROS 2
+processes exchange data. OpenAMRobot's rc.1 instructions select CycloneDDS with
+`rmw_cyclonedds_cpp`.
+Sources: [OpenAMRobot middleware concepts](../reference/openamr-platform-sw/concepts.md#why-cyclonedds-is-mandatory)
+and [rc.1 quick start](../reference/openamrobot-2/digital-twin/rc1/quick-start.md).
+
+## Baseline 1
+
+The project's named whole-robot simulation mission: drive to a station, lift,
+grasp and retreat. It identifies an integration checkpoint, not hardware or
+safety acceptance.
+Source: [rc.1 mission terminology](../reference/openamrobot-2/digital-twin/rc1/capabilities.md).
+
+## Platform contracts
+
+The agreed messages, services, actions, schemas and rules that let software
+components communicate consistently. Here, "contract" means a technical
+interface, not a legal agreement. Shared definitions belong in the interfaces
+repository, rather than being copied into individual applications.
+Source: [OpenAMRobot Interfaces](https://github.com/openAMRobot/openamrobot-interfaces/blob/main/README.md).
+
+## Bring-up
+
+Starting and checking a system in stages: installation, first boot, inspection
+and individual subsystem checks before whole-system operation.
+Source: [the OpenAMRobot bring-up sequence](../learn/bring-up.md).
+
+## Device packages
+
+Integration bundles for a particular arm or device: its description,
+controllers, motion-planning configuration, capabilities and diagnostics,
+with the relevant UI and data mappings. They keep device-specific details
+behind a common integration boundary. The manipulation repository describes
+this as a development/integration scaffold, not an accepted common runtime API.
+Source: [the manipulation framework and Device Package scope](https://github.com/openAMRobot/openamrobot-manipulation/blob/main/README.md).
+
+**Next:** return to the [rc.1 quick start](../reference/openamrobot-2/digital-twin/rc1/quick-start.md)
+or [choose a learning path](../start-here/index.md).

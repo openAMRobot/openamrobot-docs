@@ -13,6 +13,8 @@ description: Install the OpenAMRobot 2.0 rc.1 Digital Twin, launch it, check tha
 [openamrobot-manifest](https://github.com/openAMRobot/openamrobot-manifest) and the README of the package
 `openamrobot_build1_scene` in [openamr-upperbody-sw](https://github.com/openAMRobot/openamr-upperbody-sw).
 
+New to the terminology? Read the [plain-English glossary](../../../../foundations/glossary.md).
+
 !!! warning "Simulation only"
     A passing demonstration shows that the software and the model agree with each other. It is not hardware,
     physical acceptance or safety evidence.

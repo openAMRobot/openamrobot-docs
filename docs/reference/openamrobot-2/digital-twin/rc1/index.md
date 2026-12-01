@@ -12,6 +12,8 @@ software, firmware and open hardware designs. Grocery automation is the first co
 Digital Twin release candidate of OpenAMRobot 2.0:** the whole robot runs in simulation on your machine. No hardware
 is needed, and none is covered.
 
+New to the terminology? Read the [plain-English glossary](../../../../foundations/glossary.md).
+
 !!! warning "Simulation only"
     Every result in this section is development evidence from simulation. None of it is physical, electrical or
     safety acceptance, and no part of the twin is a safety function.
