@@ -112,3 +112,12 @@ The Home introduction is a PR-comment draft for the site owner to apply.
 Buttons, navigation, other stub pages and install commands are unchanged.
 The supplied Slack audit could not be read because Slack requires reauthentication;
 the user-provided approved scope and public primary sources were used instead.
+
+## #106 glossary review correction (2 December 2026)
+
+Corrected the Bullet Featherstone definition to match the cited rc.1
+capabilities: grippers move in fast/fine only with Bullet Featherstone,
+and driving uses DART. Removed the broader qualified-left-arm-grasp claim;
+gripper qualification and manipulation qualification remain distinct.
+No release support or other glossary definitions change. Fresh hosted strict
+build/link checks and Mohamed's re-review are required on the corrected head.

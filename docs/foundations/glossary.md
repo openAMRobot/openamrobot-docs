@@ -73,8 +73,8 @@ Source: [rc.1 capabilities and limits](../reference/openamrobot-2/digital-twin/r
 ## Bullet Featherstone
 
 One of the physics engines Gazebo can use to calculate motion and contact.
-In rc.1 it is used for the qualified left-arm grasp; it does not turn the base.
-The driving demonstrations use DART instead.
+In rc.1 the grippers move in the `fast` and `fine` profiles only with Bullet
+Featherstone. It does not turn the base, so driving uses DART.
 Source: [rc.1 capabilities and limits](../reference/openamrobot-2/digital-twin/rc1/capabilities.md).
 
 ## CycloneDDS
