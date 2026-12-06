@@ -9,7 +9,7 @@ hide:
 
 > **One promise, three doors.** Make Embodied AI unprecedentedly simple for domain experts – from reading and assembly to configuration, training, operation and maintenance.
 
-OpenAMRobot is an open-source robot platform with a mobile base, a lift and two arms. It is for learners, developers and teams building robot applications. Today you can install the rc.1 Digital Twin on Ubuntu and try the documented driving, lifting and left-arm grasp demonstrations in simulation, without robot hardware.
+OpenAMRobot is an open-source robot platform with a mobile base, a lift and two arms. It is for learners, developers and teams building robot applications. Today you can install the rc.1 Digital Twin on Ubuntu 24.04 and try the documented driving, lifting and left-arm grasp demonstrations in simulation, without robot hardware.
 
 [Try the rc.1 Digital Twin (simulation)](reference/openamrobot-2/digital-twin/rc1/quick-start.md){ .md-button .md-button--primary }
 
