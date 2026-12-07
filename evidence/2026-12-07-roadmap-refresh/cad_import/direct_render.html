@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Direct render of the CAD meshes</title>
+<style>html,body{margin:0;background:#e9edf0}canvas{display:block}</style><body>
+<script src="../../../docs/assets/roadmap/model/three-r160.min.js"></script>
+<script>
+(async function () {
+  var T = window.THREE, Q = new URLSearchParams(location.search), W = +Q.get('w') || 1280, H = +Q.get('h') || 720;
+  var r = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); r.setSize(W, H); document.body.appendChild(r.domElement);
+  var s = new T.Scene(); s.background = new T.Color(0xe9edf0);
+  s.add(new T.HemisphereLight(0xffffff, 0x8a8f96, 1.6));
+  var d = new T.DirectionalLight(0xffffff, 2.2); d.position.set(2, -2.5, 4); s.add(d);
+  var col = {chassis: 0xdfe3e6, cover: 0x2b2f36, wheels: 0x202226, electronics: 0x2f7f6f, upper: 0xaab2bb, arms: 0xf2f2f2, sensors: 0xc0392b};
+  var meta = await (await fetch('meta.json')).json();
+  for (var k in meta) { if (k === 'electronics' && !Q.get('all')) continue;
+    var buf = await (await fetch(k + '.bin')).arrayBuffer();
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(buf), 3)); g.computeVertexNormals();
+    s.add(new T.Mesh(g, new T.MeshStandardMaterial({color: col[k] || 0x888888, roughness: .7, metalness: .1, side: T.DoubleSide})));
+  }
+  var az = (+Q.get('az') || 0) * Math.PI / 180, el = (+Q.get('el') || 14) * Math.PI / 180, dist = +Q.get('d') || 3.2;
+  var tgt = new T.Vector3(0, 0, .62), cam = new T.PerspectiveCamera(30, W / H, .05, 50); cam.up.set(0, 0, 1);
+  cam.position.set(tgt.x + dist * Math.cos(el) * Math.cos(az), tgt.y + dist * Math.cos(el) * Math.sin(az), tgt.z + dist * Math.sin(el)); cam.lookAt(tgt);
+  r.render(s, cam); window.__ready = true;
+})();
+</script>

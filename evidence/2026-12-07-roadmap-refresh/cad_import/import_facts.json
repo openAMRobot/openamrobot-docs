@@ -1,0 +1,342 @@
+{
+ "file": {
+  "name": "OAMR2_full_robot_2026-12-06.step",
+  "bytes": 198727818,
+  "sha256": "6180855e826b272e03bf03e1790c8eddc47decd0f92b7a6ca30e526d97eb4591",
+  "file_name_timestamp": "2026-12-06T16:57:16+03:00",
+  "schema": "AUTOMOTIVE_DESIGN (AP214)",
+  "originating_system": "Autodesk Translation Framework v15.17.0.0",
+  "root_product": "MMP.00.00.00.000 Multipurpose mobile platform"
+ },
+ "counts": {
+  "entities": 3031802,
+  "product_definitions": 1527,
+  "assembly_occurrences": 3529,
+  "placements_resolved": 3529,
+  "body_definitions": 803,
+  "placed_bodies": 2893,
+  "triangles_at_0.6mm": 1888529
+ },
+ "units": "millimetres (model extents 821.5 x 582.0 x 1253.6 mm match the known robot size)",
+ "cad_frame": "x forward, y up, z right, origin on the floor under the drive axle midpoint (hub motor axis at y = 98.0 mm)",
+ "conversion": "base_footprint (m) = (x, -z, y) / 1000; base_link = base_footprint z - 0.098",
+ "external_references": "none: every one of the 3,529 assembly placements resolves inside the file; 803 body definitions, all tessellated, 0 failures",
+ "extent_base_footprint_m": [
+  [
+   -0.414,
+   -0.291,
+   -0.002
+  ],
+  [
+   0.4075,
+   0.291,
+   1.2516
+  ]
+ ],
+ "measured_mm_base_footprint": {
+  "lift_base_plate_MEC-019_revB": [
+   [
+    -90.0,
+    -70.0,
+    294.0
+   ],
+   [
+    260.0,
+    70.0,
+    304.0
+   ]
+  ],
+  "lift_dummy_static": [
+   [
+    -60.0,
+    -30.0,
+    304.0
+   ],
+   [
+    180.0,
+    30.0,
+    797.0
+   ]
+  ],
+  "lift_dummy_stage": [
+   [
+    -44.8,
+    -26.6,
+    354.0
+   ],
+   [
+    164.8,
+    26.6,
+    824.0
+   ]
+  ],
+  "adapter_plate_MEC-004_revG": [
+   [
+    -125.0,
+    -50.0,
+    824.0
+   ],
+   [
+    300.0,
+    50.0,
+    834.0
+   ]
+  ],
+  "arm_post_MEC-003_envelope": [
+   [
+    180.0,
+    -30.0,
+    834.0
+   ],
+   [
+    300.0,
+    30.0,
+    1174.0
+   ]
+  ],
+  "openarm_left_occurrence_origin": [
+   270.0,
+   30.0,
+   990.0
+  ],
+  "openarm_right_occurrence_origin": [
+   270.0,
+   -30.0,
+   990.0
+  ],
+  "lidar_S3_body": [
+   [
+    293.2,
+    -27.6,
+    191.5
+   ],
+   [
+    348.8,
+    28.0,
+    232.8
+   ]
+  ],
+  "zlac_driver": [
+   [
+    -84.8,
+    -76.8,
+    85.1
+   ],
+   [
+    -53.8,
+    73.2,
+    195.4
+   ]
+  ],
+  "battery_pack_right": [
+   [
+    -278.0,
+    -248.6,
+    56.0
+   ],
+   [
+    -130.0,
+    -85.5,
+    267.5
+   ]
+  ],
+  "battery_pack_left": [
+   [
+    -288.0,
+    85.5,
+    56.0
+   ],
+   [
+    -140.0,
+    248.6,
+    267.5
+   ]
+  ],
+  "screen_pockets_UI-003": [
+   [
+    132.6,
+    -130.6,
+    1047.4
+   ],
+   [
+    165.0,
+    130.6,
+    1167.0
+   ]
+  ],
+  "camera_light_housing_ARM-012-1": [
+   [
+    300.0,
+    -85.3,
+    1008.0
+   ],
+   [
+    365.4,
+    85.3,
+    1129.4
+   ]
+  ],
+  "camera_yoke_ARM-011-1": [
+   [
+    236.0,
+    -86.0,
+    1174.0
+   ],
+   [
+    350.5,
+    86.0,
+    1251.6
+   ]
+  ],
+  "second_estop_placeholder_on_J01_lid": [
+   [
+    34.0,
+    -15.8,
+    856.0
+   ],
+   [
+    66.0,
+    15.8,
+    911.5
+   ]
+  ],
+  "front_estop_placeholder": [
+   [
+    355.0,
+    114.0,
+    126.7
+   ],
+   [
+    407.5,
+    146.0,
+    158.3
+   ]
+  ],
+  "reset_placeholder": [
+   [
+    351.5,
+    -142.7,
+    130.0
+   ],
+   [
+    392.0,
+    -117.3,
+    155.0
+   ]
+  ],
+  "sb50_inlet": [
+   [
+    -378.0,
+    81.0,
+    139.4
+   ],
+   [
+    -327.0,
+    119.0,
+    155.4
+   ]
+  ],
+  "key_switch": [
+   [
+    -414.0,
+    -8.0,
+    133.1
+   ],
+   [
+    -338.0,
+    60.0,
+    201.1
+   ]
+  ],
+  "hub_motor_right_assembly": [
+   [
+    -99.7,
+    -255.5,
+    -2.0
+   ],
+   [
+    99.7,
+    5.9,
+    198.0
+   ]
+  ],
+  "tire_funnel_right": [
+   [
+    -125.6,
+    -237.6,
+    155.3
+   ],
+   [
+    125.6,
+    -170.7,
+    238.3
+   ]
+  ]
+ },
+ "top_level_groups": [
+  "8S1P_Li-Ion_Package v9:1",
+  "8S1P_Li-Ion_Package v9:2",
+  "ARM-012-1_camera_light_housing_revC:1",
+  "Anderson SB50 v1:1",
+  "CAN Transiver SN65HVD230 v3:3",
+  "DALY_BMS v5:1",
+  "Front panel group:1",
+  "LANBOO_Estop_19mm_placeholder v2:1",
+  "LANBOO_Estop_19mm_placeholder_J01_lid_frame_v2 v2:1",
+  "LANBOO_RESET_19mm_placeholder v3:1",
+  "LPA-VSTH_35K_603175:1",
+  "LPA-VSTH_35K_603175:2",
+  "LPA-VSTH_35K_603175:3",
+  "LPA-VSTH_35K_603175:4",
+  "MEC-004_adapter_plate_revG:1",
+  "MEC-013-DC_cable_entry_cover_revA:1",
+  "MEC-013-FS_chain_fixed_end_support_revD:1",
+  "MEC-022_arch_backing_plate_revC v2:1",
+  "MEC-024 rev K board envelopes (R8 layout, type open):1",
+  "MEC-024-A body rev L (channel z 25-47.5, floor opening, tie slots):1",
+  "MEC-025 cable cover rev E (slope raised 24 mm):1",
+  "MMP.00.00.00.003 Side panel:1",
+  "MMP.00.00.00.003 Side panel:2",
+  "MMP.01.00.00.000 Cover assembly_00:1",
+  "MMP.02.00.00.000 Base assembly:1",
+  "MMP.04.00.00.000 Center bracket assembly:1",
+  "MMP.05.00.00.000 Support assembly:1",
+  "MMP.05.00.00.000 Support assembly:2",
+  "MMP.05.00.00.000 Support assembly_Mirror:1",
+  "MMP.05.00.00.000 Support assembly_Mirror:2",
+  "MMP.07.00.00.000 Lidar support assembly:1",
+  "MMP_front_panel_revF v2:1",
+  "MMP_rear_panel_revH v2:1",
+  "OAMR2 electronics layout RH4 (Alex, 3 Dec 2026):1",
+  "OAMR2-ARCH-01_Center_bracket_arch_R3:1",
+  "OAMR2-ARCH-02_Lift_support_post_20x20_L227.4_R2 v1:1",
+  "OAMR2-LDR-01_LiDAR_support_revR2:1",
+  "OAMR2-LDR-02_LiDAR_spacer_revR2:1",
+  "OAMR2-WHB_R2_assembly v11:2",
+  "OAMR2-WHB_R2_assembly v11:3",
+  "OAMR2_RC_2026-11-28_variant_A_merged v2:1",
+  "Rear panel group:1",
+  "SNS-F01_front_panel_insert_revD v1:1",
+  "SNS-R01_rear_panel_insert_revL v1:1",
+  "Sticker_Switch_off_before_charging_60x15 v3:1",
+  "UPPER BODY (Hexalift + layout design intent):1",
+  "UPR-J01_junction_box_lid_revF v2:1",
+  "UPR-J02_chain_bracket_with_duct_revJ:1",
+  "UPR-J03-2_duct_cover_revC:1",
+  "Upper cable bundles (envelopes, 6 Dec 2026):1",
+  "WAGO_221-415_lever_connector_5-pole v1:1",
+  "WAGO_221-415_lever_connector_5-pole v1:2",
+  "XL-MaxSonar-EZ v1:1",
+  "XL-MaxSonar-EZ v1:2",
+  "XL-MaxSonar-EZ v1:3",
+  "XL-MaxSonar-EZ v1:4",
+  "ZLAC8015D-V4_0-20250902 v3:1",
+  "ZLLG80ASM250-L-B2 V1.01 double-shaft v1:2",
+  "ZLLG80ASM250-L-B2 V1.01 double-shaft v1:4",
+  "igus_1500.068.075.0_24links_14068.34PZ_moving_inner:1",
+  "mb1367-G491RE-C05 v1:2",
+  "s3_continue_20230605 v1:1",
+  "tire_funnel_ v9:1",
+  "tire_funnel_ v9:2"
+ ]
+}

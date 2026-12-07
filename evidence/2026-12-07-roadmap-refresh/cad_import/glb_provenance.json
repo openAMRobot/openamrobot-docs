@@ -1,0 +1,879 @@
+{
+ "cad": "full-robot CAD of 6 Dec 2026 (STEP assembly MMP.00.00.00.000 rev2, v173)",
+ "nodes": [
+  {
+   "node": "base_camera",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 264,
+   "triangles_new": 264
+  },
+  {
+   "node": "base_controller",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 48,
+   "triangles_new": 48
+  },
+  {
+   "node": "base_plate",
+   "cad_parts": [
+    "MMP.02.00.00.001 Base:1"
+   ],
+   "triangles_old": 10458,
+   "triangles_new": 9140,
+   "box_old_mm": [
+    [
+     -388.1000061035156,
+     -290.0,
+     -46.29999923706055
+    ],
+    [
+     388.6000061035156,
+     290.0,
+     -13.100000381469727
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -388.0,
+     -290.0,
+     -46.0
+    ],
+    [
+     388.0,
+     290.0,
+     -13.1
+    ]
+   ]
+  },
+  {
+   "node": "battery",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 1388,
+   "triangles_new": 1388
+  },
+  {
+   "node": "camera_mount",
+   "cad_parts": [
+    "SNS-F01 front panel insert rev D (one printed part; its centre region above z 115 mm)"
+   ],
+   "triangles_old": 984,
+   "triangles_new": 1671,
+   "box_old_mm": [
+    [
+     356.8999938964844,
+     -72.0999984741211,
+     25.0
+    ],
+    [
+     388.8999938964844,
+     71.9000015258789,
+     67.0
+    ]
+   ],
+   "box_new_mm": [
+    [
+     354.0,
+     -95.0,
+     17.0
+    ],
+    [
+     388.0,
+     95.0,
+     114.7
+    ]
+   ]
+  },
+  {
+   "node": "castor_front_left",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 104,
+   "triangles_new": 104
+  },
+  {
+   "node": "castor_front_right",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 104,
+   "triangles_new": 104
+  },
+  {
+   "node": "castor_rear_left",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 104,
+   "triangles_new": 104
+  },
+  {
+   "node": "castor_rear_right",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 104,
+   "triangles_new": 104
+  },
+  {
+   "node": "centre_bracket",
+   "cad_parts": [
+    "OAMR2-ARCH-01_Center_bracket_arch_R3:1",
+    "OAMR2-ARCH-02_Lift_support_post_20x20_L227.4_R2 v1:1",
+    "MEC-022_arch_backing_plate_revC v2:1"
+   ],
+   "triangles_old": 13742,
+   "triangles_new": 12352,
+   "box_old_mm": [
+    [
+     -135.0,
+     -170.60000610351562,
+     -44.0
+    ],
+    [
+     135.0,
+     170.60000610351562,
+     196.0
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -135.0,
+     -170.6,
+     -44.0
+    ],
+    [
+     135.0,
+     170.6,
+     196.0
+    ]
+   ]
+  },
+  {
+   "node": "compute",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 192,
+   "triangles_new": 192
+  },
+  {
+   "node": "controller_plate",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 968,
+   "triangles_new": 968
+  },
+  {
+   "node": "cover",
+   "cad_parts": [
+    "OAMR2-COV-01 Cover rev R2 (notch over RD-01 riser):1"
+   ],
+   "triangles_old": 1948,
+   "triangles_new": 1648,
+   "box_old_mm": [
+    [
+     -315.3999938964844,
+     -287.79998779296875,
+     134.10000610351562
+    ],
+    [
+     315.3999938964844,
+     287.79998779296875,
+     196.8000030517578
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -315.4,
+     -287.8,
+     134.1
+    ],
+    [
+     315.4,
+     287.8,
+     196.8
+    ]
+   ]
+  },
+  {
+   "node": "cover_flange_front",
+   "cad_parts": [
+    "MMP.01.00.00.002 Cover flange_00:1"
+   ],
+   "triangles_old": 1032,
+   "triangles_new": 860,
+   "box_old_mm": [
+    [
+     315.20001220703125,
+     -286.3999938964844,
+     134.10000610351562
+    ],
+    [
+     385.79998779296875,
+     286.3999938964844,
+     197.10000610351562
+    ]
+   ],
+   "box_new_mm": [
+    [
+     315.2,
+     -286.4,
+     134.1
+    ],
+    [
+     385.8,
+     286.4,
+     197.1
+    ]
+   ]
+  },
+  {
+   "node": "cover_flange_rear",
+   "cad_parts": [
+    "MMP.01.00.00.002 Cover flange_00:2"
+   ],
+   "triangles_old": 1032,
+   "triangles_new": 860,
+   "box_old_mm": [
+    [
+     -385.79998779296875,
+     -286.3999938964844,
+     134.10000610351562
+    ],
+    [
+     -315.20001220703125,
+     286.3999938964844,
+     197.10000610351562
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -385.8,
+     -286.4,
+     134.1
+    ],
+    [
+     -315.2,
+     286.4,
+     197.1
+    ]
+   ]
+  },
+  {
+   "node": "driver_mount",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 794,
+   "triangles_new": 794
+  },
+  {
+   "node": "electronics_bracket",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 2100,
+   "triangles_new": 2100
+  },
+  {
+   "node": "estop",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 268,
+   "triangles_new": 268
+  },
+  {
+   "node": "front_panel",
+   "cad_parts": [
+    "MMP_front_panel_revF v2:1"
+   ],
+   "triangles_old": 3786,
+   "triangles_new": 1808,
+   "box_old_mm": [
+    [
+     370.0,
+     -192.39999389648438,
+     -48.0
+    ],
+    [
+     390.0,
+     192.39999389648438,
+     117.0
+    ]
+   ],
+   "box_new_mm": [
+    [
+     370.0,
+     -192.4,
+     -48.0
+    ],
+    [
+     390.0,
+     192.4,
+     117.0
+    ]
+   ]
+  },
+  {
+   "node": "hub_motor_wheel_left",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 2126,
+   "triangles_new": 2126
+  },
+  {
+   "node": "hub_motor_wheel_right",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 2126,
+   "triangles_new": 2126
+  },
+  {
+   "node": "imu",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 24,
+   "triangles_new": 24
+  },
+  {
+   "node": "lidar",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 240,
+   "triangles_new": 240
+  },
+  {
+   "node": "lidar_spacer",
+   "cad_parts": [
+    "OAMR2-LDR-02_LiDAR_spacer_revR2:1"
+   ],
+   "triangles_old": 1196,
+   "triangles_new": 620,
+   "box_old_mm": [
+    [
+     282.3999938964844,
+     -35.099998474121094,
+     76.0
+    ],
+    [
+     362.29998779296875,
+     34.900001525878906,
+     93.5
+    ]
+   ],
+   "box_new_mm": [
+    [
+     282.4,
+     -35.1,
+     76.0
+    ],
+    [
+     362.3,
+     34.9,
+     93.5
+    ]
+   ]
+  },
+  {
+   "node": "lidar_support",
+   "cad_parts": [
+    "OAMR2-LDR-01_LiDAR_support_revR2:1"
+   ],
+   "triangles_old": 2762,
+   "triangles_new": 2348,
+   "box_old_mm": [
+    [
+     242.3000030517578,
+     -85.0,
+     -44.0
+    ],
+    [
+     365.0,
+     85.0,
+     76.0
+    ]
+   ],
+   "box_new_mm": [
+    [
+     242.3,
+     -85.0,
+     -44.0
+    ],
+    [
+     365.0,
+     85.0,
+     76.0
+    ]
+   ]
+  },
+  {
+   "node": "motor_driver",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 156,
+   "triangles_new": 156
+  },
+  {
+   "node": "rear_panel",
+   "cad_parts": [
+    "MMP_rear_panel_revH v2:1"
+   ],
+   "triangles_old": 2798,
+   "triangles_new": 1676,
+   "box_old_mm": [
+    [
+     -390.0,
+     -192.39999389648438,
+     -48.0
+    ],
+    [
+     -370.0,
+     192.39999389648438,
+     117.0
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -390.0,
+     -192.4,
+     -48.0
+    ],
+    [
+     -370.0,
+     192.4,
+     117.0
+    ]
+   ]
+  },
+  {
+   "node": "reset_button",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 268,
+   "triangles_new": 268
+  },
+  {
+   "node": "side_panel_left",
+   "cad_parts": [
+    "MMP.00.00.00.003 Side panel:2"
+   ],
+   "triangles_old": 2710,
+   "triangles_new": 2076,
+   "box_old_mm": [
+    [
+     -389.29998779296875,
+     193.5,
+     -46.79999923706055
+    ],
+    [
+     389.29998779296875,
+     291.0,
+     116.19999694824219
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -389.3,
+     193.5,
+     -46.8
+    ],
+    [
+     389.3,
+     291.0,
+     116.2
+    ]
+   ]
+  },
+  {
+   "node": "side_panel_right",
+   "cad_parts": [
+    "MMP.00.00.00.003 Side panel:1"
+   ],
+   "triangles_old": 2710,
+   "triangles_new": 2076,
+   "box_old_mm": [
+    [
+     -389.29998779296875,
+     -291.0,
+     -46.79999923706055
+    ],
+    [
+     389.29998779296875,
+     -193.5,
+     116.19999694824219
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -389.3,
+     -291.0,
+     -46.8
+    ],
+    [
+     389.3,
+     -193.5,
+     116.2
+    ]
+   ]
+  },
+  {
+   "node": "support_front_left",
+   "cad_parts": [
+    "MMP.05.00.00.001 Support:1"
+   ],
+   "triangles_old": 1686,
+   "triangles_new": 1450,
+   "box_old_mm": [
+    [
+     283.6000061035156,
+     168.8000030517578,
+     -44.0
+    ],
+    [
+     388.0,
+     213.8000030517578,
+     196.0
+    ]
+   ],
+   "box_new_mm": [
+    [
+     283.7,
+     168.8,
+     -44.0
+    ],
+    [
+     388.0,
+     213.8,
+     196.0
+    ]
+   ]
+  },
+  {
+   "node": "support_front_right",
+   "cad_parts": [
+    "MMP.05.00.00.001 Support_Mirror:1"
+   ],
+   "triangles_old": 1686,
+   "triangles_new": 1450,
+   "box_old_mm": [
+    [
+     283.6000061035156,
+     -213.8000030517578,
+     -44.0
+    ],
+    [
+     388.0,
+     -168.8000030517578,
+     196.0
+    ]
+   ],
+   "box_new_mm": [
+    [
+     283.7,
+     -213.8,
+     -44.0
+    ],
+    [
+     388.0,
+     -168.8,
+     196.0
+    ]
+   ]
+  },
+  {
+   "node": "support_rear_left",
+   "cad_parts": [
+    "MMP.05.00.00.001 Support_Mirror:1"
+   ],
+   "triangles_old": 1686,
+   "triangles_new": 1450,
+   "box_old_mm": [
+    [
+     -388.0,
+     168.8000030517578,
+     -44.0
+    ],
+    [
+     -283.6000061035156,
+     213.8000030517578,
+     196.0
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -388.0,
+     168.8,
+     -44.0
+    ],
+    [
+     -283.7,
+     213.8,
+     196.0
+    ]
+   ]
+  },
+  {
+   "node": "support_rear_right",
+   "cad_parts": [
+    "MMP.05.00.00.001 Support:1"
+   ],
+   "triangles_old": 1686,
+   "triangles_new": 1450,
+   "box_old_mm": [
+    [
+     -388.0,
+     -213.8000030517578,
+     -44.0
+    ],
+    [
+     -283.6000061035156,
+     -168.8000030517578,
+     196.0
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -388.0,
+     -213.8,
+     -44.0
+    ],
+    [
+     -283.7,
+     -168.8,
+     196.0
+    ]
+   ]
+  },
+  {
+   "node": "tof_front",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 184,
+   "triangles_new": 184
+  },
+  {
+   "node": "tof_mount_front",
+   "cad_parts": [
+    "SNS-F01 front panel insert rev D (one printed part; its centre region below z 115 mm)"
+   ],
+   "triangles_old": 538,
+   "triangles_new": 885,
+   "box_old_mm": [
+    [
+     376.70001220703125,
+     -25.899999618530273,
+     -18.299999237060547
+    ],
+    [
+     388.0,
+     26.100000381469727,
+     4.800000190734863
+    ]
+   ],
+   "box_new_mm": [
+    [
+     356.0,
+     -95.0,
+     -25.0
+    ],
+    [
+     388.0,
+     95.0,
+     17.0
+    ]
+   ]
+  },
+  {
+   "node": "tof_mount_rear",
+   "cad_parts": [
+    "SNS-R01 rear panel insert rev L (one printed part; its centre region)"
+   ],
+   "triangles_old": 538,
+   "triangles_new": 2115,
+   "box_old_mm": [
+    [
+     -387.5,
+     -26.0,
+     -18.200000762939453
+    ],
+    [
+     -377.20001220703125,
+     26.0,
+     4.800000190734863
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -388.0,
+     -95.0,
+     -25.0
+    ],
+    [
+     -326.0,
+     95.0,
+     114.7
+    ]
+   ]
+  },
+  {
+   "node": "tof_rear",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 184,
+   "triangles_new": 184
+  },
+  {
+   "node": "ultrasonic_front_left",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 254,
+   "triangles_new": 254
+  },
+  {
+   "node": "ultrasonic_front_right",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 254,
+   "triangles_new": 254
+  },
+  {
+   "node": "ultrasonic_mount_front_left",
+   "cad_parts": [
+    "SNS-F01 front panel insert rev D (one printed part; its region y > 95 mm)"
+   ],
+   "triangles_old": 382,
+   "triangles_new": 995,
+   "box_old_mm": [
+    [
+     356.0,
+     102.5,
+     -24.899999618530273
+    ],
+    [
+     388.0,
+     157.5,
+     17.299999237060547
+    ]
+   ],
+   "box_new_mm": [
+    [
+     356.0,
+     95.0,
+     -25.0
+    ],
+    [
+     388.0,
+     165.0,
+     114.7
+    ]
+   ]
+  },
+  {
+   "node": "ultrasonic_mount_front_right",
+   "cad_parts": [
+    "SNS-F01 front panel insert rev D (one printed part; its region y < -95 mm)"
+   ],
+   "triangles_old": 382,
+   "triangles_new": 995,
+   "box_old_mm": [
+    [
+     356.0,
+     -157.5,
+     -24.899999618530273
+    ],
+    [
+     388.0,
+     -102.5,
+     17.299999237060547
+    ]
+   ],
+   "box_new_mm": [
+    [
+     356.0,
+     -165.0,
+     -25.0
+    ],
+    [
+     388.0,
+     -95.0,
+     114.7
+    ]
+   ]
+  },
+  {
+   "node": "ultrasonic_mount_rear_left",
+   "cad_parts": [
+    "SNS-R01 rear panel insert rev L (one printed part; its region y > 95 mm)"
+   ],
+   "triangles_old": 382,
+   "triangles_new": 1104,
+   "box_old_mm": [
+    [
+     -388.0,
+     102.5,
+     -24.899999618530273
+    ],
+    [
+     -356.0,
+     157.5,
+     17.299999237060547
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -388.0,
+     95.0,
+     -25.0
+    ],
+    [
+     -326.0,
+     165.0,
+     114.7
+    ]
+   ]
+  },
+  {
+   "node": "ultrasonic_mount_rear_right",
+   "cad_parts": [
+    "SNS-R01 rear panel insert rev L (one printed part; its region y < -95 mm)"
+   ],
+   "triangles_old": 382,
+   "triangles_new": 930,
+   "box_old_mm": [
+    [
+     -388.0,
+     -157.5,
+     -24.899999618530273
+    ],
+    [
+     -356.0,
+     -102.5,
+     17.299999237060547
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -388.0,
+     -165.0,
+     -25.0
+    ],
+    [
+     -356.0,
+     -95.0,
+     114.7
+    ]
+   ]
+  },
+  {
+   "node": "ultrasonic_rear_left",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 254,
+   "triangles_new": 254
+  },
+  {
+   "node": "ultrasonic_rear_right",
+   "cad_parts": null,
+   "kept": "unchanged from the 9 Nov 2026 asset",
+   "triangles_old": 254,
+   "triangles_new": 254
+  }
+ ]
+}
