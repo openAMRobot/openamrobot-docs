@@ -121,3 +121,7 @@ and driving uses DART. Removed the broader qualified-left-arm-grasp claim;
 gripper qualification and manipulation qualification remain distinct.
 No release support or other glossary definitions change. Fresh hosted strict
 build/link checks and Mohamed's re-review are required on the corrected head.
+
+## README contributor box (7 December 2026)
+
+Adds a short "Join the team" box near the top of README.md (Documentation track, good first issues, links to botshare.ai/contribute and the contributing guide). No site content, build or dependency change.
