@@ -4,6 +4,17 @@ All notable changes to the OpenAMRobot documentation site are recorded here. The
 
 ## 2026-12-07
 
+### Changed
+
+- OpenAMRobot 2.0 roadmap pages (`docs/assets/roadmap/`): snapshot of 7 December 2026. Progress and index: status built from the repositories as read on 7 December 2026, each item with its evidence level; rc.1 published on 29 November 2026; rc.2 target and the milestone dates of the owner plan of 5 December 2026, with the conflict against the decisions register stated. Hardware: parts list from BOM 7.17-F of 3 December 2026 (a design issue, not final), Option A and Option B shown separately, power and stop diagrams per its drawings with the open points stated. Architecture: packages and interfaces from the default branches and the rc.1 pins.
+- Roadmap model: chassis taken from the full-robot CAD of 6 December 2026; the safety relay unit, the contactors, the 24 V converters and the lift stop sensors with the flag rod removed from the model, its lists, stages and tour; stills 01 to 08 and the static exploded picture re-rendered. Still the 9 November 2026 state and labelled so on the pages: the upper body of the model, the tour videos and posters, the dark-store media, the layout STEP, the design-intent files and the mass export.
+- Reference pages that quoted the earlier snapshot (`reference/openamrobot-2/roadmap.md`, `index.md`, `hardware-architecture.md`, `reference/openamrobot-release/concepts.md`, `reference/use-cases.md`): BOM issue, release state and dates brought in line with the roadmap pages.
+
+### Added
+
+- `scripts/roadmap_model/bom717f.py` with `scripts/tests/test_bom717f.py`: importer of BOM 7.17-F for the hardware page.
+- `evidence/2026-12-07-roadmap-refresh/`: CAD import record, render job and log, contact sheets, before and after page pictures.
+
 ### Fixed
 
 - `README.md`: the list of what the hub covers is one sentence, so the first fenced block starts at line 19 again (the limit of `scripts/check_docs.sh` is line 25; the contributor box of 7 December had pushed it to line 30 and the Documentation workflow failed on `main`). No content removed.

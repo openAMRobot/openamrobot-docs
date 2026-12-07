@@ -17,7 +17,7 @@ OpenAMRobot 2.0 is built to a confidential reference use case (Use Case 1); it i
 
 | Use case | Domain | Robot | Evidence today | Status |
 |---|---|---|---|---|
-| Use Case 1 | confidential | OpenAMRobot 2.0 | requirements baseline and decision record (internal) | v2.0.0-rc.1 on 20 Nov 2026, v2.0.0 on 18 Dec 2026 |
+| Use Case 1 | confidential | OpenAMRobot 2.0 | requirements baseline and decision record (internal) | v2.0.0-rc.1 published 29 Nov 2026 (pre-release); rc.2 target 18 Dec 2026; v2.0.0 target 22 Jan 2027 (owner plan of 5 Dec 2026; the decisions register still records 18 Dec 2026) |
 | [Dark-store picking](#dark-store-picking) | Grocery and q-commerce | OpenAMRobot 3.0 | Interactive simulation; pilot scope defined | Simulation live (visualization only); pilot planned for 2027 on OpenAMRobot 3.0 |
 
 ### Dark-store picking
