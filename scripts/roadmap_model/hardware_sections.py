@@ -298,12 +298,14 @@ def conflicts_section():
     rows = [[E(c["item"]), E(c["a"]), E(c["b"]), E(c["status"])] for c in C["conflicts"]]
     body = ("<p>Where documents disagree, the newer explicit owner decision is shown and the conflict is listed here with the decision "
             "it needs. Where a repository disagrees with the documents in force, the document wins unless the repository change is later. "
-            "The first %d rows are those of the 7 Dec 2026 refresh (BOM 7.17-F and the owner decisions of 26 Nov to 6 Dec 2026 against "
-            "P-03 rev20.6 and the decisions register); the rows after them are the record of 9 Nov 2026 and earlier.</p>"
+            "The first %d rows are those of the 7 Dec 2026 refresh (BOM 7.17-F, the full-robot CAD of 6 Dec 2026 and the owner decisions of "
+            "26 Nov to 7 Dec 2026 against P-03 rev20.6, the decisions register and the software datums); the rows after them are the record "
+            "of 9 Nov 2026 and earlier. A row that an owner decision of 7 Dec 2026 settled starts with \"decided 7 Dec 2026\" and names the "
+            "documents that are to follow; it stays listed until they do.</p>"
             % open(os.path.join(HERE, "conflicts.yaml"), encoding="utf-8").read().split("# 9 Nov 2026 and earlier")[0].count("\n  - {item:")
-            + table(["Item", "One source says", "The other says", "State and decision needed"], rows))
+            + table(["Item", "One source says", "The other says", "State, and what is needed or to follow"], rows))
     return section("conflicts", "Conflicts between sources", body,
-                   "BOM 7.17-F and its drawings (3 Dec 2026), owner decisions of 26 Nov to 6 Dec 2026, P-03 rev20.6, E-01 rev1.8, M-01 rev19.10, "
+                   "BOM 7.17-F and its drawings (3 Dec 2026), owner decisions of 26 Nov to 7 Dec 2026, P-03 rev20.6, E-01 rev1.8, M-01 rev19.10, "
                    "BOM Issue 7.15, decisions.yaml 87c8486, repository heads", when="7 Dec 2026")
 
 
@@ -381,8 +383,9 @@ def decisions_section():
     body = ("<p class=\"banner phys\">Dated record of the owner decisions of 2 Nov 2026 as analysed for the 9 Nov 2026 model. Superseded since, by "
             "the owner decisions of 26 and 28 Nov 2026 carried in BOM " + PAGE_BOM + ": the lift stop sensors and the flag rod (A6) are not fitted; "
             "the rear section no longer holds the safety relay unit, the contactors or the 24 V converters; the wireless charging "
-            "receiver is not fitted and only its space stays reserved. The wheel, second E-stop, lift base plate and battery "
-            "decisions stand.</p>" + body)
+            "receiver is not fitted and only its space stays reserved. The owner decision of 7 Dec 2026 (the upper body follows the latest "
+            "full-robot CAD, today the CAD of 6 Dec 2026) supersedes the second E-stop seat (A5) and the tablet and head camera positions "
+            "of this record where that CAD differs. The wheel, lift base plate and battery decisions stand.</p>" + body)
     return section("decisions", "Owner decisions of 2 Nov 2026: wheels, second E-stop, lift base plate, lift sensors, rear section, wireless charging", body,
                    "owner decisions of 2 Nov 2026; roadmap model analysis; CAD MMP.04.00.00.000 and the full assembly STEP (openamr-platform-hw main)")
 

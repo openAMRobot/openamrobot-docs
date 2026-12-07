@@ -9,7 +9,8 @@ State at the 7 Dec 2026 snapshot: the column "Model date" gives, for each file, 
 from. Stills 01 to 08 were rendered again on 7 Dec 2026 from the updated model: Option A, chassis from the full-robot CAD of
 6 Dec 2026, upper body and component envelopes of the 9 Nov 2026 model, without the parts removed since (the inductive lift stop
 sensors with the flag rod and its guide, the safety relay and contactors of the earlier safety chain, the external 24 V DC-DC
-converters). Stills 09 and 10 are the store renders of 4 Nov 2026 and were not rendered again: the robot in them is the model of
+converters). Decided on 7 Dec 2026: the upper body follows the full-robot CAD of 6 Dec 2026, with a 60 x 60 mm arm post. Stills 01 to 08 as
+committed still show the upper body of the 9 Nov 2026 model. Stills 09 and 10 are the store renders of 4 Nov 2026 and were not rendered again: the robot in them is the model of
 that date, which still has the lift stop sensors and the flag rod. Do not use stills 09 and 10 as pictures of the current design.
 
 | File | View | Model date |
