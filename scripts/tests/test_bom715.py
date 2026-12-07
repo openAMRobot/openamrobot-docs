@@ -122,13 +122,19 @@ class CommittedPage(unittest.TestCase):
             self.assertNotRegex(text, B.STOCK_RX, sid)
 
 
-    def test_mass_export_and_public_bom_use_the_same_revision(self):
-        page = Path(PAGE)
-        facts = Path(HERE).parent / "roadmap_model" / "facts.yaml"
-        issue = re.search(r"^  BOM: (Issue [0-9.]+)", facts.read_text(encoding="utf-8"), re.M).group(1)
-        export = (page.parent / "model" / "mass_export.yaml").read_text(encoding="utf-8")
-        self.assertIn("BOM " + issue + " masses", export)
-        self.assertIn("<h1>Hardware: BOM " + issue, page.read_text(encoding="utf-8"))
+    def test_mass_export_and_public_bom_revisions_are_stated(self):
+        """The page names the BOM in force in its title. The mass export names the BOM issue it was generated from. Until
+        9 Nov 2026 both had to be the same issue. Since the 7 Dec 2026 refresh the page is on BOM 7.17-F and the export is
+        regenerated separately (mass_export.py), so when the export is of another issue the page must say so where it gives
+        the mass ("... model (BOM <issue of the export>)")."""
+        import bom717f
+        page = Path(PAGE).read_text(encoding="utf-8")
+        export = (Path(PAGE).parent / "model" / "mass_export.yaml").read_text(encoding="utf-8")
+        m = re.search(r"\(BOM ((?:Issue )?[0-9.]+(?:-[A-Z])?) masses\)", export)
+        self.assertIsNotNone(m, "mass_export.yaml does not name its BOM issue")
+        self.assertIn("<h1>Hardware: BOM " + bom717f.ISSUE, page)
+        if bom717f.ISSUE not in m.group(1):
+            self.assertIn("model (BOM %s)" % m.group(1), page)
 
 
 if __name__ == "__main__":

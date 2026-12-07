@@ -21,9 +21,113 @@ A = lambda href, text: '<a href="%s" target="_blank" rel="noopener">%s</a>' % (E
 OWNER = '<a class="who" href="https://github.com/fridayali" target="_blank" rel="noopener">@fridayali</a> <span class="role">(mechanical CAD)</span>'
 
 
-def section(sid, title, body, src):
+PAGE_BOM = "7.17-F"   # BOM in force on the page (bom717f.py)
+PREV_SNAP, PREV_BOM = "9 Nov 2026", "Issue 7.15"
+# Generated model files as committed for the previous snapshot (SHA-256, first 16 hex digits). A file that still has this
+# content was not regenerated for the BOM in force on the page; every section built from it says so (model_note). When the
+# pipeline regenerates a file its content changes and the note for it disappears without an edit here.
+PREV_FILES = {
+    "geometry_issues.csv": (MODEL, "8a29cdd280add908"), "mass_export.yaml": (MODEL, "51ae3fb64db3117d"),
+    "parity_report.csv": (MODEL, "c429f66f9e3338e7"), "bom_coverage.csv": (MODEL, "909cc6ea22bafc20"),
+    "cable_list.csv": (MODEL, "8d792cb26a1c0c85"), "harness_routes.json": (MODEL, "ecf167f896ff90cf"),
+    "analysis_summary.json": (HERE, "221763b70b984d32"), "mass_summary.json": (HERE, "6832d52329283492"),
+    "parity_summary.json": (HERE, "4bb6d6b215434f99"), "build_summary.json": (HERE, "d1dd0743bfe7f635"),
+}
+SECTION_INPUTS = {   # generated files each model section reads
+    "decisions": ("analysis_summary.json", "build_summary.json", "geometry_issues.csv"),
+    "frontbay": ("build_summary.json",),
+    "model3d": ("bom_coverage.csv", "build_summary.json", "cable_list.csv", "harness_routes.json", "analysis_summary.json"),
+    "mechparts": (),
+    "geoissues": ("geometry_issues.csv",),
+    "parity": ("parity_summary.json", "parity_report.csv", "mass_summary.json", "mass_export.yaml"),
+}
+MODEL_SECTIONS = tuple(SECTION_INPUTS)
+NOT_FITTED = ("the safety relay unit, the contactors, the 24 V converters, the lift stop sensors with the flag rod, the wireless "
+              "receiver, the CAN2 and bus-monitor boards")
+
+
+def not_regenerated(names):
+    """The names of the generated files that still have the content of the previous snapshot."""
+    import hashlib
+    old = []
+    for n in names:
+        folder, digest = PREV_FILES[n]
+        try:
+            with open(os.path.join(folder, n), "rb") as f:
+                if hashlib.sha256(f.read()).hexdigest()[:16] == digest:
+                    old.append(n)
+        except OSError:
+            old.append(n)
+    return old
+
+
+def model_note(sid):
+    old = not_regenerated(SECTION_INPUTS[sid])
+    if not old:
+        return ""
+    return ('<p class="banner phys">Model state: the figures of this section that come from %s are those of the %s model (BOM %s). '
+            'These files were not regenerated for this snapshot and still count parts that BOM %s no longer fits (%s). They describe '
+            'that model, not the BOM %s state. See <a href="#changes-717">what changed</a>.</p>'
+            % (", ".join("<code>%s</code>" % E(n) for n in old), PREV_SNAP, PREV_BOM, PAGE_BOM, NOT_FITTED, PAGE_BOM))
+
+
+def section(sid, title, body, src, when=None):
+    if sid in MODEL_SECTIONS:
+        body = model_note(sid) + body
     return ('<!--GEN:%s--><section class="card" id="%s"><h2>%s</h2>%s<p class="src small mute">Source: %s · %s</p></section><!--/GEN:%s-->'
-            % (sid, sid, E(title), body, src, SNAP, sid))
+            % (sid, sid, E(title), body, src, when or SNAP, sid))
+
+
+def page_parts(s):
+    i = s.index("var PARTS=") + 10
+    return json.JSONDecoder().raw_decode(s, i)[0]
+
+
+def state_notes(s):
+    """The harness and mass sentences of the "what changed" section (between <!--NOTE:x--> markers), from the model files."""
+    parts = page_parts(s)
+    # harness: the routed cables of the roadmap model (cable_list.csv, harness_routes.json)
+    with open(os.path.join(MODEL, "cable_list.csv"), encoding="utf-8") as f:
+        cab = list(csv.DictReader(f))
+    routed = sum(1 for c in cab if c.get("route_length_m"))
+    if not_regenerated(("cable_list.csv", "harness_routes.json")):
+        harness = ("The routed harness in the 3D model section below (trunks W01 to W09, cable_list.csv) is still the routing of the %s "
+                   "roadmap model: its cables to parts that are no longer fitted do not apply, and its W numbers are a different numbering "
+                   "scheme from the BOM %s register." % (PREV_SNAP, PAGE_BOM))
+    else:
+        harness = ("The routed harness in the 3D model section below (trunks W01 to W09, cable_list.csv) was rebuilt for this snapshot "
+                   "without the cables to parts that are no longer fitted: %d of its %d cables are routed in the model, the others end at "
+                   "parts that have no confirmed position yet or have no clear route in the current layout. It is a routing study of the "
+                   "roadmap model, not the BOM %s register, and its W numbers are a different numbering scheme from that register."
+                   % (routed, len(cab), PAGE_BOM))
+    # mass: mass_export.yaml and mass_summary.json (mass_export.py)
+    total = json.load(open(os.path.join(HERE, "mass_summary.json")))["totals"]["L1000"]["mass_kg"]
+    export = open(os.path.join(MODEL, "mass_export.yaml"), encoding="utf-8").read()
+    if not not_regenerated(("mass_export.yaml", "mass_summary.json")) and ("BOM %s masses" % PAGE_BOM) in export:
+        mass = "The mass ledger and export are generated from BOM %s: %.1f kg, design values, not weighed." % (PAGE_BOM, total)
+    else:
+        # lines of the old export whose BOM id is no longer a row of the BOM in force
+        gone = collections.OrderedDict()
+        for g in load_yaml(os.path.join(MODEL, "mass_export.yaml"))["groups"].values():
+            for link in g["links"].values():
+                for it in link["items"]:
+                    bid = str(it.get("bom") or "").split(":")[0]
+                    if bid and bid not in parts:
+                        e = gone.setdefault(bid, [0.0, False])
+                        e[0] += float(it["mass_kg"])
+                        e[1] = e[1] or bool(re.match(r"^\d+ x [\d.]+ kg:", str(it.get("source"))))
+        ds = [(k, v[0]) for k, v in gone.items() if v[1]]
+        est = sorted((k, v[0]) for k, v in gone.items() if not v[1])
+        mass = ("The mass ledger, the mass export and the totals on this page (%.1f kg, design values, not weighed) are still those of the "
+                "%s model (BOM %s). Lines that BOM %s no longer fits and that carry a datasheet mass: %s, %.2f kg together. Further lines no longer "
+                "fitted carry estimates only: %d lines, %.2f kg together (%s). The relays that replace the contactors, the repeater relay, "
+                "the sockets and fuse holders and the MB1240 rangers have no datasheet mass in the sources. No new total is published "
+                "until the ledger is regenerated from BOM %s."
+                % (total, PREV_SNAP, PREV_BOM, PAGE_BOM, E("; ".join("%s %.3f kg" % kv for kv in ds)) or "none",
+                   sum(v for _, v in ds), len(est), sum(v for _, v in est), E(", ".join(k for k, _ in est)), PAGE_BOM))
+    for name, text in (("harness", harness), ("mass", mass)):
+        s = re.sub(r"<!--NOTE:%s-->.*?<!--/NOTE:%s-->" % (name, name), lambda m: "<!--NOTE:%s-->%s<!--/NOTE:%s-->" % (name, text, name), s, flags=re.S)
+    return s
 
 
 def table(head, rows, cls="tbl"):
@@ -54,7 +158,7 @@ def harness_table(hr, cab):
                 b.get("fill_pct", 0), b.get("max_od_mm", 0), b.get("flex_min_mm", 0), ch.get("fixed_z", 0),
                 ch["stops"][0]["loop_bottom_z"] * 1000 if ch.get("stops") else 0, ch["stops"][-1]["loop_bottom_z"] * 1000 if ch.get("stops") else 0,
                 ch["stops"][-1]["fixed_run_m"] * 1000 if ch.get("stops") else 0,
-                "no contact with the column, sensors, flag rod, lift node, DP-LIFT-L/R or cover" if not any(st_["clash"] for st_ in ch.get("stops", [])) else
+                "no contact with the column, the lift node, DP-LIFT-L/R or the cover" if not any(st_["clash"] for st_ in ch.get("stops", [])) else
                 "contact: " + E(", ".join(sorted({c_ for st_ in ch["stops"] for c_ in st_["clash"]})))))
 
 
@@ -79,30 +183,36 @@ def model_section():
     routed = [c for c in cab if c["route_length_m"]]
     total_len = sum(float(c["length_with_margin_m"]) for c in routed)
     nofit = bs["nofit"]
-    k = bs["k1k2_options"]
+    # K1 and K2 as the build reports them: the part, whether it was placed and fits (None: not placed), and the note
+    k1k2 = ["%s: %s%s" % (v.get("part", name), {True: "fits", False: "does not fit", None: "not placed"}[v.get("fits")],
+                         " (%s)" % v["note"] if v.get("note") else "") for name, v in bs["k1k2_options"].items()]
+    cov_bom = PAGE_BOM if not not_regenerated(("bom_coverage.csv",)) else PREV_BOM
+    an_state = (" of the %s model, not regenerated for this snapshot" % PREV_SNAP) if not_regenerated(("analysis_summary.json",)) else ""
+    docs = load_yaml(os.path.join(HERE, "facts.yaml"))["documents"]
     body = (
-        '<p>The shared model now draws every onboard BOM Issue 7.15 line it has a geometry or position source for. '
+        '<p>The shared model draws every onboard Option A line of BOM %s that it has a geometry or position source for. '
         'Positions come from datums.yaml (%s), sensor_frames.yaml and the section B facts through '
         '<code>scripts/roadmap_model/build.py</code>; nothing is placed by hand. A part without a position source is drawn '
         'provisional with a label; parts the model proposes (front bay, rear zone, harness, fasteners) are marked proposed.</p>'
-        % E(an.get("datums_revision", "2026-11-01.c")) +
-        "<p><b>Coverage:</b> %d BOM records, %d onboard by the model rule (offboard, qty 0 and the fallback lift excluded; "
-        "BOM Issue 7.14 stated 115 onboard; the 7.15 Overview is not recounted, see the conflicts list); %d onboard lines drawn, %d not drawn. Model quantity differs from the BOM "
-        "quantity on: %s.</p>" % (len(cov), len(on), drawn, len(on) - drawn, E(", ".join(qmis)) or "none") +
+        % (cov_bom, E(an.get("datums_revision", "2026-11-01.c"))) +
+        "<p><b>Coverage:</b> %d BOM records, %d onboard for Option A by the model rule (rows off the robot, Option B rows, quantity 0 and "
+        "the fallback lift excluded); %d onboard lines drawn, %d not drawn (a line is not drawn when no outline or position is confirmed; "
+        "its reason is in bom_coverage.csv). Model quantity differs from the BOM quantity on: %s.</p>"
+        % (len(cov), len(on), drawn, len(on) - drawn, E(", ".join(qmis)) or "none") +
         table(["Class (onboard lines)", "Lines"], rows) +
-        "<p><b>Mass and centre of mass</b> (coverage roll-up, MEC-001 from the CAD volume as steel, %.1f kg): %.1f kg against the 120 kg cap. "
+        "<p><b>Mass and centre of mass</b>%s (coverage roll-up, MEC-001 from the CAD volume as steel, %.1f kg): %.1f kg against the 120 kg cap. "
         "COM at L1000 x %.0f, y %.0f, z %.0f mm; at L1350 z %.0f mm. Static tip-over margins to the castor polygon: fore %.0f, aft %.0f, lateral %.0f mm; "
         "maximum deceleration before tip-over %.1f m/s² at L1000 and %.1f m/s² at L1350 (fore), %.1f m/s² lateral at L1350. "
         "Drive pair load by the lever rule %.0f kg (rating 120 kg per pair).</p>" % (
-            an["steel_chassis_kg"], m["L1000"]["mass"], m["L1000"]["com"][0] * 1000, m["L1000"]["com"][1] * 1000, m["L1000"]["com"][2] * 1000,
+            an_state, an["steel_chassis_kg"], m["L1000"]["mass"], m["L1000"]["com"][0] * 1000, m["L1000"]["com"][1] * 1000, m["L1000"]["com"][2] * 1000,
             m["L1350"]["com"][2] * 1000, st["L1000"]["margin_fore_m"] * 1000, st["L1000"]["margin_aft_m"] * 1000, st["L1000"]["margin_lat_m"] * 1000,
             st["L1000"]["a_max_fore"], st["L1350"]["a_max_fore"], st["L1350"]["a_max_lat"], ld["L1350"]["drive_pair_kg"]) +
         "<p><b>Front electronics bay</b> (one layout, owner correction A2): %s, %d parts placed, not placed: %s; see the front bay section below.</p>" % (
             E(bs["front_bay"]["single"]["fit"].get("layout", "")), bs["front_bay"]["single"]["fit"]["placed"], E(", ".join(bs["front_bay"]["single"]["fit"]["not_placed"])) or "none") +
         "<p><b>Rear section</b> (owner correction A1 and the receiver position of 2 Nov 2026): 8 x LF105 upright, 4 per side pocket (8S); power electronics on "
-        "the MEC-006 plate above the prepared TZBOT receiver, underside 122 mm above the floor, with a second level allowed for the BMS and PWR-017 and nothing "
-        "above a fuse. Not placed: %s (geometry issue %s). K1/K2 option A GX11CAC fits: %s. Option B TeSys D LC1D80BD fits: %s (labelled ghost). "
-        "Siemens 3RT2 S3 fits: %s.</p>" % (E(", ".join(nofit)) or "none", gi("Rear layout"), "yes" if k["A"]["fits"] else "no", "yes" if k["B_tesys"]["fits"] else "no", "yes" if k["B_siemens"]["fits"] else "no") +
+        "the MEC-006 plate above the space reserved for a wireless charging receiver (not fitted), underside 122 mm above the floor, with a second level "
+        "allowed for the BMS and PWR-017 and nothing above a fuse. Not placed: %s (geometry issue %s). K1 and K2: %s.</p>"
+        % (E(", ".join(nofit)) or "none", gi("Rear layout"), E("; ".join(k1k2))) +
         "<p><b>Harness:</b> %d cables in %d named harnesses (W01 to W09), %d on supported routes (%.1f m with the 10 %% service margin); "
         "%d partly routed or not routed (endpoint not placed, or no compliant passage in the rear layout: see the geometry issues). Routes run "
         "along the floor, the side panels and the uprights, branch inward at each consumer, cross the drive section on the two over-wheel guards and "
@@ -118,32 +228,52 @@ def model_section():
             A("model/bom_coverage.csv", "bom_coverage.csv"), A("model/fastener_schedule.csv", "fastener_schedule.csv"),
             A("model/cable_list.csv", "cable_list.csv"), A("model/harness_routes.json", "harness_routes.json"),
             A("model/harness_cad_changes.csv", "harness_cad_changes.csv"), A("model/assembly_sequence.csv", "assembly_sequence.csv"),
-            A("model/geometry_issues.csv", "geometry_issues.csv"), A("model/export/openamrobot2_layout.step", "openamrobot2_layout.step")))
+            A("model/geometry_issues.csv", "geometry_issues.csv"),
+            A("model/export/openamrobot2_layout.step", "openamrobot2_layout.step") + " (the layout of 9 Nov 2026, not regenerated: it still contains "
+            "the parts that are no longer fitted)"))
     return section("model3d", "3D model: BOM coverage, front bay, rear zone and harness", body,
-                   "roadmap model build of %s (scripts/roadmap_model), BOM Issue 7.15 (Hardware BOM sheet), datums.yaml at upperbody-sw #48 (d8c0940), sensor_frames.yaml at platform-sw 4926f40" % SNAP)
+                   "roadmap model build of %s (scripts/roadmap_model), BOM %s (Hardware BOM sheet, Option A quantities), %s, %s"
+                   % (SNAP, cov_bom, E(str(docs["datums"]).split(" (")[0]), E(str(docs["sensor_frames"]))))
 
 
 def mech_section():
     di = json.load(open(os.path.join(MODEL, "design_intent", "index.json")))
     di = di if isinstance(di, list) else di["items"]
-    names = {"tof_mount": "a. TF-Luna mounts, front and rear", "ultrasonic_mount": "b. MB7060 mounts (4)", "gemini_mount": "c. Gemini 336L mount",
+    names = {"tof_mount": "a. TF-Luna mounts, front and rear", "ultrasonic_mount": "b. Ultrasonic ranger mounts (4), drawn for the MB7060 of the 9 Nov 2026 design", "gemini_mount": "c. Gemini 336L mount",
              "zed_bracket": "d. ZED Mini bracket on the post top", "getac_pocket": "e. Getac ZX80 pocket and light-bar plate",
              "lift_base_plate": "f. Lift base plate on the centre-frame arch", "adapter_post": "g. One-piece adapter plate with the rear extension, HFS6-60120 post, upright, stiffener",
-             "rear_estop_housing": "h. Second E-stop housing on the adapter plate, button up (A5)", "motor_bracket": "i. Hub motor shaft-flat brackets", "lift_sensor_set": "j. Lift stop sensor set on the column rear face (A6)",
+             "rear_estop_housing": "h. Second E-stop housing on the adapter plate, button up (A5)", "motor_bracket": "i. Hub motor shaft-flat brackets", "lift_sensor_set": "j. Lift stop sensor set on the column rear face (A6 of 2 Nov 2026; not fitted since 26 Nov 2026)",
              "battery_tray": "k. Battery tray"}
     rows = []
     for d in di:
-        status = "design intent" + ("; CAD exists for the fixed-angle version" if d.get("existing_cad") else "")
+        status = d.get("status", "design intent") + ("; CAD exists for the fixed-angle version" if d.get("existing_cad") else "")
+        if d["item"] == "ultrasonic_mount":
+            status += ("; superseded: BOM %s fits MB1240 rangers and a new retention frame (MEC-011), and the MEC-021 lock nut is not fitted"
+                       % PAGE_BOM)
         src = "%s, %s, %s mm; %s" % ("design_intent/%s.step" % d["files"][0]["variant"], d.get("method", ""), d.get("thickness_mm", ""), d.get("existing_cad") or "no CAD in openamr-platform-hw or openamr-upperbody-hw")
         rows.append([E(names.get(d["item"], d["item"])), E(d.get("bom", "")), E(status), E(src), E(d.get("next_step", "CAD owner to model from the design intent")), OWNER])
-    rows.append([E("Layout STEP of the whole robot"), "", E("design intent"), E("export/openamrobot2_layout.step: design-intent solids plus one box per drawn part, named by BOM id, base_footprint"),
+    rows.append([E("Layout STEP of the whole robot"), "", E("design intent"), E("export/openamrobot2_layout.step: design-intent solids plus one box per drawn part, named by BOM id, base_footprint. "
+                                                                     "The file is the layout of 9 Nov 2026 and was not regenerated: it still contains the parts that are no longer fitted"),
                  E("open in SolidWorks as the skeleton for M-02 to M-09"), OWNER])
-    rows.append([E("M-09 positions (Getac, light, second E-stop, lift sensors)"), "UI-001, AUX-001, SAF-001, LFT-001", E("not started"),
+    rows.append([E("M-09 positions (Getac, light, second E-stop)"), "UI-001, AUX-001, SAF-001", E("not started"),
                  E("placeholders from datums.yaml; no CAD commit since 16 Oct (6c32fba)"), E("confirm the absolute positions; CAD fixes promised 31 Oct are not pushed"), OWNER])
     body = ("<p>Parametric design-intent parts (CadQuery, one script per item in <code>scripts/roadmap_model/design_intent/</code>, change a value and "
             "rerun <code>run_all.py</code>), exported as STEP and STL. They are proposals from B7 and the datasheets, class provisional, not CAD. "
-            "Work packages M-02, M-03, M-04, M-05, M-07 and M-09.</p>" + table(["Item", "BOM ID", "Status", "Source", "Next step", "Owner"], rows))
+            "Work packages M-02, M-03, M-04, M-05, M-07 and M-09. The STEP and STL files are those generated for the 9 Nov 2026 model; "
+            "they were not regenerated for this snapshot, and the status column says where an item is superseded.</p>" + table(["Item", "BOM ID", "Status", "Source", "Next step", "Owner"], rows))
     return section("mechparts", "Mechanical parts", body, "M-01 rev19.7, P-03 rev20.2, decisions.yaml 5ed600e, design_intent/index.json")
+
+
+def new_note(rows):
+    """Note on the issues that the build of 7 Dec 2026 added (shown while they are in the file)."""
+    ids = {r["id"] for r in rows}
+    if "GI-167" not in ids:
+        return ""
+    return ('<p class="small mute">New in the build of 7 Dec 2026 and not yet reviewed by their owners: GI-167 to GI-182. '
+            "GI-167 to GI-170 are four cables for which the router finds no compliant route in the rebuilt model. "
+            "GI-171 to GI-175 and GI-059 touch the one-piece front and rear sensor inserts taken from the CAD of 6 Dec 2026; the model keeps the "
+            "camera, ranger and ultrasonic mounts as regions of those inserts, so an overlap between two regions of the same insert may be an "
+            "artefact of that representation and not a clash.</p>")
 
 
 def issues_section():
@@ -158,6 +288,7 @@ def issues_section():
             "L1350, bp000 and bp050, hp15 to hp35 and both Getac positions; a single-joint arm sweep through the URDF limits at 10 deg steps at L1000 and "
             "L1350; the Gemini 336L and ZED Mini views and the LiDAR plane; mass, stability, the TZBOT receiver, service access and the K1/K2 fit. "
             "Box parts are tested exactly, meshes on 0.75 mm surface samples. %d blocker, %d major, %d minor.</p>" % (A("model/geometry_issues.csv", "geometry_issues.csv"), c["blocker"], c["major"], c["minor"]) +
+            new_note(rows) +
             table(head, mk(big)) + "<details><summary>%d minor issues</summary>%s</details>" % (len(small), table(head, mk(small))) + closed_html())
     return section("geoissues", "Geometry and hardware issues", body, "roadmap model analysis of %s; B8 simulation findings of 29 Oct 2026" % SNAP)
 
@@ -165,9 +296,15 @@ def issues_section():
 def conflicts_section():
     C = load_yaml(os.path.join(HERE, "conflicts.yaml"))
     rows = [[E(c["item"]), E(c["a"]), E(c["b"]), E(c["status"])] for c in C["conflicts"]]
-    body = ("<p>Where a repository disagrees with the documents in force, the document wins unless the repository change is later. "
-            "Proposed register changes are in the pull request of this update.</p>" + table(["Item", "One source says", "The other says", "State"], rows))
-    return section("conflicts", "Conflicts between sources", body, "P-03 rev20.6, E-01 rev1.8, M-01 rev19.10, BOM Issue 7.15, decisions.yaml 5ed600e with openAMRobot/.github#90, repository heads at the %s snapshot" % SNAP)
+    body = ("<p>Where documents disagree, the newer explicit owner decision is shown and the conflict is listed here with the decision "
+            "it needs. Where a repository disagrees with the documents in force, the document wins unless the repository change is later. "
+            "The first %d rows are those of the 7 Dec 2026 refresh (BOM 7.17-F and the owner decisions of 26 Nov to 6 Dec 2026 against "
+            "P-03 rev20.6 and the decisions register); the rows after them are the record of 9 Nov 2026 and earlier.</p>"
+            % open(os.path.join(HERE, "conflicts.yaml"), encoding="utf-8").read().split("# 9 Nov 2026 and earlier")[0].count("\n  - {item:")
+            + table(["Item", "One source says", "The other says", "State and decision needed"], rows))
+    return section("conflicts", "Conflicts between sources", body,
+                   "BOM 7.17-F and its drawings (3 Dec 2026), owner decisions of 26 Nov to 6 Dec 2026, P-03 rev20.6, E-01 rev1.8, M-01 rev19.10, "
+                   "BOM Issue 7.15, decisions.yaml 87c8486, repository heads", when="7 Dec 2026")
 
 
 def decisions_section():
@@ -241,6 +378,11 @@ def decisions_section():
         "<p>Cells: 4 + 4 LF105 upright (%s, tray %s mm); clear of the side-panel return flanges: %s (%s).</p>" % (
             E(rl["pockets"].get("arrangement", "")), " x ".join("%.0f" % v for v in rl["pockets"].get("tray_mm", [])), "yes" if rl["pockets"].get("clears_flanges") else "no", gi("Rear side pockets")) +
         rear_a9_html())
+    body = ("<p class=\"banner phys\">Dated record of the owner decisions of 2 Nov 2026 as analysed for the 9 Nov 2026 model. Superseded since, by "
+            "the owner decisions of 26 and 28 Nov 2026 carried in BOM " + PAGE_BOM + ": the lift stop sensors and the flag rod (A6) are not fitted; "
+            "the rear section no longer holds the safety relay unit, the contactors or the 24 V converters; the wireless charging "
+            "receiver is not fitted and only its space stays reserved. The wheel, second E-stop, lift base plate and battery "
+            "decisions stand.</p>" + body)
     return section("decisions", "Owner decisions of 2 Nov 2026: wheels, second E-stop, lift base plate, lift sensors, rear section, wireless charging", body,
                    "owner decisions of 2 Nov 2026; roadmap model analysis; CAD MMP.04.00.00.000 and the full assembly STEP (openamr-platform-hw main)")
 
@@ -321,7 +463,7 @@ def frontbay_section():
     zones = "; ".join("%s: %s" % ({"A_lower": "lower plate", "A_upper": "upper shelf", "A_din": "DIN carrier", "bay": "plate"}.get(k, k), ", ".join(v)) for k, v in f["by_zone"].items())
     body = ("<p>One layout, no options (owner correction A2, 2 Nov 2026; to be entered in P-03 and M-01). The receiver is no longer at the front, so the "
             "MEC-005 plate lies on the base sheet and every front-bay part uses the full height up to the cover underside (0.290 m), clear of the LiDAR, its "
-            "scan plane 222.05 mm +/-5 mm in the open sector, the Gemini 336L, the MB7060 and TF-Luna bodies, the E-stop and RESET bodies and the lift-plate "
+            "scan plane 222.05 mm +/-5 mm in the open sector, the Gemini 336L, the ultrasonic ranger and TF-Luna bodies, the E-stop and RESET bodies and the lift-plate "
             "top-access rule, with 10 mm air gaps around converters and top access to every fuse and terminal block. One plate is tried first; a second tier "
             "is used only because one plate does not take every part. The Jetson does not sit on bracket MMP.04.00.00.002; the EV_ICM-42688-P stays at "
             "imu_link with nothing heavy or vibrating on its bracket. Catalogue outlines and their sources are in <code>scripts/roadmap_model/parts.yaml</code> "
@@ -367,6 +509,7 @@ def main():
     anchor = s.index('<section class="card" id="hwdrift">')
     end = s.index("</section>", anchor) + len("</section>")
     s = s[:end] + "".join(secs) + s[end:]
+    s = state_notes(s)
     open(PAGE, "w", encoding="utf-8").write(s)
     print("hardware.html sections written")
 
