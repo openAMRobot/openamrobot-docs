@@ -297,8 +297,8 @@ def plates_a(shelf, shelf_z):
 
 
 def layout(items):
-    """One layout: a single plate on the base sheet with every front-bay part (DIN rail with PNOZ s3, DDR-240B-24 and the
-    terminal blocks on the plate). Falls back to the two-tier bay only if the single plate does not take every part."""
+    """One layout: a single plate on the base sheet with every front-bay part of BOM 7.17-F (7 Dec 2026: no DIN rail, no
+    safety relay unit, no 24 V converters). The build stops if the single plate does not take every part."""
     obst = front_obstacles() + arch_obstacles()
     bay = make_zone([X0, -0.163, FLOOR], [0.366, 0.163, COVER], obst, ceiling_bay)
     zones = {"bay": (bay, {})}
@@ -313,15 +313,14 @@ def layout(items):
             continue
         its.append(dict(it, zones=["bay"], din=(t == "din") or it.get("din"),
                         priority=0 if it["id"] in ("compute", "base_controller", "bay_rsd100", "bay_ddr240") else 9))
-    for d in (dict(id="bay_din_pnoz", name="PNOZ s3 750103 on a short DIN rail", dims=[22.5, 98.0, 120.3], din=True, domain="SIG", converter=False, top_access=True, priority=1),
-              dict(id="bay_din_tb", name="DIN terminal blocks on the short rail", dims=[31.2, 47.5, 42.5], din=True, domain="SIG", converter=False, top_access=True, priority=1)):
-        its.append(dict(d, zones=["bay"]))
     placed, nofit = place(its, zones)
     plates = [{"name": "MEC-005 plate on the base sheet (single tier)", "lo": [0.140, -0.163, PLATE_Z], "hi": [0.366, 0.163, FLOOR]},
               {"name": "MEC-005 plate tongue between the arch legs", "lo": [X0, -0.086, PLATE_Z], "hi": [0.140, 0.086, FLOOR]}]
     res = {"placed": placed, "nofit": nofit, "plates": plates, "layout": "single plate", "side_plates": side_plates(),
            "side": {k: v[0] for k, v in placed.items() if v[0] in ("side_l", "side_r")}}
-    if nofit:
+    if [k for k in nofit if k not in STAY]:   # 7 Dec 2026: the two-tier fallback below was written for the part set of 9 Nov (DIN carrier); it is not used
+        raise SystemExit("front bay: the single plate does not take every part (%s); the two-tier fallback is not valid for the BOM 7.17-F part set" % nofit)
+    if False:
         two = option_a([dict(i) for i in items])
         if len(two["nofit"]) < len(nofit):
             two["layout"] = "two-tier (one plate does not take every part)"

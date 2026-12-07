@@ -1,9 +1,9 @@
 {
  "fingerprint": {
-  "model/model.js": "f3fe53a2e977884e96b0aabb666a9805b412b74c1470de9c15089f0956d0a17f",
-  "model/exploded.json": "b67248e5cbcdcf4bf266c7b021ad8448cae735759378df9332c621d5ede7dab6",
-  "robot.html": "edc311552d7a33d0dcf898af2b31ed1cbd6fa2fd23d7afac7fcb0462565b6882",
-  "exploded.html": "12f3973c3914b3d0a763662fd8897a32d40955885f5501d7f60a14e85562d563"
+  "model/model.js": "0d416a766acdb65e49e95108c412522029c486f1daf566e8e38ac901e49c21d7",
+  "model/exploded.json": "2889ed8579326afe05e34eb9734204dd0018ae9dcc898b49a9c2b3c443658fa4",
+  "robot.html": "1850ad53dfb1c7c0429c88e5d4f41d1541e17dcae2af13fc285a66b68ac253c0",
+  "exploded.html": "6517c3310d5679ceb6ee0cb3322d6e7ed327778a4ea874c76e1acd24637cd317"
  },
  "robot_state": {
   "lift": 1,
@@ -31,7 +31,7 @@
   ]
  },
  "exploded_home_offset_m": 0,
- "parts": 166,
+ "parts": 134,
  "mismatches": [],
  "errors": [],
  "rows": [
@@ -199,8 +199,8 @@
     0,
     0.1
    ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
+   "robot_meshes": 3,
+   "exploded_meshes": 3,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -1022,110 +1022,8 @@
    "mismatch": []
   },
   {
-   "comp": "lift_stop_sensors",
-   "part": "lift_stop_sensors",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 7,
-   "offset": [
-    0,
-    0.1,
-    0.82
-   ],
-   "robot_meshes": 12,
-   "exploded_meshes": 12,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "lift_sensor_brackets",
-   "part": "lift_sensor_brackets",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 7,
-   "offset": [
-    0,
-    0.07,
-    0.82
-   ],
-   "robot_meshes": 6,
-   "exploded_meshes": 6,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "flag_rod",
-   "part": "flag_rod",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 7,
-   "offset": [
-    0,
-    0.16,
-    0.92
-   ],
-   "robot_meshes": 3,
-   "exploded_meshes": 3,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rod_corner_bracket",
-   "part": "rod_corner_bracket",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 7,
-   "offset": [
-    0,
-    0.14,
-    0.95
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "lift_flag",
-   "part": "lift_flag",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 7,
-   "offset": [
-    0,
-    0.19,
-    0.92
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
    "comp": "bay_can1",
    "part": "bay_can1",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 6,
-   "exploded_meshes": 6,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_can2",
-   "part": "bay_can2",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1158,93 +1056,8 @@
    "mismatch": []
   },
   {
-   "comp": "bay_iso1212",
-   "part": "bay_iso1212",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_tpl7407",
-   "part": "bay_tpl7407",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_ina228",
-   "part": "bay_ina228",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 6,
-   "exploded_meshes": 6,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
    "comp": "bay_rsd60",
    "part": "bay_rsd60",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_rsd100",
-   "part": "bay_rsd100",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_ddr240",
-   "part": "bay_ddr240",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1279,91 +1092,6 @@
   {
    "comp": "bay_usbpd",
    "part": "bay_usbpd",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_pwr009",
-   "part": "bay_pwr009",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 6,
-   "exploded_meshes": 6,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_pwr029",
-   "part": "bay_pwr029",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 6,
-   "exploded_meshes": 6,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_fbc",
-   "part": "bay_fbc",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_din",
-   "part": "bay_din_pnoz",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_din",
-   "part": "bay_din_tb",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1447,23 +1175,6 @@
    "mismatch": []
   },
   {
-   "comp": "rz_fba",
-   "part": "rz_fba",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
    "comp": "rz_fbb",
    "part": "rz_fbb",
    "robot_drawn": true,
@@ -1532,76 +1243,8 @@
    "mismatch": []
   },
   {
-   "comp": "rz_k1k2",
-   "part": "rz_k1k2_1",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_k1k2",
-   "part": "rz_k1k2_2",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_pre",
-   "part": "rz_pre",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
    "comp": "rz_bms",
    "part": "rz_bms",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_kchg",
-   "part": "rz_kchg",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -1634,23 +1277,6 @@
    "mismatch": []
   },
   {
-   "comp": "rz_brake",
-   "part": "rz_brake",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
    "comp": "bay_plate",
    "part": "bay_plate",
    "robot_drawn": true,
@@ -1661,8 +1287,8 @@
     0,
     0.28
    ],
-   "robot_meshes": 7,
-   "exploded_meshes": 7,
+   "robot_meshes": 2,
+   "exploded_meshes": 2,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -1855,23 +1481,6 @@
    "mismatch": []
   },
   {
-   "comp": "flag_rod_guide",
-   "part": "flag_rod_guide",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 7,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 8,
-   "exploded_meshes": 8,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
    "comp": "lift_node",
    "part": "lift_node",
    "robot_drawn": true,
@@ -1957,74 +1566,6 @@
    "mismatch": []
   },
   {
-   "comp": "us_locknut",
-   "part": "us_locknut_1",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "us_locknut",
-   "part": "us_locknut_2",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "us_locknut",
-   "part": "us_locknut_3",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "us_locknut",
-   "part": "us_locknut_4",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
    "comp": "tz_metal_free_zone",
    "part": "tz_metal_free_zone",
    "robot_drawn": true,
@@ -2037,23 +1578,6 @@
    ],
    "robot_meshes": 1,
    "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "tz_receiver_frame",
-   "part": "tz_receiver_frame",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    -0.25
-   ],
-   "robot_meshes": 6,
-   "exploded_meshes": 6,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2197,23 +1721,6 @@
   {
    "comp": "rear_mounts",
    "part": "rp_fbb_shelf",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rear_mounts",
-   "part": "rp_fba_shelf",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2409,8 +1916,8 @@
     0,
     0.45
    ],
-   "robot_meshes": 226,
-   "exploded_meshes": 226,
+   "robot_meshes": 89,
+   "exploded_meshes": 89,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2426,25 +1933,8 @@
     0,
     0.45
    ],
-   "robot_meshes": 155,
-   "exploded_meshes": 155,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "harness_r24",
-   "part": "harness_r24_base",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 231,
-   "exploded_meshes": 231,
+   "robot_meshes": 80,
+   "exploded_meshes": 80,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2460,8 +1950,8 @@
     0,
     0.45
    ],
-   "robot_meshes": 14,
-   "exploded_meshes": 14,
+   "robot_meshes": 82,
+   "exploded_meshes": 82,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2477,8 +1967,8 @@
     0,
     0.45
    ],
-   "robot_meshes": 1132,
-   "exploded_meshes": 1132,
+   "robot_meshes": 624,
+   "exploded_meshes": 624,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2494,8 +1984,8 @@
     0,
     0.45
    ],
-   "robot_meshes": 226,
-   "exploded_meshes": 226,
+   "robot_meshes": 144,
+   "exploded_meshes": 144,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2620,40 +2110,6 @@
    "mismatch": []
   },
   {
-   "comp": "can_terms",
-   "part": "can_term_3",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "can_terms",
-   "part": "can_term_4",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
    "comp": "fasteners",
    "part": "fasteners_base",
    "robot_drawn": true,
@@ -2672,7 +2128,7 @@
   },
   {
    "comp": "harness_upper",
-   "part": "harness_safe_col",
+   "part": "harness_bat_col",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 8,
@@ -2683,6 +2139,23 @@
    ],
    "robot_meshes": 1,
    "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "harness_upper",
+   "part": "harness_bat_mov",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 8,
+   "offset": [
+    0,
+    -0.25,
+    0.1
+   ],
+   "robot_meshes": 22,
+   "exploded_meshes": 22,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2706,7 +2179,7 @@
   },
   {
    "comp": "harness_upper",
-   "part": "harness_r24_mov",
+   "part": "harness_lv_mov",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 8,
@@ -2715,8 +2188,8 @@
     -0.25,
     0.1
    ],
-   "robot_meshes": 44,
-   "exploded_meshes": 44,
+   "robot_meshes": 22,
+   "exploded_meshes": 22,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2732,8 +2205,8 @@
     -0.25,
     0.1
    ],
-   "robot_meshes": 46,
-   "exploded_meshes": 46,
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2749,8 +2222,8 @@
     -0.25,
     0.1
    ],
-   "robot_meshes": 146,
-   "exploded_meshes": 146,
+   "robot_meshes": 109,
+   "exploded_meshes": 109,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2766,8 +2239,8 @@
     -0.25,
     0.1
    ],
-   "robot_meshes": 20,
-   "exploded_meshes": 20,
+   "robot_meshes": 12,
+   "exploded_meshes": 12,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2783,8 +2256,8 @@
     -0.25,
     0.1
    ],
-   "robot_meshes": 19,
-   "exploded_meshes": 19,
+   "robot_meshes": 17,
+   "exploded_meshes": 17,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2815,23 +2288,6 @@
    "offset": [
     0,
     -0.25,
-    0.1
-   ],
-   "robot_meshes": 3,
-   "exploded_meshes": 3,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "fasteners_upper",
-   "part": "fasteners_col",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 8,
-   "offset": [
-    0,
-    0,
     0.1
    ],
    "robot_meshes": 3,

@@ -40,7 +40,7 @@ def bom_parts():
     s = open(os.path.join(REPO, "docs/assets/roadmap/hardware.html"), encoding="utf-8").read()
     i = s.index("var PARTS=") + 10
     parts, _ = json.JSONDecoder().raw_decode(s, i)
-    return {k: v for k, v in parts.items() if re.match(r"^[A-Z]+(?:-[A-Z0-9]+)+$", k)}
+    return {k: v for k, v in parts.items() if re.match(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9/]+)+$", k)}   # 7 Dec 2026: BOM 7.17-F ids such as C1-FB and E-FUSEH-A/B
 
 
 def upper_body(D, rev):
@@ -491,8 +491,6 @@ def main():
                 "B_bay": "front bay option B, single tier above the receiver", "pocket_l": "option B, left rear side pocket", "pocket_r": "option B, right rear side pocket"}
     fb_relocate = {}
     item_by_id = {it["id"]: it for it in fb_items}
-    item_by_id["bay_din_pnoz"] = dict(item_by_id["bay_din"], id="bay_din_pnoz", dims=[120.3, 22.5, 98.0])
-    item_by_id["bay_din_tb"] = dict(item_by_id["bay_din"], id="bay_din_tb", dims=[31.2, 47.5, 42.5], standoff=None)
 
     def draw_box_part(k, it, cc, p, option=None):
         prims = geo.setdefault(k, {"group": "base", "prims": []})["prims"]
@@ -514,7 +512,7 @@ def main():
             suffix = ""
             if it["zone"] == "front_bay":
                 P = FBR[opt]["placed"]
-                sub = {"bay_din": ["bay_din_pnoz", "bay_din_tb"]}.get(it["id"], keys)
+                sub = keys
                 got = [k for k in sub if k in P]
                 where = {k: (P[k][0], P[k][1], P[k][2]) for k in got}
             else:
@@ -525,11 +523,11 @@ def main():
             zn = where[got[0]][0]
             parts_ = [k + suffix for k in got]
             label = None if not suffix else "Front bay option %s (alternative, hidden by default; switch on the exploded view)" % opt
-            c = comp(it["id"] + suffix, it["name"] + ("" if not suffix else " (option %s)" % opt), it["bom"], len(got) if it["id"] != "bay_din" else 1, "proposed",
+            c = comp(it["id"] + suffix, it["name"] + ("" if not suffix else " (option %s)" % opt), it["bom"], len(got), "proposed",
                      "%s. %s" % (it["name"], "Placed by scripts/roadmap_model/%s with %s air gap." % ("front_bay.py" if it["zone"] == "front_bay" else "build.py", "10 mm" if it.get("converter") else ("5 mm" if it["zone"] != "front_bay" else "3 mm"))),
                      "%s: %s" % (it.get("geom", "proposed size"), "x".join("%g" % d for d in it["dims"]) + " mm"),
                      "proposed in the %s (%s domain)" % (ZONE_TXT.get(zn, zn), it["domain"]),
-                     (it.get("mass", 0) * (len(got) if it["id"] != "bay_din" else 1)) if not suffix else 0,
+                     (it.get("mass", 0) * (len(got))) if not suffix else 0,
                      "estimate" if "proposed" in it.get("geom", "proposed") else "estimate from the catalogue class",
                      stage_of[it["zone"]], parts_, part_number=pn, label=label,
                      off=[0, 0, .32] if it["zone"] == "front_bay" else [-.25, 0, .3], opn=[0, 0, .16] if it["zone"] == "front_bay" else [-.12, 0, .14])
@@ -601,8 +599,8 @@ def main():
                  part_number=it.get("part", bomrow.get("Model / order code", "")), hq=it["id"] in ("shims", "us_locknut"),
                  off=[0, 0, -.25] if it["id"] == "tz_receiver" else None)
         if it["id"] == "tz_receiver":
-            c["class"] = "prepared, installed later"
-            c["provisional_label"] = "Prepared in 2.0, installed later (wireless charging prepared; manual charging through SB50 at any time)"
+            c["class"] = "space reserved, fitted later"
+            c["provisional_label"] = "Space reserved: no receiver on the current robots (BOM 7.17-F: wireless charging next cycle, not fitted); manual charging through the SB50 connector"
         for k, rp in zip(parts, reps):
             p = np.add(it["pos"], rp)
             if grp in ("col", "mov"):
@@ -613,49 +611,23 @@ def main():
                 geo[k]["prims"].append(cyl(it["cyl"]["r"], it["cyl"]["h"], p, it["cyl"]["axis"], "#b0b4b8", hq=True))
             else:
                 geo[k]["prims"].append(box(np.array(it["dims"]) * MM, p, col, o=o, hq=it["id"] == "shims"))
-    # ---------------- flag rod guide (owner decision 3 Nov 2026): second support of the rod at the static column head (flag_guide.py)
-    import flag_guide as FG
-    import harness as _hn0
-    FGL = FG.layout(_hn0.energy_chain(U, FACTS))
-    if "flag_rod_guide" in geo:
-        cols = {"ring": "#b8bec4", "liner": "#f2f2f2", "arm": "#c4ccd2", "foot": "#9aa3ab"}
-        geo["flag_rod_guide"]["prims"] = [box(np.subtract(hi_, lo_), np.add(lo_, hi_) / 2, cols[k_.split("_")[0]], name=k_) for k_, (lo_, hi_) in FGL["boxes"].items()]
-        LR["guide_boxes"] = FGL["boxes"]
-        for nm_, part_, size_, q_ in FGL["fasteners"]:
-            fasteners.append({"joint": "Flag rod guide: %s" % nm_, "part": part_, "size": size_, "qty": q_, "standard": part_.split(" ")[0] + " " + part_.split(" ")[1],
-                              "material": "A2", "class": "proposed", "drawn": "n"})
+    # 7 Dec 2026: no lift stop sensors, flag rod or rod guide (owner decision of 26 Nov 2026, BOM 7.17-F: LFT-001 to LFT-007 not fitted)
     # ---------------- rear section, owner correction A1 (owner, 2 Nov 2026; to be entered in P-03 and M-01): TZBOT receiver zone prepared at the
     # rear panel (receiver installed later, wireless charging prepared in 2.0), 8 x LF105 in the two side pockets, power electronics above
     TZ = FACTS["tzbot_receiver"]
     mz = RL["margin"]
     geo["tz_metal_free_zone"] = {"group": "base", "prims": [box(np.subtract(mz[1], mz[0]), np.add(mz[0], mz[1]) / 2, "#e74c3c", o=.10, name="metal_free_zone")]}
-    comp("tz_metal_free_zone", "TZBOT receiver metal-free frame (20 mm on the sides, 15 mm above) (ghost, at the rear panel)", "", 1, "proposed",
-         "The receiver outline plus 20 mm on the sides (3D-printed plastic frame on the steel deck, design by the mechanical owner) and 15 mm above (owner decision 8 Nov 2026): no metal inside it (TZBOT WCM-500-24 manual V2.5). Prepared in 2.0; keep it free for the receiver installed later.", "receiver outline + 20 mm",
+    comp("tz_metal_free_zone", "Wireless charging space: metal-free margin (20 mm on the sides, 15 mm above) (ghost, at the rear panel)", "", 1, "proposed",
+         "The receiver outline plus 20 mm on the sides (3D-printed plastic frame on the steel deck, design by the mechanical owner) and 15 mm above (owner decision 8 Nov 2026): no metal inside it (TZBOT WCM-500-24 manual V2.5). Space reserved; no receiver is fitted on the current robots.", "reserved outline + 20 mm",
          "receiver at the rear panel on the centre line (owner, 2 Nov 2026)", 0, "no mass", 3, ["tz_metal_free_zone"], label="Keep-out ghost, not a part", off=[0, 0, -.25], opn=[0, 0, -.12])
-    # receiver frame (owner decision 8 Nov 2026): 3D-printed plastic frame screwed to the steel base sheet, 20 mm wide on every side of
-    # the receiver (not above or below); first iteration designed by the mechanical owner
-    fw = TZ["frame"]["width"]
+    # 7 Dec 2026: the receiver plastic frame is not drawn (BOM 7.17-F: wireless charging set next cycle, not fitted)
     rlo_, rhi_ = np.asarray(TZL["lo"]), np.asarray(TZL["hi"])
-    fr_ = []
-    nw, nd = 0.020, 0.018   # cable notch at the top of the rear bar for the rear TF-Luna lead (40 mm wide, 18 mm deep)
-    bars = [([rlo_[0] - fw, rlo_[1] - fw, rlo_[2]], [rhi_[0] + fw, rlo_[1], rhi_[2]]), ([rlo_[0] - fw, rhi_[1], rlo_[2]], [rhi_[0] + fw, rhi_[1] + fw, rhi_[2]]),
-            ([rhi_[0], rlo_[1], rlo_[2]], [rhi_[0] + fw, rhi_[1], rhi_[2]]),
-            ([rlo_[0] - fw, rlo_[1], rlo_[2]], [rlo_[0], -nw, rhi_[2]]), ([rlo_[0] - fw, nw, rlo_[2]], [rlo_[0], rhi_[1], rhi_[2]]),
-            ([rlo_[0] - fw, -nw, rlo_[2]], [rlo_[0], nw, rhi_[2] - nd])]
-    for l3, h3 in bars:
-        fr_.append(box(np.subtract(h3, l3), np.add(l3, h3) / 2, "#d9d2c5", name="receiver_frame"))
-    geo["tz_receiver_frame"] = {"group": "base", "prims": fr_}
-    comp("tz_receiver_frame", "Receiver frame, 3D-printed plastic (prepared, at the rear panel)", "", 1, "proposed",
-         "Plastic frame around the TZBOT receiver, 20 mm wide on every side (not above or below), screwed to the base sheet; the receiver is screwed or clipped into it. "
-         "It keeps the steel deck and the rear panel 20 mm from the receiver (TZBOT manual V2.5, A >= 2 cm). First iteration 3D printed, design by the mechanical owner (owner decision 8 Nov 2026).",
-         "frame %.0f x %.0f x %.0f mm, wall %.0f mm" % ((rhi_[0] - rlo_[0] + 2 * fw) * 1000, (rhi_[1] - rlo_[1] + 2 * fw) * 1000, (rhi_[2] - rlo_[2]) * 1000, fw * 1000),
-         "owner decision 8 Nov 2026", 0, "not counted (design pending)", 3, ["tz_receiver_frame"], label="Prepared, design pending (mechanical owner)", off=[0, 0, -.25], opn=[0, 0, -.12])
     cz = RL["cutout"]
     geo["base_cutout"] = {"group": "base", "prims": [box([cz[1][0] - cz[0][0], cz[1][1] - cz[0][1], 0.0022], [(cz[0][0] + cz[1][0]) / 2, 0, 0.053], "#e67e22", o=.35, name="base_sheet_cutout")]}
-    comp("base_cutout", "Base-sheet cut-out prepared for the receiver (at the rear panel)", "MEC-001", 1, "proposed",
-         "Base sheet MMP.02.00.00.001 cut-out under the prepared receiver zone: receiver outline plus the metal-free frame (20 mm on the sides, 15 mm above) (%.0f x %.0f mm). Prepared in 2.0 for the receiver installed later." % ((cz[1][0] - cz[0][0]) * 1000, (cz[1][1] - cz[0][1]) * 1000),
+    comp("base_cutout", "Base-sheet cut-out proposed for a later receiver (at the rear panel)", "MEC-001", 1, "proposed",
+         "Base sheet MMP.02.00.00.001 cut-out under the prepared receiver zone: receiver outline plus the metal-free frame (20 mm on the sides, 15 mm above) (%.0f x %.0f mm). Proposal of 2 Nov 2026 for a receiver fitted later; not confirmed in the current CAD." % ((cz[1][0] - cz[0][0]) * 1000, (cz[1][1] - cz[0][1]) * 1000),
          "proposed cut-out %.0f x %.0f mm" % ((cz[1][0] - cz[0][0]) * 1000, (cz[1][1] - cz[0][1]) * 1000), "receiver at the rear panel (owner, 2 Nov 2026)", 0, "material removed (not counted)", 1, ["base_cutout"],
-         label="Cut-out, prepared", off=[0, 0, -.2], opn=[0, 0, -.1])
+         label="Cut-out, proposed", off=[0, 0, -.2], opn=[0, 0, -.1])
     # cells (PWR-001 / PWR-023) and the two pocket trays (MEC-007); the GLB battery node (single row across) is hidden by model.js
     cell_parts = []
     for side in ("left", "right"):
@@ -730,17 +702,14 @@ def main():
         lo_, hi_ = np.array(m_["lo"]), np.array(m_["hi"])
         geo[k_] = {"group": "base", "prims": [box(hi_ - lo_, (lo_ + hi_) / 2, "#e8e2c8" if ("POM" in m_["material"] or "G10" in m_["material"]) else "#a9b4bd", name=m_["name"])]}
         mparts.append(k_)
-    comp("rear_mounts", "Rear power module mounting parts: FB-B shelf (L3), FB-A shelf, BUS+ standoffs, BMS clamp strips, BUS- bracket, corner plate", "MEC-006", len(mparts), "proposed",
+    comp("rear_mounts", "Rear power module mounting parts (proposal of 2 Nov 2026): FB-B shelf (L3), BUS+ standoffs, BMS clamp strips, BUS- bracket, corner plate", "MEC-006", len(mparts), "proposed",
          "; ".join("%s (%s)" % (m_["name"], m_["material"]) for m_ in RP["mounts"].values()), "proposed outlines (rear_power.py)",
          "rear power owner report rev 2 with the measured adaptations (rear_power.py)", 0.35, "estimate", 3, mparts, off=[-.25, 0, .25], opn=[-.12, 0, .1],
          part_number="MEC-006 sub-parts (drawing TBD)")
 
-    # K1/K2 options (P16): the contactors stand on the plate under the FB-B shelf; height there 111 mm (plate top 120 to shelf 231)
-    k1 = [k for k in placed if k.startswith("rz_k1k2")]
-    h_free = 231 - 120
-    opt = {"A": {"part": "Gigavac GX11CAC", "dims": [73, 45, 76], "fits": len(k1) == 2, "height_free_mm": h_free},
-           "B_tesys": {"part": "Schneider TeSys D LC1D80BD", "dims": [85, 127, 186], "fits": False, "nofit": ["186 mm deep (mounted height) > %d mm under the FB-B shelf and > 170 mm to the cover" % h_free]},
-           "B_siemens": {"part": "Siemens 3RT2 size S3", "dims": [70, 140, 152], "fits": False, "nofit": ["3RT2045: 152 mm deep > %d mm under the FB-B shelf" % h_free]}}
+    # 7 Dec 2026: K1 and K2 are two normally open relays (BOM 7.17-F SAF-003: Albright SW80A-182 candidates, on hold). They are not placed:
+    # the family envelope is not enough for a position (BOM 7.17-F panel and terminals sheet), so no fit is reported here.
+    opt = {"A": {"part": "2 x Albright SW80A-182 (candidates, on hold)", "fits": None, "note": "not placed: suffix-specific drawing required"}}
 
     # ---------------- design-intent parts (from the CAD fork index), drawn as envelopes of their placement
     di_comp = {}
@@ -847,13 +816,9 @@ def main():
         "zed": [U["head_lens"][0] - 0.03, 0.0, U["head_lens"][2] - 0.025],
         "getac": [U["prof_front"] + 0.002, 0.075, U["getac"][2] - U["getac_size"][2] / 2 + 0.01],
         "light": [U["prof_front"] + 0.002, 0.075, U["head_light"][2]],
-        "lsens1": [ax + LR["sensor_axis_x"], LR["sensor_y"][0], U["lift_sensor_z"][0]], "lsens2": [ax + LR["sensor_axis_x"], LR["sensor_y"][0], U["lift_sensor_z"][1]],
-        "lsens3": [ax + LR["sensor_axis_x"], LR["sensor_y"][0], U["lift_sensor_z"][2]],   # A6: cable at the sensor back end (-y)
     }
     for k in list(placed) + list(fbd):
         TERM[k] = top_of(k)
-    if "bay_din_pnoz" in fbd:
-        TERM["bay_din"] = top_of("bay_din_pnoz")
     ID_OF_TERM = {"battery+": "battery_cells_left", "battery-": "battery_cells_right", "motor_l": "hub_motor_wheel_left", "motor_r": "hub_motor_wheel_right",
                   "zlac": "motor_driver", "zlac_m2": "motor_driver", "zlac_pwr": "motor_driver", "zlac_can": "motor_driver", "imu": "imu", "nucleo": "base_controller", "jetson": "compute", "lidar": "lidar",
                   "gemini": "base_camera", "estop": "estop", "reset": "reset_button", "us_fl": "ultrasonic_front_left",
@@ -861,71 +826,59 @@ def main():
                   "tof_f": "tof_front", "tof_r": "tof_rear", "disc": "rz_disc", "sb50": "rz_sb50", "rx": "tz_receiver",
                   "lift_node": "lift_node", "lift_motor": "lift_column", "estop2": "second_estop", "arm_l": "openarm_left",
                   "arm_r": "openarm_right", "zed": "head_camera", "getac": "getac_tablet", "light": "head_light",
-                  "lsens1": "lift_stop_sensors", "lsens2": "lift_stop_sensors", "lsens3": "lift_stop_sensors"}
+                  # not placed (no confirmed outline or position): FB-A, and the stop relays K1, K2, Kpre and KR; cables to them are listed, not routed
+                  "rz_fba": "safety_relay_set", "rz_stop": "safety_relay_set"}
     near = lambda p: min(N, key=lambda k: np.linalg.norm(np.subtract(N[k], p)) + (0.5 if NG[k] != "base" and p[2] < 0.3 else 0))
     # cable table: id, from, to, function, domain, gauge/type, OD mm, connector A, connector B, pin/terminal, BOM
     CAB = [
-        ("CBL-P01", "battery+", "rz_f0", "Battery + to F0 110 A Class T", "BAT", "25 mm²", 10.5, "M8 lug", "M8 lug (5007100 stud)", "pack + terminal", "WIR-001"),
-        ("CBL-P02", "rz_f0", "disc", "F0 to lockable disconnect BS-6004B", "BAT", "25 mm²", 10.5, "M8 lug", "M10 lug", "", "WIR-001"),
-        ("CBL-P03", "disc", "rz_pwr017_1", "Disconnect QS1 S2 to BAT + bus BUS+ (PWR-017): busbar BB-01", "BAT", "busbar Cu 25 x 4 mm (verify)", 8.0, "M10 stud, bolted", "M8 stud, bolted", "BAT +", "WIR-001"),
-        ("CBL-P04", "rz_pwr017_1", "rz_k1k2_1", "BAT + bus to K1 (SAFE path): busbar BB-02", "SAFE", "busbar Cu 25 x 4 mm (verify)", 8.0, "M8 stud, bolted", "M8 stud, bolted", "K1 A1", "WIR-001"),
-        ("CBL-P05", "rz_k1k2_1", "rz_k1k2_2", "K1 to K2 in series: busbar BB-03, studs facing each other", "SAFE", "busbar Cu 25 x 4 mm (verify)", 8.0, "M8 stud, bolted", "M8 stud, bolted", "", "WIR-001"),
-        ("CBL-P06", "rz_k1k2_2", "rz_fbb", "K2 to SAFE bus FB-B: formed busbar BB-04", "SAFE", "busbar Cu 25 x 4 mm (verify)", 8.0, "M8 stud, bolted", "M8 stud, bolted", "SAFE +", "WIR-001"),
-        ("CBL-P07", "rz_fbb", "zlac_pwr", "F-TRAC 40 A to ZLAC8015D", "SAFE", "10 mm²", 7.5, "M6 lug", "ZLAC power terminal", "F-TRAC", "WIR-001"),
+        # 7 Dec 2026: connections of BOM 7.17-F (3 Dec 2026, a design issue: no harness cut, power-on or motion release); W numbers and net names are
+        # those of its harness endpoint register. rz_fba (fuse block FB-A) and rz_stop (K1, K2, Kpre, KR) are not placed, so cables to them are not routed.
+        ("CBL-P01", "battery+", "rz_f0", "Battery + to the main fuse F0 (W01)", "BAT", "25 mm²", 10.5, "M8 lug", "lug for the F0 holder stud (size from the holder drawing)", "pack + terminal", "WIR-001"),
+        ("CBL-P02", "rz_f0", "disc", "F0 load terminal to the lockable disconnect QS1 (W02)", "BAT", "25 mm²", 10.5, "lug for the F0 holder stud", "disconnect stud lug", "", "WIR-001"),
+        ("CBL-P03", "disc", "rz_fba", "Disconnect QS1 to the BAT bus at the fuse block FB-A (W03)", "BAT", "25 mm²", 10.5, "disconnect stud lug", "fuse block stud lug", "BAT +", "WIR-001"),
+        ("CBL-P06", "rz_stop", "rz_fbb", "K1, node M and K2 in series to the SAFE bus fuse block FB-B (drawing sheet 04)", "SAFE", "25 mm²", 10.5, "relay stud lug", "fuse block stud lug", "SAFE +", "WIR-001"),
+        ("CBL-P07", "rz_fbb", "zlac_pwr", "F-TRAC 40 A on FB-B to the ZLAC8015D DC + (W05)", "SAFE", "10 mm²", 7.5, "M6 lug", "ZLAC power terminal (from the delivered drawing)", "F-TRAC", "WIR-001"),
         ("CBL-P08", "zlac", "motor_l", "ZLAC axis 1 to left hub motor (phases + encoder)", "SAFE", "motor OEM lead", 9.0, "ZLAC motor port", "motor lead", "axis 1", "DRV-001"),
         ("CBL-P09", "zlac_m2", "motor_r", "ZLAC axis 2 to right hub motor (phases + encoder)", "SAFE", "motor OEM lead", 9.0, "ZLAC motor port", "motor lead", "axis 2", "DRV-001"),
-        ("CBL-P10", "bay_ddr240", "motor_l", "SAFE 24 V brake release, left (24 V 12.5 W)", "SAFE", "0.75 mm²", 5.0, "DIN terminal", "brake lead", "", "DRV-003"),
-        ("CBL-P11", "bay_ddr240", "motor_r", "SAFE 24 V brake release, right", "SAFE", "0.75 mm²", 5.0, "DIN terminal", "brake lead", "", "DRV-003"),
-        ("CBL-P12", "rz_fbb", "bay_ddr240", "F-LIFT 15 A to DDR-240B-24 input", "SAFE", "2.5 mm² (E-01; 1.5 in the conflict list)", 4.5, "ring lug", "DIN terminal", "F-LIFT", "WIR-001"),
-        ("CBL-P13", "bay_ddr240", "lift_motor", "SAFE 24 V to the DOLD lift via CTL-017 motor stage", "SAFE", "16 AWG Mini-Fit Jr HCS", 6.0, "DIN terminal", "Molex Mini-Fit Jr HCS", "", "CTL-016"),
-        ("CBL-P14", "rz_fbb", "arm_l", "F-ARM-L 30 A to the left arm", "SAFE", "6 mm²", 6.5, "ring lug", "arm power connector", "F-ARM-L", "WIR-001"),
-        ("CBL-P15", "rz_fbb", "arm_r", "F-ARM-R 30 A to the right arm", "SAFE", "6 mm²", 6.5, "ring lug", "arm power connector", "F-ARM-R", "WIR-001"),
-        ("CBL-P16", "rz_fba", "bay_pwr009", "F-J401 10 A to the compute branch protection", "BAT", "2.5 mm²", 4.5, "ring lug", "screw terminal", "F-J401", "WIR-001"),
-        ("CBL-P17", "bay_pwr029", "jetson", "Protected 19 to 54 V to the Robotics 104 carrier (D-01; input range to confirm on the SKU)", "BAT", "2.5 mm²", 4.5, "screw terminal", "Robotics 104 DC input", "", "WIR-001"),
-        ("CBL-P18", "rz_fba", "bay_rsd60", "F-5V 5 A to RSD-60G-5 input", "BAT", "1.5 mm²", 3.8, "ring lug", "screw terminal", "F-5V", "WIR-001"),
-        ("CBL-P19", "bay_rsd60", "nucleo", "5 V to NUCLEO, RPLIDAR, TF-Luna, IMU (distribution)", "LV", "0.5 mm²", 2.5, "screw terminal", "JST / Dupont", "NUCLEO 5V_EXT", "SNS-003"),
-        ("CBL-P20", "rz_fba", "bay_rsd100", "F-24V 7.5 A to RSD-100B-24 input", "BAT", "1.5 mm²", 3.8, "ring lug", "screw terminal", "F-24V", "WIR-001"),
-        ("CBL-P21", "bay_rsd100", "bay_fbc", "Regulated 24 V to FB-C", "R24", "1.5 mm²", 3.8, "screw terminal", "FB-C bus stud", "", "WIR-001"),
-        ("CBL-P22", "bay_fbc", "bay_usbpd", "F-PANEL 3 A to the USB-PD module", "R24", "0.75 mm²", 3.0, "blade fuse circuit", "screw terminal", "F-PANEL", "WIR-001"),
-        ("CBL-P23", "bay_usbpd", "getac", "USB-C PD to the Getac ZX80", "R24", "USB-C PD cable 5 A", 4.5, "USB-C", "USB-C", "", "UI-002"),
-        ("CBL-P24", "bay_fbc", "light", "F-PANEL 24 V to the head light, low-side switched by CTL-017", "R24", "SICK DOL-0804-G02MRN", 5.0, "M8 4-pin", "M8 4-pin", "AUX-002", "AUX-003"),
-        ("CBL-P25", "bay_fbc", "fan", "F-FAN 2 A to the chassis fan", "R24", "0.5 mm²", 2.5, "blade fuse circuit", "fan lead", "F-FAN", "WIR-001"),
-        ("CBL-P26", "bay_fbc", "bay_usbhub", "F-HUB 3 A to the USB hub", "R24", "0.75 mm²", 3.0, "blade fuse circuit", "hub DC jack", "F-HUB", "WIR-001"),
-        ("CBL-P27", "rz_fba", "rz_fchg", "BAT bus to F-CHG 30 A MIDI", "BAT", "6 mm²", 6.5, "ring lug", "MIDI stud", "", "WCH-006"),
-        ("CBL-P28", "rz_fchg", "rz_kchg", "F-CHG to KCHG relay: busbar BB-07", "BAT", "busbar Cu 12 x 2 mm (verify)", 6.0, "MIDI stud, bolted", "relay stud, bolted", "", "WCH-006"),
-        ("CBL-P29", "rz_kchg", "sb50", "KCHG to SB50 (manual Daly charger)", "BAT", "6 mm² class 6 flexible", 6.5, "ring lug", "Anderson SB50", "", "WCH-006"),
-        ("CBL-P30", "rz_kchg", "rx", "KCHG to the TZBOT receiver output", "BAT", "6 mm²", 6.5, "ring lug", "receiver output", "", "WCH-006"),
-        ("CBL-P31", "rx", "nucleo", "TZBOT start and fault lines", "SIG", "2 x 0.34 mm²", 4.0, "receiver signal", "NUCLEO GPIO", "GPIO to be assigned", "WCH-005"),
-        ("CBL-P32", "estop", "bay_din", "Base E-stop 2NC loop into the PNOZ", "SIG", "4 x 0.75 mm²", 5.5, "ZBE-102 screw", "PNOZ S11/S12, S21/S22", "S11-S12, S21-S22", "SNS-003"),
-        ("CBL-P33", "estop2", "bay_din", "Second E-stop 2NC loop down the column into the PNOZ (series)", "SIG", "4 x 0.75 mm²", 5.5, "ZBE-102 screw", "PNOZ S11/S12, S21/S22", "series with base E-stop", "SNS-003"),
-        ("CBL-P34", "reset", "bay_din", "RESET NO to PNOZ reset, NC to the controller", "SIG", "4 x 0.5 mm²", 5.0, "XB4 screw", "PNOZ S34 / ISO1212", "S33-S34; NC to CTL-004", "SNS-003"),
-        ("CBL-P35", "bay_din", "rz_k1k2_1", "PNOZ 13-14 to the K1 coil, 23-24 to the K2 coil, EDM loop", "SIG", "4 x 0.75 mm²", 5.5, "PNOZ terminal", "GX11 coil leads", "13-14 K1, 23-24 K2, Y1-Y2 EDM", "SNS-003"),
-        ("CBL-P36", "bay_din", "bay_iso1212", "PNOZ Y32 to the isolated input", "SIG", "2 x 0.5 mm²", 4.0, "PNOZ Y32", "ISO1212 IN", "Y32", "CTL-004"),
-        ("CBL-P37", "nucleo", "zlac_can", "CAN1 FDCAN1 to the ZLAC8015D (500 kbit/s provisional)", "SIG", "2 x 2 x 0.34 mm² STP", 6.0, "SN65HVD230 screw", "ZLAC CAN port", "FDCAN1 via CTL-003", "WIR-002"),
-        ("CBL-P38", "bay_can2", "rz_bms", "CAN2 FDCAN2 (PB12 RX, PB6 TX) to the Daly BMS through the isolator, 250 kbit/s", "SIG", "2 x 2 x 0.34 mm² STP", 6.0, "Click screw", "BMS CAN connector", "FDCAN2 PB12/PB6", "CTL-011"),
-        ("CBL-P39", "bay_can3", "lift_node", "CAN3 FDCAN3 to the upper-body controller CTL-017 (CANopen 500 kbit/s, node 0x10; D-11)", "SIG", "2 x 2 x 0.34 mm² STP", 6.0, "screw", "CTL-017 CAN", "FDCAN3", "CTL-016"),
-        ("CBL-P40", "nucleo", "imu", "SPI4 to EV_ICM-42688-P (PE12 SCK, PE13 MISO, PE14 MOSI, PE11 CS; INT1 GPIO TBD; 5 V VIN)", "SIG", "8-way 0.14 mm² ribbon", 3.0, "NUCLEO ST zio CN", "board CN1", "CN1 16 SCLK, 18 SDI, 20 SDO, 4 CS, 3 INT1, 11/13 GND, 19 VIN", "CTL-012"),
-        ("CBL-P41", "bay_pwr032", "us_fl", "3.3 V + serial to MB7060 front left", "SIG", "4 x 0.25 mm²", 4.0, "JST", "MB7060 pads", "UART RX", "SNS-003"),
-        ("CBL-P42", "bay_pwr032", "us_fr", "3.3 V + serial to MB7060 front right", "SIG", "4 x 0.25 mm²", 4.0, "JST", "MB7060 pads", "UART RX", "SNS-003"),
-        ("CBL-P43", "bay_pwr032", "us_rl", "3.3 V + serial to MB7060 rear left", "SIG", "4 x 0.25 mm²", 4.0, "JST", "MB7060 pads", "UART RX", "SNS-003"),
-        ("CBL-P44", "bay_pwr032", "us_rr", "3.3 V + serial to MB7060 rear right", "SIG", "4 x 0.25 mm²", 4.0, "JST", "MB7060 pads", "UART RX", "SNS-003"),
+        ("CBL-P10", "zlac", "motor_l", "Brake release, left: ZLAC8015D brake output to the hub-motor brake lead (BRK-L). On hold: not to be wired until the supplier confirms the brake outputs; brake supply decision open", "SAFE", "20 AWG OEM brake lead", 3.0, "ZLAC brake output (pinout on hold)", "brake lead", "", "SAF-007"),
+        ("CBL-P11", "zlac_m2", "motor_r", "Brake release, right: ZLAC8015D brake output to the hub-motor brake lead (BRK-R). On hold, as CBL-P10", "SAFE", "20 AWG OEM brake lead", 3.0, "ZLAC brake output (pinout on hold)", "brake lead", "", "SAF-007"),
+        ("CBL-P12", "rz_fba", "lift_node", "F-LIFT 15 A on FB-A (not on the SAFE bus) to the lift power stage at CTL-017; the lift supply is not confirmed by the electrical owner", "BAT", "2.5 mm²", 4.5, "blade fuse circuit", "power stage supply terminal", "F-LIFT", "WIR-001"),
+        ("CBL-P13", "lift_node", "lift_motor", "Lift power stage outputs U and V to the DOLD motor leads (W16, W17; both are switched outputs)", "BAT", "2.5 mm²", 6.0, "power stage screw clamp", "DOLD plug (pinout to verify)", "", "CTL-016"),
+        ("CBL-P14", "rz_fbb", "arm_l", "F-ARM-L 30 A to the left arm (W07)", "SAFE", "6 mm²", 6.5, "ring lug", "arm power connector", "F-ARM-L", "WIR-001"),
+        ("CBL-P15", "rz_fbb", "arm_r", "F-ARM-R 30 A to the right arm (W09)", "SAFE", "6 mm²", 6.5, "ring lug", "arm power connector", "F-ARM-R", "WIR-001"),
+        ("CBL-P16", "rz_fba", "jetson", "F-J401 10 A on FB-A to the compute unit DC input (W14); no separate protection module", "BAT", "2.5 mm²", 4.5, "blade fuse circuit", "XT30 (2+2) on the compute unit", "F-J401", "WIR-001"),
+        ("CBL-P18", "rz_fba", "bay_rsd60", "F-5V 5 A on FB-A to the RSD-60G-5 input", "BAT", "1.5 mm²", 3.8, "blade fuse circuit", "screw terminal", "F-5V", "WIR-001"),
+        ("CBL-P19", "bay_rsd60", "nucleo", "5 V to the NUCLEO (external 5 V input), the RPLIDAR S3, the TF-Luna sensors and the IMU (distribution; W28)", "LV", "0.5 mm²", 2.5, "screw terminal", "JST / Dupont", "NUCLEO 5V_EXT", "SNS-003"),
+        ("CBL-P22", "rz_fba", "bay_usbpd", "F-PANEL 3 A to the USB-PD supply of the tablet", "BAT", "0.75 mm²", 3.0, "blade fuse circuit", "screw terminal", "F-PANEL", "WIR-001"),
+        ("CBL-P23", "bay_usbpd", "getac", "USB-C PD to the Getac ZX80", "LV", "USB-C PD cable 5 A", 4.5, "USB-C", "USB-C", "", "UI-002"),
+        ("CBL-P24", "rz_fba", "light", "F-PANEL to the head light LED +; LED - switched low-side at the lift power stage (candidate)", "BAT", "SICK DOL-0804-G02MRN", 5.0, "blade fuse circuit", "M8 4-pin", "AUX-002", "AUX-003"),
+        ("CBL-P25", "rz_fba", "fan", "F-FAN 2 A to the chassis fan", "BAT", "0.5 mm²", 2.5, "blade fuse circuit", "fan lead", "F-FAN", "WIR-001"),
+        ("CBL-P26", "rz_fba", "bay_usbhub", "F-HUB 3 A to the USB hub DC terminal block", "BAT", "0.75 mm²", 3.0, "blade fuse circuit", "hub terminal block", "F-HUB", "WIR-001"),
+        ("CBL-P27", "rz_f0", "rz_fchg", "F0 load node (before the disconnect) to the charge fuse F-CHG 30 A (W13)", "BAT", "6 mm²", 6.5, "lug for the F0 load stud (lug stack under review)", "MIDI stud", "", "PWR-022"),
+        ("CBL-P29", "rz_fchg", "sb50", "F-CHG to the SB50 charge inlet + (W11, manual charger)", "BAT", "6 mm²", 6.5, "ring lug", "Anderson SB50 contact", "", "PWR-019"),
+        ("CBL-P32", "estop", "rz_stop", "Front E-stop: two separate normally closed channels A and B to the stop circuit (W18)", "SIG", "4 x 0.5 mm² shielded", 5.5, "E-stop contact blocks (terminal numbers open)", "stop circuit terminals", "channels A and B", "SAF-001"),
+        ("CBL-P33", "estop2", "rz_stop", "Second E-stop: two separate normally closed channels A and B to the stop circuit (W19; the site of this E-stop is pending)", "SIG", "4 x 0.5 mm² shielded", 5.5, "E-stop contact blocks (terminal numbers open)", "stop circuit terminals", "channels A and B", "SAF-001"),
+        ("CBL-P34", "reset", "rz_stop", "RESET button: first contact to the KR relay coil, second contact to the base controller timing input (W20; controller pin not assigned)", "SIG", "0.75 mm²", 5.0, "button terminals", "KR socket", "", "SAF-005"),
+        ("CBL-P37", "nucleo", "zlac_can", "CAN1 FDCAN1 to the ZLAC8015D (W22; 500 kbit/s proposed, node 0x01)", "SIG", "2 x 2 x 0.34 mm² STP", 6.0, "SN65HVD230 screw", "ZLAC CAN port", "FDCAN1 via CTL-003", "WIR-002"),
+        ("CBL-P39", "bay_can3", "lift_node", "CAN3 FDCAN3 to the lift controller CTL-017 (W24; 500 kbit/s, node 0x10)", "SIG", "2 x 2 x 0.34 mm² STP", 6.0, "screw", "CTL-017 CAN", "FDCAN3", "CTL-016"),
+        ("CBL-P40", "nucleo", "imu", "SPI4 to EV_ICM-42688-P (PE12 SCK, PE13 MISO, PE14 MOSI, PE11 CS; INT1 pin not assigned; 5 V VIN)", "SIG", "8-way 0.14 mm² ribbon", 3.0, "NUCLEO ST zio CN", "board CN1", "CN1 16 SCLK, 18 SDI, 20 SDO, 4 CS, 3 INT1, 11/13 GND, 19 VIN", "CTL-012"),
+        ("CBL-P41", "bay_pwr032", "us_fl", "3.3 V, serial and trigger to the MB1240 front left", "SIG", "4 x 0.25 mm²", 4.0, "JST", "MB1240 pads", "serial, trigger", "SNS-003"),
+        ("CBL-P42", "bay_pwr032", "us_fr", "3.3 V, serial and trigger to the MB1240 front right", "SIG", "4 x 0.25 mm²", 4.0, "JST", "MB1240 pads", "serial, trigger", "SNS-003"),
+        ("CBL-P43", "bay_pwr032", "us_rl", "3.3 V, serial and trigger to the MB1240 rear left", "SIG", "4 x 0.25 mm²", 4.0, "JST", "MB1240 pads", "serial, trigger", "SNS-003"),
+        ("CBL-P44", "bay_pwr032", "us_rr", "3.3 V, serial and trigger to the MB1240 rear right", "SIG", "4 x 0.25 mm²", 4.0, "JST", "MB1240 pads", "serial, trigger", "SNS-003"),
         ("CBL-P45", "nucleo", "tof_f", "UART + 5 V to TF-Luna front (pin 5 to 3.3 V)", "SIG", "6 x 0.25 mm²", 4.0, "JST", "TF-Luna 6-pin", "UART", "SNS-003"),
         ("CBL-P46", "nucleo", "tof_r", "UART + 5 V to TF-Luna rear (pin 5 to 3.3 V)", "SIG", "6 x 0.25 mm²", 4.0, "JST", "TF-Luna 6-pin", "UART", "SNS-003"),
         ("CBL-P47", "bay_lidar_uart", "lidar", "USB-UART and 5 V to the RPLIDAR S3", "SIG", "S3 cable + adapter", 4.5, "USB-A", "S3 connector", "", "NAV-003"),
-        ("CBL-P48", "bay_usbhub", "gemini", "USB 3 to the Gemini 336L", "SIG", "USB 3 cable", 5.0, "USB-A", "USB-C", "", "CAM-002"),
-        ("CBL-P49", "bay_usbhub", "zed", "USB 3 Type-C to the ZED Mini (via the service loop)", "SIG", "ZED USB-C cable", 5.0, "USB-A", "USB-C", "", "ARM-009"),
+        ("CBL-P48", "jetson", "gemini", "USB 3 from the compute unit to the Gemini 336L (W26)", "SIG", "USB 3 cable", 5.0, "USB-A", "USB-C locking", "", "CAM-002"),
+        ("CBL-P49", "jetson", "zed", "USB 3 Type-C from the compute unit to the ZED Mini (W27, via the service loop)", "SIG", "ZED USB-C cable", 5.0, "USB-A", "USB-C", "", "ARM-009"),
         ("CBL-P50", "bay_usbcan_1", "arm_l", "USB-CAN-FD left arm", "SIG", "CAN-FD 2 x 2 x 0.25 STP", 5.0, "adapter", "arm CAN", "", "ARM-006"),
         ("CBL-P51", "bay_usbcan_2", "arm_r", "USB-CAN-FD right arm", "SIG", "CAN-FD 2 x 2 x 0.25 STP", 5.0, "adapter", "arm CAN", "", "ARM-006"),
         ("CBL-P52", "bay_usbhub", "arm_l", "Wrist camera left (to the gripper)", "SIG", "matched gripper-camera harness", 4.0, "USB-A", "gripper camera", "", "ARM-010"),
         ("CBL-P53", "bay_usbhub", "arm_r", "Wrist camera right (to the gripper)", "SIG", "matched gripper-camera harness", 4.0, "USB-A", "gripper camera", "", "ARM-010"),
-        ("CBL-P54", "lsens1", "lift_node", "Lift stop sensor L1000 (always-on 24 V; NPN NO, pull-up on CTL-017)", "SIG", "SICK DOL-1204-G02M", 5.0, "M12 4-pin", "CTL-017 input", "", "LFT-002"),
-        ("CBL-P55", "lsens2", "lift_node", "Lift stop sensor L1175 (NPN NO)", "SIG", "SICK DOL-1204-G02M", 5.0, "M12 4-pin", "CTL-017 input", "", "LFT-002"),
-        ("CBL-P56", "lsens3", "lift_node", "Lift stop sensor L1350 (NPN NO)", "SIG", "SICK DOL-1204-G02M", 5.0, "M12 4-pin", "CTL-017 input", "", "LFT-002"),
-        ("CBL-P57", "jetson", "nucleo", "USB host to MCU", "SIG", "USB data cable", 4.0, "USB-A", "NUCLEO USB", "", "CTL-008"),
-        ("CBL-P58", "jetson", "bay_usbhub", "Robotics 104 USB 3 to the hub", "SIG", "USB 3 cable", 5.0, "USB-A", "USB-B", "", "CMP-009"),
-        ("CBL-P59", "rz_bms", "rz_pwr017_2", "Daly P- (switched battery -) to the BAT - bus BUS-: flexible busbar BB-05; all returns here, no chassis return", "BAT", "busbar flexible laminated Cu 25 x 3 mm (verify)", 8.0, "BMS P- lead, crimped", "M8 stud, bolted", "BAT -", "WIR-001"),
+        ("CBL-P57", "jetson", "nucleo", "Ethernet patch cable, compute unit to the base controller (W25)", "SIG", "Cat5e/6 patch cable", 6.0, "RJ45", "RJ45", "", "HOST-ETH"),
+        ("CBL-P58", "jetson", "bay_usbhub", "Compute unit USB 3 to the hub (data uplink)", "SIG", "USB 3 cable", 5.0, "USB-A", "USB-B", "", "CMP-009"),
+        ("CBL-P59", "rz_bms", "rz_pwr017_2", "Daly P- (protected battery -) to the BAT - distribution block (W04): flexible busbar BB-05 as drawn on 2 Nov 2026; all returns here, no chassis return", "BAT", "busbar flexible laminated Cu 25 x 3 mm (verify)", 8.0, "BMS P- lead, crimped", "M8 stud, bolted", "P-", "WIR-001"),
         ("CBL-P60", "rz_bms", "battery+", "BMS sense harness and NTCs", "BAT", "BMS sense harness", 6.0, "BMS connector", "cell taps", "", "PWR-025"),
-        ("CBL-P61", "bay_din", "rz_pre", "Precharge relay Kpre drive", "SIG", "2 x 0.5 mm²", 4.0, "terminal", "Kpre coil", "TPL7407L channel", "SAF-004"),
         ("CBL-P62", "rz_bms", "battery-", "Daly B- to pack - (tray lead): flexible busbar BB-06, disconnect DP-TRAY-R", "BAT", "busbar flexible laminated Cu 25 x 3 mm (verify)", 8.0, "BMS B- lead, crimped", "M8 lug (pack - terminal)", "B-", "WIR-001"),
     ]
     if gi80["midi"]:   # GI-080 option 4: one MIDI holder per SAFE branch; K2 feeds holder 1, a bus bar links the four holders
@@ -1109,15 +1062,15 @@ def main():
 
     # ---------------- CAN terminations
     tparts = []
-    for i, (cidr, end) in enumerate([("CAN1", "zlac"), ("CAN1", "nucleo"), ("CAN2", "bay_can2"), ("CAN2", "rz_bms")]):
+    for i, (cidr, end) in enumerate([("CAN1", "zlac"), ("CAN1", "nucleo")]):   # 7 Dec 2026: CAN2 to the BMS is deferred (BOM 7.17-F: not fitted)
         if end not in TERM:
             continue
         k = "can_term_%d" % (i + 1)
         tparts.append(k)
         p = np.array(TERM[end]) + [0, 0, .006]
         geo[k] = {"group": "base", "prims": [box([.016, .010, .010], p, "#16a085", hq=True)]}
-    comp("can_terms", "CAN1 and CAN2 120 ohm terminations", "CTL-009, CTL-010", len(tparts), "proposed",
-         "120 ohm at both physical ends of CAN1 and CAN2 (CAN3 termination is part of CTL-015).", "small primitive",
+    comp("can_terms", "CAN1 120 ohm terminations", "CTL-009", len(tparts), "proposed",
+         "120 ohm at both physical ends of CAN1 (conditional in BOM 7.17-F: check the terminations already fitted; CAN3 termination is part of CTL-015; CAN2 is not fitted).", "small primitive",
          "bus ends of the routed CAN cables", 0.016, "estimate", 9, tparts, hq=True, off=[0, 0, .45], opn=[0, 0, .2])
 
     # ---------------- fasteners (named and proposed); drawn ones load only with High quality
@@ -1170,30 +1123,18 @@ def main():
         fx["base"].append(cyl(.003, .006, [gx, s * .03, 0.123], "x", "#c9a227", hq=True))
     F("Gemini 336L to PETG mount MEC-009", "heat-set insert", "M4 x 8.1", 2, "brass heat-set insert", "brass", "named")
     F("Gemini 336L to PETG mount MEC-009", "socket head cap screw", "M4 x 8", 2, "ISO 4762", "A2", "proposed")
-    F("LIFT-SNS-01 rod corner bracket", "short nut", "M4", 2, "LFT-007", "steel", "named")
-    F("LIFT-SNS-01 rod corner bracket", "button head screw", "M4 x 8", 2, "ISO 7380", "steel", "named")
-    F("LIFT-SNS-01 rod to adapter plate", "socket head cap screw", "M5 x 20", 1, "ISO 4762", "steel", "named")
-    F("LIFT-SNS-01 sensor brackets to the DOLD T-slot", "bracket screw + T-nut", "per BEF-WN-M12", 3, "LFT-007", "steel", "named")
-    lz = U["lift_sensor_z"]
     LRf = lift_rear_layout()
-    for z in lz:   # A6: bracket screw into the T-slot of the rear face, on the leg on the face
-        fx["col"].append(cyl(.003, .004, [FACTS["lift_rear"]["column_rear_x"] - .002, -0.020, z - .008], "x", "#2d2d2d", hq=True))
-    F("MB7060 in the 27.5 mm panel hole", "3/4 in NPS lock nut", "3/4 in NPS", 4, "MEC-021", "nylon / steel", "named")
     F("MEC-005 lower plate to the base sheet (rivet nuts)", "ISO 7380 button head screw + rivet nut", "M4 x 8", 6, "ISO 7380", "A2", "proposed")
     for (x, y) in [(0.150, 0.150), (0.240, 0.150), (0.325, 0.150), (0.150, -0.150), (0.240, -0.150), (0.325, -0.150)]:
         fx["base"].append(cyl(.004, .0025, [x, y, FB.FLOOR + .00125], "z", "#9a9a9a", hq=True))
-    F("DIN rail to MEC-005", "pan head screw", "M4 x 8", 2, "ISO 7045", "A2", "proposed")
-    F("RSD-60G-5, RSD-100B-24 to MEC-005", "socket head cap screw + washer", "M4 x 8", 8, "ISO 4762 / ISO 7089", "A2", "proposed", "n")
-    F("FB-A, FB-B, PWR-017 to MEC-006", "socket head cap screw + washer", "M5 x 12", 10, "ISO 4762 / ISO 7089", "A2", "proposed", "n")
-    F("K1/K2, F0 holder, BMS to the side pocket plates", "socket head cap screw + washer", "M5 x 12", 10, "ISO 4762 / ISO 7089", "A2", "proposed", "n")
+    F("RSD-60G-5 to MEC-005", "socket head cap screw + washer", "M4 x 8", 4, "ISO 4762 / ISO 7089", "A2", "proposed", "n")
+    F("FB-B, PWR-017 to MEC-006 (count of 2 Nov 2026, to redo with the new rear layout)", "socket head cap screw + washer", "M5 x 12", 10, "ISO 4762 / ISO 7089", "A2", "proposed", "n")
+    F("F0 holder, BMS to the side pocket plates (count of 2 Nov 2026, to redo with the new rear layout)", "socket head cap screw + washer", "M5 x 12", 10, "ISO 4762 / ISO 7089", "A2", "proposed", "n")
     F("Battery tray MEC-007 to the deck", "socket head cap screw + washer", "M6 x 16", 6, "ISO 4762 / ISO 7089", "steel 8.8", "proposed", "n")
     F("Detachable battery side panels", "quarter-turn fastener", "M5", 8, "DIN 7500-compatible quarter-turn", "steel", "proposed", "n")
     F("PETG sensor mounts (MEC-010, MEC-011) to the panels", "heat-set insert + ISO 7380", "M3 x 6", 12, "brass insert / ISO 7380", "A2", "proposed", "n")
     F("Second E-stop housing P2 to the arm-post rear slots (HFS6)", "ISO 4762 + ISO 7089 + M6 T-slot nut", "M6 x 10", 4, "ISO 4762", "steel", "proposed", "n")
-    F("TZBOT receiver plastic frame WCH-007 to the base sheet (outside the 20 mm frame zone)", "ISO 7380 + rivet nut, stainless (non-magnetic A4)", "M5 x 10", 4, "ISO 7380", "A4", "proposed", "n")
-    F("Ferrite sheet on the receiver top", "adhesive backing (no metal fasteners in the 20 mm frame zone)", "-", 1, "-", "-", "proposed", "n")
     F("MEC-005 upper shelf on the lower plate (second tier)", "hex standoff M4 x 50 + ISO 7380", "M4", 4, "hex standoff / ISO 7380", "A2", "proposed", "n")
-    F("DIN carrier to the centre-bracket front legs", "ISO 4762 + rivet nut", "M5 x 12", 4, "ISO 4762", "A2", "proposed", "n")
     F("Getac pocket and light-bar plate to the post front face", "T-slot nut + ISO 4762", "M6 x 12", 4, "ISO 4762", "steel", "proposed", "n")
     F("MEC-015 motor brackets to the base sheet", "hex bolt + nut + washer", "M8 x 20", 8, "ISO 4017 / ISO 4032 / ISO 7089", "steel 8.8", "proposed", "n")
     for fa in HN.fasteners(HR):
@@ -1393,7 +1334,7 @@ def main():
             extra.append({"item": "new part", "part": q_["name"], "change": "3 mm 5052 plate on the base sheet, 4 x M4 rivet nuts", "qty": 1, "where": mmw(q_["lo"], q_["hi"])})
         extra.append({"item": "side panel", "part": "right side panel", "change": "USB and Ethernet service feed-throughs moved from the left to the right side panel (signal side)", "qty": 2, "where": "x 200 and 245 mm, z 185 mm"})
         ax_ = FACTS["lift_plate"]["col_axis_x"]["bp000"]
-        for k_, (lo_, hi_) in FGL["boxes"].items():
+        for k_, (lo_, hi_) in {}.items():   # 7 Dec 2026: no flag rod guide
             extra.append({"item": "new part", "part": "flag rod guide: %s" % k_.replace("_", " "), "change": {"ring": "stainless 1.4301, 1.5 mm, U bent (open toward -y)", "liner": "PTFE 0.5 mm bonded (verify)", "arm": "6082-T6 3 mm plate", "foot": "6082-T6 spacer block, 2 x M5 x 30 ISO 4762 + T-slot nuts into the static column +y face"}[k_.split("_")[0]],
                           "qty": 1, "where": mmw([lo_[0] + ax_, lo_[1], lo_[2]], [hi_[0] + ax_, hi_[1], hi_[2]])})
         w.writerows(extra)
@@ -1423,12 +1364,12 @@ def main():
                                  "plates": FBR[o]["plates"], "shelf": FBR[o].get("shelf"), "shelf_order": FBR[o].get("shelf_order")} for o in FBR},
                "front_bay_default": fb_default, "relocate": fb_relocate, "receiver": {"centre": FACTS["tzbot_receiver"]["centre"], "lo": TZL["lo"].round(4).tolist(), "hi": TZL["hi"].round(4).tolist(), "cutout": TZL["cutout"], "orientation": TZL["orientation"], "cutout_mm": TZL["cutout_mm"], "cutout_full_mm": TZL["cutout_full_mm"], "gap_m": R(TZL["lo"][2] - FACTS["tzbot_transmitter"]["size"][2]), "status": FACTS["tzbot_receiver"]["status"]},
                "rear_layout": {k: RL[k] for k in ("measured", "pocket_free", "pockets", "plate", "margin", "cutout", "trays", "link_z")},
-               "k1k2_options": opt, "gi080": gi80, "flag_guide": {k_: FGL[k_] for k_ in ("z", "band", "band_margin_mm", "opening", "clearance_mm", "liner", "wall", "arm", "summary", "checks", "removal", "rod_x_base")}, "battery_trays": tray_check, "cables_25mm2": BEND25, "bolts": bolts, "bay_plate_area_m2": R(area, 4), "seed": issues_seed,
+               "k1k2_options": opt, "gi080": gi80, "battery_trays": tray_check, "cables_25mm2": BEND25, "bolts": bolts, "bay_plate_area_m2": R(area, 4), "seed": issues_seed,
                "coverage": {c: sum(1 for r in rows if r["class"] == c) for c in sorted({r["class"] for r in rows})},
                "onboard": sum(1 for r in rows if r["onboard"] == "y"), "records": len(rows)}
     json.dump(summary, open(os.path.join(HERE, "build_summary.json"), "w"), indent=1, default=str)
     print(json.dumps({k: summary[k] for k in ("nofit", "coverage", "onboard", "records")}, indent=0))
-    print("K1/K2:", {k: v["fits"] for k, v in opt.items()})
+    print("K1/K2:", opt["A"]["note"])
 
 
 SENSOR_TYPE = {"imu_link": "imu", "lidar_link": "lidar", "base_camera_link": "base_camera", "tof_front": "tof", "tof_rear": "tof",
@@ -1467,25 +1408,24 @@ def sensor_bodies(G, SF, frame_nodes):
 
 def assembly(fasteners):
     steps = [
-        (1, "Base sheet (receiver cut-out at the rear, prepared), panels, supports, centre bracket (MEC-001)", "MEC-001 sheet-metal joints (CAD v0.2)", "hex key 4 / 5 mm", "ISO 898-1 M5 8.8: 6 Nm", "open frame, all faces reachable"),
+        (1, "Base sheet, panels, supports, centre bracket (MEC-001); a cut-out for a later wireless charging receiver is a proposal only", "MEC-001 sheet-metal joints (CAD v0.2)", "hex key 4 / 5 mm", "ISO 898-1 M5 8.8: 6 Nm", "open frame, all faces reachable"),
         (2, "Hub motors with MEC-015 brackets, castors with MEC-016 shims", "M8 x 20 bracket bolts; castor M6", "13 mm socket, torque wrench", "M8 8.8: 25 Nm", "from below with the base on its side; brake side inboard"),
-        (3, "TZBOT receiver zone at the rear panel: prepared, receiver installed later (cut-out, F-CHG, KCHG and the start and fault lines CBL-P31 are in place)", "receiver and WCH-007 bracket when installed", "", "", "keep the metal-free frame (20 mm on the sides, 15 mm above) free; the G10 power plate underside is 117 mm above the floor (15 mm above the receiver top, owner decision 3 Nov 2026), non-metal fixings within 20 mm"),
+        (3, "Wireless charging space at the rear panel: reserved, no receiver on the current robots (manual charging through the SB50 connector)", "", "", "", "keep the reserved space and its metal-free margin (20 mm on the sides, 15 mm above) free"),
         (4, "Arch backing plate under the arch top sheet (GI-082 fix, D-21: tapped steel plate if the mechanical owner confirms the space, else 5 mm S235 with 4 press-in M8 nuts); motor driver on MMP.02.00.00.002, electronics bracket MMP.04.00.00.002 (shortened to x 0.100, new rear-wall slot with edge trim for the motor leads) with the IMU board; central channels CH-C1 (power) and CH-C2 (signal) hung from the arch top sheet, lids off", "M3/M4; M4 x 8 into rivet nuts for the channels", "hex key 2.5 / 3 mm, rivet-nut tool M4", "M3: 1.2 Nm, M4: 2.8 Nm", "from above, cover off; nothing heavy or vibrating on the IMU bracket; channels before the lift base plate"),
-        (5, "Front bay (one layout): lower plate on the base sheet (top z " + "%.3f" % FB.FLOOR + "), DIN carrier with PNOZ s3 and DDR-240B-24 on the arch front legs, RSD-100B-24 and small power parts, shelf on standoffs with compute (Orin NX 8 GB on Robotics 104, D-01) and the control boards; side plates in the side zones: left (power) FB-C, USB-PD, 3.3 V regulator; right (signal) USB 3 hub, two USB-CAN-FD adapters, LiDAR USB-UART; no receiver in the bay (A1)", "M4 standoffs, M5 carrier screws", "hex key 2.5 / 3 mm, nut driver 7 mm", "M4: 2.8 Nm", "side plates first (they stay when the tiers come out), strip boards, then the lower plate, the DIN carrier, the shelf; FB-C fuses (left side zone) and the PNOZ terminals reachable from above with the cover off"),
+        (5, "Front bay (one plate on the base sheet, top z " + "%.3f" % FB.FLOOR + "): the RSD-60G-5 5 V converter, the compute unit and the control boards (positions proposed by the model); side plates in the side zones: left USB-PD supply and 3.3 V regulator; right USB 3 hub, two USB-CAN-FD adapters, LiDAR USB-UART. No safety relay unit, no DIN carrier and no 24 V converters (BOM 7.17-F)", "M4 standoffs", "hex key 2.5 / 3 mm, nut driver 7 mm", "M4: 2.8 Nm", "side plates first, then the plate with its boards"),
         (6, "Battery: two removable pocket trays MEC-007 with 4 + 4 LF105 upright, straps; the 8S series link across the centre joins them through the keyed main connector PWR-018 (A9)", "M6 x 12 tray screws into rivet nuts", "hex key 5 mm, 13 mm socket for the M8 terminals", "M6 8.8: 10 Nm; cell terminals per EVE", "cells go in from above with the cover off (each tray with its 4 cells lowered or lifted on its own after PWR-018 is unplugged); side-panel return flanges notched at x -0.275 to -0.133 (GI-025, decided)"),
-        (7, "Rear power module (rear_power.py): G10 plate MEC-006 (underside 117 mm) with F0 across the front edge, BUS+ on POM standoffs, K1 and K2; busbars BB-01 (QS1 > BUS+), BB-02 (BUS+ > K1), BB-03 (K1 > K2); FB-B shelf (L3) with FB-B and the formed riser BB-04 from K2; FB-A shelf at the rear panel; QS1 BS-6004B and SB50 through the rear panel; BUS-, Kpre in the right rear corner; KCHG, F-CHG, brake suppression on the left corner plate; cables P01 (pack + > F0) and P02 (F0 > QS1)", "PA66 / PEEK M5 inside the receiver metal-free zone; M8 / M10 flange nuts on the studs; M4 into rivet nuts for the shelves", "hex key 4 mm, 13 / 17 mm sockets, torque wrench", "M8 studs per maker; PA66 M5: hand tight per maker (verify)", "L1 parts and busbars first, then the FB-B shelf; FB-A and FB-B fuses face up with nothing above; the plate comes out without the cells once PWR-018 is unplugged"),
-        (7.5, "BMS Daly M-series on edge in the right side gap (clamp strips with PA66 liner on the removable right side panel); BB-05 (P- under the BMS, behind the right tray to BUS-) and BB-06 (B- to pack -); sense harness and CAN2 plugged", "M4 x 10 into rivet nuts; M8 on BUS- and pack -", "hex key 2.5 mm, 13 mm socket", "M4: 2 Nm", "service through the right side panel: unplug the sense and CAN2 connectors, unbolt B- and P- at the BMS, lift the BMS out sideways"),
-        (8, "Sensors: LiDAR on the shortened MMP.07 on the lower plate + 17.5 mm spacer, Gemini on MEC-009, MB7060 with lock nuts, TF-Luna, E-stop, RESET", "M4 inserts, 3/4 in NPS nuts", "hex key 3 mm, 32 mm spanner", "M4: 1.5 Nm into PETG inserts", "front MB7060 nuts reached from inside before the bay plate goes in"),
+        (7, "Rear power module (rear_power.py, proposal of 2 Nov 2026 for the earlier part set): G10 plate MEC-006 (underside 117 mm) with F0 across the front edge, BUS+ on POM standoffs; FB-B shelf (L3) with FB-B; QS1 BS-6004B and SB50 through the rear panel; BUS- in the right rear corner; F-CHG on the left corner plate; cables P01 (pack + > F0) and P02 (F0 > QS1). Not placed and not in this step yet: FB-A, the relays K1, K2, Kpre and KR, the precharge resistor and fuse, the inline fuse holders (new rear layout pending)", "PA66 / PEEK M5 inside the receiver metal-free zone; M8 / M10 flange nuts on the studs; M4 into rivet nuts for the shelves", "hex key 4 mm, 13 / 17 mm sockets, torque wrench", "M8 studs per maker; PA66 M5: hand tight per maker (verify)", "L1 parts and busbars first, then the FB-B shelf; FB-A and FB-B fuses face up with nothing above; the plate comes out without the cells once PWR-018 is unplugged"),
+        (7.5, "Battery management (Daly Smart 8S 100 A common port, order suffix open) on edge in the right side gap (clamp strips with PA66 liner on the removable right side panel); BB-05 (P- under the BMS, behind the right tray to BUS-) and BB-06 (B- to pack -); sense harness plugged", "M4 x 10 into rivet nuts; M8 on BUS- and pack -", "hex key 2.5 mm, 13 mm socket", "M4: 2 Nm", "service through the right side panel: unplug the sense connector, unbolt B- and P- at the BMS, lift the BMS out sideways"),
+        (8, "Sensors: LiDAR on the shortened MMP.07 on the lower plate + 17.5 mm spacer, Gemini on MEC-009, four MB1240 ultrasonic sensors in their mounts (MEC-011, footprint and fasteners open), TF-Luna, E-stop, RESET", "M4 inserts", "hex key 3 mm", "M4: 1.5 Nm into PETG inserts", "front ultrasonic sensors fitted from inside before the bay plate goes in"),
         (9, "Harness fittings (after every component, before the cover): M4 rivet nuts and screw-mount tie bases at the tie points of harness_routes.json (base sheet, side panels, arch, brackets; standoffs where the route is 15 to 40 mm off the surface), the two over-wheel cable guards, grommets or edge trim at every penetration (harness_cad_changes.csv), the deck split entry and the DP-LIFT bracket", "M4 x 8 ISO 7380 into M4 rivet nuts; M4 x 20 standoffs", "rivet-nut tool M4, hex key 2.5 mm", "M4 into a rivet nut: 2 Nm", "cover off, front tier and trays out: every tie point reached from above"),
         (10, "Base harnesses laid in and tied: W01 rear power (lugs on the studs), W02 drive section, W03 left and W04 right side trunks (floor lanes, over-wheel guards, lanes beside the trays), W05 front sensors, W07 front tier; labels at both ends of every cable (label_a / label_b), harness labels at the main breakouts; CAN terminations", "cable ties on the tie bases", "crimp tools (TST-004), label printer", "lugs per maker; M8 battery studs per EVE", "trays and front tier back in after their cables are laid: each plugs in at its disconnect point (DP-TRAY-L / -R, DP-FT)"),
         (11, "Harness check before the cover: no cable over a component or across a tray, tier or cover withdrawal path, bend radii at or above the class minimum, CAN, USB, SPI and LiDAR at least 30 mm from power where practical and crossing at right angles, continuity and insulation test", "", "multimeter, insulation tester", "", "python3 scripts/check_roadmap.py for the model; on the robot a visual check against the harness drawing"),
         (12, "Cover with the opening extended to x 0.260 around the lift base plate, flanges", "MEC-001 cover screws", "hex key 3 mm", "M4: 2.8 Nm", "from above"),
         (13, "DOLD column on the lift base plate MEC-019, from above through the four foot tab holes (260 x 30 mm) into M8 tapped through the plate, on the bench (bp000 or bp050 hole set; D-20)", "4 x M8 x 14 DIN 7984 8.8, no washer, medium threadlocker", "6 mm hex key, torque wrench", "M8 8.8 into 6082-T6: 20 Nm (confirm by VDI 2230)", "heads seat in the 16.5 mm tab counterbores; 9.5 mm engagement, the tips stay 0.5 mm short of the plate underside, so the plate sits flat on the arch; machining only after the DOLD drawing and a dry fit"),
         (14, "Lift base plate with the column onto the arch, bolted from above through the arch top sheet into the backing plate (GI-082 fix, D-21; backing plate fitted under the arch top sheet before the central channels in step 4)", "4 x M8 x 25 ISO 4762 8.8 + ISO 7089 washers", "6 mm hex key or 6 mm bit on a torque wrench", "M8 8.8 into the steel backing plate: 25 Nm", "bolt heads at y +/-0.050 beside the 60 mm column: 13.5 mm from the head edge to the column face, a 6 mm hex bit (13 mm socket body) fits; rivet nuts captive, no access from below needed"),
-        (15, "Adapter plate (one part with the rear extension for the flag rod, A6), HFS6 post, rear upright, stiffener", "M8 x 25, M6 T-nuts", "6 / 5 mm hex key", "M8: 25 Nm, M6: 10 Nm", "post bolts from below the adapter plate before it goes on the carriage"),
+        (15, "Adapter plate (drawn with the rear extension of 2 Nov 2026; the flag rod it carried is removed), HFS6 post, rear upright, stiffener", "M8 x 25, M6 T-nuts", "6 / 5 mm hex key", "M8: 25 Nm, M6: 10 Nm", "post bolts from below the adapter plate before it goes on the carriage"),
         (16, "Arms on the post (1 mm spacers), ZED bracket and camera, Getac pocket and light plate, second E-stop housing on the adapter plate behind the post (A5)", "M6 T-nuts", "5 mm hex key", "M6: 10 Nm", "arms at home pose; Getac pocket last"),
-        (17, "Lift stop sensors on the rear face of the static column (A6), flag rod under the adapter-plate rear extension (M5 into the rod end, corner bracket), flag; flag rod guide (open U ring with PTFE liner on its arm) on the +y face of the static column head, the rod slid into the ring from its open -y side", "LFT-007 set; guide 2 x M5 x 30 ISO 4762 + T-slot nuts", "hex key 2.5 / 3 / 4 mm", "M4: 2 Nm, M5 T-slot: 4 Nm", "lift at L1000; set the 2 mm flag gap; run L1000 to L1350: the rod slides in the guide without binding, flag and corner bracket clear the guide by 3.5 mm"),
-        (18, "Lift column harness W08 and upper-body harness W09 (after the lift and the upper body, before the chest covers): fixed sleeve with P-clips on the -y T-slot of the static column, energy chain (fixed end bracket on the column, moving end bracket and hung angle under the adapter plate), cables laid into the chain with strain relief at both ends, moving trunk and risers clipped at the post; all lift cables plug in at DP-LIFT; function test", "M5 T-slot nuts, M5 x 10; chain end pins", "hex key 2.5 / 4 mm", "M5 T-slot: 4 Nm", "run the lift L1000 to L1350 and back: no cable taut, rubbing or in a pinch point, chain clear of the flag rod, sensors and cover"),
+        (18, "Lift column harness W08 and upper-body harness W09 (after the lift and the upper body, before the chest covers): fixed sleeve with P-clips on the -y T-slot of the static column, energy chain (fixed end bracket on the column, moving end bracket and hung angle under the adapter plate), cables laid into the chain with strain relief at both ends, moving trunk and risers clipped at the post; all lift cables plug in at DP-LIFT; function test", "M5 T-slot nuts, M5 x 10; chain end pins", "hex key 2.5 / 4 mm", "M5 T-slot: 4 Nm", "run the lift L1000 to L1350 and back: no cable taut, rubbing or in a pinch point, chain clear of the column and the cover"),
     ]
     with open(os.path.join(MODEL, "assembly_sequence.csv"), "w", newline="") as f:
         w = csv.writer(f)

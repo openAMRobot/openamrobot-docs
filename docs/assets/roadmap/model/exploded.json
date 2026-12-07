@@ -18,19 +18,19 @@
   {
    "n": 3,
    "title": "Power and safety",
-   "text": "Power and safety in the rear section (owner correction A1, 2 Nov 2026): the TZBOT WCM-500-24 receiver prepared at the rear panel on the centre line (installed later) with its 20 mm metal-free margin and the base-sheet cut-out, 4 + 4 EVE LF105 cells upright in two removable side pocket trays joined by the keyed connector PWR-018 on the series link across the centre (A9), and the power electronics on the MEC-006 plate above the receiver. The base E-stop (robot left) and the RESET button (robot right) on the front panel.",
+   "text": "Power and safety in the rear section: 4 + 4 EVE LF105 cells upright in two removable side pocket trays joined by the keyed connector PWR-018 on the series link across the centre, the main fuse F0, the lockable disconnect, the SAFE bus fuse block FB-B and the charge fuse at the positions proposed on 2 Nov 2026. Not placed yet (BOM 7.17-F of 3 Dec 2026, a design issue): the fuse block FB-A, the two stop relays K1 and K2, the precharge and RESET relays and the precharge parts. The safety relay unit and the contactors of the 9 Nov 2026 snapshot are removed. The space at the rear panel is reserved for a later wireless charging receiver; the current robots charge through the SB50 connector. The base E-stop (robot left) and the RESET button (robot right) on the front panel.",
    "frame": "base"
   },
   {
    "n": 4,
    "title": "Compute and base controller",
-   "text": "Front electronics bay, one layout (owner correction A2, 2 Nov 2026): the MEC-005 plate on the base sheet with a second tier, the Jetson Orin NX 8 GB on its Robotics 104 carrier (D-01), the NUCLEO-H723ZG, the CAN and I/O modules, the converters, FB-C and the PNOZ s3 on a DIN carrier; the IMU board stays on the electronics bracket at imu_link.",
+   "text": "Front electronics bay: the MEC-005 plate on the base sheet with the Jetson Orin NX 8 GB compute unit, the NUCLEO-H723ZG base controller, the CAN transceiver boards, the 5 V converter and the USB parts, at positions proposed by the model for the BOM 7.17-F part set (no safety relay unit, no 24 V converters, no FB-C); the IMU board stays on the electronics bracket at imu_link.",
    "frame": "base"
   },
   {
    "n": 5,
    "title": "Near-field sensors, LiDAR and base camera",
-   "text": "Four ultrasonic sensors and two ToF cliff sensors in the panel holes with their mounts, the 2D LiDAR on its support and spacer, and the base RGB-D camera behind the front slot.",
+   "text": "Four ultrasonic sensors (MB1240 in BOM 7.17-F; the drawn bodies are the earlier outline) and two ToF cliff sensors in the panel positions with their mounts, the 2D LiDAR on its support and spacer, and the base RGB-D camera behind the front slot.",
    "frame": "base"
   },
   {
@@ -42,14 +42,12 @@
   {
    "n": 7,
    "title": "Lift column and adapter plate",
-   "text": "The lift base plate on the centre-frame arch, the DOLD Hexalift V4 column (drawn as a primitive; supplier CAD pending) and the one-piece 10 mm adapter plate on the column top (425 x 100 mm with a 65 mm rear extension, A6) with the second E-stop on it behind the post, button up (owner correction A5, 2 Nov 2026). On the rear face of the static profile: the three lift stop sensors; the flag rod hangs from the plate extension (A6).",
+   "text": "The lift base plate on the centre-frame arch, the DOLD Hexalift V4 column (drawn as a primitive) and the one-piece 10 mm adapter plate on the column top (425 x 100 mm, drawn with the 65 mm rear extension of 2 Nov 2026) with the second E-stop on it behind the post, button up (owner correction A5, 2 Nov 2026). The lift stop sensors and the flag rod of the 9 Nov 2026 snapshot are removed (owner decision of 26 Nov 2026); how the lift is referenced without them is not released.",
    "frame": [
     "lift_base_plate",
     "lift_column",
     "adapter_plate",
-    "second_estop",
-    "lift_stop_sensors",
-    "flag_rod"
+    "second_estop"
    ]
   },
   {
@@ -66,7 +64,7 @@
   {
    "n": 9,
    "title": "Harness",
-   "text": "Every cable of the harness on its routed path, coloured by domain, with the P-clips, grommets, CAN terminations, the lift energy chain and the drawn fasteners. Proposed by the roadmap model; cable_list.csv gives each route.",
+   "text": "The routed cables of the harness, coloured by domain, with the P-clips, grommets, CAN terminations, the lift energy chain and the drawn fasteners. Proposed by the roadmap model; cable_list.csv gives each route. Cables to parts that are not placed yet (FB-A, the stop relays) are listed there and not drawn.",
    "frame": "base"
   }
  ],
@@ -752,56 +750,6 @@
     ]
    }
   },
-  "lift_stop_sensors": {
-   "stage": 7,
-   "offsets": {
-    "lift_stop_sensors": [
-     0,
-     0.1,
-     0.82
-    ]
-   }
-  },
-  "lift_sensor_brackets": {
-   "stage": 7,
-   "offsets": {
-    "lift_sensor_brackets": [
-     0,
-     0.07,
-     0.82
-    ]
-   }
-  },
-  "flag_rod": {
-   "stage": 7,
-   "offsets": {
-    "flag_rod": [
-     0,
-     0.16,
-     0.92
-    ]
-   }
-  },
-  "rod_corner_bracket": {
-   "stage": 7,
-   "offsets": {
-    "rod_corner_bracket": [
-     0,
-     0.14,
-     0.95
-    ]
-   }
-  },
-  "lift_flag": {
-   "stage": 7,
-   "offsets": {
-    "lift_flag": [
-     0,
-     0.19,
-     0.92
-    ]
-   }
-  },
   "bay_can1": {
    "stage": 4,
    "offsets": {
@@ -813,23 +761,6 @@
    },
    "open": {
     "bay_can1": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_can2": {
-   "stage": 4,
-   "offsets": {
-    "bay_can2": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_can2": [
      0,
      0,
      0.16
@@ -853,57 +784,6 @@
     ]
    }
   },
-  "bay_iso1212": {
-   "stage": 4,
-   "offsets": {
-    "bay_iso1212": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_iso1212": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_tpl7407": {
-   "stage": 4,
-   "offsets": {
-    "bay_tpl7407": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_tpl7407": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_ina228": {
-   "stage": 4,
-   "offsets": {
-    "bay_ina228": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_ina228": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
   "bay_rsd60": {
    "stage": 4,
    "offsets": {
@@ -915,40 +795,6 @@
    },
    "open": {
     "bay_rsd60": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_rsd100": {
-   "stage": 4,
-   "offsets": {
-    "bay_rsd100": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_rsd100": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_ddr240": {
-   "stage": 4,
-   "offsets": {
-    "bay_ddr240": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_ddr240": [
      0,
      0,
      0.16
@@ -983,84 +829,6 @@
    },
    "open": {
     "bay_usbpd": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_pwr009": {
-   "stage": 4,
-   "offsets": {
-    "bay_pwr009": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_pwr009": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_pwr029": {
-   "stage": 4,
-   "offsets": {
-    "bay_pwr029": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_pwr029": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_fbc": {
-   "stage": 4,
-   "offsets": {
-    "bay_fbc": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_fbc": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_din": {
-   "stage": 4,
-   "offsets": {
-    "bay_din_pnoz": [
-     0,
-     0,
-     0.32
-    ],
-    "bay_din_tb": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_din_pnoz": [
-     0,
-     0,
-     0.16
-    ],
-    "bay_din_tb": [
      0,
      0,
      0.16
@@ -1128,23 +896,6 @@
     ]
    }
   },
-  "rz_fba": {
-   "stage": 3,
-   "offsets": {
-    "rz_fba": [
-     -0.25,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "rz_fba": [
-     -0.12,
-     0,
-     0.14
-    ]
-   }
-  },
   "rz_fbb": {
    "stage": 3,
    "offsets": {
@@ -1206,50 +957,6 @@
     ]
    }
   },
-  "rz_k1k2": {
-   "stage": 3,
-   "offsets": {
-    "rz_k1k2_1": [
-     -0.25,
-     0,
-     0.3
-    ],
-    "rz_k1k2_2": [
-     -0.25,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "rz_k1k2_1": [
-     -0.12,
-     0,
-     0.14
-    ],
-    "rz_k1k2_2": [
-     -0.12,
-     0,
-     0.14
-    ]
-   }
-  },
-  "rz_pre": {
-   "stage": 3,
-   "offsets": {
-    "rz_pre": [
-     -0.25,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "rz_pre": [
-     -0.12,
-     0,
-     0.14
-    ]
-   }
-  },
   "rz_bms": {
    "stage": 3,
    "offsets": {
@@ -1267,23 +974,6 @@
     ]
    }
   },
-  "rz_kchg": {
-   "stage": 3,
-   "offsets": {
-    "rz_kchg": [
-     -0.25,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "rz_kchg": [
-     -0.12,
-     0,
-     0.14
-    ]
-   }
-  },
   "rz_fchg": {
    "stage": 3,
    "offsets": {
@@ -1295,23 +985,6 @@
    },
    "open": {
     "rz_fchg": [
-     -0.12,
-     0,
-     0.14
-    ]
-   }
-  },
-  "rz_brake": {
-   "stage": 3,
-   "offsets": {
-    "rz_brake": [
-     -0.25,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "rz_brake": [
      -0.12,
      0,
      0.14
@@ -1494,23 +1167,6 @@
     ]
    }
   },
-  "flag_rod_guide": {
-   "stage": 7,
-   "offsets": {
-    "flag_rod_guide": [
-     0,
-     0,
-     0.2
-    ]
-   },
-   "open": {
-    "flag_rod_guide": [
-     0,
-     0,
-     0.12
-    ]
-   }
-  },
   "lift_node": {
    "stage": 7,
    "offsets": {
@@ -1575,53 +1231,6 @@
     ]
    }
   },
-  "us_locknut": {
-   "stage": 3,
-   "offsets": {
-    "us_locknut_1": [
-     0,
-     0,
-     0.2
-    ],
-    "us_locknut_2": [
-     0,
-     0,
-     0.2
-    ],
-    "us_locknut_3": [
-     0,
-     0,
-     0.2
-    ],
-    "us_locknut_4": [
-     0,
-     0,
-     0.2
-    ]
-   },
-   "open": {
-    "us_locknut_1": [
-     0,
-     0,
-     0.12
-    ],
-    "us_locknut_2": [
-     0,
-     0,
-     0.12
-    ],
-    "us_locknut_3": [
-     0,
-     0,
-     0.12
-    ],
-    "us_locknut_4": [
-     0,
-     0,
-     0.12
-    ]
-   }
-  },
   "tz_metal_free_zone": {
    "stage": 3,
    "offsets": {
@@ -1633,23 +1242,6 @@
    },
    "open": {
     "tz_metal_free_zone": [
-     0,
-     0,
-     -0.12
-    ]
-   }
-  },
-  "tz_receiver_frame": {
-   "stage": 3,
-   "offsets": {
-    "tz_receiver_frame": [
-     0,
-     0,
-     -0.25
-    ]
-   },
-   "open": {
-    "tz_receiver_frame": [
      0,
      0,
      -0.12
@@ -1786,11 +1378,6 @@
      0,
      0.25
     ],
-    "rp_fba_shelf": [
-     -0.25,
-     0,
-     0.25
-    ],
     "rp_bus_standoffs": [
      -0.25,
      0,
@@ -1814,11 +1401,6 @@
    },
    "open": {
     "rp_fbb_shelf": [
-     -0.12,
-     0,
-     0.1
-    ],
-    "rp_fba_shelf": [
      -0.12,
      0,
      0.1
@@ -1960,23 +1542,6 @@
     ]
    }
   },
-  "harness_r24": {
-   "stage": 9,
-   "offsets": {
-    "harness_r24_base": [
-     0,
-     0,
-     0.45
-    ]
-   },
-   "open": {
-    "harness_r24_base": [
-     0,
-     0,
-     0.2
-    ]
-   }
-  },
   "harness_lv": {
    "stage": 9,
    "offsets": {
@@ -2111,16 +1676,6 @@
      0,
      0,
      0.45
-    ],
-    "can_term_3": [
-     0,
-     0,
-     0.45
-    ],
-    "can_term_4": [
-     0,
-     0,
-     0.45
     ]
    },
    "open": {
@@ -2130,16 +1685,6 @@
      0.2
     ],
     "can_term_2": [
-     0,
-     0,
-     0.2
-    ],
-    "can_term_3": [
-     0,
-     0,
-     0.2
-    ],
-    "can_term_4": [
      0,
      0,
      0.2
@@ -2166,7 +1711,12 @@
   "harness_upper": {
    "stage": 8,
    "offsets": {
-    "harness_safe_col": [
+    "harness_bat_col": [
+     0,
+     -0.25,
+     0.1
+    ],
+    "harness_bat_mov": [
      0,
      -0.25,
      0.1
@@ -2176,7 +1726,7 @@
      -0.25,
      0.1
     ],
-    "harness_r24_mov": [
+    "harness_lv_mov": [
      0,
      -0.25,
      0.1
@@ -2213,7 +1763,12 @@
     ]
    },
    "open": {
-    "harness_safe_col": [
+    "harness_bat_col": [
+     0,
+     0,
+     0
+    ],
+    "harness_bat_mov": [
      0,
      0,
      0
@@ -2223,7 +1778,7 @@
      0,
      0
     ],
-    "harness_r24_mov": [
+    "harness_lv_mov": [
      0,
      0,
      0
@@ -2263,11 +1818,6 @@
   "fasteners_upper": {
    "stage": 8,
    "offsets": {
-    "fasteners_col": [
-     0,
-     0,
-     0.1
-    ],
     "fasteners_mov": [
      0,
      0,
@@ -2275,11 +1825,6 @@
     ]
    },
    "open": {
-    "fasteners_col": [
-     0,
-     0,
-     0
-    ],
     "fasteners_mov": [
      0,
      0,
@@ -2289,7 +1834,7 @@
   }
  },
  "labels": {
-  "compute": "Jetson Orin NX 8 GB + Robotics 104",
+  "compute": "Jetson Orin NX 8 GB compute unit",
   "base_controller": "NUCLEO-H723ZG",
   "motor_driver": "Motor driver",
   "lidar": "RPLIDAR S3",
@@ -2300,19 +1845,12 @@
   "second_estop": "Second E-stop",
   "head_light": "Head light",
   "getac_tablet": "Getac ZX80",
-  "lift_stop_sensors": "Lift stop sensors",
-  "lift_sensor_brackets": "Sensor brackets",
-  "flag_rod": "Flag rod",
-  "rod_corner_bracket": "Rod corner bracket",
-  "lift_flag": "Steel flag",
   "rear_plate": "G10 power plate",
   "rz_f0": "F0 main fuse",
-  "rz_k1k2": "K1 / K2",
   "rz_fbb": "FB-B",
-  "rz_fba": "FB-A",
-  "rz_bms": "BMS",
+  "rz_bms": "Battery management",
   "rz_pwr017": "BUS+ / BUS-",
-  "tz_receiver": "Receiver (bought later)",
+  "tz_receiver": "Wireless charging space (reserved)",
   "battery_cells": "Cells, 4 + 4 LF105",
   "battery_tray": "Battery trays",
   "rz_batcon": "PWR-018",
@@ -2320,7 +1858,6 @@
   "wheel_guards": "Over-wheel guards",
   "harness_fittings": "Tie points",
   "side_plates": "Side zone plates",
-  "bay_fbc": "FB-C",
   "bay_usbpd": "USB-PD",
   "bay_pwr032": "3.3 V",
   "bay_usbhub": "USB hub",
@@ -2329,9 +1866,8 @@
   "lift_energy_chain": "Energy chain",
   "dp_lift": "DP-LIFT",
   "lift_column": "Lift column",
-  "flag_rod_guide": "Flag rod guide",
-  "tz_receiver_frame": "Receiver plastic frame (20 mm)",
-  "lift_base_plate": "Lift base plate MEC-019 (tapped)"
+  "lift_base_plate": "Lift base plate MEC-019 (tapped)",
+  "lift_node": "Lift controller CTL-017"
  },
  "views": {
   "about": "open_base: the opened base (cover and flanges lifted and faded, panels out, internal components raised for reading; not assembly positions; the upper body is hidden). cutaway: opacity of the closing parts.",
@@ -2552,7 +2088,7 @@
      "base_controller",
      "imu"
     ],
-    "caption": "Jetson Orin NX 8 GB on the Robotics 104 carrier, NUCLEO-H723ZG base controller and IMU"
+    "caption": "Jetson Orin NX 8 GB compute unit, NUCLEO-H723ZG base controller and IMU"
    },
    {
     "t": 36,
@@ -2667,55 +2203,47 @@
    },
    {
     "az": 70,
-    "caption": "Lift stop sensors on the rear face of the static column: three fixed inductive sensors, one steel flag moving with the lift (L1000, L1175, L1350)",
+    "caption": "Lift controller CTL-017 on the static column (position not confirmed). The lift stop sensors and the flag rod of the 9 Nov snapshot are removed; lift referencing is not released",
     "frame": [
-     "lift_stop_sensors",
-     "flag_rod",
-     "lift_flag"
+     "lift_column",
+     "lift_node"
     ],
     "el": 12,
     "zoom": 1.1,
     "labels": [
-     "lift_stop_sensors",
-     "lift_flag"
+     "lift_column",
+     "lift_node"
     ],
     "focus": [
-     "lift_stop_sensors",
-     "lift_flag",
-     "flag_rod"
+     "lift_node"
     ],
     "t": 46
    },
    {
     "az": 70,
     "frame": [
-     "lift_stop_sensors",
-     "flag_rod",
-     "lift_flag"
+     "lift_column",
+     "lift_node"
     ],
     "el": 12,
     "zoom": 1.1,
     "labels": [
-     "lift_stop_sensors",
-     "lift_flag"
+     "lift_column",
+     "lift_node"
     ],
     "focus": [
-     "lift_stop_sensors",
-     "lift_flag",
-     "flag_rod"
+     "lift_node"
     ],
     "t": 48
    },
    {
     "az": 145,
     "el": 42,
-    "caption": "Rear power module, cover off: F0 at the plate front, K1 and K2 joined by busbars, FB-B on its shelf above, FB-A at the rear",
+    "caption": "Rear power bay, cover off: F0 at the plate front and FB-B on its shelf, as proposed on 2 Nov 2026. FB-A, the stop relays K1 and K2 and the precharge parts of BOM 7.17-F are not placed yet",
     "frame": [
      "rear_plate",
      "rz_f0",
-     "rz_k1k2",
      "rz_fbb",
-     "rz_fba",
      "rz_bms",
      "rz_pwr017",
      "rz_disc",
@@ -2731,17 +2259,13 @@
     "names": true,
     "labels": [
      "rz_f0",
-     "rz_k1k2",
      "rz_fbb",
-     "rz_fba",
      "rear_plate",
      "rz_pwr017"
     ],
     "focus": [
      "rz_f0",
-     "rz_k1k2",
-     "rz_fbb",
-     "rz_fba"
+     "rz_fbb"
     ],
     "t": 50,
     "zoom": 0.85
@@ -2752,9 +2276,7 @@
     "frame": [
      "rear_plate",
      "rz_f0",
-     "rz_k1k2",
      "rz_fbb",
-     "rz_fba",
      "rz_bms",
      "rz_pwr017",
      "rz_disc",
@@ -2770,17 +2292,13 @@
     "names": true,
     "labels": [
      "rz_f0",
-     "rz_k1k2",
      "rz_fbb",
-     "rz_fba",
      "rear_plate",
      "rz_pwr017"
     ],
     "focus": [
      "rz_f0",
-     "rz_k1k2",
-     "rz_fbb",
-     "rz_fba"
+     "rz_fbb"
     ],
     "t": 52.5,
     "zoom": 0.85
@@ -2788,18 +2306,15 @@
    {
     "az": -125,
     "el": 16,
-    "caption": "Two levels above the wireless charging receiver in its plastic frame: no metal within 20 mm of its sides, 15 mm above its top (charger bought later); the BMS on edge in the right side gap",
+    "caption": "Space reserved at the rear panel for a later wireless charging receiver (none fitted on the current robots; manual charging through the SB50 connector); the battery management unit on edge in the right side gap",
     "frame": [
      "rear_plate",
      "rz_f0",
-     "rz_k1k2",
      "rz_fbb",
-     "rz_fba",
      "rz_bms",
      "rz_pwr017",
      "rz_disc",
-     "tz_receiver",
-     "tz_receiver_frame"
+     "tz_receiver"
     ],
     "min_r": 0.2,
     "hide": [
@@ -2815,9 +2330,7 @@
      "rz_bms",
      "tz_receiver",
      "rear_plate",
-     "rz_fbb",
-     "rz_k1k2",
-     "tz_receiver_frame"
+     "rz_fbb"
     ],
     "focus": [
      "rz_bms",
@@ -2832,9 +2345,7 @@
     "frame": [
      "rear_plate",
      "rz_f0",
-     "rz_k1k2",
      "rz_fbb",
-     "rz_fba",
      "rz_bms",
      "rz_pwr017",
      "rz_disc",
@@ -2854,8 +2365,7 @@
      "rz_bms",
      "tz_receiver",
      "rear_plate",
-     "rz_fbb",
-     "rz_k1k2"
+     "rz_fbb"
     ],
     "focus": [
      "rz_bms",
@@ -2868,7 +2378,7 @@
     "az": -38,
     "el": 55,
     "zoom": 0.95,
-    "caption": "Base harness, cover off: power corridor on the robot's left, signal corridor on its right, covered central channels over the drive section, tie points on every run",
+    "caption": "Base harness, cover off: power corridor on the robot's left, signal corridor on its right, covered central channels over the drive section. Cables to parts that are not placed yet are listed, not drawn",
     "frame": "base",
     "hide": [
      "cover",
@@ -2918,10 +2428,9 @@
    {
     "az": -15,
     "el": 58,
-    "caption": "Front bay side zones beside the two tiers: power on the robot's left (FB-C, USB-PD, 3.3 V), signal on its right (USB hub, USB-CAN-FD, LiDAR UART)",
+    "caption": "Front bay side zones: on the robot's left the USB-PD supply and the 3.3 V regulator, on its right the USB hub, the USB-CAN-FD adapters and the LiDAR UART adapter",
     "frame": [
      "side_plates",
-     "bay_fbc",
      "bay_usbpd",
      "bay_pwr032",
      "bay_usbhub",
@@ -2937,7 +2446,6 @@
     ],
     "names": true,
     "labels": [
-     "bay_fbc",
      "bay_usbpd",
      "bay_pwr032",
      "bay_usbhub",
@@ -2954,7 +2462,6 @@
     "el": 58,
     "frame": [
      "side_plates",
-     "bay_fbc",
      "bay_usbpd",
      "bay_pwr032",
      "bay_usbhub",
@@ -2970,7 +2477,6 @@
     ],
     "names": true,
     "labels": [
-     "bay_fbc",
      "bay_usbpd",
      "bay_pwr032",
      "bay_usbhub",
@@ -3069,23 +2575,19 @@
    {
     "az": 100,
     "lift": 0.35,
-    "caption": "At L1350: the flag rod guide on the static column, and the second E-stop on top of the moving adapter plate, button up",
+    "caption": "At L1350: the second E-stop on top of the moving adapter plate, button up (its site is marked pending in BOM 7.17-F)",
     "frame": [
-     "flag_rod_guide",
-     "second_estop"
+     "second_estop",
+     "adapter_plate"
     ],
     "min_r": 0.13,
     "el": 24,
     "names": true,
     "labels": [
-     "flag_rod_guide",
-     "flag_rod",
-     "lift_flag",
-     "lift_stop_sensors",
      "second_estop"
     ],
     "focus": [
-     "flag_rod_guide"
+     "second_estop"
     ],
     "t": 79.5,
     "hide": [
@@ -3099,21 +2601,17 @@
     "az": 115,
     "lift": 0.35,
     "frame": [
-     "flag_rod_guide",
-     "second_estop"
+     "second_estop",
+     "adapter_plate"
     ],
     "min_r": 0.13,
     "el": 24,
     "names": true,
     "labels": [
-     "flag_rod_guide",
-     "flag_rod",
-     "lift_flag",
-     "lift_stop_sensors",
      "second_estop"
     ],
     "focus": [
-     "flag_rod_guide"
+     "second_estop"
     ],
     "t": 84,
     "hide": [
@@ -3145,21 +2643,11 @@
   "battery_series_link",
   "battery_tray",
   "bay_can1",
-  "bay_can2",
   "bay_can3",
-  "bay_ddr240",
-  "bay_din",
-  "bay_fbc",
-  "bay_ina228",
-  "bay_iso1212",
   "bay_lidar_uart",
   "bay_plate",
-  "bay_pwr009",
-  "bay_pwr029",
   "bay_pwr032",
-  "bay_rsd100",
   "bay_rsd60",
-  "bay_tpl7407",
   "bay_usbcan",
   "bay_usbhub",
   "bay_usbpd",
@@ -3170,12 +2658,10 @@
   "fasteners",
   "fasteners_upper",
   "feedthru",
-  "flag_rod_guide",
   "getac_pocket",
   "harness_bat",
   "harness_fittings",
   "harness_lv",
-  "harness_r24",
   "harness_safe",
   "harness_sig",
   "harness_upper",
@@ -3187,23 +2673,16 @@
   "rear_plate",
   "rz_batcon",
   "rz_bms",
-  "rz_brake",
   "rz_disc",
   "rz_f0",
-  "rz_fba",
   "rz_fbb",
   "rz_fchg",
-  "rz_k1k2",
-  "rz_kchg",
-  "rz_pre",
   "rz_pwr017",
   "rz_sb50",
   "shims",
   "side_plates",
   "tz_metal_free_zone",
   "tz_receiver",
-  "tz_receiver_frame",
-  "us_locknut",
   "wheel_guards"
  ]
 }

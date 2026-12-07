@@ -108,7 +108,7 @@ ZONES = [
     {"id": "Z-FBR", "name": "front bay right side zone (signal: USB hub, USB-CAN-FD, LiDAR UART)", "lo": [0.130, -0.250, 0.054], "hi": [0.280, -0.172, 0.205],
      "service": "cover off: parts on the right side plate; feed-throughs in the right side panel"},
     {"id": "Z-COL", "name": "lift column (static)", "lo": [-0.200, -0.100, 0.304], "hi": [0.200, 0.100, 0.834],
-     "service": "DP-LIFT-L and DP-LIFT-R disconnect every lift cable; sleeve P-clips on the -y T-slot; flag rod guide on the +y face at the head"},
+     "service": "DP-LIFT-L and DP-LIFT-R disconnect every lift cable; sleeve P-clips on the -y T-slot"},
     {"id": "Z-UPR", "name": "moving upper body (adapter plate, arm post, arms, head)", "lo": [-0.200, -0.400, 0.834], "hi": [0.400, 0.400, 1.700],
      "service": "upper devices unplug at their own connectors; arms at the arm base connectors"},
 ]
@@ -1205,14 +1205,14 @@ HARNESSES = [
     {"id": "W02", "name": "Drive-section harness", "route": "inside the centre-frame arch: motor driver, hub-motor leads and brakes, CAN1, IMU SPI; on the arch walls and the electronics bracket"},
     {"id": "W03", "name": "Left side trunk", "route": "front bay to the rear bay along the left side: floor lane beside the front tier, over-wheel guard L, lane between the left tray and the side panel"},
     {"id": "W04", "name": "Right side trunk", "route": "front bay to the rear bay along the right side: floor lane beside the front tier, over-wheel guard R, lane between the right tray and the side panel"},
-    {"id": "W05", "name": "Front sensor harness", "route": "front panel lane behind the front sensors (E-stop, RESET, MB7060 front, TF-Luna front, RPLIDAR, Gemini), into the front tier at the side"},
-    {"id": "W07", "name": "Front-tier harness", "route": "inside the front tier (lower plate, shelf, DIN carrier); goes out with the tier"},
-    {"id": "W08", "name": "Lift column harness", "route": "lift cable openings beside the lift, DP-LIFT-L (lift motor power) and DP-LIFT-R (CAN3, stop sensors), rear and -y faces of the static column: lift motor, lift node CAN3, lift stop sensors"},
+    {"id": "W05", "name": "Front sensor harness", "route": "front panel lane behind the front sensors (E-stop, RESET, ultrasonic front, TF-Luna front, RPLIDAR, Gemini), into the front tier at the side"},
+    {"id": "W07", "name": "Front-tier harness", "route": "inside the front bay plate area; goes out with the plate"},
+    {"id": "W08", "name": "Lift column harness", "route": "lift cable openings beside the lift, DP-LIFT-L (lift motor power) and DP-LIFT-R (CAN3), rear and -y faces of the static column: lift motor, lift controller CAN3"},
     {"id": "W09", "name": "Upper-body harness", "route": "lift cable openings left (power) and right (signal) of the lift, DP-LIFT-L and DP-LIFT-R, the left bundle behind the lift node to the -y side, fixed sleeve on the -y face of the static column, energy chain behind the column, moving trunk under the adapter plate, risers at the arm post: arms (power, CAN-FD, wrist cameras), ZED Mini, Getac USB-PD, head light, second E-stop"},
 ]
-DEFERRED = {"CBL-P30": "receiver prepared, installed later; KCHG to the receiver output is laid when the receiver is installed (WCH-002)"}
+DEFERRED = {}   # 7 Dec 2026: no deferred cable (the receiver output cable went with the wireless charging set)
 UP_MOV = {"arm_l", "arm_r", "zed", "getac", "light", "estop2"}
-UP_COL = {"lift_node", "lift_motor", "lsens1", "lsens2", "lsens3"}
+UP_COL = {"lift_node", "lift_motor"}
 FRONT_SENS = {"estop", "reset", "us_fl", "us_fr", "tof_f", "lidar", "gemini"}
 REAR = ("rz_", "battery", "disc", "sb50", "rx")
 DRIVE = {"zlac", "zlac_m2", "zlac_pwr", "zlac_can", "motor_l", "motor_r", "imu"}
@@ -1304,7 +1304,7 @@ def run(ctx, F, cache=None):
             if b in UP_MOV and a not in TERM:   # the upper part (DP-LIFT to the consumer) is defined; the base end waits for its part
                 m["lift"] = True
                 m["upper"] = (None, b)
-                m["status"] = "partly routed: DP-LIFT to %s; base end not placed (%s, GI-080)" % (b, miss)
+                m["status"] = "partly routed: DP-LIFT to %s; base end not placed (%s)" % (b, miss)
                 continue
             m["status"] = "not routed: endpoint not placed (%s)" % miss
             continue
@@ -1490,7 +1490,7 @@ def chain_bundle(meta):
 
 
 def chain_clash(ch, st, U, F, LR, dp):
-    """Chain envelope (both runs and the loop) against the column, the lift sensors, the flag rod and flag (moving),
+    """Chain envelope (both runs and the loop) against the column (7 Dec 2026: no lift sensors, flag rod or flag),
     the lift node, DP-LIFT, the fixed sleeve and the cover, at travel st['T'] (3 mm clearance)."""
     ax, top = U["col_axis_x"], U["col_top"]
     T = st["T"]
@@ -1504,8 +1504,6 @@ def chain_clash(ch, st, U, F, LR, dp):
     rod_y = LR.get("rod_y", [0.028, 0.048])
     c = top + T
     obs = [("static column", [ax - 0.120, -0.030, F["lift_plate"]["top"]], [ax + 0.120, 0.030, U["static_top"]]),
-           ("lift stop sensors and brackets", [ax - 0.160, -0.040, 0.30], [ax - 0.120, 0.024, 0.80]),
-           ("flag rod", [rod_x[0], rod_y[0], c - F["lift_rear"]["rod"]["len"]], [rod_x[1], rod_y[1], c]),
            ("adapter plate", [ax + LR.get("plate_rear_x", -0.185), -0.050, c], [ax + 0.300, 0.050, c + 0.010]),
            ("lift node", [ax - 0.145, -0.020, 0.325], [ax - 0.120, 0.020, 0.385]),
            ("DP-LIFT-L", dp["sides"]["L"]["box"][0], dp["sides"]["L"]["box"][1]),

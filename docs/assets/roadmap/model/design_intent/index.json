@@ -917,7 +917,7 @@
    "letter": "j",
    "item": "lift_sensor_set",
    "bom": "LFT-001, LFT-002 (cable, not drawn here), LFT-003, LFT-004, LFT-005, LFT-006, LFT-007",
-   "status": "design intent",
+   "status": "withdrawn on 7 Dec 2026: the lift stop sensor set is not fitted (BOM 7.17-F lists LFT-001 to LFT-007 as not fitted; owner decision of 26 Nov 2026). The files are kept as a record of the 2 Nov 2026 design intent",
    "existing_cad": null,
    "method": "bought sensors, brackets and profile; laser-cut SS400 flag",
    "thickness_mm": 45.0,
@@ -1014,7 +1014,7 @@
     }
    ],
    "source_script": "scripts/roadmap_model/design_intent/lift_sensor_set.py",
-   "next_step": "Confirm the rear T-slot of the DOLD profile and the BEF-WN-M12 outline (issue #23); M-09.",
+   "next_step": "None. What replaces the stop sensors for lift referencing is not released.",
    "owner": "fridayali",
    "mass_note": "rod mass from the solid 20 x 20 envelope (a slotted 5-series profile is lighter, about 0.4 of it)"
   },

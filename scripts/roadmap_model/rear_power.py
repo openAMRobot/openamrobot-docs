@@ -1,5 +1,12 @@
 """Rear power module layout (GI-080, GI-126, GI-129, GI-130): explicit positions, studs, busbars and 25 mm² routes.
 
+Status 7 Dec 2026: this layout was made on 2 Nov 2026 for the earlier part set. BOM 7.17-F (3 Dec 2026, a design issue, not
+final) removes the safety relay unit, the GX11CAC contactors, the charge relay and the brake suppression part, and makes FB-A a
+second SafetyHub 150. Those parts and their busbars are removed here. FB-A, K1 and K2 (Albright SW80A-182 candidates), the Kpre and
+KR relays, the precharge resistor and fuse and the inline fuse holders are NOT placed: no outline or position is confirmed, and
+a new rear layout is pending. The parts that remain keep their positions of 2 Nov 2026 as a proposal. The text below is the
+record of 2 Nov 2026.
+
 Source: the rear power owner's "BMS, Fuse Panel and PDB Layout Report" rev 2 (evans-kwashie, 2 Nov 2026; summary in
 openamrobot-docs #68, comment of 3 Nov), implemented and adapted where the measured space needs it (every adaptation is
 listed in ADAPTATIONS with its measured reason). Owner decision of 3 Nov 2026: components above the receiver may sit
@@ -33,42 +40,29 @@ PARTS = {
     "rear_plate": ("Rear power plate MEC-006, G10 glass-epoxy 3 mm (non-metal, inside the receiver metal-free zone)", "MEC-006",
                    "G10 / FR4 sheet 3 mm (verify stiffness; ribs or 4 mm if needed)", "proposed outline",
                    [-366, -137], [-95, 95], [117, 120], "MECH", "L1", 0.20),
-    "rz_f0": ("Main fuse F0 110 A Class T and holder, across the plate front edge", "PWR-003", "Blue Sea 5007100 + 5112",
+    "rz_f0": ("Main fuse F0 110 A Class T and holder, across the plate front edge", "PWR-003", "Blue Sea 5112 in the 5007100 holder (candidate, on hold)",
               "about 159 x 51 x 58 mm (owner report rev 2, verify)", [-188, -137], [-90, 69], [120, 178], "BAT", "L1", 0.30),
     "rz_pwr017_1": ("Positive distribution block BUS+ (PWR-017), on POM standoffs", "PWR-017", "candidate Blue Sea 2307 (150 A, verify)",
                     "40 x 100 x 40 mm (proposed size, verify)", [-300, -260], [-56.5, 43.5], [156, 196], "BAT", "L1", 0.10),
-    "rz_k1k2_1": ("K1 contactor, studs along y", "SAF-003", "Gigavac GX11CAC", "73 x 45 x 76 mm (catalogue outline, verify)",
-                  [-255, -210], [-59.5, 13.5], [120, 196], "SAFE", "L1", 0.225),
-    "rz_k1k2_2": ("K2 contactor, studs along y", "SAF-003", "Gigavac GX11CAC", "73 x 45 x 76 mm (catalogue outline, verify)",
-                  [-255, -210], [18.5, 91.5], [120, 196], "SAFE", "L1", 0.225),
-    "rz_fbb": ("SAFE bus fuse block FB-B (F-TRAC 40 A, F-ARM-L 30 A, F-ARM-R 30 A MIDI; F-LIFT 15 A ATO), on the L3 shelf", "FB-B",
-               "Blue Sea 7748 SafetyHub 150", "165 x 129 x 48 mm (owner report rev 2, verify)", [-312, -183], [-82.5, 82.5], [234, 282], "SAFE", "L3", 0.45),
-    "rz_fba": ("BAT bus fuse block FB-A (F-J401 10 A, F-5V 5 A, F-24V 7.5 A, 5 spare), rear shelf", "FB-A", "Blue Sea 5046 8-way ATO",
-               "146 x 44 x 33 mm (owner report rev 2, verify)", [-362, -318], [-10, 136], [208, 241], "BAT", "rear", 0.12),
-    "rz_bms": ("Smart BMS Daly M-series 8S 150 A, on edge in the right side gap (service through the right side panel)", "PWR-002",
-               "Daly M-series 8S 150 A (order code open)", "164 x 66 x 21 mm catalogue outline (owner report rev 2; verify on the delivered order code)",
+    "rz_fbb": ("SAFE bus fuse block FB-B (F-TRAC 40 A, F-ARM-L 30 A, F-ARM-R 30 A MIDI), on the L3 shelf", "FB-B",
+               "Blue Sea SafetyHub 150 (7748), candidate, on hold", "165 x 129 x 47.5 mm body (BOM 7.17-F panel and terminals sheet)", [-312, -183], [-82.5, 82.5], [234, 282], "SAFE", "L3", 0.45),
+    "rz_bms": ("Battery management, Daly Smart 8S 100 A common port, on edge in the right side gap (service through the right side panel)", "PWR-002",
+               "Daly Smart LiFePO4 8S 100 A common port (order suffix open)", "164 x 66 x 21 mm outline of the earlier 150 A candidate (verify on the delivered order code)",
                [-283, -119], [-286.5, -265.5], [100, 166], "BAT", "side", 0.45),
     "rz_pwr017_2": ("Negative distribution block BUS- (PWR-017), upright in the right rear corner", "PWR-017", "candidate Blue Sea 2307 (150 A, verify)",
                     "40 x 40 x 100 mm (proposed size, upright, verify)", [-326, -286], [-160, -120], [100, 200], "BAT", "corner", 0.10),
-    "rz_pre": ("Precharge kit Kpre + resistor + 1 A fuse (across K2), right rear corner above BUS-", "SAF-004", "Kpre relay, PWR-014 resistor, PWR-015 fuse",
-               "80 x 50 x 35 mm (proposed size)", [-366, -286], [-163, -113], [205, 240], "SAFE", "corner", 0.12),
-    "rz_kchg": ("Charge relay KCHG, left rear corner", "WCH-004", "24 V coil 1NO + 1NC", "35 x 30 x 30 mm (proposed size)",
-                [-312, -277], [98, 128], [57, 87], "BAT", "corner", 0.05),
-    "rz_fchg": ("Charge branch fuse F-CHG 30 A MIDI, left rear corner", "PWR-022", "MIDI fuse + holder", "66 x 30 x 32 mm (catalogue outline, verify)",
+    "rz_fchg": ("Charge branch fuse F-CHG 30 A MIDI and holder, left rear corner", "PWR-022", "30 A MIDI fuse and holder", "66 x 30 x 32 mm (catalogue outline, verify)",
                 [-350, -284], [133, 163], [57, 89], "BAT", "corner", 0.05),
-    "rz_brake": ("Brake coil suppression, left rear corner beside the SB50", "SAF-007", "matched transient control", "30 x 20 x 15 mm (proposed size)",
-                 [-350, -320], [100, 120], [95, 110], "SAFE", "corner", 0.01),
     "rz_disc": ("Lockable battery disconnect QS1 BS-6004B through the rear panel, both M10 studs facing into the robot", "PWR-004", "Blue Sea BS-6004B",
                 "67 mm face, 64 mm behind the panel (owner report rev 2, verify)", [-370, -306], [-89.5, -22.5], [158, 225], "BAT", "rear", 0.35),
 }
 # mounting parts (new, CAD changes): id: (name, [x0, x1], [y0, y1], [z0, z1], material)
 MOUNTS = {
     "rp_fbb_shelf": ("FB-B shelf (L3) on four posts from the plate", [-312, -183], [-85, 85], [231, 234], "5052 aluminium 3 mm (more than 15 mm above the receiver); posts POM where they meet the plate"),
-    "rp_fba_shelf": ("FB-A shelf on the rear panel and one post", [-364, -316], [-13, 139], [205, 208], "5052 aluminium 3 mm, bracket to the rear panel; post POM"),
     "rp_bus_standoffs": ("BUS+ insulating standoffs (2), plate to block", [-290, -270], [-20, 10], [120, 156], "POM, M6 (verify)"),
     "rp_bms_bracket": ("BMS clamp strips on the right side panel (2), PA66 liner", [-275, -127], [-290, -287], [96, 170], "aluminium strip with PA66 liner; rivet nuts in the side panel"),
     "rp_busn_bracket": ("BUS- upright bracket on the rear panel / base sheet", [-330, -286], [-162, -118], [96, 100], "aluminium angle 2 mm"),
-    "rp_corner_plate_l": ("Left rear corner mounting plate (KCHG, F-CHG, brake suppression)", [-352, -278], [98, 163], [54, 57], "aluminium 3 mm on the base sheet (outside the receiver margin)"),
+    "rp_corner_plate_l": ("Left rear corner mounting plate (F-CHG)", [-352, -278], [98, 163], [54, 57], "aluminium 3 mm on the base sheet (outside the receiver margin)"),
 }
 
 # studs and terminals (mm): used by the routes, the busbars and the cable list
@@ -76,8 +70,7 @@ STUDS = {
     "pack+": [-156, 117, 261], "pack-": [-156, -117, 261],
     "f0_line": [-156, 49, 178], "f0_load": [-156, -70, 178],
     "qs1_s1": [-306, -70, 183], "qs1_s2": [-306, -41.5, 202],
-    "bus+_a": [-280, -41.5, 196], "k1_in": [-232.5, -41.5, 196], "k1_out": [-232.5, -4.5, 196],
-    "k2_in": [-232.5, 36.5, 196], "k2_out": [-232.5, 73.5, 196], "fbb_in": [-232.5, 82.5, 258],
+    "bus+_a": [-280, -41.5, 196], "fbb_in": [-232.5, 82.5, 258],
     "bms_bminus": [-125, -266, 166], "bms_pminus": [-125, -276, 100], "bus-_a": [-286, -140, 110],
 }
 
@@ -85,20 +78,12 @@ STUDS = {
 FIXED_CABLES = {
     "CBL-P01": [[-156, 117, 268], [-156, 49, 268], [-156, 49, 183]],      # pack + lug, along -y at the lug height, down onto the F0 line stud
     "CBL-P02": [[-156, -70, 183], [-306, -70, 183]],                      # F0 load stud straight back along x to QS1 S1 (90 degree lug at QS1)
-    "CBL-P29": [[-294.5, 113, 87], [-294.5, 113, 150], [-330, 113, 150]],    # KCHG up, then back along x into the SB50 rear contacts
+    "CBL-P29": [[-292, 148, 89], [-292, 148, 150], [-330, 113, 150]],    # 7 Dec 2026 (no charge relay): from the F-CHG stud up to the SB50 height, then one 45 degree transition (52 mm) to the SB50 rear contacts
 }
 # insulated copper busbars (E-01 circuit unchanged): cable id, name, section, points
 BUSBARS = {
-    "CBL-P03": ("BB-01 QS1 S2 to BUS+", "Cu 25 x 4 mm, heat-shrink insulated (verify >= 150 A continuous, creepage)",
-                [[-306, -41.5, 202], [-280, -41.5, 202]]),
-    "CBL-P04": ("BB-02 BUS+ to K1", "Cu 25 x 4 mm, heat-shrink insulated (verify)", [[-280, -41.5, 202], [-232.5, -41.5, 202]]),
-    "CBL-P05": ("BB-03 K1 to K2 (studs facing each other)", "Cu 25 x 4 mm, heat-shrink insulated (verify)", [[-232.5, -4.5, 202], [-232.5, 36.5, 202]]),
-    "CBL-P06": ("BB-04 K2 to FB-B input (formed riser beside the L3 shelf)", "Cu 25 x 4 mm, heat-shrink insulated (verify)",
-                [[-232.5, 73.5, 202], [-232.5, 89, 202], [-232.5, 89, 258], [-232.5, 82.5, 258]]),
     "CBL-P59": ("BB-05 BMS P- to BUS- (under the BMS, behind the right tray)", "flexible laminated Cu 25 x 3 mm in silicone sleeve (verify ampacity and voltage drop)",
                 [[-125, -276, 100], [-125, -276, 78], [-278, -276, 78], [-278, -140, 78], [-278, -140, 110], [-286, -140, 110]]),
-    "CBL-P28": ("BB-07 F-CHG to KCHG (side by side in the left rear corner)", "Cu 12 x 2 mm from the F-CHG +x stud, heat-shrink insulated (verify for 30 A)",
-                [[-292, 148, 89], [-292, 148, 100], [-292, 113, 100], [-292, 113, 87]]),
     "CBL-P62": ("BB-06 BMS B- to pack - (tray lead, DP-TRAY-R)", "flexible laminated Cu 25 x 3 mm in silicone sleeve (verify)",
                 [[-125, -266, 166], [-130, -266, 166], [-130, -180, 166], [-130, -180, 270], [-162, -180, 270], [-162, -117, 270], [-162, -117, 261]]),
 }
@@ -154,9 +139,8 @@ def fit_check(obstacles=None, receiver=None, trays=None):
         d = np.maximum(0, np.maximum(a[0] - b[1], b[0] - a[1]))
         return float(np.linalg.norm(d)) * 1000
 
-    allowed = {("rp_fbb_shelf", "rz_fbb"), ("rp_fba_shelf", "rz_fba"), ("rp_bus_standoffs", "rz_pwr017_1"), ("rp_bus_standoffs", "rear_plate"),
-               ("rear_plate", "rz_f0"), ("rear_plate", "rz_k1k2_1"), ("rear_plate", "rz_k1k2_2"),
-               ("rp_bms_bracket", "rz_bms"), ("rp_busn_bracket", "rz_pwr017_2"), ("rp_corner_plate_l", "rz_kchg"), ("rp_corner_plate_l", "rz_fchg")}
+    allowed = {("rp_fbb_shelf", "rz_fbb"), ("rp_bus_standoffs", "rz_pwr017_1"), ("rp_bus_standoffs", "rear_plate"),
+               ("rear_plate", "rz_f0"), ("rp_bms_bracket", "rz_bms"), ("rp_busn_bracket", "rz_pwr017_2"), ("rp_corner_plate_l", "rz_fchg")}
     plate_tray_ok = ("rear_plate", "left_tray"), ("rear_plate", "right_tray")   # 2 mm, recorded A1 plate outline between the trays
     ks = sorted(B)
     for i, a in enumerate(ks):

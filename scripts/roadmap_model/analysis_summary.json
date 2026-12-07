@@ -1,27 +1,27 @@
 {
  "self_check": {
-  "compared": 158,
-  "max_dev_mm": 3.0,
+  "compared": 128,
+  "max_dev_mm": 1.313,
   "worst": [
    [
-    "rod_corner_bracket",
-    0.002999999776482576
-   ],
-   [
     "harness_sleeve",
-    0.001393334501981737
-   ],
-   [
-    "flag_rod",
-    0.00120000004749745
-   ],
-   [
-    "harness_sleeve_left",
-    0.0010450085878372095
+    0.0013129528939724022
    ],
    [
     "head_light",
     0.001000000023748726
+   ],
+   [
+    "harness_sleeve_left",
+    0.0009847186565399013
+   ],
+   [
+    "battery_series_link",
+    0.0007033704519271988
+   ],
+   [
+    "harness_safe_mov",
+    0.0004354209899902345
    ]
   ]
  },
@@ -407,6 +407,11 @@
    "reason": "closed 3 Nov 2026: front bay side zones (front_bay.py) moved the USB hub, USB-CAN-FD, USB-PD and 3.3 V parts"
   },
   {
+   "id": "GI-116",
+   "key": "interference|bay_usbcan_1 / bay_usbhub",
+   "reason": "no longer reported by the analysis"
+  },
+  {
    "id": "GI-117",
    "key": "interference|bay_usbcan_2 / bay_usbhub",
    "reason": "closed 3 Nov 2026: front bay side zones (front_bay.py) moved the USB hub, USB-CAN-FD, USB-PD and 3.3 V parts"
@@ -460,6 +465,31 @@
    "id": "GI-130",
    "key": "harness|No compliant harness route: CBL-P05",
    "reason": "closed 3 Nov 2026: CBL-P05 replaced by busbar BB-03 between the facing K1 and K2 studs (41 mm)"
+  },
+  {
+   "id": "GI-134",
+   "key": "interference|battery_tray_left / rz_kchg",
+   "reason": "no longer reported by the analysis"
+  },
+  {
+   "id": "GI-139",
+   "key": "interference|bay_tpl7407 / compute",
+   "reason": "no longer reported by the analysis"
+  },
+  {
+   "id": "GI-140",
+   "key": "interference|bay_usbcan_1 / bay_usbcan_2",
+   "reason": "no longer reported by the analysis"
+  },
+  {
+   "id": "GI-163",
+   "key": "interference|rz_pre / rz_pwr017_2",
+   "reason": "no longer reported by the analysis"
+  },
+  {
+   "id": "GI-164",
+   "key": "verify|Flag rod guide / band between the flag and the corner bracket",
+   "reason": "no longer reported by the analysis"
   },
   {
    "id": "GI-166",
@@ -526,7 +556,7 @@
     "lift_stop_sensor_3": 10.2,
     "lift_node": 25.2,
     "rear_plate": null,
-    "harness_sig_col": 50.0
+    "harness_sig_col": 1000.0
    },
    "L1175": {
     "lift_column": 18.0,
@@ -542,7 +572,7 @@
     "lift_stop_sensor_3": 10.0,
     "lift_node": null,
     "rear_plate": null,
-    "harness_sig_col": 50.0
+    "harness_sig_col": null
    },
    "L1350": {
     "lift_column": 18.0,
@@ -558,7 +588,7 @@
     "lift_stop_sensor_3": 2.0,
     "lift_node": null,
     "rear_plate": null,
-    "harness_sig_col": 50.0
+    "harness_sig_col": null
    }
   },
   "estop_to_rod_mount_mm": 93.0
@@ -636,61 +666,57 @@
  },
  "mass": {
   "L1000": {
-   "mass": 87.10779944943563,
+   "mass": 88.75802364962945,
    "com": [
-    0.032,
-    -0.003,
-    0.3266
+    0.0312,
+    -0.0025,
+    0.3202
    ],
    "unplaced": [
-    "ARM-004",
-    "LFT-001",
-    "LFT-003"
+    "ARM-004"
    ]
   },
   "L1350": {
-   "mass": 87.10779944943563,
+   "mass": 88.75802364962945,
    "com": [
-    0.032,
-    -0.003,
-    0.4068
+    0.0312,
+    -0.0025,
+    0.3987
    ],
    "unplaced": [
-    "ARM-004",
-    "LFT-001",
-    "LFT-003"
+    "ARM-004"
    ]
   }
  },
  "stability": {
   "L1000": {
-   "margin_fore_m": 0.2431,
-   "margin_aft_m": 0.307,
-   "margin_lat_m": 0.212,
-   "a_max_fore": 7.3,
-   "a_max_lat": 6.37,
-   "com_z": 0.3266
+   "margin_fore_m": 0.2439,
+   "margin_aft_m": 0.3062,
+   "margin_lat_m": 0.2125,
+   "a_max_fore": 7.47,
+   "a_max_lat": 6.51,
+   "com_z": 0.3202
   },
   "L1350": {
-   "margin_fore_m": 0.2431,
-   "margin_aft_m": 0.307,
-   "margin_lat_m": 0.212,
-   "a_max_fore": 5.86,
-   "a_max_lat": 5.11,
-   "com_z": 0.4068
+   "margin_fore_m": 0.2439,
+   "margin_aft_m": 0.3062,
+   "margin_lat_m": 0.2125,
+   "a_max_fore": 6.0,
+   "a_max_lat": 5.23,
+   "com_z": 0.3987
   }
  },
  "loads": {
   "L1000": {
-   "drive_pair_kg": 82.0,
-   "per_drive_wheel_kg": 41.0,
+   "drive_pair_kg": 83.7,
+   "per_drive_wheel_kg": 41.9,
    "per_castor_front_kg": 2.5,
    "per_castor_rear_kg": 0.0,
    "assumption": "rigid castors and wheels on a flat floor share by the lever rule with the drive axle carrying the centre share (upper bound for the drive pair); real split depends on shims MEC-016"
   },
   "L1350": {
-   "drive_pair_kg": 82.0,
-   "per_drive_wheel_kg": 41.0,
+   "drive_pair_kg": 83.7,
+   "per_drive_wheel_kg": 41.9,
    "per_castor_front_kg": 2.5,
    "per_castor_rear_kg": 0.0,
    "assumption": "rigid castors and wheels on a flat floor share by the lever rule with the drive axle carrying the centre share (upper bound for the drive pair); real split depends on shims MEC-016"
@@ -701,32 +727,32 @@
   "zed_mini_hp30": [],
   "lidar_plane": [
    [
-    "bay_ddr240",
-    38,
-    "125",
-    "163",
-    0.109005733794145
-   ],
-   [
-    "bay_rsd100",
+    "centre_bracket",
     30,
-    "-146",
-    "-116",
-    0.15004665940966494
+    "-180",
+    "181",
+    0.23294294536666024
    ],
    [
     "harness_sig_base",
-    28,
-    "-169",
-    "177",
-    0.20653404683005658
+    24,
+    "-178",
+    "139",
+    0.2125028628593426
    ],
    [
-    "bay_din_pnoz",
+    "ch_central_power",
+    17,
+    "159",
+    "176",
+    0.23542302351299454
+   ],
+   [
+    "harness_fittings_base",
     12,
-    "113",
-    "125",
-    0.15408966545489028
+    "-167",
+    "-137",
+    0.20298162478411685
    ],
    [
     "support_front_left",
@@ -740,49 +766,35 @@
     8,
     "-98",
     "-90",
-    0.16880588139404848
+    0.1688053947086115
    ],
    [
-    "imu",
+    "wheel_guard_right",
     7,
-    "-180",
-    "181",
-    0.26925047904823207
+    "-137",
+    "-130",
+    0.3093477008157649
+   ],
+   [
+    "wheel_guard_left",
+    6,
+    "130",
+    "136",
+    0.3093477008157649
    ],
    [
     "ch_central_signal",
-    7,
-    "-176",
+    2,
+    "-171",
     "-169",
     0.23542302351299454
    ],
    [
-    "ch_central_power",
-    6,
-    "169",
-    "175",
-    0.23542302351299454
-   ],
-   [
-    "harness_fittings_base",
+    "harness_lv_base",
     2,
-    "-177",
-    "168",
-    0.2577683068183519
-   ],
-   [
-    "harness_safe_base",
-    1,
-    "168",
-    "169",
-    0.2869033104607651
-   ],
-   [
-    "bay_plate",
-    1,
-    "163",
-    "164",
-    0.21069089325360033
+    "139",
+    "141",
+    0.2568706100565799
    ]
   ],
   "lidar_plane_open_sector": [
@@ -798,7 +810,7 @@
     5,
     "-95",
     "-90",
-    0.16880588139404848
+    0.1688053947086115
    ]
   ]
  },
@@ -814,28 +826,28 @@
  "tzbot": {
   "position": {
    "lo": [
-    -0.35,
+    -0.306,
     -0.075,
     0.05
    ],
    "hi": [
-    -0.18,
+    -0.136,
     0.075,
     0.102
    ],
    "x_m": [
-    -0.35,
-    -0.18
+    -0.306,
+    -0.136
    ],
    "status": "prepared, installed later",
    "clearance_to_rear_bodies_mm": {
-    "rear_panel": 20.0,
-    "tof_rear": 32.7,
-    "tof_mount_rear": 27.2,
-    "ultrasonic_rear_left": 38.2,
-    "ultrasonic_rear_right": 38.2,
-    "ultrasonic_mount_rear_left": 28.1,
-    "ultrasonic_mount_rear_right": 28.1,
+    "rear_panel": 64.0,
+    "tof_rear": 76.7,
+    "tof_mount_rear": 20.0,
+    "ultrasonic_rear_left": 62.8,
+    "ultrasonic_rear_right": 62.9,
+    "ultrasonic_mount_rear_left": 28.3,
+    "ultrasonic_mount_rear_right": 53.9,
     "support_rear_left": 93.8,
     "support_rear_right": 93.8
    },
@@ -855,9 +867,9 @@
   "rear_layout": {
    "measured": {
     "between_supports_mm": 337.6,
-    "between_side_walls_mm": 552.0,
+    "between_side_walls_mm": 552.1,
     "rear_panel_to_arch_mm": 235.0,
-    "support_depth_from_rear_panel_mm": 86.4,
+    "support_depth_from_rear_panel_mm": 86.3,
     "flange_line_y": 0.193,
     "flanges_z": [
      [
@@ -875,7 +887,7 @@
     "y_mm": 181.0,
     "y_formula_mm": 201.0,
     "x_mm": 235.0,
-    "x_beside_support_mm": 148.6,
+    "x_beside_support_mm": 148.7,
     "y_inside_flanges_mm": 98.0
    },
    "pockets": {
@@ -901,24 +913,24 @@
    ],
    "margin": [
     [
-     -0.37,
+     -0.326,
      -0.095,
      0.05
     ],
     [
-     -0.16,
+     -0.116,
      0.095,
      0.117
     ]
    ],
    "cutout": [
     [
-     -0.37,
+     -0.326,
      -0.095,
      0.052
     ],
     [
-     -0.16,
+     -0.116,
      0.095,
      0.054
     ]
@@ -930,211 +942,211 @@
    {
     "case": "static, L1350",
     "bp": "bp050",
-    "mass_kg": 29.71,
+    "mass_kg": 29.42,
     "com_m": [
-     0.2557,
-     0.9
+     0.2602,
+     0.9013
     ],
     "decel_m_s2": 0.0,
-    "moment_at_column_axis_Nm": 42.5,
+    "moment_at_column_axis_Nm": 43.3,
     "column_screw_rows_N": {
-     "rear": 17.6,
-     "front": -309.0
+     "rear": 22.4,
+     "front": -311.0
     },
     "bolt_tension_per_bolt_N": {
-     "x -0.060": 103.0,
-     "x +0.060": 34.7
+     "x -0.060": 105.3,
+     "x +0.060": 35.5
     },
     "bolt_shear_per_bolt_N": 0.0,
-    "bolt_utilisation": 0.003,
+    "bolt_utilisation": 0.004,
     "bolt_Ft_Rd_kN": 21.1,
     "bolt_Fv_Rd_kN": 14.1,
-    "rivet_nut_pull_through_utilisation": 0.008,
+    "rivet_nut_pull_through_utilisation": 0.009,
     "Bp_Rd_kN": 12.3,
-    "plate_max_moment_Nm": 8.2,
-    "plate_stress_MPa": 3.5,
+    "plate_max_moment_Nm": 8.4,
+    "plate_stress_MPa": 3.6,
     "plate_utilisation": 0.014,
-    "arch_sheet_stress_MPa": 44.8,
-    "arch_sheet_utilisation": 0.191,
-    "arch_sheet_uplift_mm": 0.126,
-    "plate_deflection_at_column_front_mm": -0.083,
-    "column_tilt_deg": 0.038
+    "arch_sheet_stress_MPa": 45.8,
+    "arch_sheet_utilisation": 0.195,
+    "arch_sheet_uplift_mm": 0.129,
+    "plate_deflection_at_column_front_mm": -0.084,
+    "column_tilt_deg": 0.039
    },
    {
-    "case": "braking from 1.5 m/s at 5.86 m/s2, L1350",
+    "case": "braking from 1.5 m/s at 6.00 m/s2, L1350",
     "bp": "bp050",
-    "mass_kg": 29.71,
+    "mass_kg": 29.42,
     "com_m": [
-     0.2557,
-     0.9
+     0.2602,
+     0.9013
     ],
-    "decel_m_s2": 5.86,
-    "moment_at_column_axis_Nm": 146.2,
+    "decel_m_s2": 6.0,
+    "moment_at_column_axis_Nm": 148.8,
     "column_screw_rows_N": {
-     "rear": 416.6,
-     "front": -708.0
+     "rear": 427.9,
+     "front": -716.5
     },
     "bolt_tension_per_bolt_N": {
-     "x -0.060": 367.3,
-     "x +0.060": 123.9
+     "x -0.060": 373.9,
+     "x +0.060": 126.1
     },
-    "bolt_shear_per_bolt_N": 43.5,
+    "bolt_shear_per_bolt_N": 44.1,
     "bolt_utilisation": 0.016,
     "bolt_Ft_Rd_kN": 21.1,
     "bolt_Fv_Rd_kN": 14.1,
     "rivet_nut_pull_through_utilisation": 0.03,
     "Bp_Rd_kN": 12.3,
-    "plate_max_moment_Nm": 29.4,
-    "plate_stress_MPa": 12.6,
-    "plate_utilisation": 0.049,
-    "arch_sheet_stress_MPa": 159.9,
-    "arch_sheet_utilisation": 0.681,
-    "arch_sheet_uplift_mm": 0.449,
-    "plate_deflection_at_column_front_mm": -0.295,
-    "column_tilt_deg": 0.137
+    "plate_max_moment_Nm": 29.9,
+    "plate_stress_MPa": 12.8,
+    "plate_utilisation": 0.05,
+    "arch_sheet_stress_MPa": 162.8,
+    "arch_sheet_utilisation": 0.693,
+    "arch_sheet_uplift_mm": 0.457,
+    "plate_deflection_at_column_front_mm": -0.3,
+    "column_tilt_deg": 0.14
    },
    {
-    "case": "arms at full forward reach, 2 x 4.1 kg payload, braking at 5.86 m/s2, L1350",
+    "case": "arms at full forward reach, 2 x 4.1 kg payload, braking at 6.00 m/s2, L1350",
     "bp": "bp050",
-    "mass_kg": 37.91,
+    "mass_kg": 37.62,
     "com_m": [
-     0.4534,
-     1.0782
+     0.4584,
+     1.0805
     ],
-    "decel_m_s2": 5.86,
-    "moment_at_column_axis_Nm": 299.7,
+    "decel_m_s2": 6.0,
+    "moment_at_column_axis_Nm": 303.9,
     "column_screw_rows_N": {
-     "rear": 966.6,
-     "front": -1338.5
+     "rear": 984.2,
+     "front": -1353.2
     },
     "bolt_tension_per_bolt_N": {
-     "x -0.060": 756.9,
-     "x +0.060": 255.3
+     "x -0.060": 767.7,
+     "x +0.060": 259.0
     },
-    "bolt_shear_per_bolt_N": 55.5,
+    "bolt_shear_per_bolt_N": 56.4,
     "bolt_utilisation": 0.03,
     "bolt_Ft_Rd_kN": 21.1,
     "bolt_Fv_Rd_kN": 14.1,
-    "rivet_nut_pull_through_utilisation": 0.062,
+    "rivet_nut_pull_through_utilisation": 0.063,
     "Bp_Rd_kN": 12.3,
-    "plate_max_moment_Nm": 60.6,
-    "plate_stress_MPa": 26.0,
-    "plate_utilisation": 0.102,
-    "arch_sheet_stress_MPa": 329.5,
-    "arch_sheet_utilisation": 1.402,
-    "arch_sheet_uplift_mm": 0.926,
-    "plate_deflection_at_column_front_mm": -0.607,
-    "column_tilt_deg": 0.283
+    "plate_max_moment_Nm": 61.4,
+    "plate_stress_MPa": 26.3,
+    "plate_utilisation": 0.103,
+    "arch_sheet_stress_MPa": 334.2,
+    "arch_sheet_utilisation": 1.422,
+    "arch_sheet_uplift_mm": 0.939,
+    "plate_deflection_at_column_front_mm": -0.616,
+    "column_tilt_deg": 0.287
    },
    {
     "case": "static, L1350",
     "bp": "bp000",
-    "mass_kg": 29.71,
+    "mass_kg": 29.42,
     "com_m": [
-     0.2057,
-     0.9
+     0.2102,
+     0.9013
     ],
     "decel_m_s2": 0.0,
-    "moment_at_column_axis_Nm": 42.5,
+    "moment_at_column_axis_Nm": 43.3,
     "column_screw_rows_N": {
-     "rear": 17.6,
-     "front": -309.0
+     "rear": 22.4,
+     "front": -311.0
     },
     "bolt_tension_per_bolt_N": {
-     "x -0.060": 66.2,
-     "x +0.060": 21.3
+     "x -0.060": 68.8,
+     "x +0.060": 22.2
     },
     "bolt_shear_per_bolt_N": 0.0,
     "bolt_utilisation": 0.002,
     "bolt_Ft_Rd_kN": 21.1,
     "bolt_Fv_Rd_kN": 14.1,
-    "rivet_nut_pull_through_utilisation": 0.005,
+    "rivet_nut_pull_through_utilisation": 0.006,
     "Bp_Rd_kN": 12.3,
     "plate_max_moment_Nm": 0.0,
     "plate_stress_MPa": 0.0,
     "plate_utilisation": 0.0,
-    "arch_sheet_stress_MPa": 28.8,
-    "arch_sheet_utilisation": 0.122,
-    "arch_sheet_uplift_mm": 0.081,
-    "plate_deflection_at_column_front_mm": -0.03,
-    "column_tilt_deg": 0.024
+    "arch_sheet_stress_MPa": 29.9,
+    "arch_sheet_utilisation": 0.127,
+    "arch_sheet_uplift_mm": 0.084,
+    "plate_deflection_at_column_front_mm": -0.031,
+    "column_tilt_deg": 0.025
    },
    {
-    "case": "braking from 1.5 m/s at 5.86 m/s2, L1350",
+    "case": "braking from 1.5 m/s at 6.00 m/s2, L1350",
     "bp": "bp000",
-    "mass_kg": 29.71,
+    "mass_kg": 29.42,
     "com_m": [
-     0.2057,
-     0.9
+     0.2102,
+     0.9013
     ],
-    "decel_m_s2": 5.86,
-    "moment_at_column_axis_Nm": 146.2,
+    "decel_m_s2": 6.0,
+    "moment_at_column_axis_Nm": 148.8,
     "column_screw_rows_N": {
-     "rear": 416.6,
-     "front": -708.0
+     "rear": 427.9,
+     "front": -716.5
     },
     "bolt_tension_per_bolt_N": {
-     "x -0.060": 331.7,
-     "x +0.060": 106.8
+     "x -0.060": 338.7,
+     "x +0.060": 109.1
     },
-    "bolt_shear_per_bolt_N": 43.5,
-    "bolt_utilisation": 0.014,
+    "bolt_shear_per_bolt_N": 44.1,
+    "bolt_utilisation": 0.015,
     "bolt_Ft_Rd_kN": 21.1,
     "bolt_Fv_Rd_kN": 14.1,
-    "rivet_nut_pull_through_utilisation": 0.027,
+    "rivet_nut_pull_through_utilisation": 0.028,
     "Bp_Rd_kN": 12.3,
     "plate_max_moment_Nm": 0.0,
     "plate_stress_MPa": 0.0,
     "plate_utilisation": 0.0,
-    "arch_sheet_stress_MPa": 144.3,
-    "arch_sheet_utilisation": 0.614,
-    "arch_sheet_uplift_mm": 0.404,
-    "plate_deflection_at_column_front_mm": -0.151,
-    "column_tilt_deg": 0.118
+    "arch_sheet_stress_MPa": 147.3,
+    "arch_sheet_utilisation": 0.627,
+    "arch_sheet_uplift_mm": 0.412,
+    "plate_deflection_at_column_front_mm": -0.154,
+    "column_tilt_deg": 0.121
    },
    {
-    "case": "arms at full forward reach, 2 x 4.1 kg payload, braking at 5.86 m/s2, L1350",
+    "case": "arms at full forward reach, 2 x 4.1 kg payload, braking at 6.00 m/s2, L1350",
     "bp": "bp000",
-    "mass_kg": 37.91,
+    "mass_kg": 37.62,
     "com_m": [
-     0.4034,
-     1.0782
+     0.4084,
+     1.0805
     ],
-    "decel_m_s2": 5.86,
-    "moment_at_column_axis_Nm": 299.7,
+    "decel_m_s2": 6.0,
+    "moment_at_column_axis_Nm": 303.9,
     "column_screw_rows_N": {
-     "rear": 966.6,
-     "front": -1338.5
+     "rear": 984.2,
+     "front": -1353.2
     },
     "bolt_tension_per_bolt_N": {
-     "x -0.060": 712.7,
-     "x +0.060": 229.5
+     "x -0.060": 723.9,
+     "x +0.060": 233.1
     },
-    "bolt_shear_per_bolt_N": 55.5,
-    "bolt_utilisation": 0.028,
+    "bolt_shear_per_bolt_N": 56.4,
+    "bolt_utilisation": 0.029,
     "bolt_Ft_Rd_kN": 21.1,
     "bolt_Fv_Rd_kN": 14.1,
-    "rivet_nut_pull_through_utilisation": 0.058,
+    "rivet_nut_pull_through_utilisation": 0.059,
     "Bp_Rd_kN": 12.3,
     "plate_max_moment_Nm": 0.0,
     "plate_stress_MPa": 0.0,
     "plate_utilisation": 0.0,
-    "arch_sheet_stress_MPa": 310.0,
-    "arch_sheet_utilisation": 1.319,
-    "arch_sheet_uplift_mm": 0.868,
-    "plate_deflection_at_column_front_mm": -0.324,
-    "column_tilt_deg": 0.254
+    "arch_sheet_stress_MPa": 314.9,
+    "arch_sheet_utilisation": 1.34,
+    "arch_sheet_uplift_mm": 0.882,
+    "plate_deflection_at_column_front_mm": -0.329,
+    "column_tilt_deg": 0.258
    }
   ],
-  "worst": "arms at full forward reach, 2 x 4.1 kg payload, braking at 5.86 m/s2, L1350 (bp050)",
+  "worst": "arms at full forward reach, 2 x 4.1 kg payload, braking at 6.00 m/s2, L1350 (bp050)",
   "max_utilisation": {
    "bolt_utilisation": 0.03,
-   "rivet_nut_pull_through_utilisation": 0.062,
-   "plate_utilisation": 0.102,
-   "arch_sheet_utilisation": 1.402
+   "rivet_nut_pull_through_utilisation": 0.063,
+   "plate_utilisation": 0.103,
+   "arch_sheet_utilisation": 1.422
   },
-  "max_column_tilt_deg": 0.283,
-  "shoulder_height_ref_m": 0.8999872062452241,
+  "max_column_tilt_deg": 0.287,
+  "shoulder_height_ref_m": 0.9012530173102348,
   "overhang": {
    "bp000": {
     "column_axis_ahead_of_front_arch_bolts_m": 0.0,
@@ -1149,39 +1161,39 @@
   },
   "above_plate": {
    "L1000": {
-    "mass_kg": 29.71,
+    "mass_kg": 29.42,
     "com_m": [
-     0.2057,
-     0.0008,
-     0.6649
+     0.2102,
+     0.0006,
+     0.6645
     ]
    },
    "L1350": {
-    "mass_kg": 29.71,
+    "mass_kg": 29.42,
     "com_m": [
-     0.2057,
-     0.0008,
-     0.9
+     0.2102,
+     0.0006,
+     0.9013
     ]
    }
   },
   "arms_forward": {
-   "mass_kg": 37.91,
+   "mass_kg": 37.62,
    "com_m": [
-    0.4034,
-    0.0006,
-    1.0782
+    0.4084,
+    0.0005,
+    1.0805
    ],
    "arm_mass_kg_both": 12.26,
    "payload_kg_each": 4.1,
    "reach_m": 0.606,
    "source": "OpenArm 2.0 figures used by the robot page (payload 4.1 kg nominal, 6 kg peak, reach 0.606 m)"
   },
-  "decel_m_s2": 5.86,
+  "decel_m_s2": 6.0,
   "decided_fix": {
    "what": "M8 8.8 through-bolts with nuts, 5 mm S235JR backing plate under the arch top sheet",
-   "arch_sheet_utilisation": 0.084,
-   "backing_plate_utilisation": 0.211,
+   "arch_sheet_utilisation": 0.086,
+   "backing_plate_utilisation": 0.214,
    "bolt_utilisation": 0.03,
    "method": "two stacked plates, moment shared by t^3 (screening, no composite action)"
   }
@@ -1248,25 +1260,22 @@
  },
  "front_bay": {
   "single": {
-   "layout": "two-tier (one plate does not take every part)",
-   "placed": 22,
+   "layout": "single plate",
+   "placed": 11,
    "not_placed": [],
    "stays_in_place": {},
    "lowest_metal_above_receiver_mm": null,
    "lowest_part_beside_receiver_lateral_mm": null,
-   "top_mm": 274.0,
-   "cover_margin_mm": 16.0,
+   "top_mm": 117.0,
+   "cover_margin_mm": 173.0,
    "scan_band_parts": [],
-   "min_gap_mm": 3.0,
-   "plate_area_used_pct": 31.8,
+   "min_gap_mm": 4.0,
+   "plate_area_used_pct": 37.3,
    "by_zone": {
-    "A_upper": [
-     "bay_rsd100",
+    "bay": [
      "compute",
-     "bay_din_tb",
-     "bay_iso1212",
-     "bay_tpl7407",
-     "bay_can2",
+     "base_controller",
+     "bay_rsd60",
      "bay_can1",
      "bay_can3"
     ],
@@ -1277,20 +1286,8 @@
      "bay_lidar_uart"
     ],
     "side_l": [
-     "bay_fbc",
      "bay_usbpd",
      "bay_pwr032"
-    ],
-    "A_lower": [
-     "base_controller",
-     "bay_rsd60",
-     "bay_pwr009",
-     "bay_pwr029",
-     "bay_ina228"
-    ],
-    "A_din": [
-     "bay_din_pnoz",
-     "bay_ddr240"
     ]
    }
   }
@@ -1379,8 +1376,8 @@
     "ARM-006",
     0.06,
     [
-     0.16,
-     -0.2025,
+     0.1925,
+     -0.1925,
      0.0703
     ],
     "bay_usbcan"
@@ -1461,7 +1458,7 @@
     [
      0.1641,
      -0.0255,
-     0.1375
+     0.0795
     ],
     "compute"
    ],
@@ -1471,7 +1468,7 @@
     [
      0.1641,
      -0.0255,
-     0.1375
+     0.0795
     ],
     "compute"
    ],
@@ -1481,7 +1478,7 @@
     [
      0.1641,
      -0.0255,
-     0.1375
+     0.0795
     ],
     "compute"
    ],
@@ -1491,7 +1488,7 @@
     [
      0.1641,
      -0.0255,
-     0.1375
+     0.0795
     ],
     "compute"
    ],
@@ -1511,7 +1508,7 @@
     [
      0.1641,
      -0.0255,
-     0.1375
+     0.0795
     ],
     "compute"
    ],
@@ -1519,9 +1516,9 @@
     "CMP-009",
     0.35,
     [
-     0.1975,
-     -0.2375,
-     0.0978
+     0.2025,
+     -0.2275,
+     0.0848
     ],
     "bay_usbhub"
    ],
@@ -1539,61 +1536,21 @@
     "CTL-003",
     0.006,
     [
-     0.231,
-     -0.1075,
-     0.1208
+     0.121,
+     0.0725,
+     0.0628
     ],
     "bay_can1"
-   ],
-   [
-    "CTL-004",
-    0.02,
-    [
-     0.177,
-     -0.112,
-     0.1413
-    ],
-    "bay_iso1212"
-   ],
-   [
-    "CTL-008",
-    0.03,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "harness"
    ],
    [
     "CTL-009",
     0.004,
     [
-     0.0661,
-     -0.1271,
-     0.136
+     0.0789,
+     -0.049,
+     0.1205
     ],
     "can_terms"
-   ],
-   [
-    "CTL-010",
-    0.004,
-    [
-     0.0661,
-     -0.1271,
-     0.136
-    ],
-    "can_terms"
-   ],
-   [
-    "CTL-011",
-    0.03,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "harness"
    ],
    [
     "CTL-012",
@@ -1606,22 +1563,12 @@
     "harness"
    ],
    [
-    "CTL-014",
-    0.008,
-    [
-     0.3077,
-     -0.1344,
-     0.1208
-    ],
-    "bay_can2"
-   ],
-   [
     "CTL-015",
     0.006,
     [
      0.121,
-     0.047,
-     0.1263
+     0.0475,
+     0.0628
     ],
     "bay_can3"
    ],
@@ -1644,16 +1591,6 @@
      0.355
     ],
     "lift_node"
-   ],
-   [
-    "CTL-018",
-    0.015,
-    [
-     0.1705,
-     -0.092,
-     0.1347
-    ],
-    "bay_tpl7407"
    ],
    [
     "DRV-001",
@@ -1686,54 +1623,34 @@
     "harness"
    ],
    [
-    "F-FAN",
-    0.002,
+    "F-ARM-L",
+    0.01,
     [
-     0.203,
-     0.229,
-     0.0743
+     -0.2475,
+     0.0,
+     0.2587
     ],
-    "bay_fbc"
+    "rz_fbb"
    ],
    [
-    "F-HUB",
-    0.002,
+    "F-ARM-R",
+    0.01,
     [
-     0.203,
-     0.229,
-     0.0743
+     -0.2475,
+     0.0,
+     0.2587
     ],
-    "bay_fbc"
+    "rz_fbb"
    ],
    [
-    "F-PANEL",
-    0.002,
+    "F-TRAC",
+    0.01,
     [
-     0.203,
-     0.229,
-     0.0743
+     -0.2475,
+     0.0,
+     0.2587
     ],
-    "bay_fbc"
-   ],
-   [
-    "F-SAFE",
-    0.002,
-    [
-     0.203,
-     0.229,
-     0.0743
-    ],
-    "bay_fbc"
-   ],
-   [
-    "FB-A",
-    0.12,
-    [
-     -0.34,
-     0.063,
-     0.2252
-    ],
-    "rz_fba"
+    "rz_fbb"
    ],
    [
     "FB-B",
@@ -1746,14 +1663,14 @@
     "rz_fbb"
    ],
    [
-    "FB-C",
-    0.12,
+    "HOST-ETH",
+    0.03,
     [
-     0.203,
-     0.229,
-     0.0743
+     0.0,
+     0.0,
+     0.2
     ],
-    "bay_fbc"
+    "harness"
    ],
    [
     "IMU-001",
@@ -1766,82 +1683,12 @@
     "imu"
    ],
    [
-    "LFT-001",
-    0.09,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "lift_stop_sensors"
-   ],
-   [
-    "LFT-002",
-    0.15,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "harness"
-   ],
-   [
-    "LFT-003",
-    0.06,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "lift_sensor_brackets"
-   ],
-   [
-    "LFT-004",
-    0.22,
-    [
-     -0.094,
-     0.0393,
-     0.7083
-    ],
-    "flag_rod"
-   ],
-   [
-    "LFT-005",
-    0.02,
-    [
-     -0.093,
-     0.038,
-     0.824
-    ],
-    "rod_corner_bracket"
-   ],
-   [
-    "LFT-006",
-    0.014,
-    [
-     -0.1005,
-     0.027,
-     0.424
-    ],
-    "lift_flag"
-   ],
-   [
-    "LFT-007",
-    0.03,
-    [
-     0.1043,
-     -0.0067,
-     0.5805
-    ],
-    "fasteners"
-   ],
-   [
     "LFT-008",
     0.032,
     [
-     0.1043,
-     -0.0067,
-     0.5805
+     0.1875,
+     0.0,
+     0.5753
     ],
     "fasteners"
    ],
@@ -1899,9 +1746,9 @@
     "MEC-009",
     0.04,
     [
-     0.3729,
-     -0.0001,
-     0.144
+     0.371,
+     0.0,
+     0.1638
     ],
     "camera_mount"
    ],
@@ -1909,9 +1756,9 @@
     "MEC-010",
     0.02,
     [
-     -0.0,
+     0.0075,
      0.0,
-     0.0913
+     0.1184
     ],
     "tof_mount"
    ],
@@ -1919,9 +1766,9 @@
     "MEC-011",
     0.06,
     [
+     0.0038,
      0.0,
-     0.0,
-     0.0942
+     0.1428
     ],
     "ultrasonic_mount"
    ],
@@ -1929,9 +1776,9 @@
     "MEC-013",
     0.15,
     [
-     -0.0005,
-     -0.0054,
-     0.5759
+     -0.0043,
+     -0.0097,
+     0.5603
     ],
     "harness_fittings"
    ],
@@ -1939,9 +1786,9 @@
     "MEC-014",
     0.6,
     [
-     0.1043,
-     -0.0067,
-     0.5805
+     0.1875,
+     0.0,
+     0.5753
     ],
     "fasteners"
    ],
@@ -1994,16 +1841,6 @@
      0.299
     ],
     "lift_base_plate"
-   ],
-   [
-    "MEC-021",
-    0.08,
-    [
-     0.0,
-     0.0,
-     0.0914
-    ],
-    "us_locknut"
    ],
    [
     "MEC-022",
@@ -2069,9 +1906,9 @@
     "PWR-007",
     0.32,
     [
-     0.165,
-     -0.053,
-     0.0743
+     0.214,
+     0.1395,
+     0.0877
     ],
     "bay_rsd60"
    ],
@@ -2080,40 +1917,10 @@
     0.03,
     [
      0.155,
-     0.1945,
+     0.2445,
      0.0728
     ],
     "bay_usbpd"
-   ],
-   [
-    "PWR-009",
-    0.06,
-    [
-     0.135,
-     0.022,
-     0.0703
-    ],
-    "bay_pwr009"
-   ],
-   [
-    "PWR-012",
-    0.6,
-    [
-     0.1985,
-     -0.144,
-     0.1952
-    ],
-    "bay_rsd100"
-   ],
-   [
-    "PWR-016",
-    0.003,
-    [
-     0.1177,
-     0.0709,
-     0.0608
-    ],
-    "bay_ina228"
    ],
    [
     "PWR-017",
@@ -2206,31 +2013,11 @@
     "battery_cells"
    ],
    [
-    "PWR-029",
-    0.04,
-    [
-     0.195,
-     0.027,
-     0.0677
-    ],
-    "bay_pwr029"
-   ],
-   [
-    "PWR-030",
-    0.8,
-    [
-     0.19,
-     0.093,
-     0.2057
-    ],
-    "bay_ddr240"
-   ],
-   [
     "PWR-032",
     0.005,
     [
      0.1425,
-     0.177,
+     0.227,
      0.0677
     ],
     "bay_pwr032"
@@ -2246,36 +2033,6 @@
     "estop, second_estop"
    ],
    [
-    "SAF-002",
-    0.35,
-    [
-     0.2354,
-     0.0047,
-     0.1714
-    ],
-    "bay_din"
-   ],
-   [
-    "SAF-003",
-    0.9,
-    [
-     -0.2325,
-     0.016,
-     0.1588
-    ],
-    "rz_k1k2"
-   ],
-   [
-    "SAF-004",
-    0.12,
-    [
-     -0.326,
-     -0.138,
-     0.2232
-    ],
-    "rz_pre"
-   ],
-   [
     "SAF-005",
     0.12,
     [
@@ -2286,22 +2043,12 @@
     "reset_button"
    ],
    [
-    "SAF-007",
-    0.01,
-    [
-     -0.335,
-     0.11,
-     0.1033
-    ],
-    "rz_brake"
-   ],
-   [
     "SNS-001",
     0.01,
     [
-     -0.0,
+     0.0038,
      0.0,
-     0.0926
+     0.1062
     ],
     "tof"
    ],
@@ -2309,9 +2056,9 @@
     "SNS-002",
     0.236,
     [
-     0.0005,
+     0.0024,
      0.0,
-     0.0928
+     0.1171
     ],
     "ultrasonic"
    ],
@@ -2346,36 +2093,6 @@
     "getac_pocket"
    ],
    [
-    "WCH-004",
-    0.05,
-    [
-     -0.2945,
-     0.113,
-     0.0727
-    ],
-    "rz_kchg"
-   ],
-   [
-    "WCH-005",
-    0.02,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "harness"
-   ],
-   [
-    "WCH-006",
-    0.1,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "harness"
-   ],
-   [
     "WIR-001",
     2.2,
     [
@@ -2397,7 +2114,7 @@
    ],
    [
     "MEC-001",
-    15.765899449435606,
+    21.42812364962946,
     [
      0.0,
      0.0,
@@ -2441,8 +2158,8 @@
     "ARM-006",
     0.06,
     [
-     0.16,
-     -0.2025,
+     0.1925,
+     -0.1925,
      0.0703
     ],
     "bay_usbcan"
@@ -2523,7 +2240,7 @@
     [
      0.1641,
      -0.0255,
-     0.1375
+     0.0795
     ],
     "compute"
    ],
@@ -2533,7 +2250,7 @@
     [
      0.1641,
      -0.0255,
-     0.1375
+     0.0795
     ],
     "compute"
    ],
@@ -2543,7 +2260,7 @@
     [
      0.1641,
      -0.0255,
-     0.1375
+     0.0795
     ],
     "compute"
    ],
@@ -2553,7 +2270,7 @@
     [
      0.1641,
      -0.0255,
-     0.1375
+     0.0795
     ],
     "compute"
    ],
@@ -2573,7 +2290,7 @@
     [
      0.1641,
      -0.0255,
-     0.1375
+     0.0795
     ],
     "compute"
    ],
@@ -2581,9 +2298,9 @@
     "CMP-009",
     0.35,
     [
-     0.1975,
-     -0.2375,
-     0.0978
+     0.2025,
+     -0.2275,
+     0.0848
     ],
     "bay_usbhub"
    ],
@@ -2601,61 +2318,21 @@
     "CTL-003",
     0.006,
     [
-     0.231,
-     -0.1075,
-     0.1208
+     0.121,
+     0.0725,
+     0.0628
     ],
     "bay_can1"
-   ],
-   [
-    "CTL-004",
-    0.02,
-    [
-     0.177,
-     -0.112,
-     0.1413
-    ],
-    "bay_iso1212"
-   ],
-   [
-    "CTL-008",
-    0.03,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "harness"
    ],
    [
     "CTL-009",
     0.004,
     [
-     0.0661,
-     -0.1271,
-     0.136
+     0.0789,
+     -0.049,
+     0.1205
     ],
     "can_terms"
-   ],
-   [
-    "CTL-010",
-    0.004,
-    [
-     0.0661,
-     -0.1271,
-     0.136
-    ],
-    "can_terms"
-   ],
-   [
-    "CTL-011",
-    0.03,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "harness"
    ],
    [
     "CTL-012",
@@ -2668,22 +2345,12 @@
     "harness"
    ],
    [
-    "CTL-014",
-    0.008,
-    [
-     0.3077,
-     -0.1344,
-     0.1208
-    ],
-    "bay_can2"
-   ],
-   [
     "CTL-015",
     0.006,
     [
      0.121,
-     0.047,
-     0.1263
+     0.0475,
+     0.0628
     ],
     "bay_can3"
    ],
@@ -2706,16 +2373,6 @@
      0.355
     ],
     "lift_node"
-   ],
-   [
-    "CTL-018",
-    0.015,
-    [
-     0.1705,
-     -0.092,
-     0.1347
-    ],
-    "bay_tpl7407"
    ],
    [
     "DRV-001",
@@ -2748,54 +2405,34 @@
     "harness"
    ],
    [
-    "F-FAN",
-    0.002,
+    "F-ARM-L",
+    0.01,
     [
-     0.203,
-     0.229,
-     0.0743
+     -0.2475,
+     0.0,
+     0.2587
     ],
-    "bay_fbc"
+    "rz_fbb"
    ],
    [
-    "F-HUB",
-    0.002,
+    "F-ARM-R",
+    0.01,
     [
-     0.203,
-     0.229,
-     0.0743
+     -0.2475,
+     0.0,
+     0.2587
     ],
-    "bay_fbc"
+    "rz_fbb"
    ],
    [
-    "F-PANEL",
-    0.002,
+    "F-TRAC",
+    0.01,
     [
-     0.203,
-     0.229,
-     0.0743
+     -0.2475,
+     0.0,
+     0.2587
     ],
-    "bay_fbc"
-   ],
-   [
-    "F-SAFE",
-    0.002,
-    [
-     0.203,
-     0.229,
-     0.0743
-    ],
-    "bay_fbc"
-   ],
-   [
-    "FB-A",
-    0.12,
-    [
-     -0.34,
-     0.063,
-     0.2252
-    ],
-    "rz_fba"
+    "rz_fbb"
    ],
    [
     "FB-B",
@@ -2808,14 +2445,14 @@
     "rz_fbb"
    ],
    [
-    "FB-C",
-    0.12,
+    "HOST-ETH",
+    0.03,
     [
-     0.203,
-     0.229,
-     0.0743
+     0.0,
+     0.0,
+     0.2
     ],
-    "bay_fbc"
+    "harness"
    ],
    [
     "IMU-001",
@@ -2828,82 +2465,12 @@
     "imu"
    ],
    [
-    "LFT-001",
-    0.09,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "lift_stop_sensors"
-   ],
-   [
-    "LFT-002",
-    0.15,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "harness"
-   ],
-   [
-    "LFT-003",
-    0.06,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "lift_sensor_brackets"
-   ],
-   [
-    "LFT-004",
-    0.22,
-    [
-     -0.094,
-     0.0393,
-     0.8833
-    ],
-    "flag_rod"
-   ],
-   [
-    "LFT-005",
-    0.02,
-    [
-     -0.093,
-     0.038,
-     1.174
-    ],
-    "rod_corner_bracket"
-   ],
-   [
-    "LFT-006",
-    0.014,
-    [
-     -0.1005,
-     0.027,
-     0.774
-    ],
-    "lift_flag"
-   ],
-   [
-    "LFT-007",
-    0.03,
-    [
-     0.1043,
-     -0.0067,
-     0.6972
-    ],
-    "fasteners"
-   ],
-   [
     "LFT-008",
     0.032,
     [
-     0.1043,
-     -0.0067,
-     0.6972
+     0.1875,
+     0.0,
+     0.7503
     ],
     "fasteners"
    ],
@@ -2961,9 +2528,9 @@
     "MEC-009",
     0.04,
     [
-     0.3729,
-     -0.0001,
-     0.144
+     0.371,
+     0.0,
+     0.1638
     ],
     "camera_mount"
    ],
@@ -2971,9 +2538,9 @@
     "MEC-010",
     0.02,
     [
-     -0.0,
+     0.0075,
      0.0,
-     0.0913
+     0.1184
     ],
     "tof_mount"
    ],
@@ -2981,9 +2548,9 @@
     "MEC-011",
     0.06,
     [
+     0.0038,
      0.0,
-     0.0,
-     0.0942
+     0.1428
     ],
     "ultrasonic_mount"
    ],
@@ -2991,9 +2558,9 @@
     "MEC-013",
     0.15,
     [
-     -0.0005,
-     -0.0054,
-     0.6926
+     -0.0043,
+     -0.0097,
+     0.6769
     ],
     "harness_fittings"
    ],
@@ -3001,9 +2568,9 @@
     "MEC-014",
     0.6,
     [
-     0.1043,
-     -0.0067,
-     0.6972
+     0.1875,
+     0.0,
+     0.7503
     ],
     "fasteners"
    ],
@@ -3056,16 +2623,6 @@
      0.299
     ],
     "lift_base_plate"
-   ],
-   [
-    "MEC-021",
-    0.08,
-    [
-     0.0,
-     0.0,
-     0.0914
-    ],
-    "us_locknut"
    ],
    [
     "MEC-022",
@@ -3131,9 +2688,9 @@
     "PWR-007",
     0.32,
     [
-     0.165,
-     -0.053,
-     0.0743
+     0.214,
+     0.1395,
+     0.0877
     ],
     "bay_rsd60"
    ],
@@ -3142,40 +2699,10 @@
     0.03,
     [
      0.155,
-     0.1945,
+     0.2445,
      0.0728
     ],
     "bay_usbpd"
-   ],
-   [
-    "PWR-009",
-    0.06,
-    [
-     0.135,
-     0.022,
-     0.0703
-    ],
-    "bay_pwr009"
-   ],
-   [
-    "PWR-012",
-    0.6,
-    [
-     0.1985,
-     -0.144,
-     0.1952
-    ],
-    "bay_rsd100"
-   ],
-   [
-    "PWR-016",
-    0.003,
-    [
-     0.1177,
-     0.0709,
-     0.0608
-    ],
-    "bay_ina228"
    ],
    [
     "PWR-017",
@@ -3268,31 +2795,11 @@
     "battery_cells"
    ],
    [
-    "PWR-029",
-    0.04,
-    [
-     0.195,
-     0.027,
-     0.0677
-    ],
-    "bay_pwr029"
-   ],
-   [
-    "PWR-030",
-    0.8,
-    [
-     0.19,
-     0.093,
-     0.2057
-    ],
-    "bay_ddr240"
-   ],
-   [
     "PWR-032",
     0.005,
     [
      0.1425,
-     0.177,
+     0.227,
      0.0677
     ],
     "bay_pwr032"
@@ -3308,36 +2815,6 @@
     "estop, second_estop"
    ],
    [
-    "SAF-002",
-    0.35,
-    [
-     0.2354,
-     0.0047,
-     0.1714
-    ],
-    "bay_din"
-   ],
-   [
-    "SAF-003",
-    0.9,
-    [
-     -0.2325,
-     0.016,
-     0.1588
-    ],
-    "rz_k1k2"
-   ],
-   [
-    "SAF-004",
-    0.12,
-    [
-     -0.326,
-     -0.138,
-     0.2232
-    ],
-    "rz_pre"
-   ],
-   [
     "SAF-005",
     0.12,
     [
@@ -3348,22 +2825,12 @@
     "reset_button"
    ],
    [
-    "SAF-007",
-    0.01,
-    [
-     -0.335,
-     0.11,
-     0.1033
-    ],
-    "rz_brake"
-   ],
-   [
     "SNS-001",
     0.01,
     [
-     -0.0,
+     0.0038,
      0.0,
-     0.0926
+     0.1062
     ],
     "tof"
    ],
@@ -3371,9 +2838,9 @@
     "SNS-002",
     0.236,
     [
-     0.0005,
+     0.0024,
      0.0,
-     0.0928
+     0.1171
     ],
     "ultrasonic"
    ],
@@ -3408,36 +2875,6 @@
     "getac_pocket"
    ],
    [
-    "WCH-004",
-    0.05,
-    [
-     -0.2945,
-     0.113,
-     0.0727
-    ],
-    "rz_kchg"
-   ],
-   [
-    "WCH-005",
-    0.02,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "harness"
-   ],
-   [
-    "WCH-006",
-    0.1,
-    [
-     0.0,
-     0.0,
-     0.2
-    ],
-    "harness"
-   ],
-   [
     "WIR-001",
     2.2,
     [
@@ -3459,7 +2896,7 @@
    ],
    [
     "MEC-001",
-    15.765899449435606,
+    21.42812364962946,
     [
      0.0,
      0.0,
@@ -3474,8 +2911,8 @@
  "sweep_valid_poses": 488,
  "counts": {
   "blocker": 0,
-  "major": 0,
+  "major": 10,
   "minor": 39
  },
- "steel_chassis_kg": 15.77
+ "steel_chassis_kg": 21.43
 }

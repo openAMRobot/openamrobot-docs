@@ -10,9 +10,10 @@ Frame: `base_footprint` (floor under the drive-axle midpoint, x forward, y left,
 |---|---|
 | `facts.yaml` | Facts of record of the snapshot (documents in force, heights, zones) |
 | `parts.yaml` | Parts table: front bay and rear zone parts (packed), fixed parts with their position source |
-| `bom_map.yaml` | BOM Issue 7.14 line to model coverage (class, geometry and position source, mass) |
+| `bom_map.yaml` | BOM line to model coverage (class, geometry and position source, mass); since 7 Dec 2026 the lines of BOM 7.17-F |
 | `conflicts.yaml` | Conflicts between sources (hardware page) |
-| `bom714.py` | Re-imports BOM Issue 7.14 into the hardware page PARTS list (idempotent) |
+| `bom717f.py` | Imports BOM 7.17-F (design issue of 3 Dec 2026, Option A and Option B flags) into the hardware page PARTS list, built like `bom715.py`: strict header and id checks, public status cleaning, report of added, changed and removed records. The workbook is not in this repository |
+| `bom714.py`, `bom715.py` | The importers of BOM Issue 7.14 and 7.15 (history; `bom717f.py` reuses their helpers) |
 | `build.py` | Writes `placement.json`, `exploded.json` entries, `bom_coverage.csv`, `fastener_schedule.csv`, `cable_list.csv`, `assembly_sequence.csv`, `source_snapshot.json` |
 | `scene_dump.js` | Dumps the page scene (Playwright) for the self-check |
 | `analyse.py` | Geometry and hardware analysis, writes `geometry_issues.csv` and `analysis_summary.json` |
@@ -43,3 +44,11 @@ version cadquery needs), xacro (pip); Node with Playwright and Chromium for the 
 Sources are read from `../src` (clones of the openAMRobot repositories at the snapshot; override with `OAMR_SRC`):
 `openamr-upperbody-sw` (datums.yaml), `openamr-platform-sw` (sensor_frames.yaml). Run everything with `./run_all.sh`.
 Catalogue outlines marked "verify" in `parts.yaml` are not in the repositories and must be checked before CAD.
+
+State of the generated files on 7 Dec 2026 (see STATE.md, "Roadmap refresh of 7 December 2026"): `build.py`, `analyse.py`, `parity.py`,
+`hardware_sections.py` and the sync audit were rerun on the model without the parts that BOM 7.17-F no longer fits. Harness routes of
+unchanged cables are reused from the 9 Nov 2026 cache (a full reroute did not finish in the build environment; `harness_routes.json`
+keeps its earlier `input_hash`, so a plain `build.py` run reroutes everything). Not rerun: `design_intent/run_all.py` and
+`export_layout.py` (CadQuery), so `export/openamrobot2_layout.step` and the design-intent files are those of 9 Nov 2026, and
+`mass_export.py`, so `mass_export.yaml` is the export of 9 Nov 2026. `base_glb.js` is built from the full-robot CAD of 6 Dec 2026
+with the scripts kept in `evidence/2026-12-07-roadmap-refresh/cad_import/` (the STEP file is not in this repository).
