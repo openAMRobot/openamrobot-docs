@@ -42,7 +42,7 @@
   {
    "n": 7,
    "title": "Lift column and adapter plate",
-   "text": "The lift base plate on the centre-frame arch, the DOLD Hexalift V4 column (a primitive with the dimensions of the CAD of 6 Dec 2026: 520 mm retracted, 350 mm stroke) with the two printed lift electronics boxes on its rear face, and the 10 mm adapter plate rev G on the lift top (425 x 100 mm, top face 834 mm above the floor) with the junction box. The second E-stop sits in the junction box lid, button up. Adapter plate, junction box, boxes and chain supports are meshes from the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026). The lift stop sensors and the flag rod of the 9 Nov 2026 snapshot are removed; referencing uses the Hall sensors and limit switches inside the lift, and the wiring of those inputs is on hold until the supplier confirms the interface.",
+   "text": "The lift base plate on the centre-frame arch, the DOLD Hexalift V4 column (a primitive with the dimensions of the CAD of 6 Dec 2026: 520 mm retracted, 350 mm stroke) with the two printed lift electronics boxes on its rear face, and the 10 mm adapter plate rev G on the lift top (425 x 100 mm, top face 834 mm above the floor) with the junction box. The second E-stop sits in the junction box lid, button up. Adapter plate, junction box, boxes and chain supports are meshes from the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026). All lift and upper-body cables enter from the rear, through the cable chain behind the lift; the cable channels beside the lift of the 9 Nov 2026 snapshot are cancelled (owner decision of 7 Dec 2026). The lift stop sensors and the flag rod of the 9 Nov 2026 snapshot are removed; referencing uses the Hall sensors and limit switches inside the lift, and the wiring of those inputs is on hold until the supplier confirms the interface.",
    "frame": [
     "lift_base_plate",
     "lift_column",
@@ -54,7 +54,7 @@
   {
    "n": 8,
    "title": "Arm post and arms",
-   "text": "The 60 x 60 arm post on the adapter plate (owner decision of 7 Dec 2026; the CAD of 6 Dec 2026 still shows 60 x 120 and is being changed), the two OpenArm 2.0 arms on its side faces with the arm axis 990 mm above the floor when the lift is retracted, the camera yoke and cradle on the post top with the head camera envelope 30 degrees down, and the camera and light housing on the post front face. Behind the post: the cable duct and the two screen pockets with the tablet envelope, drawn at their CAD positions 60 mm behind the 60 x 60 post until the CAD is changed.",
+   "text": "The 60 x 60 arm post on the adapter plate (owner decision of 7 Dec 2026; the CAD of 6 Dec 2026 still shows 60 x 120 and is being changed), the two OpenArm 2.0 arms on its side faces with the arm axis 990 mm above the floor when the lift is retracted, the camera yoke and cradle on the post top with the head camera envelope 30 degrees down, and the camera and light housing on the post front face. On the rear face of the post: the cable duct, with the two screen pockets and the tablet envelope on it. The duct is fixed to the rear face of the post (owner decision of 7 Dec 2026), so these parts are drawn 60 mm ahead of their place in the CAD of 6 Dec 2026.",
    "frame": [
     "arm_profile",
     "openarm",
@@ -66,7 +66,7 @@
   {
    "n": 9,
    "title": "Harness",
-   "text": "The routed cables of the harness, coloured by domain, with the P-clips, grommets, CAN terminations, the lift energy chain and the drawn fasteners. Proposed by the roadmap model; cable_list.csv gives each route. Cables to parts that are not placed yet (FB-A, the stop relays) are listed there and not drawn.",
+   "text": "The routed cables of the base harness, coloured by domain, with the tie bases, grommets, CAN terminations, the lift cable chain and the drawn fasteners. The lift and upper-body cables are not drawn: cable route at the rear as in the CAD; not routed in this model. Proposed by the roadmap model; cable_list.csv gives each route. Cables to parts that are not placed yet (FB-A, the stop relays) are listed there and not drawn.",
    "frame": "base"
   }
  ],
@@ -1582,23 +1582,6 @@
     ]
    }
   },
-  "dp_lift": {
-   "stage": 8,
-   "offsets": {
-    "dp_lift": [
-     0,
-     -0.2,
-     0.1
-    ]
-   },
-   "open": {
-    "dp_lift": [
-     0,
-     0,
-     0
-    ]
-   }
-  },
   "lift_energy_chain": {
    "stage": 8,
    "offsets": {
@@ -1667,113 +1650,6 @@
      0,
      0,
      0.2
-    ]
-   }
-  },
-  "harness_upper": {
-   "stage": 8,
-   "offsets": {
-    "harness_bat_col": [
-     0,
-     -0.25,
-     0.1
-    ],
-    "harness_bat_mov": [
-     0,
-     -0.25,
-     0.1
-    ],
-    "harness_safe_mov": [
-     0,
-     -0.25,
-     0.1
-    ],
-    "harness_lv_mov": [
-     0,
-     -0.25,
-     0.1
-    ],
-    "harness_sig_col": [
-     0,
-     -0.25,
-     0.1
-    ],
-    "harness_sig_mov": [
-     0,
-     -0.25,
-     0.1
-    ],
-    "harness_fittings_col": [
-     0,
-     -0.25,
-     0.1
-    ],
-    "harness_fittings_mov": [
-     0,
-     -0.25,
-     0.1
-    ],
-    "harness_sleeve": [
-     0,
-     -0.25,
-     0.1
-    ],
-    "harness_sleeve_left": [
-     0,
-     -0.25,
-     0.1
-    ]
-   },
-   "open": {
-    "harness_bat_col": [
-     0,
-     0,
-     0
-    ],
-    "harness_bat_mov": [
-     0,
-     0,
-     0
-    ],
-    "harness_safe_mov": [
-     0,
-     0,
-     0
-    ],
-    "harness_lv_mov": [
-     0,
-     0,
-     0
-    ],
-    "harness_sig_col": [
-     0,
-     0,
-     0
-    ],
-    "harness_sig_mov": [
-     0,
-     0,
-     0
-    ],
-    "harness_fittings_col": [
-     0,
-     0,
-     0
-    ],
-    "harness_fittings_mov": [
-     0,
-     0,
-     0
-    ],
-    "harness_sleeve": [
-     0,
-     0,
-     0
-    ],
-    "harness_sleeve_left": [
-     0,
-     0,
-     0
     ]
    }
   },
@@ -1884,15 +1760,15 @@
   "bay_usbhub": "USB hub",
   "bay_usbcan": "USB-CAN-FD",
   "bay_lidar_uart": "LiDAR UART",
-  "lift_energy_chain": "Energy chain",
-  "dp_lift": "DP-LIFT",
+  "lift_energy_chain": "Cable chain",
   "lift_column": "Lift column",
   "lift_base_plate": "Lift base plate MEC-019 (tapped)",
   "lift_node": "Lift controller CTL-017",
   "junction_box": "Junction box",
   "screen_pockets": "Screen pockets",
   "camera_light_housing": "Camera and light housing",
-  "lift_box": "Lift electronics boxes"
+  "lift_box": "Lift electronics boxes",
+  "chain_brackets": "Chain supports"
  },
  "views": {
   "about": "open_base: the opened base (cover and flanges lifted and faded, panels out, internal components raised for reading; not assembly positions; the upper body is hidden). cutaway: opacity of the closing parts.",
@@ -2206,7 +2082,7 @@
     "az": -55,
     "el": 10,
     "zoom": 1.2,
-    "caption": "Upper body from the CAD of 6 Dec 2026: lift 520 mm retracted, adapter plate, 60 x 60 arm post, two OpenArm 2.0 arms with the arm axis at 990 mm, screen pockets behind the post",
+    "caption": "Upper body from the CAD of 6 Dec 2026: lift 520 mm retracted, adapter plate, 60 x 60 arm post, two OpenArm 2.0 arms with the arm axis at 990 mm, cable duct and screen pockets on the rear face of the post",
     "focus": [
      "openarm"
     ]
@@ -2515,18 +2391,18 @@
    },
    {
     "az": 205,
-    "caption": "Lift cables leave the base through two 50 x 25 mm openings beside the lift and run from DP-LIFT up in one vertical U chain (lift retracted)",
+    "caption": "All lift and upper-body cables enter from the rear: one cable chain behind the lift, on the chain supports of the CAD of 6 Dec 2026 (lift retracted). The cables are not routed in this model",
     "frame": [
      "lift_column",
      "lift_energy_chain",
-     "dp_lift"
+     "chain_brackets"
     ],
     "el": 14,
     "zoom": 1.0,
     "names": true,
     "labels": [
      "lift_energy_chain",
-     "dp_lift",
+     "chain_brackets",
      "lift_column"
     ],
     "focus": [
@@ -2540,14 +2416,14 @@
     "frame": [
      "lift_column",
      "lift_energy_chain",
-     "dp_lift"
+     "chain_brackets"
     ],
     "el": 14,
     "zoom": 1.0,
     "names": true,
     "labels": [
      "lift_energy_chain",
-     "dp_lift",
+     "chain_brackets",
      "lift_column"
     ],
     "focus": [
@@ -2561,14 +2437,14 @@
     "frame": [
      "lift_column",
      "lift_energy_chain",
-     "dp_lift"
+     "chain_brackets"
     ],
     "el": 14,
     "zoom": 1.0,
     "names": true,
     "labels": [
      "lift_energy_chain",
-     "dp_lift",
+     "chain_brackets",
      "lift_column"
     ],
     "focus": [
@@ -2582,14 +2458,14 @@
     "frame": [
      "lift_column",
      "lift_energy_chain",
-     "dp_lift"
+     "chain_brackets"
     ],
     "el": 14,
     "zoom": 1.0,
     "names": true,
     "labels": [
      "lift_energy_chain",
-     "dp_lift",
+     "chain_brackets",
      "lift_column"
     ],
     "focus": [
@@ -2617,7 +2493,6 @@
     "t": 79.5,
     "hide": [
      "lift_energy_chain",
-     "harness_upper",
      "openarm"
     ],
     "zoom": 1.8
@@ -2641,7 +2516,6 @@
     "t": 84,
     "hide": [
      "lift_energy_chain",
-     "harness_upper",
      "openarm"
     ],
     "zoom": 1.8
@@ -2678,7 +2552,6 @@
   "bay_usbpd",
   "can_terms",
   "ch_central",
-  "dp_lift",
   "fan",
   "fasteners",
   "fasteners_upper",
@@ -2688,7 +2561,6 @@
   "harness_lv",
   "harness_safe",
   "harness_sig",
-  "harness_upper",
   "lift_energy_chain",
   "lift_node",
   "motor_brackets",

@@ -150,6 +150,10 @@ def harness_table(hr, cab):
                      "%.0f" % min(radii) if radii else "-", str(ties)])
     ch = hr.get("chain") or {}
     b = ch.get("bundle", {})
+    if not ch.get("stops"):  # 7 Dec 2026: the chain is the envelope of the CAD chain, no cable is routed in it and it is not checked over the stroke
+        return (table(["Harness", "Name", "Route", "Cables routed / all", "Length m (10 % margin)", "Smallest bend radius held, mm", "Tie points"], rows) +
+                "<p><b>Lift cable chain:</b> %s; %d links, %.3f m, bend radius %.0f mm; %s</p>" % (
+                    E(ch.get("type", "")), ch.get("links", 0), ch.get("length", 0), ch.get("R", 0) * 1000, E(ch.get("note", ""))))
     return (table(["Harness", "Name", "Route", "Cables routed / all", "Length m (10 % margin)", "Smallest bend radius held, mm", "Tie points"], rows) +
             "<p><b>Lift energy chain:</b> %s; %d links, %.3f m, bend radius %.0f mm; %d cables in it (%.0f mm² of %.0f mm² inner section, %.0f %% fill, "
             "largest OD %.1f mm, continuous-flex minimum %d mm). Fixed end at z %.3f on the static column, loop bottom %.0f mm at L1000 and %.0f mm at L1350 "
@@ -214,11 +218,13 @@ def model_section():
         "allowed for the BMS and PWR-017 and nothing above a fuse. Not placed: %s (geometry issue %s). K1 and K2: %s.</p>"
         % (E(", ".join(nofit)) or "none", gi("Rear layout"), E("; ".join(k1k2))) +
         "<p><b>Harness:</b> %d cables in %d named harnesses (W01 to W09), %d on supported routes (%.1f m with the 10 %% service margin); "
-        "%d partly routed or not routed (endpoint not placed, or no compliant passage in the rear layout: see the geometry issues). Routes run "
-        "along the floor, the side panels and the uprights, branch inward at each consumer, cross the drive section on the two over-wheel guards and "
-        "leave the base through the two lift cable openings left and right of the lift (power left, signal right; owner decision 8 Nov 2026), where every lift cable plugs in at DP-LIFT-L or DP-LIFT-R. %d tie points at 150 mm or less "
-        "and within 50 mm of every connector and branch, %d grommets or split entries. Upper body: fixed sleeve on the -y face of the static column, "
-        "energy chain behind the column (%s, %d links, R %.0f mm), moving trunk under the adapter plate. Labels at both ends of every cable. "
+        "%d partly routed or not routed (endpoint not placed, no compliant passage in the rear layout, or a lift or upper-body cable: see below and "
+        "the geometry issues). Routes run along the floor, the side panels and the uprights, branch inward at each consumer and cross the drive "
+        "section on the two over-wheel guards. %d tie points at 150 mm or less "
+        "and within 50 mm of every connector and branch, %d grommets or split entries. Lift and upper body (harnesses W08 and W09), owner decision of "
+        "7 Dec 2026: the cable channels beside the lift are cancelled (the two lift cable openings left and right of the lift, DP-LIFT-L and DP-LIFT-R, "
+        "the sleeve on the static column and the trunk under the adapter plate of the 9 Nov 2026 model) and all cables enter from the rear. Shown: the "
+        "%s (%d links, R %.0f mm); cable route at the rear as in the CAD; not routed in this model. Labels at both ends of every cable. "
         "<b>Fasteners:</b> %d schedule rows (named and proposed), the start of MEC-014; small parts load with High quality only.</p>" % (
             len(cab), len(hr.get("harnesses", [])), len(routed), total_len, len(cab) - len(routed), len(hr.get("ties", [])), len(hr.get("grommets", [])),
             E(hr["chain"]["type"].split(" (")[0]) if hr.get("chain") else "-", hr["chain"]["links"] if hr.get("chain") else 0,

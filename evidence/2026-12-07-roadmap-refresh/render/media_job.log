@@ -23,3 +23,14 @@ errors 0 []
 wrote 08_exploded_view
 errors 0 []
 2026-12-07T14:49:07Z static and poster frame
+2026-12-07T15:56:26Z second run of 7 Dec 2026 (owner corrections: cable duct on the rear face of the post, no cable channels beside the lift): stills 01 to 08 in one launch of stills.js, then the static picture
+wrote 01_robot_front_three_quarter_L1000
+wrote 02_robot_rear_three_quarter_L1350
+wrote 03_robot_side
+wrote 04_base_cover_off_harness
+wrote 05_rear_power_module
+wrote 06_front_bay_side_zones
+wrote 07_lift_column_rear
+wrote 08_exploded_view
+errors 0 []
+2026-12-07T15:56:26Z caption and jpeg; ALL_DONE

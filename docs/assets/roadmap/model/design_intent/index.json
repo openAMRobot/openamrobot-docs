@@ -572,7 +572,7 @@
     }
    ],
    "source_script": "scripts/roadmap_model/design_intent/lift_base_plate.py",
-   "next_step": "CAD owner (mechanical owner): model the 350 x 140 mm plate with both tapped tab-hole sets (260 x 30 mm) and the two lift cable openings; machining only after the DOLD drawing and a dry fit (D-20).",
+   "next_step": "CAD owner (mechanical owner): model the 350 x 140 mm plate with both tapped tab-hole sets (260 x 30 mm); machining only after the DOLD drawing and a dry fit (D-20).",
    "owner": "fridayali",
    "parameters": {
     "length_mm": 350.0,

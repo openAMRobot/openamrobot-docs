@@ -15,12 +15,12 @@ that date, which still has the lift stop sensors and the flag rod. Do not use st
 | File | View | Model date |
 |---|---|---|
 | `01_robot_front_three_quarter_L1000.jpg` | Robot, front three-quarter, lift retracted (arm axis 990 mm) | 7 Dec 2026 |
-| `02_robot_rear_three_quarter_L1350.jpg` | Robot, rear three-quarter, lift extended (arm axis 1340 mm): energy chain, tablet in the screen pockets | 7 Dec 2026 |
+| `02_robot_rear_three_quarter_L1350.jpg` | Robot, rear three-quarter, lift extended (arm axis 1340 mm): cable chain at the rear, cable duct and screen pockets with the tablet on the rear face of the post | 7 Dec 2026 |
 | `03_robot_side.jpg` | Robot, side view: second E-stop in the junction box lid on the adapter plate | 7 Dec 2026 |
 | `04_base_cover_off_harness.jpg` | Base with the cover off, top three-quarter: side corridors, central channels, tie points | 7 Dec 2026 |
 | `05_rear_power_module.jpg` | Rear power module close-up, as placed in the updated model (the safety relay unit and the contactors are gone; the relays that replace them have no confirmed outline and are not drawn) | 7 Dec 2026 |
 | `06_front_bay_side_zones.jpg` | Front bay with the side zones (power left, signal right) | 7 Dec 2026 |
-| `07_lift_column_rear.jpg` | Lift column, rear close-up: energy chain | 7 Dec 2026 |
+| `07_lift_column_rear.jpg` | Lift column, rear close-up: cable chain and chain supports at the rear, no cable channel beside the lift | 7 Dec 2026 |
 | `08_exploded_view.jpg` | Exploded view by subsystem | 7 Dec 2026 |
 | `09_store_picking_from_shelf.jpg` | Robot in the store, picking from a shelf (sim time 15.6 s) | 4 Nov 2026 |
 | `10_store_at_dock.jpg` | Robot at the dock (sim time 255.9 s) | 4 Nov 2026 |

@@ -571,7 +571,8 @@ def check_no_duplicate_fittings(root, html, err):
 CHEST_ORDER = ["getac_tablet"]
 CHEST_IDS = ["second_estop"] + CHEST_ORDER
 CHEST_NOT_DRAWN = ["head_light"]
-TABLET_SEAT = {"x": 0.0888, "z0": 1.0555}   # pocket slot centre from the column axis and pocket floor above the floor, lift retracted (CAD of 6 Dec 2026)
+TABLET_SEAT = {"x": 0.1488, "z0": 1.0555}   # pocket slot centre from the column axis and pocket floor above the floor, lift retracted. CAD of 6 Dec 2026: x 0.0888 on the
+# 60 x 120 post. Owner decision of 7 Dec 2026: the cable duct, which carries the pockets, is fixed to the rear face of the 60 x 60 post, 60 mm further forward: x 0.1488.
 ESTOP2_SEAT = {"position": "junction_box_lid", "x": -0.010, "panel_z": 0.894}   # junction box lid UPR-J01 rev F (CAD of 6 Dec 2026)
 LIGHT_TABLET_GAP = 0.01
 # A3 (2 Nov 2026): Getac ZX80 portrait only on a fixed mount (x depth 17.6, y across 149.8, z height 234; register TABLET-MOUNT); the landscape

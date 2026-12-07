@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# 7 Dec 2026 (owner decision): the cable channels beside the lift are cancelled and all cables enter from the rear. This script still
+# generates the side route (lift cable openings, DP-LIFT-L/R, sleeve, trunk under the adapter plate, the earlier chain). It was not rerun:
+# placement.json, harness_routes.json and the lists were edited by hand. Change the upper-body route here before the next build.
 """Build the placement data of the OpenAMRobot 2.0 roadmap model from its sources.
 
 Reads datums.yaml (openamr-upperbody-sw), sensor_frames.yaml (openamr-platform-sw), facts.yaml (section B
