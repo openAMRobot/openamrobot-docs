@@ -49,6 +49,18 @@
       return x.status === 200 || (x.status === 0 && x.responseText) ? JSON.parse(x.responseText) : null;
     } catch (e) { return null; }
   })();
+  // Own designed upper-body parts from the full-robot CAD of 6 Dec 2026 (model/upper_cad.json, written by the CAD import:
+  // tessellated meshes in the lift groups, x from the column axis, z from the floor with the lift retracted). Read
+  // synchronously like finish.json; on failure the upper body is drawn without them. No supplier geometry is in the file.
+  M.UPPER = (function () {
+    try {
+      var s = document.currentScript, url = (s && s.src ? s.src.replace(/[^/]*$/, '') : 'model/') + 'upper_cad.json';
+      var x = new XMLHttpRequest();
+      x.open('GET', url, false);
+      x.send(null);
+      return x.status === 200 || (x.status === 0 && x.responseText) ? JSON.parse(x.responseText) : null;
+    } catch (e) { return null; }
+  })();
   // {color, roughness, metalness} of a part id, or null when finish.json does not name it.
   M.finishOf = function (id) {
     var f = M.FINISH, p = f && f.parts && f.parts[id], c = p && f.colours[p.ral], k = p && f.finishes[p.finish];
@@ -191,25 +203,35 @@
   M.DIMS = {X0: -.39, X1: .39, HW: .291, DECK: .294, COVER: .296, BELLY: .052, WHEEL_R: .1, WHEEL_Y: .2,
     CASTER: [[.27505, .215], [.27505, -.215], [-.27495, .215], [-.27495, -.215]], PLATE_T: .01, PLATE_TOP: .304, PLATE: [.33, .14], PLATE_X: .085,
     BP: {bp000: .06, bp050: .11},
-    COL: {L: .24, W: .06, RETRACTED: .53, STROKE: .35, FOOT: [.28, .0604, .01], STATIC_BOTTOM: .01, STATIC_PROFILE_TOP: .503, STATIC_TOP: .505,
+    COL: {L: .24, W: .06, RETRACTED: .52, STROKE: .35, FOOT: [.28, .0604, .01], STATIC_BOTTOM: .01, STATIC_PROFILE_TOP: .493, STATIC_TOP: .495,
       INNER: [.2095, .0533, .47], MASS: 11.7, PUSH: 800, PULL: 400, SPEED: .018,
       M_LONG_STAT: 1200, M_LONG_DYN: 500, M_LAT_STAT: 450, M_LAT_DYN: 225},
-    MOUNT_ABOVE_COL: .166, MOUNT_X: .18, PROFILE: {X: .12, Y: .06, L: .34, ADAPTER: .01, ADAPTER_W: .1}, MOUNT_Y: .031,
-    STOPS: {L1000: 1, L1175: 1.175, L1350: 1.35}, BASE_LINK_Z: .098, GEMINI: {x: .387, z: .046}, LIDAR_X: .33,
+    MOUNT_ABOVE_COL: .166, MOUNT_X: .21, PROFILE: {X: .06, Y: .06, L: .34, ADAPTER: .01, ADAPTER_W: .1}, MOUNT_Y: .03,
+    STOPS: {L1000: .99, L1175: 1.165, L1350: 1.34}, BASE_LINK_Z: .098, GEMINI: {x: .387, z: .046}, LIDAR_X: .33,
     LIDAR_Z: .22205, IMU: {x: .0544, z: .121, yaw: -90}, TOF_X: .39, US_XF: .39, US_XR: -.39, NEAR_Z: .0914,
-    US_Y: .13, ZED_ABOVE_SH: .223, ZED_X: .24};  // ZED_X: lens 60 mm ahead of the shoulder (owner decision 8 Nov 2026; 57 mm on 2 Nov, 42 mm in P-03 rev20.0 item 18)
-  // COL: DOLD supplier CAD Hexalift_EB530_Hub350_mit_Montagelaschen.STEP (owner, 8 Nov 2026): foot with mounting tabs 280 x 60.4 x 10 mm,
-  // static profile 240 x 60 mm from 10 to 503 mm with a 2 mm top cover to 505 mm, inner stage 209.5 x 53.3 x 470 mm, top at 530 mm retracted.
+    US_Y: .13, ZED_ABOVE_SH: .2234, ZED_X: .2656};
+  // Stack and upper body follow the full-robot CAD of 6 Dec 2026 (owner decisions of 7 Dec 2026): lift base plate top 304 mm,
+  // lift 520 mm retracted with 350 mm stroke, adapter plate 10 mm, arm post bottom 834 mm, arm axis 156 mm above it: 990 mm
+  // above the floor at x 270 mm (MOUNT_X is measured from the column axis at x 60 mm). Arm post 60 x 60 mm, x 240 to 300 mm:
+  // the front half of the 60 x 120 post that the CAD still shows (it is being changed).
+  // COL: primitive with the dimensions of the lift envelope in that CAD: static part 240 x 60 mm up to 493 mm with a 2 mm cover,
+  // moving part 209.5 x 53.3 x 470 mm, top at 520 mm retracted; foot tabs 280 x 60.4 x 10 mm from the supplier file of 8 Nov 2026.
+  // ZED_X, ZED_ABOVE_SH: lens line of a ZED Mini envelope centred in the camera cradle ARM-011-2 of the CAD (the CAD has no camera
+  // body): 55.6 mm ahead of and 223.4 mm above the arm axis. This replaces the 60 mm of 8 Nov 2026.
+  // STOPS: the keys are the stop names of openamr-upperbody-sw (1000, 1175 and 1350 mm at x 240 mm); the values are the arm axis
+  // heights of the CAD stack. STOP_INFO gives the names and heights to show; the software datums are to follow the CAD.
+  M.STOP_INFO = {L1000: {name: 'Retracted', arm_axis_mm: 990}, L1175: {name: 'Mid stroke', arm_axis_mm: 1165}, L1350: {name: 'Extended', arm_axis_mm: 1340},
+    note: 'Arm axis heights of the CAD of 6 Dec 2026 (lift 520 mm retracted, 350 mm stroke). The software stop names L1000, L1175 and L1350 of openamr-upperbody-sw stand for 1000, 1175 and 1350 mm at x 240 mm; the software datums are to follow the CAD.'};
 
-  // Second E-stop and chest equipment, owner corrections of 2 Nov 2026 (owner; to be entered in P-03 and M-01); placeholders until
-  // work package M-09. second_estop (A5): one position, on top of the adapter plate behind the post, centred in y, above the column
-  // axis, button facing up, in a housing on the plate (design_intent/rear_estop_housing) so the contact blocks sit above the plate;
-  // it moves with the lift. A copy of the GLB node estop (openamr-platform-sw #100 placeholder) with its panel face on the housing top
-  // (panel_above_plate above the plate top). getac_tablet (A3): Getac ZX80 portrait, the decided default (149.8 wide x 234 tall x 17.6
-  // deep), centre 55 mm lower than the 28 Oct placeholder (40 mm on 2 Nov, 15 mm more on 8 Nov 2026); head_light: Falcon Illumination FLDL-i150x15-W, housing 158 x 17 x 20 mm,
-  // lit area 148 x 13 mm, directly under the Getac, its top edge 10 mm below the Getac bottom edge. z: centre above the column top
-  // (lift stage at L1000 = 0), x: from the arm-profile front face. size: [x depth, y across, z height] in metres.
-  M.CHEST = /*CHEST-JSON*/{"second_estop": {"position": "adapter_top", "panel_above_plate": 0.048, "glb_node": "estop", "glb_axis": [0.39, 0.13, 0.0445]}, "order": ["head_light", "getac_tablet"], "drawn": {"head_light": {"z": 0.0555, "size": [0.02, 0.158, 0.017], "window": [0.148, 0.013]}, "getac_tablet": {"z": 0.191, "size": [0.0176, 0.1498, 0.234], "orientation": "portrait"}}, "gap_light_tablet": 0.01}/*CHEST-JSON-END*/;
+  // Second E-stop and operator tablet as placed by the full-robot CAD of 6 Dec 2026 (owner decision of 7 Dec 2026: the upper
+  // body follows the CAD; this supersedes the owner corrections of 2 and 8 Nov 2026 for these parts). second_estop: 19 mm
+  // panel operator envelope in the lid of the junction box on the adapter plate, button up, 10 mm behind the column axis,
+  // lid top 894 mm and button top 911.5 mm above the floor with the lift retracted. getac_tablet: Getac ZX80 envelope
+  // (234 x 149.8 x 17.6 mm) seated in the two screen pockets behind the arm post (slot x 139.6 to 158.0 mm, floor at
+  // 1055.5 mm); the CAD has no tablet body, so the seat depth and the screen side are not verified. head_light: not
+  // drawn; its seat is the camera and light housing on the post front face and the CAD has no light body.
+  // x from the column axis, z from the floor with the lift retracted, size [x depth, y across, z height], metres.
+  M.CHEST = /*CHEST-JSON*/{"second_estop": {"position": "junction_box_lid", "x": -0.01, "bottom_z": 0.856, "panel_z": 0.894, "top_z": 0.9115, "d": 0.019, "head_d": 0.0316}, "order": ["getac_tablet"], "drawn": {"getac_tablet": {"x": 0.0888, "z0": 1.0555, "size": [0.0176, 0.234, 0.1498], "orientation": "landscape"}}, "not_drawn": ["head_light"]}/*CHEST-JSON-END*/;
 
   // Lift stop sensor set (P-03 rev20.0 item 24; BOM Issue 7.14 LFT-001 to LFT-006), placeholders until work package M-09.
   // A6 (owner correction, 2 Nov 2026; to be entered in P-03 and M-01): three SICK IME12-04BNSZC0S on SICK BEF-WN-M12
@@ -265,17 +287,23 @@
 {"id": "tof", "name": "ToF cliff sensor", "qty": 2, "geometry": "envelope", "bom": "SNS-001", "purpose": "Benewake TF-Luna sensors in the front and rear centre holes.", "source": "PROVENANCE.yaml components.tof (URDF frame on platform-sw main)", "link": "https://github.com/openAMRobot/openamr-platform-hw/tree/main/datasheets/Benewake/TF-Luna", "nodes": ["tof_front", "tof_rear"]},
 {"id": "cover", "name": "Cover (rev R2)", "qty": 1, "geometry": "cad", "bom": "MEC-001", "purpose": "Top cover of the base; the lift base plate stands on it.", "source": "Part OAMR2-COV-01 Cover rev R2 of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-platform-hw/blob/main/mechanical/cad/production_files/MMP.01.00.00.001%20Cover.STEP", "nodes": ["cover"]},
 {"id": "cover_flange", "name": "Cover flange", "qty": 2, "geometry": "cad", "bom": "MEC-001", "purpose": "Front and rear sloped ends of the cover.", "source": "Part MMP.01.00.00.002 Cover flange of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-platform-hw/blob/main/mechanical/cad/production_files/MMP.01.00.00.002%20Cover%20flange.STEP", "nodes": ["cover_flange_front", "cover_flange_rear"]},
-{"id": "lift_base_plate", "name": "Lift base plate", "qty": 1, "geometry": "primitive", "bom": "MEC-019", "purpose": "10 mm aluminium plate on the centre-frame arch; the DOLD column stands on it, forward of the arch centre, with hole sets for bp000 and bp050.", "source": "Owner decision of 2 Nov 2026 (B3): 330 x 140 x 10 mm 6082-T6 on the arch top (304 mm), 4 x M8 from above into the arch rivet nuts (inner pattern 120 x 100 mm, CAD MMP.04.00.00.000), column screwed from below; design intent scripts/roadmap_model/design_intent/lift_base_plate.py, not CAD", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["lift_base_plate"]},
-{"id": "lift_column", "name": "Lift column", "qty": 1, "geometry": "primitive", "bom": "MEC-018", "purpose": "DOLD Hexalift V4, 350 mm stroke, 530 mm retracted, 240 mm side fore-aft.", "source": "openamr-upperbody-hw option B; lift column CAD not yet available, lateral width drawn 60 mm", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["lift_column"]},
-{"id": "adapter_plate", "name": "Adapter plate", "qty": 1, "geometry": "primitive", "bom": "MEC-004", "purpose": "10 mm plate on the column top that carries the arm profile. Drawn with the rear extension of 2 Nov 2026; the flag rod it carried is removed (BOM 7.17-F: lift stop sensor set not fitted).", "source": "openamr-upperbody-hw option B; drawing pending", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["adapter_plate"]},
-{"id": "arm_profile", "name": "Arm profile HFS6-60120", "qty": 1, "geometry": "primitive", "bom": "MEC-003", "purpose": "MISUMI HFS6-60120, 340 mm, carries the two arm mounts (J1_A plate outline pending).", "source": "openamr-upperbody-hw option B", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["arm_profile"]},
-{"id": "slot_cover_strips", "name": "Slot cover strips", "qty": 2, "geometry": "primitive", "bom": "no BOM line (proposed for MEC-004 profile accessories)", "purpose": "Two thin cosmetic strips in the front-most slot of each side face of the arm profile, above the arm mounts, about 85 mm long; colour from model/finish.json.", "source": "Primitive drawn on the arm profile of option B; colour RAL 5018 (cyan reference) from model/finish.json", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["slot_cover_strips"]},
-{"id": "openarm", "name": "OpenArm 2.0 arm", "qty": 2, "geometry": "cad", "bom": "ARM-001", "purpose": "Two 7-axis arms with grippers, mounted 180 mm ahead of the column axis.", "source": "OpenArm 2.0 meshes and kinematics from the upstream openarm_description URDF; mount point per option B", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["openarm_left", "openarm_right"]},
-{"id": "head_camera_bracket", "name": "Head camera bracket", "qty": 1, "geometry": "primitive", "bom": "ARM-011", "purpose": "Pitch bracket on the profile top; supplier mount fit to be confirmed.", "source": "openamr-upperbody-hw option B (camera body and bracket height pending supplier CAD)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["head_camera_bracket"]},
-{"id": "head_camera", "name": "Head stereo camera", "qty": 1, "geometry": "primitive", "bom": "ARM-003", "purpose": "Stereolabs ZED Mini, lens 60 mm ahead of (owner decision 8 Nov 2026; 57 mm on 2 Nov, 42 mm before) and 223 mm above the shoulder, 30 degrees down baseline (hp30).", "source": "openamr-upperbody-hw option B; P-03 rev20.0 items 15, 17 and 18 (28 Oct 2026: lens 20 mm forward, baseline hp30, was hp25)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["head_camera"]},
-{"id": "second_estop", "name": "Second E-stop", "qty": 1, "geometry": "envelope", "placeholder": true, "label": "Placeholder: geometry of the earlier 22 mm operator (BOM 7.17-F selects a 19 mm panel operator, exact assembled part open)", "placeholder_note": "position of the owner correction A5 (2 Nov 2026, to be entered in P-03 and M-01): on top of the adapter plate behind the post, centred in y, above the column, button up in a housing on the plate; actuator centre 0.901 / 1.076 / 1.251 m at L1000 / L1175 / L1350; the combined model keeps the static-column datum until the P-03 entry", "bom": "SAF-001", "purpose": "The second of the two E-stop buttons of the robot (SAF-001, quantity 2 in BOM 7.17-F). Drawn on the adapter plate (owner correction of 2 Nov 2026) so a standing adult reaches it at every lift stop; the BOM 7.17-F harness register marks the site of this E-stop as pending.", "source": "P-03 rev20.0 item 24 (second E-stop on the static profile); owner correction A5 of 2 Nov 2026 (on the adapter plate, reach 0.90 to 1.50 m at every lift stop); BOM 7.17-F SAF-001; geometry from the GLB node estop", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["second_estop"]},
-{"id": "getac_tablet", "name": "Operator tablet Getac ZX80", "qty": 1, "geometry": "envelope", "placeholder": true, "label": "Placeholder: Getac ZX80 outer dimensions 149.8 x 234 x 17.6 mm, 590 g, portrait (149.8 mm wide, 234 mm tall), the decided default (owner correction A3, 2 Nov 2026), screen forward; the dock is not drawn", "placeholder_note": "placeholder position until work package M-09: centred on the front of the arm profile, above the head light, centre 55 mm lower than the 28 Oct placeholder (A3 of 2 Nov: 40 mm; owner decision 8 Nov 2026: 15 mm more)", "bom": "UI-001", "purpose": "Detachable operator tablet on the moving chest, above the head light, in a fixed portrait pocket (owner correction A3 of 2 Nov 2026; the BOM 7.17-F row UI-002 describes the mount differently, listed as a conflict on the hardware page).", "source": "Owner correction A3 (2 Nov 2026, to be entered in P-03 and M-01); P-03 rev20.0 item 24; BOM 7.17-F UI-001", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["getac_tablet"]},
-{"id": "head_light", "name": "Head light", "qty": 1, "geometry": "envelope", "placeholder": true, "label": "Placeholder: Falcon Illumination FLDL-i150x15-W LED bar light, white, diffuse (housing 158 x 17 x 20 mm, lit area 148 x 13 mm, metal housing with acrylic cover); no light source is drawn", "placeholder_note": "placeholder position until work package M-09: across the arm-profile front directly under the tablet, its top edge 10 mm below the tablet bottom edge (A3, 2 Nov 2026)", "bom": "AUX-001", "purpose": "Head light on the moving chest, switched low-side at the lift controller power stage (candidate, BOM 7.17-F AUX-002).", "source": "P-03 rev20.0 item 24 (correction of 28 Oct 2026: Falcon FLDL-i150x15-W replaces the Banner WLS28; layout update of 28 Oct 2026: under the tablet); BOM 7.17-F AUX-001; Falcon FLDL-i150x15-W technical data", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["head_light"]}]/*COMPONENTS-JSON-END*/;
+{"id": "lift_base_plate", "name": "Lift base plate", "qty": 1, "geometry": "primitive", "bom": "MEC-019", "purpose": "10 mm aluminium plate on the centre-frame arch; the DOLD column stands on it, forward of the arch centre, with hole sets for bp000 and bp050.", "source": "Owner decision of 2 Nov 2026 (B3): 330 x 140 x 10 mm 6082-T6 on the arch top (304 mm), 4 x M8 from above into the arch rivet nuts (inner pattern 120 x 100 mm, CAD MMP.04.00.00.000), column screwed from below; design intent scripts/roadmap_model/design_intent/lift_base_plate.py, not CAD; the CAD of 6 Dec 2026 has the same plate (MEC-019 rev B, 350 x 140 x 10 mm, top face 304 mm above the floor)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["lift_base_plate"]},
+{"id": "lift_column", "name": "Lift column", "qty": 1, "geometry": "primitive", "bom": "MEC-018", "purpose": "DOLD Hexalift V4, 350 mm stroke, 240 mm side fore-aft. Drawn 520 mm retracted: 530 mm is the retracted lift of 520 mm plus the 10 mm plate that carries the arm post (owner decision of 7 Dec 2026). The order code in BOM 7.17-F MEC-018 reads 530 mm retracted; the mechanical owner confirms the retracted length on the supplier drawing or the delivered unit.", "source": "Primitive with the dimensions of the lift envelope in the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173): static part 240 x 60 x 493 mm with a 2 mm cover, moving part 470 mm long, top 824 mm above the floor when retracted. Supplier geometry is not published", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["lift_column"]},
+{"id": "lift_box", "name": "Lift electronics boxes and cable cover", "qty": 1, "geometry": "cad", "bom": "no BOM line (CAD parts MEC-024-A, MEC-024-B, MEC-025)", "purpose": "Two printed boxes with lids on the rear face of the static lift column for the lift controller and its power stage, and the cable cover at the column foot.", "source": "Parts MEC-024-A body rev L and lid rev J, MEC-024-B lift box body rev K and lid rev J and MEC-025 cable cover rev E of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["lift_box"]},
+{"id": "chain_brackets", "name": "Cable chain supports and duct", "qty": 1, "geometry": "cad", "bom": "MEC-013", "purpose": "Printed supports of the lift cable chain: the fixed end support and the cable entry cover on the upper lift electronics box (static), the chain bracket with its duct and the duct cover under the adapter plate (moving). The chain itself is still the simplified chain of the earlier model at its earlier position.", "source": "Parts MEC-013-FS chain fixed end support rev D, MEC-013-DC cable entry cover rev A, UPR-J02 chain bracket with duct rev J and UPR-J03-2 duct cover rev C of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["chain_brackets"]},
+{"id": "adapter_plate", "name": "Adapter plate (rev G)", "qty": 1, "geometry": "cad", "bom": "MEC-004", "purpose": "10 mm plate on the lift top that carries the arm post and the junction box, 425 x 100 mm, top face 834 mm above the floor with the lift retracted. Rev G keeps the rear extension; the flag rod it carried is removed (BOM 7.17-F: lift stop sensor set not fitted).", "source": "Part MEC-004 adapter plate rev G of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["adapter_plate"]},
+{"id": "junction_box", "name": "Junction box on the adapter plate", "qty": 1, "geometry": "cad", "bom": "no BOM line (CAD parts UPR-J01 tray rev D and lid rev F)", "purpose": "Printed junction box on the adapter plate behind the arm post, 205 x 100 x 60 mm. Its lid carries the seat of the second E-stop.", "source": "Parts UPR-J01 junction box tray rev D and UPR-J01 junction box lid rev F of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["junction_box"]},
+{"id": "arm_profile", "name": "Arm post 60 x 60", "qty": 1, "geometry": "primitive", "bom": "MEC-003", "purpose": "Arm post, 60 x 60 x 340 mm, on the adapter plate (owner decision of 7 Dec 2026). The CAD of 6 Dec 2026 still shows a 60 x 120 post and is being changed; the 60 x 60 post is drawn as the front half of that post, x 240 to 300 mm. BOM 7.17-F MEC-003 still names the 60 x 120 profile HFS6-60120. The arm bases, the end threads and the camera parts sit on this half.", "source": "Owner decision of 7 Dec 2026 (60 x 60 mm); position and length from the post of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["arm_profile"]},
+{"id": "slot_cover_strips", "name": "Slot cover strips", "qty": 2, "geometry": "primitive", "bom": "no BOM line (proposed profile accessory)", "purpose": "Two thin cosmetic strips in the front-most slot of each side face of the arm profile, above the arm mounts, about 85 mm long; colour from model/finish.json. Not in the CAD of 6 Dec 2026; the earlier proposal is kept.", "source": "Primitive drawn on the arm profile of option B; colour RAL 5018 (cyan reference) from model/finish.json", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["slot_cover_strips"]},
+{"id": "post_duct", "name": "Post cable duct", "qty": 1, "geometry": "cad", "bom": "no BOM line (CAD parts UPR-J04-1, UPR-J04-2, UPR-J04-3)", "purpose": "Printed cable duct behind the arm post, from the junction box lid to the post top. In the CAD of 6 Dec 2026 it stands on the rear face of the 60 x 120 post (x 161 to 180 mm). With the 60 x 60 post that face is at x 240 mm: the duct is drawn at its CAD position, 60 mm behind the post, until the CAD is changed.", "source": "Parts UPR-J04-1 post duct upper rev A, UPR-J04-2 post duct lower rev A and UPR-J04-3 post duct cover rev A of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["post_duct"]},
+{"id": "screen_pockets", "name": "Tablet mount: screen pockets and jaws", "qty": 1, "geometry": "cad", "bom": "UI-002, MEC-012", "purpose": "Two printed screen pockets and two jaws behind the arm post that hold the operator tablet. BOM 7.17-F names the tablet mount UI-002 and its adapter MEC-012. The CAD labels these parts UI-003-L, UI-003-R, UI-004-L and UI-004-R, and UI-003 is the audio output in the BOM: the CAD part numbers are to be aligned with the BOM. The pockets stand on the post duct at its CAD position.", "source": "Parts UI-003-L and UI-003-R screen pocket rev E and UI-004-L and UI-004-R portrait jaw rev C (CAD part names) of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["screen_pockets"]},
+{"id": "openarm", "name": "OpenArm 2.0 arm", "qty": 2, "geometry": "cad", "bom": "ARM-001", "purpose": "Two 7-axis arms with grippers on the two side faces of the arm post. Joint 1 axis at x 270 mm and 990 mm above the floor with the lift retracted: 156 mm above the post bottom and 30 mm behind the post front face, as in the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026). The two arms keep the mutual arrangement of the bimanual model of the arm maker; the arm base frames are 30 mm either side of the centre plane with no rotation, as in the upstream openarm_description (v2.0 body reference points and example URDF) and in the CAD. The arms are drawn in a display pose.", "source": "OpenArm 2.0 meshes and kinematics from the upstream openarm_description URDF; mount point from the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["openarm_left", "openarm_right"]},
+{"id": "head_camera_bracket", "name": "Head camera yoke, cradle and rear frame", "qty": 1, "geometry": "cad", "bom": "ARM-011", "purpose": "Camera yoke on the post top with the camera cradle and its rear frame, as in the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026). BOM 7.17-F ARM-011 still describes a supplied mount with a pitch bracket and the lens 42 mm ahead of the shoulder; the row lags the CAD.", "source": "Parts ARM-011-1 camera yoke rev D, ARM-011-2 camera cradle rev D and ARM-011-3 camera rear frame rev D of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["head_camera_bracket"]},
+{"id": "head_camera", "name": "Head stereo camera", "qty": 1, "geometry": "envelope", "bom": "ARM-003", "purpose": "Stereolabs ZED Mini in the camera cradle on the post top, 30 degrees down. With the envelope centred in the cradle the lens line is about 56 mm ahead of and 223 mm above the arm axis. This follows the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026) and replaces the 60 mm ahead of the shoulder of 8 Nov 2026.", "source": "Position from the camera cradle ARM-011-2 rev D of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173); outline from the ZED Mini data; BOM 7.17-F ARM-003", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["head_camera"], "placeholder": true, "label": "Envelope of the ZED Mini (124.5 x 30.5 x 26.5 mm) centred in the camera cradle of the CAD of 6 Dec 2026; the CAD has no camera body"},
+{"id": "camera_light_housing", "name": "Camera and light housing on the post front face", "qty": 1, "geometry": "cad", "bom": "no BOM line (CAD parts ARM-012-1 rev C and ARM-012-2 rev B)", "purpose": "Printed housing with its gate on the front face of the arm post between the arms, 174 to 295 mm above the post bottom. It is the seat of the head light. BOM 7.17-F has no row for the housing.", "source": "Parts ARM-012-1 camera light housing rev C and ARM-012-2 gate rev B of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["camera_light_housing"]},
+{"id": "second_estop", "name": "Second E-stop", "qty": 1, "geometry": "envelope", "placeholder": true, "label": "Placeholder: 19 mm panel operator envelope at the seat of the CAD of 6 Dec 2026 (BOM 7.17-F SAF-001: 19.2 mm panel design, exact assembled part open)", "placeholder_note": "seat of the CAD of 6 Dec 2026: in the lid of the junction box on the adapter plate, button up, centred in y, 10 mm behind the column axis; button top 911.5 mm above the floor with the lift retracted and 1261.5 mm at the top of the stroke. This supersedes the housing position of 2 Nov 2026 (owner decision of 7 Dec 2026)", "bom": "SAF-001", "purpose": "The second of the two E-stop buttons of the robot (SAF-001, quantity 2 in BOM 7.17-F). It sits in the lid of the junction box on the adapter plate and moves with the lift. The BOM 7.17-F harness register marks the site of this E-stop as pending.", "source": "Seat from the junction box lid UPR-J01 rev F and the 19 mm placeholder of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173); BOM 7.17-F SAF-001", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["second_estop"]},
+{"id": "getac_tablet", "name": "Operator tablet Getac ZX80", "qty": 1, "geometry": "envelope", "placeholder": true, "label": "Placeholder: Getac ZX80 outer dimensions 234 x 149.8 x 17.6 mm, seated in the two screen pockets of the CAD of 6 Dec 2026 with the long side across; the CAD has no tablet body, the seat depth and the screen side are not verified", "placeholder_note": "in the screen pockets behind the arm post: slot at x 139.6 to 158.0 mm, floor 1055.5 mm above the floor with the lift retracted", "bom": "UI-001", "purpose": "Detachable operator tablet (BOM 7.17-F UI-001) in the screen pockets behind the arm post, on the moving part of the lift. This follows the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026) and replaces the fixed mount in front of the post of 2 Nov 2026.", "source": "Position from the screen pockets of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173); outer dimensions from BOM 7.17-F UI-001", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["getac_tablet"]},
+{"id": "head_light", "name": "Head light", "qty": 1, "geometry": "none", "bom": "AUX-001", "purpose": "Head light (BOM 7.17-F AUX-001, Falcon FLDL-i150x15-W) on the moving part of the lift, switched low-side at the lift controller power stage (candidate, AUX-002). Its seat is the camera and light housing on the post front face. The CAD of 6 Dec 2026 has no light body, so the light is not drawn; the earlier placeholder under the tablet is removed.", "source": "BOM 7.17-F AUX-001; seat: part ARM-012-1 camera and light housing rev C of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md"}]/*COMPONENTS-JSON-END*/;
   if (M.PLACE && M.PLACE.meta) M.COMPONENTS.forEach(function (c) {  // class, part number, position source, mass
     var m = M.PLACE.meta[c.id];
     if (m) for (var k in m) if (c[k] === undefined) c[k] = m[k];
@@ -483,8 +511,25 @@
     rbox(stage, e.INNER[0], e.INNER[1], l, .005, mats.alu, 0, 0, c - l / 2);
     slots(stage, e.INNER[0], e.INNER[1], l, c - l / 2);
     var s;
-    var u = D.MOUNT_X, f = c + h.ADAPTER, d = M.LIFT_SENSE.plate_rear_x, p = u + h.X / 2;  // A6: one-piece plate with the rear extension that carries the flag rod
-    box(part(mov, 'adapter_plate'), p - d, h.ADAPTER_W, h.ADAPTER, finishMat(THREE, 'adapter_plate', mats.aluDark), (d + p) / 2, 0, c + h.ADAPTER / 2, 'adapter_plate');
+    var u = D.MOUNT_X, f = c + h.ADAPTER;
+    // Own designed parts from the full-robot CAD of 6 Dec 2026 (M.UPPER, model/upper_cad.json): adapter plate rev G, junction
+    // box, post duct, screen pockets, camera yoke and cradle, camera and light housing, chain bracket (moving group), lift
+    // electronics boxes and chain supports (static group). A part id may have a node in each group.
+    ((M.UPPER && M.UPPER.nodes) || []).forEach(function (n) {
+      var g = part(n.group === 'col' ? fixed : mov, n.id), q = new Uint16Array(bytes(n.v).buffer), pos = new Float32Array(q.length), k;
+      for (k = 0; k < q.length; k++) pos[k] = n.lo[k % 3] + q[k] * n.q;
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(n.f).buffer), 1));
+      geo = geo.toNonIndexed();
+      geo.computeVertexNormals();
+      geo.computeBoundingSphere();
+      var mesh = new THREE.Mesh(geo, finishMat(THREE, n.id, new THREE.MeshStandardMaterial({color: parseInt(n.color.slice(1), 16), roughness: .6, metalness: n.id === 'adapter_plate' ? .6 : .1})));
+      mesh.name = n.id;
+      mesh.castShadow = mesh.receiveShadow = true;
+      g.userData.cad = '2026-12-06';
+      g.add(mesh);
+    });
     var prof = part(mov, 'arm_profile');
     rbox(prof, h.X, h.Y, h.L, .004, finishMat(THREE, 'arm_profile', mats.alu), u, 0, f + h.L / 2);
     for (s = -1; s <= 1; s += 2) {
@@ -492,15 +537,12 @@
       box(prof, .008, .002, h.L - .01, mats.slot, u + h.X / 4, s * (h.Y / 2 + 2e-4), f + h.L / 2);
       box(prof, .002, .008, h.L - .01, mats.slot, u + s * (h.X / 2 + 2e-4), 0, f + h.L / 2);
     }
-    for (s = -1; s <= 1; s += 2) box(prof, .09, .001, .09, mats.steel, u, s * .0305, c + D.MOUNT_ABOVE_COL);
     // Slot cover strips (inside the arm-profile group): 85 mm in the front-most slot of each side face,
     // above the arm mounts, 247.5 to 332.5 mm above the column top (placed when the second E-stop was on the
     // profile front face; unchanged).
     var strips = part(prof, 'slot_cover_strips'), sm = finishMat(THREE, 'slot_cover_strips', mats.slot);
     for (s = -1; s <= 1; s += 2) box(strips, .0085, .0026, .085, sm, u + h.X / 4, s * (h.Y / 2 + 5e-4), c + .29, 'slot_cover_strip');
-    var m = c + D.MOUNT_ABOVE_COL + D.ZED_ABOVE_SH, y = f + h.L, br = part(mov, 'head_camera_bracket');
-    box(br, .03, .03, .006, mats.alu, D.ZED_X - .03, 0, y + .003);
-    box(br, .012, .03, m - y, mats.aluDark, D.ZED_X - .03, 0, (y + m) / 2);
+    // head camera yoke, cradle and rear frame: CAD parts ARM-011-1 to -3 (M.UPPER, above); the camera envelope sits in the cradle
     var zed = part(parents.zed, 'head_camera');
     box(zed, .0265, .1245, .0305, mats.black, -.013, 0, 0);
     cyl(zed, .0085, .003, mats.lens, 5e-4, -.0315, 0, 'x', 20);
@@ -663,21 +705,18 @@
       out.push(g);
       return g;
     };
-    var e = M.CHEST.second_estop, src = (R.parts[e.glb_node] || [])[0];
-    if (src) {
-      // A5 (2 Nov 2026): on the adapter plate top behind the post, above the column axis (x 0 in the lift groups), button up
-      var ax = e.glb_axis, g = part('second_estop', mov), turn = new THREE.Group(), cp = new THREE.Group();
-      turn.position.set(0, 0, c + D.PROFILE.ADAPTER + e.panel_above_plate);
-      turn.rotation.y = -Math.PI / 2;  // the GLB button axis (+x) points up
-      cp.position.set(-ax[0], -ax[1], -ax[2]);  // GLB estop meshes are in base_link; panel face at the housing top
-      src.children.forEach(function (m) {
-        var k = new THREE.Mesh(m.geometry, m.material.clone());
-        k.castShadow = k.receiveShadow = true;
-        cp.add(k);
-      });
-      turn.add(cp);
-      g.add(turn);
-    }
+    // second E-stop: 19 mm panel operator envelope at the seat of the CAD of 6 Dec 2026 (junction box lid, button up)
+    var e = M.CHEST.second_estop, g = part('second_estop', mov);
+    var cz = function (r, z0, z1, m) {
+      var k = new THREE.Mesh(new THREE.CylinderGeometry(r, r, z1 - z0, 24), m);
+      k.rotation.x = Math.PI / 2;
+      k.position.set(e.x, 0, (z0 + z1) / 2);
+      k.castShadow = k.receiveShadow = true;
+      g.add(k);
+    };
+    cz(e.d / 2, e.bottom_z, e.panel_z + .003, mats.black);
+    cz(e.head_d / 2 + .003, e.panel_z, e.panel_z + .003, mats.yellow);
+    cz(e.head_d / 2, e.panel_z + .003, e.top_z, mats.red);
     var slab = function (g, x, y, zz, m, px, pz) {
       var k = new THREE.Mesh(new THREE.BoxGeometry(x, y, zz), m);
       k.position.set(px, 0, pz);
@@ -685,13 +724,10 @@
       g.add(k);
       return k;
     };
-    var t = C.getac_tablet, ts = t.size, tg = part('getac_tablet');  // dark grey housing, black screen face forward
-    slab(tg, ts[0] - .001, ts[1], ts[2], new THREE.MeshStandardMaterial({color: 3289650, roughness: .6, metalness: .1}), f + (ts[0] - .001) / 2, c + t.z);
-    slab(tg, .001, ts[1], ts[2], new THREE.MeshStandardMaterial({color: 789516, roughness: .25, metalness: 0}), f + ts[0] - .0005, c + t.z);
-    var h = C.head_light, hs = h.size, hl = part('head_light');  // metal housing, diffuse window on the front face
-    slab(hl, hs[0], hs[1], hs[2], mats.alu, f + hs[0] / 2, c + h.z);
-    slab(hl, .001, h.window[0], h.window[1], new THREE.MeshStandardMaterial({color: 15200760, roughness: .35, metalness: 0}),
-      f + hs[0] + .0005, c + h.z);  // diffuse window over the lit area; no glow, no lamp in the scene
+    // operator tablet envelope seated in the screen pockets of the CAD (the CAD has no tablet body); screen face to the rear, not verified
+    var t = C.getac_tablet, ts = t.size, tg = part('getac_tablet');
+    slab(tg, ts[0] - .001, ts[1], ts[2], new THREE.MeshStandardMaterial({color: 3289650, roughness: .6, metalness: .1}), t.x + .0005, t.z0 + ts[2] / 2);
+    slab(tg, .001, ts[1], ts[2], new THREE.MeshStandardMaterial({color: 789516, roughness: .25, metalness: 0}), t.x - ts[0] / 2 + .0005, t.z0 + ts[2] / 2);
     return out;
   }
 

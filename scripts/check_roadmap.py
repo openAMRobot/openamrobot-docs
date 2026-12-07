@@ -318,6 +318,8 @@ def check_model(root, html, err):
         for pid in c.get("parts", []):
             if PLACEMENT and pid in PLACEMENT.get("geometry", {}):
                 continue
+            if pid in upper_cad_ids():   # 7 Dec 2026: parts built by M.upperBody from model/upper_cad.json (CAD of 6 Dec 2026)
+                continue
             if "'%s'" % pid not in js and not (pid.startswith("openarm_") and "'openarm_' + side" in js):
                 err("model.js", "component %s names part %s, which model.js does not build" % (cid, pid))
         if c.get("geometry") == "none" and (c.get("nodes") or c.get("parts")):
@@ -563,13 +565,19 @@ def check_no_duplicate_fittings(root, html, err):
 # Owner corrections of 2 Nov 2026 (Alex; to be entered in P-03 and M-01): the second E-stop (formerly the chest E-stop)
 # on top of the adapter plate behind the post, button up (A5); the moving chest bottom up: head light, then the Getac,
 # the head light top edge 10 mm below the Getac bottom edge (A3).
-CHEST_ORDER = ["head_light", "getac_tablet"]
+# 7 Dec 2026 (owner decision of 7 Dec 2026: the upper body follows the full-robot CAD of 6 Dec 2026; this supersedes A3 and A5 of 2 Nov 2026 where they differ): the second E-stop
+# sits in the junction box lid on the adapter plate, the tablet envelope in the screen pockets behind the arm post with its long side
+# across, and the head light is not drawn (the CAD has its housing but no light body).
+CHEST_ORDER = ["getac_tablet"]
 CHEST_IDS = ["second_estop"] + CHEST_ORDER
+CHEST_NOT_DRAWN = ["head_light"]
+TABLET_SEAT = {"x": 0.0888, "z0": 1.0555}   # pocket slot centre from the column axis and pocket floor above the floor, lift retracted (CAD of 6 Dec 2026)
+ESTOP2_SEAT = {"position": "junction_box_lid", "x": -0.010, "panel_z": 0.894}   # junction box lid UPR-J01 rev F (CAD of 6 Dec 2026)
 LIGHT_TABLET_GAP = 0.01
 # A3 (2 Nov 2026): Getac ZX80 portrait only on a fixed mount (x depth 17.6, y across 149.8, z height 234; register TABLET-MOUNT); the landscape
 # default (y 234, z 149.8) fails. Falcon FLDL-i150x15-W housing 158 x 17 x 20 mm
-CHEST_SIZES = {"getac_tablet": [0.0176, 0.1498, 0.234], "head_light": [0.02, 0.158, 0.017]}
-GETAC_LANDSCAPE = [0.0176, 0.234, 0.1498]
+CHEST_SIZES = {"getac_tablet": [0.0176, 0.234, 0.1498]}   # Getac ZX80 as the screen pockets of the CAD of 6 Dec 2026 hold it (x depth, y across, z height)
+GETAC_PORTRAIT = [0.0176, 0.1498, 0.234]
 # the replaced Getac ZX10 (275 x 192 x 17.9 mm) must not come back in the model or the robot and exploded pages
 CHEST_RETIRED = [r"ZX10", r"275 x 192", r"0\.275, 0\.192", r"17\.9 mm", r"(?i)landscape (?:default|position)", r"getac_second_position_ghost",
                  r"(?i)portrait second position", r"(?i)rotatable (?:2-position )?(?:ZX80 |tablet )?mount", r"chest_estop", r"(?i)chest E-stop", r"estop_p[1-4]_ghost"]
@@ -578,15 +586,34 @@ HEAD_PITCH_BASELINE = 30
 LIFT_PARTS = {"lift_stop_sensors": "LFT-001", "lift_sensor_brackets": "LFT-003", "flag_rod": "LFT-004",
               "rod_corner_bracket": "LFT-005", "lift_flag": "LFT-006"}
 LIFT_SENSOR_Z = [0.12, 0.295, 0.47]  # above the column base, P-03 rev20.0 item 24
-ZED_X = 0.240   # owner decision 8 Nov 2026 (P-03 rev20.4 item 28): lens 60 mm ahead of the shoulder (57 mm on 2 Nov)
+ZED_X = 0.2656   # lens line of the ZED Mini envelope centred in the camera cradle ARM-011-2 of the CAD of 6 Dec 2026, from the column axis
+                 # (owner decision of 7 Dec 2026: the upper body follows the full-robot CAD of 6 Dec 2026; was 0.240, lens 60 mm ahead of the shoulder, 8 Nov 2026)
+ZED_AHEAD = 0.0556   # lens line ahead of the arm axis (x 270 mm) with that envelope
+SHOULDER = [0.990, 1.165, 1.340]   # arm axis above the floor: lift retracted, mid stroke, extended (CAD stack 304 + 520 + 10 + 156 mm, 350 mm stroke)
+
+
+def upper_cad_ids():
+    """Part ids of model/upper_cad.json (own designed upper-body parts from the CAD of 6 Dec 2026, drawn by M.upperBody)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "assets", "roadmap", "model", "upper_cad.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return {n["id"] for n in json.load(f)["nodes"]}
+    except (OSError, ValueError, KeyError):
+        return set()
+
+
+# Known difference (m) between the drawn CAD position and the combined model of openamr-upperbody-sw, per sensor frame.
+# head_camera_link: CAD of 6 Dec 2026 against the software position of 8 Nov 2026 (see sensor_errors).
+UPPER_CAD_VS_COMBINED = {"head_camera_link": (0.0256, 0.0, -0.0096)}
 
 
 def getac_default_errors(size):
-    """A3 (2 Nov 2026): the drawn Getac must be portrait (149.8 across, 234 tall); a landscape default fails."""
-    if size == GETAC_LANDSCAPE:
-        return ["the Getac is drawn landscape; portrait is the decided default (A3, 2 Nov 2026)"]
+    """7 Dec 2026: the drawn Getac envelope must sit in the screen pockets of the CAD of 6 Dec 2026, long side across (234 across,
+    149.8 tall). The portrait envelope in front of the post (A3, 2 Nov 2026) is superseded by the owner decision of 7 Dec 2026."""
+    if size == GETAC_PORTRAIT:
+        return ["the Getac is drawn portrait in front of the post (A3, 2 Nov 2026); the CAD of 6 Dec 2026 holds it in the screen pockets, long side across"]
     if size != CHEST_SIZES["getac_tablet"]:
-        return ["the Getac size %s is not the portrait %s (A3)" % (size, CHEST_SIZES["getac_tablet"])]
+        return ["the Getac size %s is not %s (as the CAD screen pockets hold it)" % (size, CHEST_SIZES["getac_tablet"])]
     return []
 
 
@@ -626,8 +653,8 @@ def check_chest_and_riser(root, html, err, comps):
                        ("exploded.html", html["exploded.html"])):
         for pat in retired_chest_hits(text):
             if pat:
-                err(name, "names a replaced chest layout item (%s): the tablet is the Getac ZX80 in portrait (A3) and "
-                    "the second E-stop (second_estop) is on the adapter plate (A5, 2 Nov 2026)" % pat)
+                err(name, "names a replaced chest layout item (%s): the tablet is the Getac ZX80 in the screen pockets and "
+                    "the second E-stop (second_estop) is in the junction box lid (CAD of 6 Dec 2026)" % pat)
     m = re.search(r"/\*CHEST-JSON\*/(.*?)/\*CHEST-JSON-END\*/", js, flags=re.S)
     chest = json.loads(m.group(1)) if m else {}
     if chest.get("order") != CHEST_ORDER:
@@ -640,27 +667,26 @@ def check_chest_and_riser(root, html, err, comps):
     for cid, size in CHEST_SIZES.items():  # placeholder sizes from their sources, x depth, y across, z height (m)
         if (drawn.get(cid) or {}).get("size") != size:
             err("model.js", "chest item %s size %s, expected %s from its source" % (cid, (drawn.get(cid) or {}).get("size"), size))
-    stack = [(cid, drawn[cid]["z"] - drawn[cid]["size"][2] / 2, drawn[cid]["z"] + drawn[cid]["size"][2] / 2)
-             for cid in CHEST_ORDER if cid in drawn and "size" in drawn[cid]]
-    if len(stack) == 2:
-        gap = stack[1][1] - stack[0][2]
-        if abs(gap - LIGHT_TABLET_GAP) > 0.0005:
-            err("model.js", "head light top edge %.4f m below the Getac bottom edge, expected %.3f m" % (gap, LIGHT_TABLET_GAP))
-    for cid, bottom, top in stack:
-        if bottom < 0.01 or top > 0.35:  # arm profile from 10 to 350 mm above the column top
-            err("model.js", "chest item %s leaves the arm-profile height (%.4f to %.4f m)" % (cid, bottom, top))
+    for cid in CHEST_NOT_DRAWN:  # the CAD of 6 Dec 2026 has no light body: the head light is in the registry, not drawn
+        if cid in drawn or (byid.get(cid) or {}).get("geometry") != "none" or cid not in (chest.get("not_drawn") or []):
+            err("model.js", "chest item %s must be in the registry as not drawn (the CAD of 6 Dec 2026 has no body for it)" % cid)
+    gt = drawn.get("getac_tablet") or {}
+    for key, want in TABLET_SEAT.items():  # tablet envelope seated in the screen pockets of the CAD
+        if abs(gt.get(key, -9) - want) > 0.0005:
+            err("model.js", "Getac envelope %s %s, the screen pockets of the CAD of 6 Dec 2026 give %.4f" % (key, gt.get(key), want))
     for e_ in getac_default_errors((drawn.get("getac_tablet") or {}).get("size")):
         err("model.js", e_)
     se = chest.get("second_estop") or {}
-    # A5 (2 Nov 2026): built exactly once, on the adapter plate top in the moving group, button up
-    if se.get("position") != "adapter_top" or not 0.03 <= se.get("panel_above_plate", -1) <= 0.07:
-        err("model.js", "M.CHEST second_estop must be position adapter_top with the panel 30 to 70 mm above the plate (A5)")
+    # 7 Dec 2026: built exactly once, in the junction box lid on the adapter plate (seat of the CAD of 6 Dec 2026), moving group, button up.
+    # The housing position of A5 (2 Nov 2026) is superseded by the owner decision of 7 Dec 2026.
+    if se.get("position") != ESTOP2_SEAT["position"] or abs(se.get("panel_z", -9) - ESTOP2_SEAT["panel_z"]) > 0.0005 or abs(se.get("x", -9) - ESTOP2_SEAT["x"]) > 0.0005:
+        err("model.js", "M.CHEST second_estop must be at the junction box lid seat of the CAD of 6 Dec 2026 (x -10 mm from the column axis, lid top 894 mm)")
     if len(re.findall(r"part\('second_estop'", js)) != 1 or not re.search(r"part\('second_estop', mov\)", js):
         err("model.js", "the second E-stop must be built exactly once, on the adapter plate in the moving group (part('second_estop', mov))")
     fm = re.search(r"function chestItems\s*\(", js)
     body = function_body(js, fm.end()) if fm else ""
-    if fm and "rotation.y = -Math.PI / 2" not in body:
-        err("model.js", "chestItems must turn the second E-stop button up (rotation.y = -Math.PI / 2)")
+    if fm and "k.rotation.x = Math.PI / 2" not in body:
+        err("model.js", "chestItems must draw the second E-stop button up (cylinders along z: k.rotation.x = Math.PI / 2)")
     for fn in ("columnFittings", "chassisFittings"):
         fm2 = re.search(r"function %s\s*\(" % fn, js)
         if fm2 and re.search(r"\bmats\.(red|yellow)\b", function_body(js, fm2.end())):
@@ -727,7 +753,7 @@ def check_chest_and_riser(root, html, err, comps):
         err("model.js", "M.build default head pitch is not the hp30 baseline")
     zm = re.search(r"ZED_X:\s*([\d.]+)", js)
     if not zm or abs(float(zm.group(1)) - ZED_X) > 1e-6:
-        err("model.js", "M.DIMS.ZED_X %s, expected %.3f (lens 60 mm ahead of the shoulder, P-03 rev20.4 item 28)" % (zm and zm.group(1), ZED_X))
+        err("model.js", "M.DIMS.ZED_X %s, expected %.4f (ZED Mini envelope centred in the camera cradle of the CAD of 6 Dec 2026)" % (zm and zm.group(1), ZED_X))
     h = html["robot.html"]
     for need, what in (('this.hp=%d,' % HEAD_PITCH_BASELINE, "initial head pitch state"),
                        ('id="hp" min="15" max="35" step="5" value="%d"' % HEAD_PITCH_BASELINE, "head pitch slider value"),
@@ -1312,10 +1338,16 @@ def sensor_pose_errors(snap, verts, upper=None):
         name, off, _ = SENSOR_BODY_OFFSETS[frame]
         src_R, src_t = src
         want = [a_ + b_ for a_, b_ in zip(_mv(src_R, off), src_t)]
+        # 7 Dec 2026: the drawn upper body follows the full-robot CAD of 6 Dec 2026 (owner decision of 7 Dec 2026) and the
+        # software datums are to follow the CAD. The combined model still carries the head camera of 8 Nov 2026, so the drawn
+        # camera (envelope centred in the CAD cradle ARM-011-2) stands 25.6 mm ahead of and 9.6 mm below it. The check now
+        # requires exactly this known difference: it fails when the drawn camera or the combined model moves, and the entry
+        # must be removed when the software datums have followed the CAD.
+        known = UPPER_CAD_VS_COMBINED.get(frame, (0.0, 0.0, 0.0))
         for i, ax in enumerate("xyz"):
-            if abs(e["drawn_body"][i] - want[i]) > tol:
-                out.append("sensor %s: drawn %s %s %.4f, combined model frame plus offset %.4f (%.1f mm off, limit 1 mm)" % (
-                    frame, name, ax, e["drawn_body"][i], want[i], (e["drawn_body"][i] - want[i]) * 1000))
+            if abs(e["drawn_body"][i] - want[i] - known[i]) > tol:
+                out.append("sensor %s: drawn %s %s %.4f, combined model frame plus offset %.4f (%.1f mm off, expected difference %.1f mm, limit 1 mm)" % (
+                    frame, name, ax, e["drawn_body"][i], want[i], (e["drawn_body"][i] - want[i]) * 1000, known[i] * 1000))
         a = _angle_deg(src_R, e["drawn_R"])
         if a > tdeg:
             out.append("sensor %s: drawn orientation %.2f deg from the combined model (limit 0.2 deg)" % (frame, a))
@@ -1414,32 +1446,20 @@ def check_model_sources(root, html, err):
     for k, v in pairs:
         if k in dm and abs(float(dm[k]) - float(v)) > tol:
             err("model", "upper-body item %s: model %.4f, datums.yaml %.4f (more than 1 mm)" % (k, v, dm[k]))
-    gs, hs = chest["drawn"]["getac_tablet"]["size"], chest["drawn"]["head_light"]["size"]
-    if oc:
-        want_z = float(oc.get("getac_item26_z", dm["getac_tablet_z_above_column_top"])) - oc["getac_lower_by"]
-        if abs(chest["drawn"]["getac_tablet"]["z"] - want_z) > tol:
-            err("model", "Getac centre %.4f above the column top, the owner decisions give %.4f (item 26 placeholder minus %.0f mm)" % (chest["drawn"]["getac_tablet"]["z"], want_z, oc["getac_lower_by"] * 1000))
-        if "getac_item26_z" in oc and abs(float(dm["getac_tablet_z_above_column_top"]) - want_z) > tol:
-            err("model", "datums.yaml getac_tablet_z_above_column_top %.4f, the owner decisions give %.4f" % (float(dm["getac_tablet_z_above_column_top"]), want_z))
-        if any(abs(a - b) > tol for a, b in zip(oc["getac_size"], gs)):
-            err("model", "Getac size %s, A3 gives the portrait %s" % (gs, oc["getac_size"]))
-        if abs(chest["gap_light_tablet"] - oc["light_gap"]) > tol:
-            err("model", "head light gap %.3f, A3 gives %.3f" % (chest["gap_light_tablet"], oc["light_gap"]))
-    else:
+    # 7 Dec 2026: the tablet, head light and second E-stop positions follow the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026), no longer
+    # datums.yaml with the owner corrections A3 to A5 of 2 Nov 2026; check_chest() checks them against the CAD seats. The software datums
+    # are to follow the CAD (listed as a conflict), so no comparison with datums.yaml is made here for these parts.
+    if not oc:
         err("model", "source_snapshot.json has no owner_corrections (rerun build.py)")
-    if "head_light_size" in dm and any(abs(a - b) > tol for a, b in zip(dm["head_light_size"], hs)):
-        err("model", "upper-body item head_light_size: model %s, datums.yaml %s" % (hs, dm["head_light_size"]))
-    light_z = chest["drawn"]["getac_tablet"]["z"] - gs[2] / 2 - chest["gap_light_tablet"] - hs[2] / 2
-    if abs(light_z - chest["drawn"]["head_light"]["z"]) > tol:
-        err("model", "head light height %.4f is not %.0f mm below the Getac (%.4f)" % (chest["drawn"]["head_light"]["z"], chest["gap_light_tablet"] * 1000, light_z))
     # design heights (section B)
     dims = re.search(r"M\.DIMS = \{(.*?)\};", js, re.S).group(1)
     num = lambda key: float(re.search(r"\b%s: ([-\d.]+)" % key, dims).group(1))
     top = num("PLATE_TOP") + float(re.search(r"RETRACTED: ([\d.]+)", dims).group(1))
     sh = top + num("MOUNT_ABOVE_COL")
     checks = [("us_* z", snap["sensor_frames"]["us_front_left"][2], .0914), ("imu_link z", snap["sensor_frames"]["imu_link"][2], .21904),
-              ("LiDAR scan plane", num("LIDAR_Z"), .22205), ("shoulder L1000", sh, 1.0), ("shoulder L1175", sh + .175, 1.175),
-              ("shoulder L1350", sh + .35, 1.35), ("head lens L1000", sh + num("ZED_ABOVE_SH"), 1.223), ("head lens ahead of J1_A", num("ZED_X") - num("MOUNT_X"), (snap.get("owner_corrections") or {}).get("zed_ahead_of_j1a", .057))]
+              ("LiDAR scan plane", num("LIDAR_Z"), .22205), ("arm axis, lift retracted", sh, SHOULDER[0]), ("arm axis, mid stroke", sh + .175, SHOULDER[1]),
+              ("arm axis, lift extended", sh + .35, SHOULDER[2]), ("head lens, lift retracted", sh + num("ZED_ABOVE_SH"), SHOULDER[0] + .2234), ("head lens ahead of the arm axis", num("ZED_X") - num("MOUNT_X"), ZED_AHEAD),
+              ("arm axis x from the column axis", num("MOUNT_X"), .21), ("arm post depth", float(re.search(r"PROFILE: \{X: ([\d.]+)", dims).group(1)), .06)]
     for name, got, want in checks:
         if abs(got - want) > 0.0005:
             err("model", "%s is %.5f m, design value %.5f m" % (name, got, want))

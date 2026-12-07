@@ -735,8 +735,8 @@ def main():
 
     DI_DRAW = [  # item, variant, component id, name, bom, colour, group, stage, ghost
         ("motor_bracket", "motor_bracket", "motor_brackets", "Motor shaft-flat brackets MEC-015 (design intent)", "MEC-015", "#6d7780", "base", 2, False),
-        ("rear_estop_housing", "rear_estop_housing", "rear_estop_housing", "Second E-stop housing on the adapter plate behind the post, button up (design intent)", "SAF-001", "#c9b037", "mov", 8, False),
-        ("getac_pocket", "getac_pocket", "getac_pocket", "Getac ZX80 pocket, portrait (decided default), back plate and light-bar plate (design intent)", "UI-002, MEC-012", "#5d6d7e", "mov", 8, False),
+        # 7 Dec 2026: the second E-stop housing and the Getac pocket (design intent of 2 Nov 2026) are no longer drawn; the upper body
+        # follows the full-robot CAD of 6 Dec 2026 (owner decision of 7 Dec 2026): junction box lid seat and screen pockets in model.js.
     ]
     for item, variant, cid, name, bomid, colour, group, stage, ghost in DI_DRAW:
         if item not in di_comp:
@@ -769,8 +769,8 @@ def main():
         comps[:] = [c for c in comps if c["id"] != "tablet_mount"]
         exploded.pop("tablet_mount", None)
         geo.pop("tablet_mount", None)
-        BM["UI-002"] = {"by": "getac_pocket"}
-        BM["MEC-012"] = {"by": "getac_pocket"}
+        BM["UI-002"] = {"by": "screen_pockets", "cls": "CAD-derived"}   # 7 Dec 2026: the screen pockets of the CAD of 6 Dec 2026 (model.js registry)
+        BM["MEC-012"] = {"by": "screen_pockets", "cls": "CAD-derived"}
     BM["MEC-015"] = {"by": "motor_brackets", "cls": "provisional", "mass": 4 * 0.279, "msrc": "design-intent volume x 7850"}
 
     # ---------------- CAN terminations (CTL-009, CTL-010)

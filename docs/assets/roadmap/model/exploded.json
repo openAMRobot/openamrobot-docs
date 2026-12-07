@@ -42,23 +42,25 @@
   {
    "n": 7,
    "title": "Lift column and adapter plate",
-   "text": "The lift base plate on the centre-frame arch, the DOLD Hexalift V4 column (drawn as a primitive) and the one-piece 10 mm adapter plate on the column top (425 x 100 mm, drawn with the 65 mm rear extension of 2 Nov 2026) with the second E-stop on it behind the post, button up (owner correction A5, 2 Nov 2026). The lift stop sensors and the flag rod of the 9 Nov 2026 snapshot are removed (owner decision of 26 Nov 2026); how the lift is referenced without them is not released.",
+   "text": "The lift base plate on the centre-frame arch, the DOLD Hexalift V4 column (a primitive with the dimensions of the CAD of 6 Dec 2026: 520 mm retracted, 350 mm stroke) with the two printed lift electronics boxes on its rear face, and the 10 mm adapter plate rev G on the lift top (425 x 100 mm, top face 834 mm above the floor) with the junction box. The second E-stop sits in the junction box lid, button up. Adapter plate, junction box, boxes and chain supports are meshes from the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026). The lift stop sensors and the flag rod of the 9 Nov 2026 snapshot are removed; referencing uses the Hall sensors and limit switches inside the lift, and the wiring of those inputs is on hold until the supplier confirms the interface.",
    "frame": [
     "lift_base_plate",
     "lift_column",
     "adapter_plate",
+    "junction_box",
     "second_estop"
    ]
   },
   {
    "n": 8,
-   "title": "Arm profile and arms",
-   "text": "The HFS6-60120 arm profile on the adapter plate, the two OpenArm 2.0 arms on their mounts and the head camera on its bracket (lens 57 mm ahead of the shoulder, 30 degrees down; A4). On the front of the profile, bottom up: the head light and the Getac ZX80 tablet in portrait (A3), the light top edge 10 mm below the Getac.",
+   "title": "Arm post and arms",
+   "text": "The 60 x 60 arm post on the adapter plate (owner decision of 7 Dec 2026; the CAD of 6 Dec 2026 still shows 60 x 120 and is being changed), the two OpenArm 2.0 arms on its side faces with the arm axis 990 mm above the floor when the lift is retracted, the camera yoke and cradle on the post top with the head camera envelope 30 degrees down, and the camera and light housing on the post front face. Behind the post: the cable duct and the two screen pockets with the tablet envelope, drawn at their CAD positions 60 mm behind the 60 x 60 post until the CAD is changed.",
    "frame": [
     "arm_profile",
     "openarm",
     "head_camera_bracket",
-    "head_camera"
+    "head_camera",
+    "screen_pockets"
    ]
   },
   {
@@ -724,9 +726,9 @@
    "stage": 7,
    "offsets": {
     "second_estop": [
-     -0.14,
+     -0.1,
      0,
-     0.86
+     1.0
     ]
    }
   },
@@ -734,21 +736,15 @@
    "stage": 8,
    "offsets": {
     "getac_tablet": [
-     0.14,
+     -0.42,
      0,
-     1.03
+     1.1
     ]
    }
   },
   "head_light": {
    "stage": 8,
-   "offsets": {
-    "head_light": [
-     0.14,
-     0,
-     1.06
-    ]
-   }
+   "offsets": {}
   },
   "bay_can1": {
    "stage": 4,
@@ -1474,40 +1470,6 @@
     ]
    }
   },
-  "rear_estop_housing": {
-   "stage": 8,
-   "offsets": {
-    "rear_estop_housing": [
-     0,
-     0,
-     0.1
-    ]
-   },
-   "open": {
-    "rear_estop_housing": [
-     0,
-     0,
-     0
-    ]
-   }
-  },
-  "getac_pocket": {
-   "stage": 8,
-   "offsets": {
-    "getac_pocket": [
-     0,
-     0,
-     0.1
-    ]
-   },
-   "open": {
-    "getac_pocket": [
-     0,
-     0,
-     0
-    ]
-   }
-  },
   "harness_bat": {
    "stage": 9,
    "offsets": {
@@ -1831,6 +1793,66 @@
      0
     ]
    }
+  },
+  "junction_box": {
+   "stage": 7,
+   "offsets": {
+    "junction_box": [
+     -0.1,
+     0,
+     0.9
+    ]
+   }
+  },
+  "lift_box": {
+   "stage": 7,
+   "offsets": {
+    "lift_box": [
+     -0.28,
+     0,
+     0.3
+    ]
+   }
+  },
+  "chain_brackets": {
+   "stage": 7,
+   "offsets": {
+    "chain_brackets": [
+     -0.34,
+     0,
+     0.6
+    ]
+   }
+  },
+  "post_duct": {
+   "stage": 8,
+   "offsets": {
+    "post_duct": [
+     -0.2,
+     0,
+     1.0
+    ]
+   }
+  },
+  "screen_pockets": {
+   "stage": 8,
+   "offsets": {
+    "screen_pockets": [
+     -0.32,
+     0,
+     1.05
+    ]
+   }
+  },
+  "camera_light_housing": {
+   "stage": 8,
+   "offsets": {
+    "camera_light_housing": [
+     0.26,
+     0,
+     1.0
+    ]
+   }
   }
  },
  "labels": {
@@ -1843,7 +1865,6 @@
   "ultrasonic": "Ultrasonic",
   "tof": "ToF",
   "second_estop": "Second E-stop",
-  "head_light": "Head light",
   "getac_tablet": "Getac ZX80",
   "rear_plate": "G10 power plate",
   "rz_f0": "F0 main fuse",
@@ -1867,7 +1888,11 @@
   "dp_lift": "DP-LIFT",
   "lift_column": "Lift column",
   "lift_base_plate": "Lift base plate MEC-019 (tapped)",
-  "lift_node": "Lift controller CTL-017"
+  "lift_node": "Lift controller CTL-017",
+  "junction_box": "Junction box",
+  "screen_pockets": "Screen pockets",
+  "camera_light_housing": "Camera and light housing",
+  "lift_box": "Lift electronics boxes"
  },
  "views": {
   "about": "open_base: the opened base (cover and flanges lifted and faded, panels out, internal components raised for reading; not assembly positions; the upper body is hidden). cutaway: opacity of the closing parts.",
@@ -1908,7 +1933,7 @@
  },
  "tour": {
   "fps": 30,
-  "about": "Keyframes of the guided tour (seconds); r, b, c: explode robot, open the base, cutaway; lift: lift travel above L1000 (m); hide: components faded out (component ids, @upper: the lift assembly and the arms); frame: robot, base or component ids; az and el in degrees; the caption shows from its keyframe on.",
+  "about": "Keyframes of the guided tour (seconds); r, b, c: explode robot, open the base, cutaway; lift: lift travel above the retracted position (m); hide: components faded out (component ids, @upper: the lift assembly and the arms); frame: robot, base or component ids; az and el in degrees; the caption shows from its keyframe on.",
   "keys": [
    {
     "t": 0,
@@ -2181,7 +2206,7 @@
     "az": -55,
     "el": 10,
     "zoom": 1.2,
-    "caption": "Upper body: DOLD lift fixed from above through its four foot tabs to the tapped base plate, arm profile, two OpenArm 2.0 arms and the Getac ZX80 in portrait on a fixed mount",
+    "caption": "Upper body from the CAD of 6 Dec 2026: lift 520 mm retracted, adapter plate, 60 x 60 arm post, two OpenArm 2.0 arms with the arm axis at 990 mm, screen pockets behind the post",
     "focus": [
      "openarm"
     ]
@@ -2490,7 +2515,7 @@
    },
    {
     "az": 205,
-    "caption": "Lift cables leave the base through two 50 x 25 mm openings beside the lift and run from DP-LIFT up in one vertical U chain (L1000)",
+    "caption": "Lift cables leave the base through two 50 x 25 mm openings beside the lift and run from DP-LIFT up in one vertical U chain (lift retracted)",
     "frame": [
      "lift_column",
      "lift_energy_chain",
@@ -2511,7 +2536,7 @@
    },
    {
     "az": 210,
-    "caption": "Lift moving up to L1350: the chain rolls over its 75 mm radius along the stroke",
+    "caption": "Lift moving up to the top of its 350 mm stroke: the chain rolls over its 75 mm radius",
     "frame": [
      "lift_column",
      "lift_energy_chain",
@@ -2575,7 +2600,7 @@
    {
     "az": 100,
     "lift": 0.35,
-    "caption": "At L1350: the second E-stop on top of the moving adapter plate, button up (its site is marked pending in BOM 7.17-F)",
+    "caption": "Lift extended: the second E-stop in the lid of the junction box on the moving adapter plate, button up (its site is marked pending in BOM 7.17-F)",
     "frame": [
      "second_estop",
      "adapter_plate"
@@ -2658,7 +2683,6 @@
   "fasteners",
   "fasteners_upper",
   "feedthru",
-  "getac_pocket",
   "harness_bat",
   "harness_fittings",
   "harness_lv",
@@ -2668,7 +2692,6 @@
   "lift_energy_chain",
   "lift_node",
   "motor_brackets",
-  "rear_estop_housing",
   "rear_mounts",
   "rear_plate",
   "rz_batcon",

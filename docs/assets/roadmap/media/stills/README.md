@@ -7,17 +7,16 @@ are a visualization of a grocery store, not a deployment. They are not linked fr
 
 State at the 7 Dec 2026 snapshot: the column "Model date" gives, for each file, the date of the roadmap model it was rendered
 from. Stills 01 to 08 were rendered again on 7 Dec 2026 from the updated model: Option A, chassis from the full-robot CAD of
-6 Dec 2026, upper body and component envelopes of the 9 Nov 2026 model, without the parts removed since (the inductive lift stop
+6 Dec 2026, upper body from the same CAD (own designed parts as meshes, 60 x 60 mm arm post, arms at the CAD mount, tablet and cameras as envelopes), component envelopes inside the base of the 9 Nov 2026 model, without the parts removed since (the inductive lift stop
 sensors with the flag rod and its guide, the safety relay and contactors of the earlier safety chain, the external 24 V DC-DC
-converters). Decided on 7 Dec 2026: the upper body follows the full-robot CAD of 6 Dec 2026, with a 60 x 60 mm arm post. Stills 01 to 08 as
-committed still show the upper body of the 9 Nov 2026 model. Stills 09 and 10 are the store renders of 4 Nov 2026 and were not rendered again: the robot in them is the model of
+converters). The upper body follows the full-robot CAD of 6 Dec 2026 with a 60 x 60 mm arm post (owner decisions of 7 Dec 2026); the cable chain and the upper harness in these stills are still the earlier roadmap model. The file names of stills 01 and 02 keep the software stop names: the lift is retracted in 01 (arm axis 990 mm) and extended in 02 (arm axis 1340 mm). Stills 09 and 10 are the store renders of 4 Nov 2026 and were not rendered again: the robot in them is the model of
 that date, which still has the lift stop sensors and the flag rod. Do not use stills 09 and 10 as pictures of the current design.
 
 | File | View | Model date |
 |---|---|---|
-| `01_robot_front_three_quarter_L1000.jpg` | Robot, front three-quarter, lift at L1000 | 7 Dec 2026 |
-| `02_robot_rear_three_quarter_L1350.jpg` | Robot, rear three-quarter, lift at L1350: energy chain | 7 Dec 2026 |
-| `03_robot_side.jpg` | Robot, side view: second E-stop on top of the moving adapter plate | 7 Dec 2026 |
+| `01_robot_front_three_quarter_L1000.jpg` | Robot, front three-quarter, lift retracted (arm axis 990 mm) | 7 Dec 2026 |
+| `02_robot_rear_three_quarter_L1350.jpg` | Robot, rear three-quarter, lift extended (arm axis 1340 mm): energy chain, tablet in the screen pockets | 7 Dec 2026 |
+| `03_robot_side.jpg` | Robot, side view: second E-stop in the junction box lid on the adapter plate | 7 Dec 2026 |
 | `04_base_cover_off_harness.jpg` | Base with the cover off, top three-quarter: side corridors, central channels, tie points | 7 Dec 2026 |
 | `05_rear_power_module.jpg` | Rear power module close-up, as placed in the updated model (the safety relay unit and the contactors are gone; the relays that replace them have no confirmed outline and are not drawn) | 7 Dec 2026 |
 | `06_front_bay_side_zones.jpg` | Front bay with the side zones (power left, signal right) | 7 Dec 2026 |

@@ -45,10 +45,10 @@ arch: {top: 0.294, sheet: 0.002, walls_x: [-0.117, 0.117], ribs_y: [-0.077, 0.07
 # The screening below uses 5 mm S235; size about 150 x 130 mm until the drawing (with the two 50 x 24 mm lift cable openings).
 arch_fix: {kind: through-bolts with backing plate, bolts: M8 8.8, backing_t: 0.005, backing_material: S235JR, backing_size: [0.150, 0.130],
            backing_options: "tapped plate or 5 mm S235 with press-in nuts, the mechanical owner confirms", decision: D-21, status: "approved rule, drawing pending (mechanical owner)"}
-column: {section: [0.240, 0.060], retracted: 0.530, stroke: 0.350, mass: 11.7,
+column: {section: [0.240, 0.060], retracted: 0.520, stroke: 0.350, mass: 11.7,
          # DOLD supplier CAD Hexalift_EB530_Hub350_mit_Montagelaschen.STEP (owner, 8 Nov 2026; OCC bounding boxes, column frame: z from the column base)
-         foot: [0.280, 0.0604, 0.010], static_bottom: 0.010, static_profile_top: 0.503, static_top: 0.505,
-         inner: [0.2095, 0.0533, 0.470], inner_bottom_retracted: 0.060,
+         foot: [0.280, 0.0604, 0.010], static_bottom: 0.010, static_profile_top: 0.493, static_top: 0.495,
+         inner: [0.2095, 0.0533, 0.470], inner_bottom_retracted: 0.050,
          foot_screws: {x: 0.112, y: 0.020, role: "DOLD-internal (224 x 40 mm, underside counterbores), not the robot fixing"},
          tab_holes: {x: 0.130, y: 0.015, seat: 0.0045, role: "robot fixing (260 x 30 mm, top-face counterbores), D-20"},
          step: "Hexalift_EB530_Hub350_mit_Montagelaschen.STEP (DOLD, 2019-01-28)",

@@ -124,13 +124,13 @@ class ChestRetired(unittest.TestCase):
     def test_portrait_default_allowed(self):
         for text in ("Getac ZX80 in portrait, the decided default", "Getac drawn portrait by default", "149.8 wide x 234 tall"):
             self.assertEqual(C.retired_chest_hits(text), [], text)
-        self.assertEqual(C.getac_default_errors([0.0176, 0.1498, 0.234]), [])
+        self.assertEqual(C.getac_default_errors([0.0176, 0.234, 0.1498]), [])   # 7 Dec 2026: as the CAD screen pockets hold it
 
     def test_landscape_default_rejected(self):
         for text in ("mounted on a rotatable mount, landscape default", "landscape position (default)", "getac_second_position_ghost",
                      "Getac ZX80 pocket, portrait second position (ghost)", "estop_p1_ghost", "Getac ZX80 on a rotatable 2-position mount"):
             self.assertTrue(C.retired_chest_hits(text), text)
-        self.assertTrue(C.getac_default_errors([0.0176, 0.234, 0.1498]))
+        self.assertTrue(C.getac_default_errors([0.0176, 0.1498, 0.234]))   # the portrait envelope of 2 Nov 2026 is superseded
 
     def test_zx10_rejected(self):
         self.assertTrue(C.retired_chest_hits("Getac ZX10 275 x 192"))
