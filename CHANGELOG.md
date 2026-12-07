@@ -2,6 +2,12 @@
 
 All notable changes to the OpenAMRobot documentation site are recorded here. The format follows Keep a Changelog; the site has no version numbers, so entries are dated.
 
+## 2026-12-07
+
+### Fixed
+
+- `README.md`: the list of what the hub covers is one sentence, so the first fenced block starts at line 19 again (the limit of `scripts/check_docs.sh` is line 25; the contributor box of 7 December had pushed it to line 30 and the Documentation workflow failed on `main`). No content removed.
+
 ## 2026-11-26
 
 ### Added

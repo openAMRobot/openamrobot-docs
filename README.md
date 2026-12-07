@@ -11,18 +11,7 @@ Central documentation, architecture, safety, compatibility, and onboarding repos
 
 This repository is the canonical documentation hub for durable, cross-project guidance. Implementation-sensitive commands, interfaces, configuration, and safety requirements remain versioned in their owning repositories. See the [Documentation Standard](docs/DOCUMENTATION_STANDARD.md).
 
-The hub covers:
-
-- system architecture
-- onboarding
-- hardware/software integration
-- safety documentation
-- interface documentation
-- communication standards
-- compatibility matrices
-- tutorials
-- troubleshooting
-- contributor documentation
+The hub covers system architecture, onboarding, hardware/software integration, safety documentation, interface documentation, communication standards, compatibility matrices, tutorials, troubleshooting and contributor documentation.
 
 ## Ecosystem Repositories
 
