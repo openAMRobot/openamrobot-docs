@@ -3,7 +3,7 @@
   "model/model.js": "a134750243ccb17c006211988480d000327ab93dad57d50d62b6dd1532369863",
   "model/exploded.json": "05e1c7c8779c7a1ec66e4b749cdc24de7111b03d5d27cf1804273883a6f9a2df",
   "robot.html": "17eadf3494503cdbd22e2bd1d6ca8d4457ea64aefe76610be39abc1e0c069a7f",
-  "exploded.html": "ce4c8bdf37ca274373a741d76ba8b26a65bd166fa7a4106566470b08e1c59073"
+  "exploded.html": "7bc7d282fd0b195b9cf7c35bc4e9e0c0bb4082ac46c7b93dfc7bf8b1441d0fd2"
  },
  "robot_state": {
   "lift": 0.99,

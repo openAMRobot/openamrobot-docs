@@ -1,0 +1,89 @@
+Tour videos from the model of 7 Dec 2026: segment render in the 2 vCPU sandbox (software renderer), state at 2026-12-08T00:43Z
+Settings: 2626 frames per video, 30 fps, 87.53 s, libx264 preset veryfast, CRF 27, yuv420p, closed GOP per segment, no audio
+
+1080p segments (27 files):
+  seg_00000_00076.mp4 frames 0 to 76: 77 packets, 60659 bytes, 6.609 s per frame, page load 8.2 s, sha256 c45a76bdc4f36f2f980da3cfb3fc44eaa8364bc68c00d78892e70d02522bf4bf
+  seg_00077_00136.mp4 frames 77 to 136: 60 packets, 208744 bytes, 8.453 s per frame, page load 13.4 s, sha256 433ec7de33d483ac8224732a923bed3dd9ba87c0dddad96778787073e9059694
+  seg_00137_00189.mp4 frames 137 to 189: 53 packets, 242247 bytes, 6.295 s per frame, page load 16.3 s, sha256 52be4a41d55d957407f05815f27d99181a0db42750bf747cc85e1c0a1c4e8012
+  seg_00190_00263.mp4 frames 190 to 263: 74 packets, 322132 bytes, 6.43 s per frame, page load 20 s, sha256 42618fcc55c1696541988f09a398443654c8b3847f19c1ae10f647092dbf5a9f
+  seg_00264_00321.mp4 frames 264 to 321: 58 packets, 176503 bytes, 8.514 s per frame, page load 21.2 s, sha256 4780459b33d3f524a36e967b807bfd2cd26167354ec36c2b41b39da99715578c
+  seg_00322_00377.mp4 frames 322 to 377: 56 packets, 490006 bytes, 8.851 s per frame, page load 23.5 s, sha256 2c68f376c8ad127a5a0d6d6fc07c9ce78db790af89bba8bb87de491ad62a6ba5
+  seg_00378_00459.mp4 frames 378 to 459: 82 packets, 276646 bytes, 6.077 s per frame, page load 19.7 s, sha256 d1972d7fee7309f0ae13d6641eb83c94db56a349a9e27ff8c34abc5fc703b5c4
+  seg_00460_00634.mp4 frames 460 to 634: 175 packets, 528008 bytes, 2.582 s per frame, page load 9.5 s, sha256 db27f415e9527b7b3a205c8a1cdb726b4478e215dd65b032b0c294b4ff9b548a
+  seg_00635_00783.mp4 frames 635 to 783: 149 packets, 449171 bytes, 2.537 s per frame, page load 12.7 s, sha256 1363c4b2c9a38899a3339cdcbcba79cd397b39229e17286a7c7ef79a6dc9ec6b
+  seg_00784_00898.mp4 frames 784 to 898: 115 packets, 629233 bytes, 2.536 s per frame, page load 8.6 s, sha256 2b2bc1c822560389b0929fa01858f49e32f2bfed6f8c34960082fba4fedeb1a6
+  seg_00899_01092.mp4 frames 899 to 1092: 194 packets, 847513 bytes, 2.614 s per frame, page load 8.2 s, sha256 09986d067a056152870998b7bf80c57931f6eed1af7468c6909b4b47586cf913
+  seg_01093_01199.mp4 frames 1093 to 1199: 107 packets, 540532 bytes, 4.547 s per frame, page load 30.6 s, sha256 59b3f0be5571d8d9bcdb01a69d6d296bb51b893239e10b8bda4801643c6bacba
+  seg_01200_01297.mp4 frames 1200 to 1297: 98 packets, 632074 bytes, 4.981 s per frame, page load 18.9 s, sha256 53288d28d80073e0528061b2656f0d32e6f592868a1d05bc902b31ff28fe8506
+  seg_01298_01369.mp4 frames 1298 to 1369: 72 packets, 292237 bytes, 6.866 s per frame, page load 19.4 s, sha256 709a4f017c5d14d15f167359b9ae8487412ada1a0dc7f152b2985095c2ca492e
+  seg_01370_01427.mp4 frames 1370 to 1427: 58 packets, 146105 bytes, 8.572 s per frame, page load 18.8 s, sha256 c77f112fe52e2243c03a7810290ffe0fa5da756abc39b0007b23240c7da06dbe
+  seg_01428_01502.mp4 frames 1428 to 1502: 75 packets, 695366 bytes, 6.672 s per frame, page load 11.8 s, sha256 2baacc3c43818186b2d0542f9f6c020fb05123d9b36c8cc2612069e00c3f06bb
+  seg_01503_01600.mp4 frames 1503 to 1600: 98 packets, 715106 bytes, 5.09 s per frame, page load 11.8 s, sha256 fc9c3a02a2787bd5ab50d4fa29393d0d6147c97ac0ddc442131d5572f8863cf8
+  seg_01601_01720.mp4 frames 1601 to 1720: 120 packets, 677190 bytes, 4.198 s per frame, page load 8.4 s, sha256 f949cdd35ec962387daab65b3f9600a303a1a3276095dd1f7bce4b8d09a4bfa0
+  seg_01721_01831.mp4 frames 1721 to 1831: 111 packets, 684777 bytes, 4.469 s per frame, page load 15.1 s, sha256 33dafd26b4477dd39993b6fbf59807c391858c78dfac55674380b0659e9063c3
+  seg_01832_01955.mp4 frames 1832 to 1955: 124 packets, 610607 bytes, 3.964 s per frame, page load 18.7 s, sha256 21e5dd18b875807c834658aba42ce6869db425724d5f67b419ffcb5160caaac9
+  seg_01956_02049.mp4 frames 1956 to 2049: 94 packets, 375332 bytes, 5.253 s per frame, page load 17 s, sha256 be00eb536da4bac163e755d73ec25e0817c7d7a5d185b024e12d33f250b30ffa
+  seg_02050_02137.mp4 frames 2050 to 2137: 88 packets, 822702 bytes, 5.755 s per frame, page load 11.6 s, sha256 18ad57cf7aa3791b12fb925bc647473e0cba7b894f610bb5173d8e405cde5601
+  seg_02138_02227.mp4 frames 2138 to 2227: 90 packets, 222580 bytes, 5.489 s per frame, page load 16.1 s, sha256 8aba03606138f9d03a535b85aef724549f92445c3549309ffd83c4eb20ecbb1d
+  seg_02228_02355.mp4 frames 2228 to 2355: 128 packets, 423727 bytes, 3.868 s per frame, page load 18 s, sha256 d0b711e35dddd52be9e6db4b276d672b719add096238f62bdbbd52d209ad4550
+  seg_02356_02560.mp4 frames 2356 to 2560: 205 packets, 703269 bytes, 2.418 s per frame, page load 16.3 s, sha256 42f052f5131fa95bd522a997af2723be02307fee02efc7320aa4e45a41315a65
+  seg_02561_02583.mp4 frames 2561 to 2583: 23 packets, 145000 bytes, 11.018 s per frame, page load 22.5 s, sha256 1e2278acbe9058e4177554b8e6925066647e88c19d200377824ac04813da1466
+  seg_02584_02625.mp4 frames 2584 to 2625: 42 packets, 57331 bytes, 6.984 s per frame, page load 48.7 s, sha256 aade40f7934d7b0586a78eb55076e38209c174093a05b1d4cabd14f836c7512f
+  complete: frames 0 to 2625; mean 4.73 s per frame over 2626 frames (2.418 to 11.018 per segment); 3.45 hours of render time
+
+1080x1350 segments (21 files):
+  seg_00000_00081.mp4 frames 0 to 81: 82 packets, 49676 bytes, 6.016 s per frame, page load 23.1 s, sha256 22a249fa3f6caa4a5ec3c81d3ee7f5896c61524c803f356a0941d9ed3315935b
+  seg_00082_00167.mp4 frames 82 to 167: 86 packets, 283185 bytes, 5.667 s per frame, page load 12.9 s, sha256 6e6d4b3b7fd96113753dbac758b74a33a7a77ebac0b808dbffdbaf0537c38289
+  seg_00168_00281.mp4 frames 168 to 281: 114 packets, 389308 bytes, 4.419 s per frame, page load 14.8 s, sha256 68268106514a60412e68cf916893ff5a12083b44ff548d793d31022a6dbe2bf4
+  seg_00282_00380.mp4 frames 282 to 380: 99 packets, 494470 bytes, 5.093 s per frame, page load 14.8 s, sha256 cbff6477c0b85477eec11349da2fb2bcd883184453c002a7eb94c65e6458e400
+  seg_00381_00462.mp4 frames 381 to 462: 82 packets, 218408 bytes, 6.143 s per frame, page load 13.2 s, sha256 62fb1dfb48b0b24d3033aae3bc49a6f0f36409fc89835986276dcf8ad76a69c9
+  seg_00463_00551.mp4 frames 463 to 551: 89 packets, 429042 bytes, 5.259 s per frame, page load 37.5 s, sha256 78efe13d665b2407626a6c025f9c4432dd32bb40b2f77eb6e19cf4e5ee71aad6
+  seg_00552_00785.mp4 frames 552 to 785: 234 packets, 520563 bytes, 2.151 s per frame, page load 11.9 s, sha256 5ae314c66c7ad2d7a8f40135311fe39dd500d73b85cb69b88788fde725ab9915
+  seg_00786_00978.mp4 frames 786 to 978: 193 packets, 899480 bytes, 2.674 s per frame, page load 8.7 s, sha256 ac7405df78f1bb44265169c1135b7a8b50514f07c15e66f6898b6fdb3e9e08ef
+  seg_00979_01204.mp4 frames 979 to 1204: 226 packets, 790673 bytes, 2.261 s per frame, page load 9.6 s, sha256 ce57c9f570c9a0eb9bbb3d72be18355113f7d7ef6c2cf73417b4fcff34a77488
+  seg_01205_01343.mp4 frames 1205 to 1343: 139 packets, 731151 bytes, 3.69 s per frame, page load 8.9 s, sha256 db5d2a5dd05b375a03112d5adc3150613a06dd40336a55c465b993626476c86d
+  seg_01344_01442.mp4 frames 1344 to 1442: 99 packets, 309940 bytes, 5.195 s per frame, page load 9.4 s, sha256 8c42154e12678f4fbc63f238451effc8adf528f877a33077b56cfa5663c5746e
+  seg_01443_01541.mp4 frames 1443 to 1541: 99 packets, 694991 bytes, 5.107 s per frame, page load 16.4 s, sha256 88805135420bf8422968971ff50208f6b6d77acf6a1cbbc0be16062f640f6bc9
+  seg_01542_01672.mp4 frames 1542 to 1672: 131 packets, 759572 bytes, 3.907 s per frame, page load 9.1 s, sha256 7a0c1d8f17f97ea8fda7b31966db8a83a51e75c8ee7cd66f01e0e2b018d4477f
+  seg_01673_01806.mp4 frames 1673 to 1806: 134 packets, 691320 bytes, 3.445 s per frame, page load 8.8 s, sha256 cfe549bdf982055ae7c58d82aed7899e8e8702628590d94eec8502585754dd3c
+  seg_01807_01951.mp4 frames 1807 to 1951: 145 packets, 615512 bytes, 3.329 s per frame, page load 9.7 s, sha256 4b5de5789f51eaad64be51788aae7a4ae42a8040478cf2b04922b35087a8e2ad
+  seg_01952_02076.mp4 frames 1952 to 2076: 125 packets, 415703 bytes, 4.059 s per frame, page load 9.3 s, sha256 7811a8a09acb004090daf86f05a98f625b3277a3f319acc8c76e2a93ae1fd2ab
+  seg_02077_02163.mp4 frames 2077 to 2163: 87 packets, 823583 bytes, 5.867 s per frame, page load 8.5 s, sha256 f9d1828762fb01b9d8abde360faccea78c4921522b7568be9b1d40dd0e8d62d2
+  seg_02164_02250.mp4 frames 2164 to 2250: 87 packets, 252626 bytes, 5.873 s per frame, page load 8.5 s, sha256 b527f56564c4073ea066674b3d600a51205ac60c4cfc8d31904bcdd334ae2a0c
+  seg_02251_02376.mp4 frames 2251 to 2376: 126 packets, 477562 bytes, 4.025 s per frame, page load 8.4 s, sha256 2a67b9b0669f3d474f6ec7fafa4715c78f18723f5208b9f3e37ddf2f595c495b
+  seg_02377_02598.mp4 frames 2377 to 2598: 222 packets, 574935 bytes, 2.291 s per frame, page load 8.7 s, sha256 45d6955ab17315b076f5af3edaec3171f96a74014edd2f15e67659ff228ae76b
+  seg_02599_02625.mp4 frames 2599 to 2625: 27 packets, 46185 bytes, 4.359 s per frame, page load 9.5 s, sha256 c994d87c03e803fe02413d2f174a151054e8cd1459e04610bf509059c1048da8
+  complete: frames 0 to 2625; mean 3.86 s per frame over 2626 frames (2.151 to 6.143 per segment); 2.82 hours of render time
+
+Joined and verified file openamrobot-2-tour-1080p.mp4 (join.sh 1080p):
+  2026-12-07T21:17:02Z join 1080p openamrobot-2-tour-1080p.mp4 segments=27 frames_expected=2626 codec_name=h264 profile=High width=1920 height=1080 pix_fmt=yuv420p r_frame_rate=30/1 avg_frame_rate=30/1 duration=87.533333 nb_frames=2626 nb_read_frames=2626  | 0 irregular steps, first 0, last 87.500000 | key_frames=27 | decode_error_lines=0 | bytes=11953723 sha256=edf4e6250bb8405be35d0353a99b98489c326f230f281ae5e231417ee5c8b669 | first boxes: ftyp moov
+  now: 2626 packets, 11953723 bytes, sha256 edf4e6250bb8405be35d0353a99b98489c326f230f281ae5e231417ee5c8b669
+
+Reduced-bitrate file openamrobot-2-tour-1080p_small.mp4 (one re-encode of the joined file; copied to docs/assets/roadmap/media under the name without _small):
+  2026-12-07T21:29:17Z small 1080p openamrobot-2-tour-1080p_small.mp4 from openamrobot-2-tour-1080p.mp4: libx264 preset slow crf 39 yuv420p faststart, encode_s=90 frames=2626 decode_error_lines=0 bytes=2922807 sha256=57096c930119838833f786318f84ff75b545d8a6e49adb43d42c9eb6adfd0539
+  now: codec_name=h264 profile=High width=1920 height=1080 pix_fmt=yuv420p r_frame_rate=30/1 duration=87.533333, 2626 packets, 2922807 bytes, sha256 57096c930119838833f786318f84ff75b545d8a6e49adb43d42c9eb6adfd0539
+
+Joined and verified file openamrobot-2-tour-1080x1350.mp4 (join.sh 1080x1350):
+  2026-12-08T00:33:32Z join 1080x1350 openamrobot-2-tour-1080x1350.mp4 segments=21 frames_expected=2626 codec_name=h264 profile=High width=1080 height=1350 pix_fmt=yuv420p r_frame_rate=30/1 avg_frame_rate=30/1 duration=87.533333 nb_frames=2626 nb_read_frames=2626  | 0 irregular steps, first 0, last 87.500000 | key_frames=21 | decode_error_lines=0 | bytes=10451715 sha256=3bb8c9b6e059af144c500ae2e0440171852f25eb1216537b8893d35c025e10db | first boxes: ftyp moov
+  now: 2626 packets, 10451715 bytes, sha256 3bb8c9b6e059af144c500ae2e0440171852f25eb1216537b8893d35c025e10db
+
+Reduced-bitrate file openamrobot-2-tour-1080x1350_small.mp4 (one re-encode of the joined file; copied to docs/assets/roadmap/media under the name without _small):
+  2026-12-08T00:36:15Z small 1080x1350 openamrobot-2-tour-1080x1350_small.mp4 from openamrobot-2-tour-1080x1350.mp4: libx264 preset slow crf 39 yuv420p faststart, frames=2626 decode_error_lines=0 bytes=3062021 sha256=5f4479b3926ffba08542454ece7945487549178ae7c2e7721ea72c69d587ed56
+  now: codec_name=h264 profile=High width=1080 height=1350 pix_fmt=yuv420p r_frame_rate=30/1 duration=87.533333, 2626 packets, 3062021 bytes, sha256 5f4479b3926ffba08542454ece7945487549178ae7c2e7721ea72c69d587ed56
+
+Timing probes at 1920 x 1080 (20 frames, 390 to 409):
+  one browser, both processors: 5.16 s per frame (first probe)
+  two browsers at once, 10 frames each: 17.8 and 17.6 s per frame each (slower than one after the other)
+  one browser pinned to one processor: 18.9 s per frame
+  in-page split of one frame (frames 30 to 32): scene set-up in JavaScript 0.1 to 0.2 s, software rasterizer until the frame is finished 5.9 to 6.9 s, compositing and PNG 0.6 to 1.3 s; about 1,930 draw calls per frame
+  preview frames: 3.94 s per frame at 960 x 540, 2.04 s per frame at 540 x 675 (36 stops each)
+  9 Nov 2026 render for comparison (evidence/2026-11-09-media): 2.0 s per frame at 1920 x 1080, 2.4 s at 1080 x 1350
+
+Determinism: frames 390 to 409 in one run and in two runs (390 to 399, 400 to 409): 20 of 20 PNG hashes identical (frames_390-409.sha256)
+
+Poster frames (frame 780 of the current tour, palette-reduced to 192 colours; in docs/assets/roadmap/media since 8 Dec 2026):
+  openamrobot-2-tour-1080p-poster.png 162747 bytes sha256 92ae5d9f1b912c64a30ad5025a115f921e604921f3f3e03795054b675f34a160
+  openamrobot-2-tour-1080x1350-poster.png 130029 bytes sha256 fc53f7690802043345d9ea93081b10d143f3590defda9937c1b981d59d2c61d1
+
+Dark-store video probe (robot.html render mode, 1920 x 1080, 24 fps, speed 7.5): page ready after 24.3 s; 894 frames in the run; frame 0 took 71.8 s, a second frame 46.7 s. Limit for a feasible render: 20 s per frame. Not rendered.
+
