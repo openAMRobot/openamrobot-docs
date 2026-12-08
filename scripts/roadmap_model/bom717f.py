@@ -265,7 +265,8 @@ EDGES = [  # (a, b, layer, label): 7.17-F drawings sheet 01 (power), sheet 04 (s
     ("MEC-018", "CTL-017", "GPIO", "two Hall signals: not wired until the supplier confirms them"),
     ("CTL-001", "IMU-001", "SPI", "SPI4, mode 0"), ("SNS-002", "CTL-001", "UART", "four serial outputs, 9600 8N1, one trigger each"),
     ("SNS-001", "CTL-001", "UART", "two UARTs, 115200 8N1"),
-    ("CTL-001", "CMP-002", "Ethernet", "micro-ROS over UDP (HOST-ETH)"),
+    # 8 Dec 2026: the firmware under review (fw6/integration-ab at 27ca0e6) uses the USART3 serial port; sheets 03 and 04 mark Ethernet UDP unimplemented
+    ("CTL-001", "CMP-002", "Ethernet", "micro-ROS over UDP (HOST-ETH): planned, not implemented; the firmware under review uses the board serial port"),
     ("NAV-001", "NAV-003", "UART", "LiDAR serial, 1 Mbaud"), ("NAV-003", "CMP-002", "USB2", "USB to UART adapter"),
     ("CAM-001", "CMP-002", "USB3", "base camera"), ("ARM-003", "CMP-002", "USB3", "head camera"),
     ("CMP-009", "CMP-002", "USB3", "hub data uplink"), ("ARM-004", "CMP-009", "USB3", "two wrist cameras"),
@@ -408,8 +409,8 @@ def sections(parts, hist):
         return tr(dict(p, **{"Qty A": p["Qty B"]}))
     o.append('<section class="card" id="option-b"><h2>Option B: the existing lab robot (M1-Legacy bench path)</h2>'
              '<p>Option B is a separate configuration: the existing lab robot with two ZD ZBLD drives, two ZD motor and gearhead '
-             'sets and two external AS5040 wheel encoders, driven by the same STM32H723 base controller. It is the M1-Legacy bench '
-             'path (no date set). It is not the robot shown in the 3D model, the exploded view or the diagrams above, and its parts '
+             'sets and two external AS5040 wheel encoders, driven by the same STM32H723 base controller. It is the bench path (M1-Legacy). Its dates are from the project plan of 7 Dec 2026 (document only): a first lab session with de-energised steps on 8 Dec, firmware complete and bench-tested by 11 Dec, and the lab robot running on Option B on 15 Dec 2026; powered motion needs the written approval of the electrical owner for each session. No result was recorded at the audit cutoff (8 Dec 2026, 03:52 UTC). '
+             'It is not the robot shown in the 3D model, the exploded view or the diagrams above, and its parts '
              'are not part of the Option A lists.</p>'
              '<p class="small"><b>Status.</b> The Option B package of 6 Dec 2026 is for review and lab preparation only. Its '
              'electrical release register lists 13 items: 12 on hold and 1 not fitted. Open holds include: the published maximum '
@@ -417,6 +418,7 @@ def sections(parts, hist):
              'drive control pins and the encoder pins are not released; the supply path, fusing, precharge for two drives and the '
              'stop and hold behaviour are open in that package. The procurement BOM of 7 Dec 2026 is newer on the supply path: it names one isolated 24 V converter as the Option B traction supply, two regeneration clamps with dump resistors and the encoder and control parts (<a href="#pbom-b">Option B procurement list</a>); its two driver branches are still a proposal of 10 A each. Option B has no spring-applied wheel brake in the documents. Its wire schedule '
              'has 48 logical wires (46 on hold, 2 not fitted) and is not a cut list.</p>'
+             '<p class="small"><b>What the firmware image can and cannot do.</b> The Option B image on the integration branch of openamr-platform-fw (fw6/integration-ab at 27ca0e6) builds in CI and passes its host tests. It has no physical output: the drive speed and direction pins are placeholders, every image uses a no-output adapter that records each request and touches no pin, and no permit provider is linked, so every wheel target is zero. Option B has no wheel brake: a zero command means that the drives coast, which is not a stop function (<a href="https://github.com/openAMRobot/openamr-platform-fw/blob/27ca0e6/docs/bringup/option-b-zd-pwm-encoder.md" target="_blank" rel="noopener">Option B bring-up note at 27ca0e6</a>). The review of 5 Dec 2026 on #89 requests changes: stale encoder feedback does not invalidate odometry, and the real output path cannot be implemented until the pins are released. The traction supply part is named in the procurement list of 7 Dec 2026 (one isolated 24 V converter, set to 24.0 V; the project lead supports this selection); the electrical release register of 6 Dec 2026 is not reissued, and the list as a whole is submitted, not approved. No bench step, unpowered or powered, is recorded.</p>'
              '<h3>Option B only rows (%d)</h3>%s'
              '<h3>Shared rows to recheck for Option B (%d)</h3><p class="small mute">Common stop and precharge parts whose '
              'qualification does not carry over: duty and combined inrush must be verified again for Option B.</p>%s'

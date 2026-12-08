@@ -36,9 +36,10 @@ The README notes that the `v0.0.1` component tags were added on 6 October 2026, 
 | --- | --- | --- |
 | `v0.0.1` | **Released** (11 July 2026) | The first public platform release: the existing robot. |
 | `v2.0.0-rc.1` | **Published 29 November 2026 (pre-release)** | A pre-release candidate for OpenAMRobot 2.0: a Digital Twin release, software and simulation only. The README listed it as planned for 20 November 2026; it was tagged on 28 November and published on 29 November 2026. Pre-releases are published as GitHub pre-releases. |
+| `v2.0.0-rc.2` | **Not published** | The next release candidate: target 18 December 2026 (owner plan of 5 December 2026), conditional on its gates. A draft manifest with working pins is an open pull request ([openamrobot-manifest #30](https://github.com/openAMRobot/openamrobot-manifest/pull/30)). Firmware for the 2.0 hardware is not on a default branch, and nothing in rc.2 is proven on a moving 2.0 robot. |
 | `v2.0.0` | **Not published** | The planned 2.0 final release, after physical integration, testing and acceptance. The README lists 18 December 2026; the owner plan of 5 December 2026 gives 22 January 2027 as the target and 18 December 2026 as the target of rc.2, and the README and the decisions register are not yet updated. |
 
-Checked on 7 December 2026: the GitHub releases list of `openamrobot-release` shows `v0.0.1` and the pre-release `v2.0.0-rc.1` (published 29 November 2026). Planned dates can move, so the repository README and its releases page are the record, not this table.
+Checked on 8 December 2026: the GitHub releases list of `openamrobot-release` shows `v0.0.1` and the pre-release `v2.0.0-rc.1` (published 29 November 2026). Planned dates can move, so the repository README and its releases page are the record, not this table.
 
 The `v2.0.0-rc.1` candidate builder exists in the repository and builds from exact commit SHAs. Its own documentation says the candidate is dated 2026-10-19 and that final component acceptance is pending. A candidate build is evidence that sources can be reproduced. It is not evidence that the robot works or is safe.
 

@@ -24,6 +24,10 @@ OWNER = '<a class="who" href="https://github.com/fridayali" target="_blank" rel=
 PAGE_BOM = "7.17-F"   # row record of the page (bom717f.py); the procurement BOM of 7 Dec 2026 has no row ids
 PROC_BOM = "procurement BOM of 7 Dec 2026"   # newest BOM document (bom_procurement_2026_12_07.py)
 PREV_SNAP, PREV_BOM = "9 Nov 2026", "Issue 7.15"
+# Date of the last roadmap model build and analysis (build.py, analyse.py). The source lines of the model sections name it; the stamp
+# at the end of every source line stays the page snapshot (check_roadmap.py compares these stamps across the pages). The audit of
+# 8 Dec 2026 changed the snapshot and the conflicts list, not the model files.
+BUILD = "7 Dec 2026"
 # Generated model files as committed for the previous snapshot (SHA-256, first 16 hex digits). A file that still has this
 # content was not regenerated for the BOM in force on the page; every section built from it says so (model_note). When the
 # pipeline regenerates a file its content changes and the note for it disappears without an edit here.
@@ -240,7 +244,7 @@ def model_section():
             "the parts that are no longer fitted)"))
     return section("model3d", "3D model: BOM coverage, front bay, rear zone and harness", body,
                    "roadmap model build of %s (scripts/roadmap_model), BOM %s (Hardware BOM sheet, Option A quantities), %s, %s"
-                   % (SNAP, cov_bom, E(str(docs["datums"]).split(" (")[0]), E(str(docs["sensor_frames"]))))
+                   % (BUILD, cov_bom, E(str(docs["datums"]).split(" (")[0]), E(str(docs["sensor_frames"]))))
 
 
 def mech_section():
@@ -262,13 +266,13 @@ def mech_section():
     rows.append([E("Layout STEP of the whole robot"), "", E("design intent"), E("export/openamrobot2_layout.step: design-intent solids plus one box per drawn part, named by BOM id, base_footprint. "
                                                                      "The file is the layout of 9 Nov 2026 and was not regenerated: it still contains the parts that are no longer fitted"),
                  E("open in SolidWorks as the skeleton for M-02 to M-09"), OWNER])
-    rows.append([E("M-09 positions (Getac, light, second E-stop)"), "UI-001, AUX-001, SAF-001", E("not started"),
-                 E("placeholders from datums.yaml; no CAD commit since 16 Oct (6c32fba)"), E("confirm the absolute positions; CAD fixes promised 31 Oct are not pushed"), OWNER])
+    rows.append([E("M-09 positions (Getac, light, second E-stop)"), "UI-001, AUX-001, SAF-001", E("not started; superseded on 7 Dec 2026: these positions follow the full-robot CAD of 6 Dec 2026"),
+                 E("placeholders from datums.yaml; no CAD commit since 16 Oct (6c32fba)"), E("state of 9 Nov 2026: confirm the absolute positions; CAD fixes promised 31 Oct are not pushed"), OWNER])
     body = ("<p>Parametric design-intent parts (CadQuery, one script per item in <code>scripts/roadmap_model/design_intent/</code>, change a value and "
             "rerun <code>run_all.py</code>), exported as STEP and STL. They are proposals from B7 and the datasheets, class provisional, not CAD. "
             "Work packages M-02, M-03, M-04, M-05, M-07 and M-09. The STEP and STL files are those generated for the 9 Nov 2026 model; "
             "they were not regenerated for this snapshot, and the status column says where an item is superseded.</p>" + table(["Item", "BOM ID", "Status", "Source", "Next step", "Owner"], rows))
-    return section("mechparts", "Mechanical parts", body, "M-01 rev19.7, P-03 rev20.2, decisions.yaml 5ed600e, design_intent/index.json")
+    return section("mechparts", "Mechanical parts (design-intent files of 9 Nov 2026)", body, "M-01 rev19.7, P-03 rev20.2, decisions.yaml 5ed600e, design_intent/index.json (files of 9 Nov 2026, not regenerated)")
 
 
 def new_note(rows):
@@ -297,7 +301,7 @@ def issues_section():
             "Box parts are tested exactly, meshes on 0.75 mm surface samples. %d blocker, %d major, %d minor.</p>" % (A("model/geometry_issues.csv", "geometry_issues.csv"), c["blocker"], c["major"], c["minor"]) +
             new_note(rows) +
             table(head, mk(big)) + "<details><summary>%d minor issues</summary>%s</details>" % (len(small), table(head, mk(small))) + closed_html())
-    return section("geoissues", "Geometry and hardware issues", body, "roadmap model analysis of %s; B8 simulation findings of 29 Oct 2026" % SNAP)
+    return section("geoissues", "Geometry and hardware issues", body, "roadmap model analysis of %s; B8 simulation findings of 29 Oct 2026" % BUILD)
 
 
 def conflicts_section():
@@ -305,7 +309,7 @@ def conflicts_section():
     rows = [[E(c["item"]), E(c["a"]), E(c["b"]), E(c["status"])] for c in C["conflicts"]]
     body = ("<p>Where documents disagree, the newer explicit owner decision is shown and the conflict is listed here with the decision "
             "it needs. Where a repository disagrees with the documents in force, the document wins unless the repository change is later. "
-            "The first %d rows are those of the refresh of 7 and 8 Dec 2026 (BOM 7.17-F, the procurement BOM of 7 Dec 2026, the full-robot CAD of 6 Dec 2026 and the owner decisions of "
+            "The first %d rows are those of the refresh of 7 and 8 Dec 2026 and of the audit of 8 Dec 2026 (BOM 7.17-F, the procurement BOM of 7 Dec 2026, the full-robot CAD of 6 Dec 2026, the firmware under review and the owner decisions of "
             "26 Nov to 8 Dec 2026 against P-03 rev20.6, the decisions register and the software datums); the rows after them are the record "
             "of 9 Nov 2026 and earlier. A row that an owner decision of 7 or 8 Dec 2026 settled starts with \"decided 7 Dec 2026\" or \"decided 8 Dec 2026\" and names the "
             "documents that are to follow; it stays listed until they do.</p>"
@@ -313,7 +317,7 @@ def conflicts_section():
             + table(["Item", "One source says", "The other says", "State, and what is needed or to follow"], rows))
     return section("conflicts", "Conflicts between sources", body,
                    "BOM 7.17-F and its drawings (3 Dec 2026), " + PROC_BOM + ", owner decisions of 26 Nov to 8 Dec 2026, P-03 rev20.6, E-01 rev1.8, M-01 rev19.10, "
-                   "BOM Issue 7.15, decisions.yaml 87c8486, repository heads", when="7 Dec 2026")
+                   "BOM Issue 7.15, decisions.yaml 87c8486, repository heads as read on 8 Dec 2026")
 
 
 def decisions_section():
@@ -478,7 +482,7 @@ def frontbay_section():
             "is used only because one plate does not take every part. The Jetson does not sit on bracket MMP.04.00.00.002; the EV_ICM-42688-P stays at "
             "imu_link with nothing heavy or vibrating on its bracket. Catalogue outlines and their sources are in <code>scripts/roadmap_model/parts.yaml</code> "
             "and <code>front_bay.py</code>.</p>" + t + "<p>Zones: %s.</p>" % E(zones))
-    return section("frontbay", "Front bay: one layout", body, "front_bay.py; owner correction A2 (2 Nov 2026); P-03 rev20.2, E-01 rev1.6")
+    return section("frontbay", "Front bay: one layout (roadmap model, owner correction of 2 Nov 2026)", body, "front_bay.py; owner correction A2 (2 Nov 2026); P-03 rev20.2, E-01 rev1.6; layout of the roadmap model build of %s" % BUILD)
 
 
 def parity_section():

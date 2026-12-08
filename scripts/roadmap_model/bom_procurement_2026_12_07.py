@@ -78,7 +78,8 @@ PAGE_NOTE = {
 CHANGES = [
     ("Stop buttons", "Row SAF-001: two operators with two independent NC contacts each, 19.2 mm panel design, order code open",
      "[A:Emergency stop]: Schneider XB4BS8444, 22 mm complete emergency-stop unit, 2NC, trigger-latching, turn-to-release; 2 per robot",
-     "Order code named. To follow: the panel openings for 22 mm units (not verified against the CAD of 6 Dec 2026). The seat of the "
+     "Order code named. The CAD of 6 Dec 2026 has 19 mm operator placeholders at the front panel and on the junction-box lid; the list names 22 mm units. "
+     "To follow: the panel openings; their diameters in the CAD were not measured. The seat of the "
      "second button follows the CAD (owner decision of 7 Dec 2026)"),
     ("RESET", "Row SAF-005: momentary operator with two NO contacts, exact code open",
      "[A:Manual RESET, two independent NO poles]: Schneider XB4BA31 22 mm momentary pushbutton, factory 1NO, plus one ZBE101 NO contact "
@@ -276,22 +277,22 @@ def sections(a, b, rep):
          'rows, and it states no harness cut, power-on or motion release. %s and its drawings stay the row and drawing record of this '
          'page: the diagrams, the block tables and the row ids below are those of BOM 7.17-F. Where a row of the list differs from an '
          'owner decision, the decision is shown and the difference is listed here and under conflicts between sources. Prices, '
-         'suppliers and purchasing status are not published.</p><div class="tbl"><table><thead><tr><th>Item</th><th>BOM 7.17-F '
+         'suppliers and purchasing status are not published.</p><p class="small"><b>Approval state:</b> submitted, not approved. The list was issued by the electrical owner; the project lead has not reviewed or approved it for either option. Two rows contradict owner decisions (the lift stop-sensor set, and the hub-motor brake supply without a converter). Questions on the list are open with the electrical owner since 8 Dec 2026, with no answer at the audit cutoff (8 Dec 2026, 03:52 UTC). One selection is supported by the project lead: the isolated 24 V supply of the Option B drives. A part on this page is therefore named in the procurement list; it is not approved, released or ordered by that. BOM 7.17-G of 7 Dec 2026, an engineering candidate filed earlier the same day, has the same 146 rows as BOM 7.17-F and adds a close-out queue of nine open items; it closes no hold point.</p><div class="tbl"><table><thead><tr><th>Item</th><th>BOM 7.17-F '
          '(3 Dec 2026)</th><th>Procurement BOM (%s)</th><th>State, and what is to follow</th></tr></thead><tbody>'
          % (ISSUE_DATE, ISSUE_DATE, TITLE, ROW_RECORD, ISSUE_DATE)]
     for item, was, now, state in CHANGES:
         o.append('<tr><td>%s</td><td class="small">%s</td><td class="small">%s</td><td class="small">%s</td></tr>'
                  % (e(item), e(was), e(row_refs(now, a, b)), e(row_refs(state, a, b))))
     o.append('</tbody></table></div><p class="src small mute">Source: procurement BOM of %s (tabs Option A and Option B), read on %s, against %s; owner '
-             'decisions of 26 Nov to 7 Dec 2026 · %s</p></section>' % (ISSUE_DATE, READ_ON, ROW_RECORD, SNAP))
-    o.append('<section class="card" id="pbom-a"><h2>Procurement list, Option A (%s)</h2><p class="small mute">%d rows: %d shared with '
+             'decisions of 26 Nov to 8 Dec 2026 · %s</p></section>' % (ISSUE_DATE, READ_ON, ROW_RECORD, SNAP))
+    o.append('<section class="card" id="pbom-a"><h2>Procurement list, Option A (%s; submitted, not approved)</h2><p class="small mute">%d rows: %d shared with '
              'Option B and %d Option A only. Quantities are per robot, as the list words them. A listed part is not an ordered part. '
              'The column of commercial evidence of the list is not published.</p><details><summary>All Option A rows <span '
              'class="pill">%d</span></summary><div class="in">%s</div></details></section>'
              % (ISSUE, rep["option_a"], rep["shared"], rep["a_only"], rep["option_a"], table(a)))
     b_only = [p for p in b if p["Option"] != SHARED]
     diff = [p for p in b if p["Function"] in rep["differ"]]
-    o.append('<section class="card" id="pbom-b"><h2>Procurement list, Option B (%s)</h2><p class="small mute">Option B is a separate '
+    o.append('<section class="card" id="pbom-b"><h2>Procurement list, Option B (%s; submitted, not approved)</h2><p class="small mute">Option B is a separate '
              'configuration (the existing lab robot, M1-Legacy bench path) and is not the robot shown on these pages. %d rows: the %d '
              'shared rows of the Option A list and %d Option B only rows. The Option A only rows are not part of Option B.</p>'
              '<details><summary>Option B only rows <span class="pill">%d</span></summary><div class="in">%s</div></details>'

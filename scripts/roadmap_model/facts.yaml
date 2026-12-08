@@ -1,11 +1,11 @@
-# Section B facts of record that the model uses. Documents in force as of 7 Dec 2026; the geometry facts below date from 1 to 9 Nov 2026
+# Section B facts of record that the model uses. Documents in force as of 8 Dec 2026 (audit cutoff 03:52 UTC); the geometry facts below date from 1 to 9 Nov 2026
 # unless a line says otherwise. The lift stop sensor, flag rod and receiver frame facts are kept as a record: those parts are no longer drawn.
 # Units: metres, kilograms, radians unless stated. Frame: base_footprint (floor under the drive-axle midpoint,
 # x forward, y left, z up, REP 103/105). base_link = base_footprint + base_link_z.
-snapshot: "7 Dec 2026"
-window: "9 Nov to 7 Dec 2026"
+snapshot: "8 Dec 2026"
+window: "9 Nov to 8 Dec 2026"
 documents:
-  P-03: rev20.6 (8 Nov 2026; item 30, decision baseline of 8 Nov 2026, D-01 to D-34; no newer revision on 7 Dec 2026, the owner decisions of 26 Nov to 6 Dec 2026 are not yet entered in it)
+  P-03: rev20.6 (8 Nov 2026; item 30, decision baseline of 8 Nov 2026, D-01 to D-34; no newer revision on 8 Dec 2026, the owner decisions of 26 Nov to 8 Dec 2026 are not yet entered in it)
   E-01: rev1.8 (8 Nov 2026; design text only since rev1.6; not re-read on 7 Dec 2026; the stop chain of BOM 7.17-F sheet 04 is newer and under correction)
   M-01: rev19.10 (9 Nov 2026; not re-read on 7 Dec 2026)
   P-02: rev19.2
@@ -13,14 +13,29 @@ documents:
   B-02: rev18.11 (8 Nov 2026)
   S-01: rev18.3
   UC1: Use Case 1 Requirements Baseline rev18.6
-  decisions: .github decisions.yaml last changed at 87c8486 (openAMRobot/.github#90, merged 10 Nov 2026; P-03 rev20.4 to rev20.6; it lags the owner decisions of 26 Nov to 6 Dec 2026)
+  decisions: .github decisions.yaml last changed at 87c8486 (openAMRobot/.github#90, merged 10 Nov 2026; P-03 rev20.4 to rev20.6; it lags the owner decisions of 26 Nov to 8 Dec 2026; its update is the open draft pull request openAMRobot/.github#105, head 19a356d, which holds the decisions to 7 Dec 2026)
   datums: openamr-upperbody-sw datums.yaml 2026-11-01.d (a8c304d; .c to .d adds the lift velocity and effort limits only, no geometry)
   sensor_frames: openamr-platform-sw sensor_frames.yaml (4926f40)
+# Facts of record of the roadmap audit of 8 Dec 2026 (cutoff 03:52 UTC). The model build does not read this block; it keeps the page
+# texts, conflicts.yaml and the next model build on one source. Nothing here is measured on a robot.
+audit_2026_12_08:
+  cutoff: "2026-12-08 03:52 UTC"
+  wheel_geometry: {decided: "7 Dec 2026", source: "full-robot CAD of 6 Dec 2026", tyre_centre_y: [0.2006, -0.2006], track: 0.4012, tyre_diameter: 0.1998,
+                   wheel_radius_unloaded: 0.0999, public_record: "openamr-upperbody-sw issue 96, comment of 7 Dec 2026", confirmed_by_mechanical_owner: false,
+                   lab_robot_track: 0.46, option_a_firmware_profile: "track 0.400 and loaded wheel radius 0.098, unconfirmed development values (openamr-platform-fw 27ca0e6)"}
+  bom_documents: {row_record: "BOM 7.17-F (3 Dec 2026)", engineering_candidate: "BOM 7.17-G (7 Dec 2026; the same 146 rows, no new drawing, nine close-out items)",
+                  procurement_list: "procurement BOM of 7 Dec 2026 (submitted, not approved; questions open with the electrical owner since 8 Dec 2026)"}
+  firmware: {integration_branch: "openamr-platform-fw fw6/integration-ab at 27ca0e6 (5 Dec 2026)", host_tests_run: 47462716497, build_run: 47462713535,
+             host_link: "micro-ROS over the USART3 serial port, 115200 baud (bench link); Ethernet with micro-ROS over UDP planned, not implemented",
+             option_b_image: "no physical output: placeholder pins, no-output adapter, no permit provider", lift_controller: "openamr-upperbody-fw pull requests 21 and 22, no hosted build or test"}
+  bench: "none recorded for the version 1 robot, Option B or Option A (unpowered, powered, physical motion)"
+  cad: "full-robot CAD of 6 Dec 2026; no updated CAD published at the cutoff (the 60 x 60 mm arm post is decided, the CAD still shows 60 x 120 mm)"
 base_link_z: 0.098          # B7, datums base_link_height_above_floor
 wheel_radius_supplier: 0.100  # datums drive_wheel_radius
 wheel_compression: 0.002     # owner decision 2 Nov 2026 (B1): rubber tyres r 0.100 on the axle at 0.098; the 2 mm is intended tyre
                              # compression under load and levels the rigid chassis (no suspension); wheel-to-floor overlap <= 2 mm is an intended contact
-track: 0.400                 # placeholder; 0.46 measured on the legacy robot
+track: 0.400                 # placeholder that the roadmap model of 7 Dec 2026 still draws; 0.46 measured on the legacy robot. Decided 7 Dec 2026: the
+                             # full-robot CAD is the source (track 0.4012, see audit_2026_12_08.wheel_geometry); this value changes with the next model build
 chassis: [0.780, 0.582]
 base_sheet: {bottom: 0.052, top: 0.054}
 deck: 0.294

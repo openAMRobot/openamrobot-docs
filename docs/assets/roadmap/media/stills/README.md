@@ -5,12 +5,20 @@ with the caption line "OpenAMRobot 2.0, roadmap model, simulation visualization"
 the shared roadmap model (`docs/assets/roadmap/model/`), not photographs or footage of the real robot. The store scenes
 are a visualization of a grocery store, not a deployment. They are not linked from the roadmap pages (page budget).
 
-State at the 7 Dec 2026 snapshot: the column "Model date" gives, for each file, the date of the roadmap model it was rendered
+State at the 8 Dec 2026 snapshot (no still was rendered again for the audit of 8 Dec 2026; the files are those of 7 and 8 Dec 2026): the column "Model date" gives, for each file, the date of the roadmap model it was rendered
 from. Stills 01 to 08 were rendered again on 7 Dec 2026 from the updated model: Option A, chassis from the full-robot CAD of
 6 Dec 2026, upper body from the same CAD (own designed parts as meshes, 60 x 60 mm arm post, arms at the CAD mount, tablet and cameras as envelopes), component envelopes inside the base of the 9 Nov 2026 model, without the parts removed since (the inductive lift stop
 sensors with the flag rod and its guide, the safety relay and contactors of the earlier safety chain, the external 24 V DC-DC
 converters). The upper body follows the full-robot CAD of 6 Dec 2026 with a 60 x 60 mm arm post (owner decisions of 7 Dec 2026); the cable chain is a simplified shape at its CAD position, and the lift and upper-body cables are not drawn. Stills 01 to 03, 07 and 08 were rendered again on 8 Dec 2026, after the junction box on the adapter plate was lengthened by 60 mm to the arm post (owner decision of 8 Dec 2026; the CAD of 6 Dec 2026 shows the shorter box). Stills 04 to 06 do not show the upper body; a new render of them on 8 Dec 2026 is identical to the files of 7 Dec 2026, which stay. The file names of stills 01 and 02 keep the stop names of the software datums, which are not hardware stops (the lift has no fixed stop points, owner decision of 8 Dec 2026): the lift is retracted in 01 (arm axis 990 mm) and extended in 02 (arm axis 1340 mm). Stills 09 and 10 are the store renders of 4 Nov 2026 and were not rendered again: the robot in them is the model of
 that date, which still has the lift stop sensors and the flag rod. Do not use stills 09 and 10 as pictures of the current design.
+
+What the stills do not show, state at the audit cutoff of 8 Dec 2026 (03:52 UTC). The robot in them is Option A and is not built: they are renders, and no bench
+result exists for any configuration. The arm post is drawn 60 x 60 mm as decided; the full-robot CAD of 6 Dec 2026 still shows 60 x 120 mm and no updated CAD was
+published at the cutoff. The wheel track is drawn at the earlier 0.400 m placeholder; the decided source is the full-robot CAD (owner decision of 7 Dec 2026: track
+401.2 mm, tyre diameter 199.8 mm), a difference of 0.6 mm per side that the next model build takes over. The E-stop and RESET operators are placeholders: BOM 7.17-F
+has a 19.2 mm panel design and the procurement BOM of 7 Dec 2026 (submitted, not approved) names 22 mm units. The 24 V DC-DC converter for the hub-motor brakes is
+decided and has no part yet, so it is not drawn. The cable routes in stills 04 to 06 are the routing study of the roadmap model (22 of its 47 cables routed), not the
+harness register of BOM 7.17-F, which is not a cut list.
 
 | File | View | Model date |
 |---|---|---|
