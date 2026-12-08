@@ -263,7 +263,7 @@ all,base_link,rp_corner_plate_l,roadmap only,roadmap only,,,,,,,,,"offset [-0.31
 all,base_link,rp_fbb_shelf,roadmap only,roadmap only,,,,,,,,,"offset [-0.2475, 0, 0.1345] m in base_link"
 all,base_link,rz_batcon,roadmap only,roadmap only,,,,,,,,,"offset [-0.15, 0, 0.1648] m in base_link"
 all,base_link,rz_bms,roadmap only,roadmap only,,,,,,,,,"offset [-0.201, -0.276, 0.0358] m in base_link"
-all,base_link,rz_disc,roadmap only,roadmap only,,,,,,,,,"offset [-0.338, -0.056, 0.0935] m in base_link"
+all,base_link,rz_disc,roadmap only,roadmap only,,,,,,,,,"offset [-0.376, 0.0, 0.0691] m in base_link"
 all,base_link,rz_f0,roadmap only,roadmap only,,,,,,,,,"offset [-0.1625, -0.0105, 0.0517] m in base_link"
 all,base_link,rz_fbb,roadmap only,roadmap only,,,,,,,,,"offset [-0.2475, 0, 0.1607] m in base_link"
 all,base_link,rz_fchg,roadmap only,roadmap only,,,,,,,,,"offset [-0.317, 0.148, -0.0243] m in base_link"

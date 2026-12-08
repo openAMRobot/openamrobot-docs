@@ -10,6 +10,11 @@ Later change, not in the videos: on 8 Dec 2026 the junction box on the adapter p
 junction box before it was lengthened, ending 21 mm behind the cable duct, and are otherwise current. The posters show the
 opened base without the upper body and are not affected.
 
+Second later change, not in the videos: on 8 Dec 2026 the on/off switch of the robot was drawn at the horizontal centre of the
+rear panel, in its opening (owner statement of 8 Dec 2026; record in `evidence/2026-12-08-roadmap-audit/rear_switch/`). The
+videos predate it: they show the switch opening empty and 26 mm to the left of the panel centre, and the caption at 50 s
+does not name the switch.
+
 ## State
 
 Both videos are finished, verified and looked at. Times in the logs are UTC.

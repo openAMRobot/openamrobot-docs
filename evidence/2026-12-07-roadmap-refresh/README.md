@@ -55,7 +55,7 @@ three-quarter. Verdict:
 | Second E-stop | On the lid of the junction box on the adapter plate, 19 mm operator placeholder | On the adapter plate, placeholder of the earlier 22 mm operator | BOM 7.17-F: 19 mm panel operator, exact part open |
 | Front E-stop and RESET | 19 mm operator placeholders, E-stop left, RESET right | Same sides, placeholders of the earlier 22 mm operators | BOM 7.17-F SAF-001, SAF-005 |
 | Wheel track | 401.2 mm between the wheel centre planes | 400 mm placeholder | Not weighed or measured on a robot |
-| Rear panel fittings | Charge connector inlet on the left, key switch at the centre | Rear panel openings from the CAD; the fittings follow `placement.json` | BOM 7.17-F |
+| Rear panel fittings | Charge connector inlet on the left (y +100 mm), key switch 26 mm to the left of the centre line (measured on 8 Dec 2026; this row said "at the centre" before) | Rear panel openings from the CAD; the fittings follow `placement.json`. Since 8 Dec 2026 the on/off switch and its opening are drawn at the centre (`evidence/2026-12-08-roadmap-audit/rear_switch/`) | BOM 7.17-F |
 | Base interior | Fit-check electronics layout of 3 Dec 2026 | Roadmap layout without the removed parts | BOM 7.17-F is the parts identity; no released layout exists |
 | CAD part numbers | `UI-003-L/R` are screen pockets | not used | BOM 7.17-F UI-003 is the audio output, the tablet adapter is MEC-012 |
 

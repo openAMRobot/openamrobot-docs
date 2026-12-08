@@ -143,3 +143,5 @@ figures are cut to their own height.
 | Architecture: layered stack | `before_architecture_stack_desktop.jpg` | `after_architecture_stack_desktop.jpg` |
 | Hardware: configurations | `before_hardware_config_desktop.jpg`, `_mobile.jpg` | `after_hardware_config_desktop.jpg`, `_mobile.jpg`; `after_hardware_evidence_table_desktop.jpg`, `_mobile.jpg` (new) |
 | Hardware: conflicts between sources | `before_hardware_conflicts_desktop.jpg` | `after_hardware_conflicts_desktop.jpg` |
+
+Added after the audit cutoff, on 8 Dec 2026: `rear_switch/` (the on/off switch on the rear panel of the 3D model: measured CAD numbers, before and after pictures, build scripts, node hashes).

@@ -1,9 +1,9 @@
 {
  "fingerprint": {
-  "model/model.js": "b365b0d846abdf662d735c605198c2ac72d1691f22c04338090005ec2f9be492",
-  "model/exploded.json": "f4c771c683b0c10e35d3b1ab8b95f909b43cc8c0ce136f871e3637a1e54167f0",
+  "model/model.js": "cb23e8ae37361d02981aa9bc3f3178a9ce511b983e4b1db8c6a4175af7ab04b0",
+  "model/exploded.json": "2bc8a78633af33c6929f6b7447d921fd8ad9c164a8c0b61e41f2e7383246b117",
   "robot.html": "23a643cf44b4cfc853bca0346e28215afd534eccdc9806cfe274c764dace12da",
-  "exploded.html": "9d3f2250e4c9c69d38e98fa05b8164317a7da47466f6d2e6e2ae603177097c64"
+  "exploded.html": "f722c69fc931a4857a5fd2c011d5f5093dd379623d62ea04fe1b0013bbad36d5"
  },
  "robot_state": {
   "lift": 0.99,
@@ -1470,12 +1470,12 @@
    "exploded_drawn": true,
    "stage": 3,
    "offset": [
+    -0.44,
     0,
-    0,
-    0.2
+    0
    ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
+   "robot_meshes": 4,
+   "exploded_meshes": 4,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -1967,8 +1967,8 @@
     0,
     0.45
    ],
-   "robot_meshes": 89,
-   "exploded_meshes": 89,
+   "robot_meshes": 91,
+   "exploded_meshes": 91,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []

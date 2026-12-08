@@ -1,0 +1,124 @@
+{
+ "about": "SHA-256 (first 16 hex digits) over node name, extras, vertex and index bytes of every node of model/base_glb.js, before and after the rear-panel switch change of 8 Dec 2026 (build/glb.py node_hashes)",
+ "glb_bytes_before_after": [
+  810272,
+  810988
+ ],
+ "changed_before_after": {
+  "rear_panel": [
+   "6f4c061f95358cc4",
+   "4c4d82eb77b7d312"
+  ],
+  "tof_mount_rear": [
+   "898cacbb32bbe070",
+   "f6025df3067d9521"
+  ]
+ },
+ "rebuilt": [
+  {
+   "node": "rear_panel",
+   "triangles_old": 1676,
+   "triangles_new": 1676,
+   "box_old_mm": [
+    [
+     -390.0,
+     -192.39999389648438,
+     -48.0
+    ],
+    [
+     -370.0,
+     192.39999389648438,
+     117.0
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -390.0,
+     -192.4,
+     -48.0
+    ],
+    [
+     -370.0,
+     192.4,
+     117.0
+    ]
+   ]
+  },
+  {
+   "node": "tof_mount_rear",
+   "triangles_old": 2115,
+   "triangles_new": 2116,
+   "box_old_mm": [
+    [
+     -388.0,
+     -95.0,
+     -25.0
+    ],
+    [
+     -326.0,
+     95.0,
+     114.69999694824219
+    ]
+   ],
+   "box_new_mm": [
+    [
+     -388.0,
+     -95.0,
+     -25.0
+    ],
+    [
+     -326.0,
+     95.0,
+     114.7
+    ]
+   ]
+  }
+ ],
+ "unchanged": {
+  "(group) base_link": "1608ba6e6e5ce462",
+  "base_camera": "e0ca664ff968c15e",
+  "base_controller": "0565c18891d6c697",
+  "base_plate": "b4a16ae7901ce0cd",
+  "battery": "1797d04d48a72c0a",
+  "camera_mount": "b985b69d4107de7f",
+  "castor_front_left": "7bbe92c065b6e4a1",
+  "castor_front_right": "4a7fd7e873625016",
+  "castor_rear_left": "34daa02eb363d710",
+  "castor_rear_right": "f21a3572a6d1f2b7",
+  "centre_bracket": "ddda670e57cb281e",
+  "compute": "4d4a4346d1574818",
+  "controller_plate": "b95944a21fa3f2c5",
+  "cover": "bd4ace0a071088c1",
+  "cover_flange_front": "84b8110d17007a68",
+  "cover_flange_rear": "eccb05578d16489b",
+  "driver_mount": "ec5898b34943bb54",
+  "electronics_bracket": "f5a1f9634b960dd8",
+  "estop": "9cb6f77a0d26cade",
+  "front_panel": "b36ff0f732265801",
+  "hub_motor_wheel_left": "a170970588ff99c6",
+  "hub_motor_wheel_right": "077f239a43565343",
+  "imu": "6a18d19865a35a48",
+  "lidar": "bdd35bc128439a50",
+  "lidar_spacer": "d660f6643a263451",
+  "lidar_support": "9a70e2d06f1c546b",
+  "motor_driver": "b3eac6b4e5a260d6",
+  "reset_button": "c0936fefe683579d",
+  "side_panel_left": "2001d50f340c4ed3",
+  "side_panel_right": "c243a442510d9da9",
+  "support_front_left": "ee6cf0bbfcce25fa",
+  "support_front_right": "289f13b8e640e23f",
+  "support_rear_left": "9b699013cc883e3f",
+  "support_rear_right": "bdb5152faf6fbabd",
+  "tof_front": "1fd1459688076097",
+  "tof_mount_front": "063b9fab5c72dc0e",
+  "tof_rear": "1247928c2270b454",
+  "ultrasonic_front_left": "b7e9f380d8dadb8d",
+  "ultrasonic_front_right": "9a96371f7d2e935f",
+  "ultrasonic_mount_front_left": "57170dff008f4e89",
+  "ultrasonic_mount_front_right": "d920392c4c9fdeaf",
+  "ultrasonic_mount_rear_left": "5ff09d5d4c76db17",
+  "ultrasonic_mount_rear_right": "ec3637e06d1f0e40",
+  "ultrasonic_rear_left": "a460278e5c9a683d",
+  "ultrasonic_rear_right": "1120cadfb9e3909e"
+ }
+}
