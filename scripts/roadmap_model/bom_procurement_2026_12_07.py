@@ -31,7 +31,17 @@ import sys
 
 from bom715 import STOCK_RX, public
 from bom717f import FORBIDDEN, PURCHASE_RX, BomError
-from frames import HERE, load_yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def load_yaml(path):
+    """Read a YAML file. Kept local so that this module does not import frames.py (and numpy) at import time:
+    the unit tests of the importer run before the parity dependencies are installed."""
+    import yaml
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
 
 SNAP = load_yaml(os.path.join(HERE, "facts.yaml"))["snapshot"]   # the page snapshot; every source line of a page ends with it
 READ_ON = "8 Dec 2026"   # the day the workbook was read for the page
