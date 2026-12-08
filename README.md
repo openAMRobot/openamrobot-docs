@@ -2,11 +2,6 @@
 
 Central documentation, architecture, safety, compatibility, and onboarding repository for the OpenAMRobot ecosystem.
 
-> [!TIP]
-> **Join the team.** This repository is part of the OpenAMRobot track **Documentation**. The docs site, tutorials and the 3D roadmap model: the first thing every new user and contributor reads. Most tasks start in simulation, no hardware needed. Take a [good first issue](https://github.com/search?q=org%3AopenAMRobot+label%3A%22good+first+issue%22+state%3Aopen&type=issues), open a draft pull request, and grow from one issue to owning a module. A maintainer answers within two working days, and contributors are credited on the [Team page](https://botshare.ai/team).
->
-> **[See all ten tracks →](https://botshare.ai/contribute)** · **[Contributing guide →](CONTRIBUTING.md)**
-
 ## Purpose
 
 This repository is the canonical documentation hub for durable, cross-project guidance. Implementation-sensitive commands, interfaces, configuration, and safety requirements remain versioned in their owning repositories. See the [Documentation Standard](docs/DOCUMENTATION_STANDARD.md).
@@ -23,6 +18,11 @@ openamr-platform-sw
 ROS 2 software, simulation, navigation, docking, drivers, perception, and bringup.
 
 **Status:** Active documentation hub; individual subsystem maturity is stated on its page and in its owning repository.
+
+> [!TIP]
+> **Join the team.** This repository is part of the OpenAMRobot track **Documentation**. The docs site, tutorials and the 3D roadmap model: the first thing every new user and contributor reads. Most tasks start in simulation, no hardware needed. Take a [good first issue](https://github.com/search?q=org%3AopenAMRobot+label%3A%22good+first+issue%22+state%3Aopen&type=issues), open a draft pull request, and grow from one issue to owning a module. A maintainer answers within two working days, and contributors are credited on the [Team page](https://botshare.ai/team).
+>
+> **[See all ten tracks →](https://botshare.ai/contribute)** · **[Contributing guide →](CONTRIBUTING.md)**
 
 ### Platform Firmware
 
