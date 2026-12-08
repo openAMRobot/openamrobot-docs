@@ -849,6 +849,28 @@ def check_known_contacts(root, err):
             err("known contacts", "%s: the row does not state gap -%g mm, the limit %r and the note to solve it before the receiver is installed" % (kc["issue"], kc["overlap_mm"], kc["limit"]))
 
 
+def check_hardware_conflicts(root, page, err):
+    """hardware.html (audit of 8 Dec 2026): the conflicts table and the count it states follow
+    scripts/roadmap_model/conflicts.yaml. After an edit of that file rerun hardware_sections.py."""
+    path = os.path.join(root, "..", "..", "..", "scripts", "roadmap_model", "conflicts.yaml")
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return   # a page set checked outside the repository has no conflicts file
+    total = text.count("\n  - {item:")
+    current = text.split("# 9 Nov 2026 and earlier")[0].count("\n  - {item:")
+    m = re.search(r"<!--GEN:conflicts-->(.*?)<!--/GEN:conflicts-->", page, flags=re.S)
+    if not m:
+        err("hardware.html", "the conflicts section (GEN:conflicts) is missing")
+        return
+    rows = len(re.findall(r"<tbody>(.*?)</tbody>", m.group(1), flags=re.S)[0].split("<tr>")) - 1
+    stated = re.search(r"The first (\d+) rows", m.group(1))
+    if rows != total or not stated or int(stated.group(1)) != current:
+        err("hardware.html", "conflicts table: %d rows, %s stated as current; conflicts.yaml has %d and %d (rerun hardware_sections.py)"
+            % (rows, stated.group(1) if stated else "none", total, current))
+
+
 # STATE.md (repository state record): every figure it states about the roadmap model is read from the generated files,
 # so that it cannot go stale. Each pattern must be present once; its numbers must equal the generated ones.
 STATE_FIGURES = [
@@ -1057,6 +1079,31 @@ def check_nav(p, html, err):
     current = [h for h, cur, _ in links if cur]
     if current != [p]:
         err(p, "navigation marks %s as the current page" % current)
+
+
+ARCH_STATUS_FIGURES = ("motion-plan", "stack", "deploy", "ifmap")  # figures of architecture.html that draw connections
+
+
+def check_architecture_status(html, err):
+    """architecture.html (audit of 8 Dec 2026): no connection without a status. The connection table numbers its rows
+    L1..Ln without a gap, every row states delivery and verification, and each figure that draws connections carries
+    a table with both columns under it."""
+    p = "architecture.html"
+    m = re.search(r'<h3 id="links">.*?<table>(.*?)</table>', html, flags=re.S)
+    if not m or "<th>Delivery</th><th>Verification</th>" not in m.group(1):
+        err(p, "connection table (#links) with the columns Delivery and Verification is missing")
+        return
+    rows = re.findall(r"<tr><td><b>L(\d+)</b></td>(.*?)</tr>", m.group(1), flags=re.S)
+    if not rows or [int(n) for n, _ in rows] != list(range(1, len(rows) + 1)):
+        err(p, "connection table rows are not numbered L1..L%d without a gap" % len(rows))
+    for n, cells in rows:
+        text = [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r'<td class="small">(.*?)</td>', cells, flags=re.S)]
+        if len(text) < 3 or not text[1] or not text[2]:
+            err(p, "connection L%s states no delivery or no verification" % n)
+    for fid in ARCH_STATUS_FIGURES:
+        f = re.search(r'<figure class="fig" id="%s">.*?</figure>' % fid, html, flags=re.S)
+        if not f or "<th>Delivery" not in f.group(0) or "<th>Verification</th>" not in f.group(0):
+            err(p, "figure #%s has no table with delivery and verification per connection" % fid)
 
 
 def private_terms():
@@ -2019,6 +2066,33 @@ def check_self_check(root, err):
         err("model", m)
 
 
+COVERAGE_GROUPS = ("cov-platform", "cov-upper", "cov-sim", "cov-ui", "cov-ai", "cov-release", "cov-firmware", "cov-contracts")
+
+
+def check_capability_view(html, err):
+    """progress.html and index.html (audit of 8 Dec 2026): the capability coverage view exists with its eight groups,
+    states its own row count, every row carries a Delivery level (square badge) and a Verification level (rounded pill),
+    and the overview links to it."""
+    p = "progress.html"
+    m = re.search(r'<section class="card" id="coverage">(.*?)</section>', html[p], flags=re.S)
+    if not m:
+        err(p, "capability coverage section (#coverage) is missing")
+        return
+    sec = m.group(1)
+    for g in COVERAGE_GROUPS:
+        if '<h3 id="%s">' % g not in sec:
+            err(p, "capability coverage group #%s is missing" % g)
+    rows = re.findall(r"<tr><td><b>(.*?)</b></td>(.*?)</tr>", sec, flags=re.S)
+    stated = re.search(r"One row per capability, (\d+) rows in eight groups", sec)
+    if not stated or int(stated.group(1)) != len(rows):
+        err(p, "capability coverage states %s rows, its tables hold %d" % (stated.group(1) if stated else "no", len(rows)))
+    for name, cells in rows:
+        if 'class="badge st-' not in cells or 'class="rt rt-' not in cells:
+            err(p, "capability row '%s' lacks a Delivery badge or a Verification pill" % re.sub(r"<[^>]+>", "", name)[:60])
+    if 'href="progress.html#coverage"' not in html["index.html"]:
+        err("index.html", "the overview does not link to the capability coverage (progress.html#coverage)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=os.path.join(os.path.dirname(__file__), "..", "docs", "assets", "roadmap"))
@@ -2068,6 +2142,7 @@ def main():
                 err("hardware.html", "page states %s purchase packages, table lists %d" % (m.group(2), len(pk_rows)))
     except ValueError as e:
         err("hardware.html", str(e))
+    check_hardware_conflicts(args.dir, html["hardware.html"], err)
     try:
         pk = embedded(html["architecture.html"], "PK")
         boxes = re.findall(r'data-st="(st-[a-z]+)" data-p="([^"]+)"', html["architecture.html"])
@@ -2081,9 +2156,10 @@ def main():
                 err("architecture.html", "PK entry %s has no package box" % name)
     except ValueError as e:
         err("architecture.html", str(e))
+    check_architecture_status(html["architecture.html"], err)
     try:
         rq = embedded(html["progress.html"], "RQ")
-        m = re.search(r"<h2>Traceability: (\d+) rows</h2>", html["progress.html"])
+        m = re.search(r"<h2>Traceability: (\d+) rows(?: \([^<]*\))?</h2>", html["progress.html"])  # a dated label may follow the count
         if not m or int(m.group(1)) != len(rq):
             err("progress.html", "traceability heading does not match %d RQ rows" % len(rq))
         ids = [r["id"] for r in rq]
@@ -2105,6 +2181,8 @@ def main():
         crit = re.findall(r'<li class="step" id="step-(\d+)" data-st="[^"]+"><div class="sn num">\d+</div><div><p class="sa"><b>(?:(?!</b>).)*</b> <span class="critb">', html["progress.html"])
         if sorted(int(c) for c in crit) != sorted(int(c) for c in m.group(3).split(",")) or len(crit) != int(m.group(2)):
             err("progress.html", "critical-path step list does not match the critical-path markers")
+
+    check_capability_view(html, err)
 
     # 1b. navigation and the shared model of the robot and exploded-view pages
     for p in PAGES:

@@ -594,3 +594,57 @@ class StockStatus(unittest.TestCase):
                   "Procurement confirmation pending", "BENCH ONLY", "HOLD - release checks first"):
             self.assertFalse(self.rx().search(t), t)
 
+
+
+class AuditChecksOf8Dec(unittest.TestCase):
+    """Checks added with the roadmap audit of 8 Dec 2026 (capability view, architecture status, hardware conflicts):
+    the committed pages pass; a page without the capability view, a connection row without a status, a gap in the
+    connection numbering, a figure without its status table and a conflicts table with a missing row all fail."""
+
+    def pages(self):
+        return {n: open(os.path.join(ROOT, n), encoding="utf-8").read()
+                for n in ("index.html", "progress.html", "architecture.html", "hardware.html")}
+
+    def run_check(self, fn, *args):
+        errs = []
+        fn(*args, lambda page, msg: errs.append((page, msg)))
+        return errs
+
+    def test_committed_pages_pass(self):
+        h = self.pages()
+        self.assertEqual(self.run_check(C.check_capability_view, h), [])
+        self.assertEqual(self.run_check(C.check_architecture_status, h["architecture.html"]), [])
+        self.assertEqual(self.run_check(C.check_hardware_conflicts, ROOT, h["hardware.html"]), [])
+
+    def test_missing_capability_view_fails(self):
+        h = self.pages()
+        h["progress.html"] = h["progress.html"].replace('<section class="card" id="coverage">', '<section class="card" id="cov">', 1)
+        self.assertTrue(any("capability coverage section" in m for _, m in self.run_check(C.check_capability_view, h)))
+
+    def test_capability_row_count_and_overview_link(self):
+        h = self.pages()
+        sec = re.search(r'<section class="card" id="coverage">(.*?)</section>', h["progress.html"], flags=re.S).group(1)
+        row = re.search(r"<tr><td><b>.*?</tr>", sec, flags=re.S).group(0)
+        h["progress.html"] = h["progress.html"].replace(row, "", 1)
+        h["index.html"] = h["index.html"].replace('href="progress.html#coverage"', 'href="progress.html"')
+        msgs = [m for _, m in self.run_check(C.check_capability_view, h)]
+        self.assertTrue(any("its tables hold" in m for m in msgs), msgs)
+        self.assertTrue(any("does not link to the capability coverage" in m for m in msgs), msgs)
+
+    def test_connection_numbering_gap_fails(self):
+        a = self.pages()["architecture.html"].replace("<tr><td><b>L7</b></td>", "<tr><td><b>L70</b></td>", 1)
+        self.assertTrue(any("not numbered" in m for _, m in self.run_check(C.check_architecture_status, a)))
+
+    def test_figure_without_status_table_fails(self):
+        a = self.pages()["architecture.html"]
+        f = re.search(r'<figure class="fig" id="deploy">.*?</figure>', a, flags=re.S).group(0)
+        a = a.replace(f, f.replace("<th>Verification</th>", "<th>Checked</th>"), 1)
+        self.assertTrue(any("#deploy" in m for _, m in self.run_check(C.check_architecture_status, a)))
+
+    def test_conflicts_table_with_a_missing_row_fails(self):
+        hw = self.pages()["hardware.html"]
+        m = re.search(r"<!--GEN:conflicts-->(.*?)<!--/GEN:conflicts-->", hw, flags=re.S)
+        body = re.search(r"<tbody>(.*?)</tbody>", m.group(1), flags=re.S).group(1)
+        first = body.split("<tr>")[1]
+        hw = hw.replace("<tr>" + first, "", 1)
+        self.assertTrue(any("conflicts table" in m2 for _, m2 in self.run_check(C.check_hardware_conflicts, ROOT, hw)))
