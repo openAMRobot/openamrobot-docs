@@ -415,7 +415,7 @@ def sections(parts, hist):
              'electrical release register lists 13 items: 12 on hold and 1 not fitted. Open holds include: the published maximum '
              'input of the ZD driver is 28.8 V and the pack maximum is 29.2 V, so a direct pack connection is not allowed; the '
              'drive control pins and the encoder pins are not released; the supply path, fusing, precharge for two drives and the '
-             'stop and hold behaviour are open. Option B has no spring-applied wheel brake in the documents. Its wire schedule '
+             'stop and hold behaviour are open in that package. The procurement BOM of 7 Dec 2026 is newer on the supply path: it names one isolated 24 V converter as the Option B traction supply, two regeneration clamps with dump resistors and the encoder and control parts (<a href="#pbom-b">Option B procurement list</a>); its two driver branches are still a proposal of 10 A each. Option B has no spring-applied wheel brake in the documents. Its wire schedule '
              'has 48 logical wires (46 on hold, 2 not fitted) and is not a cut list.</p>'
              '<h3>Option B only rows (%d)</h3>%s'
              '<h3>Shared rows to recheck for Option B (%d)</h3><p class="small mute">Common stop and precharge parts whose '

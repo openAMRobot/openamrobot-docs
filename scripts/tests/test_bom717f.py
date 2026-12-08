@@ -120,7 +120,8 @@ class CommittedPage(unittest.TestCase):
 
     def test_parts_are_bom_7_17_f_records_fit_for_publication(self):
         import check_roadmap as C
-        self.assertIn("<h1>Hardware: BOM %s" % B.ISSUE, self.s)
+        # 8 Dec 2026: the newest BOM document is the procurement BOM of 7 Dec 2026; the h1 names it first and BOM 7.17-F as the row record
+        self.assertRegex(self.s, r"<h1>Hardware: [^<]*BOM %s and its drawings[^<]*row and drawing record</h1>" % re.escape(B.ISSUE))
         for k, p in self.parts.items():
             self.assertIn(p["Variant"], B.VARIANTS, k)
             for f, v in p.items():

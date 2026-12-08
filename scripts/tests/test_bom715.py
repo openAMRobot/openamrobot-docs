@@ -126,13 +126,15 @@ class CommittedPage(unittest.TestCase):
         """The page names the BOM in force in its title. The mass export names the BOM issue it was generated from. Until
         9 Nov 2026 both had to be the same issue. Since the 7 Dec 2026 refresh the page is on BOM 7.17-F and the export is
         regenerated separately (mass_export.py), so when the export is of another issue the page must say so where it gives
-        the mass ("... model (BOM <issue of the export>)")."""
+        the mass ("... model (BOM <issue of the export>)"). Since 8 Dec 2026 the title names the procurement BOM of 7 Dec 2026
+        first; BOM 7.17-F stays the issue of PARTS and is named in the title as the row record."""
         import bom717f
         page = Path(PAGE).read_text(encoding="utf-8")
         export = (Path(PAGE).parent / "model" / "mass_export.yaml").read_text(encoding="utf-8")
         m = re.search(r"\(BOM ((?:Issue )?[0-9.]+(?:-[A-Z])?) masses\)", export)
         self.assertIsNotNone(m, "mass_export.yaml does not name its BOM issue")
-        self.assertIn("<h1>Hardware: BOM " + bom717f.ISSUE, page)
+        # 8 Dec 2026: the title names the procurement BOM of 7 Dec 2026 first and BOM 7.17-F, the issue of PARTS, as the row record
+        self.assertRegex(page, r"<h1>Hardware: [^<]*BOM " + re.escape(bom717f.ISSUE))
         if bom717f.ISSUE not in m.group(1):
             self.assertIn("model (BOM %s)" % m.group(1), page)
 

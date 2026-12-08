@@ -12,7 +12,8 @@ Frame: `base_footprint` (floor under the drive-axle midpoint, x forward, y left,
 | `parts.yaml` | Parts table: front bay and rear zone parts (packed), fixed parts with their position source |
 | `bom_map.yaml` | BOM line to model coverage (class, geometry and position source, mass); since 7 Dec 2026 the lines of BOM 7.17-F |
 | `conflicts.yaml` | Conflicts between sources (hardware page) |
-| `bom717f.py` | Imports BOM 7.17-F (design issue of 3 Dec 2026, Option A and Option B flags) into the hardware page PARTS list, built like `bom715.py`: strict header and id checks, public status cleaning, report of added, changed and removed records. The workbook is not in this repository |
+| `bom_procurement_2026_12_07.py` | Imports the procurement BOM of 7 Dec 2026 (a purchasing list of the electrical owner, tabs Option A and Option B, no row ids) into the hardware page: the change table against BOM 7.17-F and the two procurement lists, kept apart. Strict header check, index and option flag checks, the commercial evidence column is never read, public text cleaning. Tests: `scripts/tests/test_bom_procurement_2026_12_07.py`. The workbook is not in this repository |
+| `bom717f.py` | Imports BOM 7.17-F (design issue of 3 Dec 2026, Option A and Option B flags; since 8 Dec 2026 the row and drawing record next to the procurement BOM) into the hardware page PARTS list, built like `bom715.py`: strict header and id checks, public status cleaning, report of added, changed and removed records. The workbook is not in this repository |
 | `bom714.py`, `bom715.py` | The importers of BOM Issue 7.14 and 7.15 (history; `bom717f.py` reuses their helpers) |
 | `build.py` | Writes `placement.json`, `exploded.json` entries, `bom_coverage.csv`, `fastener_schedule.csv`, `cable_list.csv`, `assembly_sequence.csv`, `source_snapshot.json` |
 | `scene_dump.js` | Dumps the page scene (Playwright) for the self-check |

@@ -21,7 +21,8 @@ A = lambda href, text: '<a href="%s" target="_blank" rel="noopener">%s</a>' % (E
 OWNER = '<a class="who" href="https://github.com/fridayali" target="_blank" rel="noopener">@fridayali</a> <span class="role">(mechanical CAD)</span>'
 
 
-PAGE_BOM = "7.17-F"   # BOM in force on the page (bom717f.py)
+PAGE_BOM = "7.17-F"   # row record of the page (bom717f.py); the procurement BOM of 7 Dec 2026 has no row ids
+PROC_BOM = "procurement BOM of 7 Dec 2026"   # newest BOM document (bom_procurement_2026_12_07.py)
 PREV_SNAP, PREV_BOM = "9 Nov 2026", "Issue 7.15"
 # Generated model files as committed for the previous snapshot (SHA-256, first 16 hex digits). A file that still has this
 # content was not regenerated for the BOM in force on the page; every section built from it says so (model_note). When the
@@ -304,14 +305,14 @@ def conflicts_section():
     rows = [[E(c["item"]), E(c["a"]), E(c["b"]), E(c["status"])] for c in C["conflicts"]]
     body = ("<p>Where documents disagree, the newer explicit owner decision is shown and the conflict is listed here with the decision "
             "it needs. Where a repository disagrees with the documents in force, the document wins unless the repository change is later. "
-            "The first %d rows are those of the 7 Dec 2026 refresh (BOM 7.17-F, the full-robot CAD of 6 Dec 2026 and the owner decisions of "
-            "26 Nov to 7 Dec 2026 against P-03 rev20.6, the decisions register and the software datums); the rows after them are the record "
-            "of 9 Nov 2026 and earlier. A row that an owner decision of 7 Dec 2026 settled starts with \"decided 7 Dec 2026\" and names the "
+            "The first %d rows are those of the refresh of 7 and 8 Dec 2026 (BOM 7.17-F, the procurement BOM of 7 Dec 2026, the full-robot CAD of 6 Dec 2026 and the owner decisions of "
+            "26 Nov to 8 Dec 2026 against P-03 rev20.6, the decisions register and the software datums); the rows after them are the record "
+            "of 9 Nov 2026 and earlier. A row that an owner decision of 7 or 8 Dec 2026 settled starts with \"decided 7 Dec 2026\" or \"decided 8 Dec 2026\" and names the "
             "documents that are to follow; it stays listed until they do.</p>"
             % open(os.path.join(HERE, "conflicts.yaml"), encoding="utf-8").read().split("# 9 Nov 2026 and earlier")[0].count("\n  - {item:")
             + table(["Item", "One source says", "The other says", "State, and what is needed or to follow"], rows))
     return section("conflicts", "Conflicts between sources", body,
-                   "BOM 7.17-F and its drawings (3 Dec 2026), owner decisions of 26 Nov to 7 Dec 2026, P-03 rev20.6, E-01 rev1.8, M-01 rev19.10, "
+                   "BOM 7.17-F and its drawings (3 Dec 2026), " + PROC_BOM + ", owner decisions of 26 Nov to 8 Dec 2026, P-03 rev20.6, E-01 rev1.8, M-01 rev19.10, "
                    "BOM Issue 7.15, decisions.yaml 87c8486, repository heads", when="7 Dec 2026")
 
 

@@ -5,6 +5,11 @@ current roadmap model and tour (Option A, chassis and upper body from the full-r
 post, cables entering from the rear). This folder is the record of that render. Everything here is a simulation
 visualization rendered offline from the roadmap pages; none of it is footage of a real robot.
 
+Later change, not in the videos: on 8 Dec 2026 the junction box on the adapter plate was lengthened by 60 mm to the arm post
+(owner decision of 8 Dec 2026). The videos were rendered before that change and were not rendered again: they show the
+junction box before it was lengthened, ending 21 mm behind the cable duct, and are otherwise current. The posters show the
+opened base without the upper body and are not affected.
+
 ## State
 
 Both videos are finished, verified and looked at. Times in the logs are UTC.

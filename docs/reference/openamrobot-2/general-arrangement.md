@@ -11,6 +11,9 @@ description: Upper-body arrangement of OpenAMRobot 2.0, option B, lift column on
 
 **Applies to:** OpenAMRobot 2.0, upper-body mounting option B, decided on 9 October 2026 and recorded in P-03 revision 18.9 item 18; column position and base sensor layout from P-03 revision 19.0 (12 October 2026). Dimensions in millimetres, heights from the floor (Z = 0); x forward, y left, z up.
 
+!!! note "Owner decisions of 7 and 8 December 2026"
+    This page records the option B values of P-03 (October 2026). Newer owner decisions differ and are shown on the [roadmap pages](roadmap.md): the upper body follows the full-robot CAD of 6 December 2026 with a 60 x 60 mm arm post; the retracted lift is 520 mm and the 10 mm plate on its top carries the arm post, so the arm axis is 990 mm above the floor with the lift retracted and 1340 mm with the lift extended, at x 270 mm; the lift has no fixed stop points, its position comes from the Hall sensors, and limit switches sit at the top and bottom end positions. The stops `L1000`, `L1175` and `L1350` named below are names of the software datums, not hardware stops. P-03 and the software datums are to follow.
+
 !!! warning "Design decision, drawings pending"
     The values below are decided, but the supplier CAD for the lift column hole patterns, the OpenArm J1_A plate outline and the chassis deck pattern orientation is still pending. The drawing set of 28 September 2026 has been withdrawn from this page; it will be regenerated from the option B CAD. Battery and electronics outlines remain placeholders until the mechanical work package (M-01) fixes them.
 
