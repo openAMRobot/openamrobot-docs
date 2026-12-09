@@ -161,7 +161,7 @@ roadmap_only:
   rp_fbb_shelf: {attach: base_link, offset_m: [-0.2475, 0, 0.1345]}
   rz_batcon: {attach: base_link, offset_m: [-0.15, 0, 0.1648]}
   rz_bms: {attach: base_link, offset_m: [-0.201, -0.276, 0.0358]}
-  rz_disc: {attach: base_link, offset_m: [-0.338, -0.056, 0.0935]}
+  rz_disc: {attach: base_link, offset_m: [-0.376, 0.0, 0.0691]}
   rz_f0: {attach: base_link, offset_m: [-0.1625, -0.0105, 0.0517]}
   rz_fbb: {attach: base_link, offset_m: [-0.2475, 0, 0.1607]}
   rz_fchg: {attach: base_link, offset_m: [-0.317, 0.148, -0.0243]}

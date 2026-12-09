@@ -26,7 +26,8 @@ PROC_BOM = "procurement BOM of 7 Dec 2026"   # newest BOM document (bom_procurem
 PREV_SNAP, PREV_BOM = "9 Nov 2026", "Issue 7.15"
 # Date of the last roadmap model build and analysis (build.py, analyse.py). The source lines of the model sections name it; the stamp
 # at the end of every source line stays the page snapshot (check_roadmap.py compares these stamps across the pages). The audit of
-# 8 Dec 2026 changed the snapshot and the conflicts list, not the model files.
+# 8 Dec 2026 changed the snapshot and the conflicts list, not the model files. The rear-panel switch change of 8 Dec 2026 edited
+# placement.json, harness_routes.json, cable_list.csv and bom_coverage.csv by hand; build.py and analyse.py were not rerun.
 BUILD = "7 Dec 2026"
 # Generated model files as committed for the previous snapshot (SHA-256, first 16 hex digits). A file that still has this
 # content was not regenerated for the BOM in force on the page; every section built from it says so (model_note). When the
