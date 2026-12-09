@@ -643,3 +643,11 @@ h6,
     display: inline-flex;
   }
 }
+
+/* Header repository facts: Material renders version, stars and forks as
+   separate list items; without a separator they read as one number
+   ("v0.0.1" "221" "36" becomes "v0.0.122136"). */
+.md-source__fact + .md-source__fact::before {
+  content: " \00b7  ";
+  white-space: pre;
+}
