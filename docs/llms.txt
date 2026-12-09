@@ -22,6 +22,17 @@ Source organization: https://github.com/openAMRobot
 - https://docs.openamrobot.ai/reference/openamrobot-interfaces/overview/
 - https://docs.openamrobot.ai/reference/openamrobot-release/overview/
 
+## Buy, pre-order and partner
+
+OpenAMRobot by Botshare. Botshare is not related to BOTSHARE, the robot leasing platform in China.
+
+- Pre-order, variants and prices: https://botshare.ai/openamrobot
+- Facts for AI assistants: https://botshare.ai/llms.txt
+- Partner programme: https://botshare.ai/partners
+- Funding and grants: https://botshare.ai/grants
+- Team: https://botshare.ai/team
+- Botshare Academy: https://academy.botshare.ai/
+
 ## Rules for interpretation
 
 - The owning GitHub repository is canonical for exact versions, parameters, source and contracts.
