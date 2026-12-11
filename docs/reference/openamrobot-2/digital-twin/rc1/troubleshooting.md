@@ -268,8 +268,9 @@ Unless an entry says otherwise, run the commands in a terminal with the four env
 - **Fix:** give the run time, or use a machine with more cores and no virtualisation layer. Do not shorten the
   scenario limits. On a slow machine run the `fast` profile ([Launch profiles](launch.md)), and run the lift with
   `scn16_lift_stops`.
-- **Report when:** a scenario fails on a machine that ran above about 0.5 real time, or you can attach a log that
-  shows the real-time factor and the failure together. Repository: openamr-upperbody-sw.
+- **Report when:** a scenario fails and you can attach the scenario JSON log, the launch log, the profile you used
+  and the measured real-time factor. These examples do not set a cutoff: a run at a mean RTF of 0.23 passed in CI,
+  and a failure at a low RTF is still worth reporting with those four items. Repository: openamr-upperbody-sw.
 
 ## Demonstrations
 
@@ -298,21 +299,26 @@ Unless an entry says otherwise, run the commands in a terminal with the four env
 ### The scenario says "Gazebo did not start" although the simulation is running
 
 - **Symptom:** `scn01_drive` ends after about one second with "Gazebo did not start: no /clock or no ground truth",
-  while the launch in the other terminal is running and `/clock` has a publisher.
+  while the launch in the other terminal is running and its `/clock` advances.
 - **Likely cause:** a known defect of the scenario's readiness wait
   ([openamr-upperbody-sw issue 161](https://github.com/openAMRobot/openamr-upperbody-sw/issues/161)). The wait counts
   its 120 s budget in simulated time from zero, but the twin's clock already reads its current age when the scenario
   starts, so the budget can be used up before the first check. A reader hit it after pausing about seven minutes
   between the readiness check and the scenario; the code owner confirmed that it can also happen on a fast machine
   without a pause. The fix is not merged yet.
-- **Check:**
+- **Check:** first confirm that the clock really advances. A registered publisher is not enough:
 
     ```bash
     ros2 topic info /clock -v
+    ros2 topic echo --once /clock
     ```
 
-    A publisher count of 1 or more, with the launch still printing, means this entry fits and not the
-    [No /clock](#no-clock) entry.
+    Run the second command twice, a few seconds apart. The `sec` value must be larger the second time. The scenario's message
+    names two things it waits for, a clock and ground truth; the quick start's
+    [readiness check](quick-start.md) shows whether the stack is up, but this page does not give a separate command for
+    ground truth. If you cannot tell, attach the launch log to your report. If the clock does not advance, this is not the entry for you: see
+    [No /clock](#no-clock). If the clock advances and the ground truth is there, and a scenario that you started
+    late fails at once, this entry fits.
 - **Fix:** stop the launch with Ctrl+C, start a fresh one, and run the scenario straight after the readiness check.
   This shortens the time the clock has run; it does not remove the defect.
 - **Report when:** you hit it with a fresh launch and no pause. Add the launch log to issue 161.
