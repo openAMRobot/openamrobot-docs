@@ -277,18 +277,13 @@ is repeated; this figure is from two legs, not a measurement over all runs. The 
     `ros-jazzy-launch-testing-ament-cmake` and `ros-jazzy-ament-cmake-pytest`. Running it from a workspace made by the
     bootstrap script is not covered by the clean-install check.
 
-!!! warning "Recorded run: strict qualification is still open"
-    A recorded run of the acceptance workflow (run 46622700569, upperbody-sw commit
-    `67bd4cf1d271da0ba8b5966eb4cd38cacea66d1c`) returned the strict verdict **NOT STRICT on all three attempts**:
-
-    | Attempt | Mission evidence | Strict verdict |
-    |---|---|---|
-    | 1 | The leg passed 8 of 8 phases. An earlier try was blocked by a missing `/clock`. | NOT STRICT |
-    | 2 | The mission job succeeded. The strict job found no leg records or pinned commits. | NOT STRICT |
-    | 3 | The leg passed 8 of 8 phases. Tote contacts outside the allowed phase reached 0.29 N and 0.402 N. | NOT STRICT |
-
-    In words: the simulated mission completed all eight phases in the recorded run; strict qualification remains
-    open. The follow-up is tracked in [upperbody-sw #154](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154).
-    All statements are simulation findings. Source: the Baseline 1 handoff of 9 December 2026 by the QA lead.
+!!! warning "Strict qualification for rc.2 is still open"
+    This box is about the development branch of openamr-upperbody-sw and the rc.2 candidate, not about the rc.1
+    release commit (`6687f65`). The simulated mission completes all eight phases in recorded runs, and the strict
+    two-run verdict passed on `main` on 9 December 2026 (run 48367924865, commit `24edb9e`). The qualification of
+    the rc.2 candidate has not been run yet. One known intermittent problem can block a start: no `/clock` at launch
+    ([upperbody-sw #135](https://github.com/openAMRobot/openamr-upperbody-sw/issues/135)). Tracking:
+    [upperbody-sw #154](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154). All statements are
+    simulation findings.
 
 Results of the candidate: [Release information](release.md#qualification-summary).
