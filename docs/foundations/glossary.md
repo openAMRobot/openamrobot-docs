@@ -33,7 +33,7 @@ Source: [ROS 2 documentation](https://docs.ros.org/).
 
 The name of the ROS 2 release that rc.1 uses (ROS 2 Jazzy, on Ubuntu 24.04). Other ROS 2 releases are not supported
 for rc.1.
-Source: [rc.1 system requirements](../reference/openamrobot-2/digital-twin/rc1/requirements.md) and [troubleshooting](../reference/openamrobot-2/digital-twin/rc1/troubleshooting.md
+Source: [rc.1 system requirements](../reference/openamrobot-2/digital-twin/rc1/requirements.md) and [troubleshooting](../reference/openamrobot-2/digital-twin/rc1/troubleshooting.md#wrong-ros-distribution).
 
 ## DCO
 
