@@ -246,6 +246,31 @@ Unless an entry says otherwise, run the commands in a terminal with the four env
     Then restart the launch. If the ROS daemon was started with other settings, stop it with `ros2 daemon stop`.
 - **Report when:** discovery fails with both variables set in all terminals. Repository: openamr-upperbody-sw.
 
+## Slow machines
+
+### The simulation runs very slowly
+
+- **Symptom:** the launch works, but scenarios take far longer than the pages say, the scenario prints wait messages
+  about its 50 s or 70 s setup limits, or a scenario fails on a slow machine although the robot did nothing wrong.
+- **Likely cause:** the machine cannot run Gazebo in real time. The real-time factor (RTF) is the simulated time that
+  passes per second of wall time; 1.0 is real time. The project has not measured minimum requirements
+  ([System requirements](requirements.md)), so no machine size is promised. Reported values, each from one run and
+  not a rule for that kind of machine:
+    - a VirtualBox virtual machine, Ubuntu 24.04: mean RTF 0.0202 (minimum 0.0, maximum 0.0746) during
+      `scn16_lift_stops`. About 21 real minutes passed for each lift move of about 25 simulated seconds, and about
+      99 minutes between the end of `scn01_drive` and the end of `scn16_lift_stops`. Both scenarios ended with exit
+      code 0 and `RESULT PASS`;
+    - a 4-vCPU arm64 virtual machine (not a supported architecture in rc.1): launch RTF about 0.39 in the `fast`
+      profile, and `scn01_drive` failed there at about 0.196 (the cause was not separated from the architecture);
+    - a hosted CI runner: `scn01_drive` passed at a mean RTF of 0.23 in the `firmware_sil` profile.
+- **Check:** the JSON log of the scenario (`build1_logs/<scenario>.json`) records the measured real-time factor. Read
+  it before you decide that the scenario failed for another reason.
+- **Fix:** give the run time, or use a machine with more cores and no virtualisation layer. Do not shorten the
+  scenario limits. On a slow machine run the `fast` profile ([Launch profiles](launch.md)), and run the lift with
+  `scn16_lift_stops`.
+- **Report when:** a scenario fails on a machine that ran above about 0.5 real time, or you can attach a log that
+  shows the real-time factor and the failure together. Repository: openamr-upperbody-sw.
+
 ## Demonstrations
 
 ### Navigation goal failure
@@ -269,6 +294,28 @@ Unless an entry says otherwise, run the commands in a terminal with the four env
   the robot. Do not rely on cancel and resume in rc.1.
 - **Report when:** the plain drive scenario fails on a fresh `fast` launch. Attach the JSON log and the launch
   output. Repository: openamr-upperbody-sw.
+
+### The scenario says "Gazebo did not start" although the simulation is running
+
+- **Symptom:** `scn01_drive` ends after about one second with "Gazebo did not start: no /clock or no ground truth",
+  while the launch in the other terminal is running and `/clock` has a publisher.
+- **Likely cause:** a known defect of the scenario's readiness wait
+  ([openamr-upperbody-sw issue 161](https://github.com/openAMRobot/openamr-upperbody-sw/issues/161)). The wait counts
+  its 120 s budget in simulated time from zero, but the twin's clock already reads its current age when the scenario
+  starts, so the budget can be used up before the first check. A reader hit it after pausing about seven minutes
+  between the readiness check and the scenario; the code owner confirmed that it can also happen on a fast machine
+  without a pause. The fix is not merged yet.
+- **Check:**
+
+    ```bash
+    ros2 topic info /clock -v
+    ```
+
+    A publisher count of 1 or more, with the launch still printing, means this entry fits and not the
+    [No /clock](#no-clock) entry.
+- **Fix:** stop the launch with Ctrl+C, start a fresh one, and run the scenario straight after the readiness check.
+  This shortens the time the clock has run; it does not remove the defect.
+- **Report when:** you hit it with a fresh launch and no pause. Add the launch log to issue 161.
 
 ### A scenario ends BLOCKED
 
@@ -309,5 +356,9 @@ Unless an entry says otherwise, run the commands in a terminal with the four env
     ros2 run openamrobot_build1_scene setup_vcan_all.sh --delete
     ```
 
+- **Seen under heavy load:** in one run in a VirtualBox virtual machine (mean RTF about 0.02), `rviz2` and
+  `lifecycle_manager` did not stop within the 10 s `SIGTERM` timeout and were killed (exit code -9), and Ubuntu showed
+  a "System program problem detected" dialog. `navigate_through_poses_goal_proxy_node` also exited with code 1 during
+  teardown. The shell prompt came back. This is one reader report; it is not yet in the issue tracker.
 - **Report when:** a process cannot be stopped with Ctrl+C on repeated runs and is not covered by the notes above.
   Repository: openamr-upperbody-sw.
