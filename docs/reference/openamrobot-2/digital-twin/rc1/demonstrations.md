@@ -278,12 +278,16 @@ is repeated; this figure is from two legs, not a measurement over all runs. The 
     bootstrap script is not covered by the clean-install check.
 
 !!! warning "Strict qualification for rc.2 is still open"
-    This box is about the development branch of openamr-upperbody-sw and the rc.2 candidate, not about the rc.1
-    release commit (`6687f65`). The simulated mission completes all eight phases in recorded runs, and the strict
-    two-run verdict passed on `main` on 9 December 2026 (run 48367924865, commit `24edb9e`). The qualification of
-    the rc.2 candidate has not been run yet. One known intermittent problem can block a start: no `/clock` at launch
-    ([upperbody-sw #135](https://github.com/openAMRobot/openamr-upperbody-sw/issues/135)). Tracking:
-    [upperbody-sw #154](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154). All statements are
-    simulation findings.
+    The simulated Baseline 1 mission completed all eight phases in recorded runs. A
+    [strict two-leg dispatch](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/48367924865)
+    passed on Upperbody `main` on 9 December 2026 at commit `24edb9e`.
+    That dispatch was a simulation run on main. Qualification of the frozen rc.2
+    candidate is still pending. For the rc.1 candidate covered by this page, see
+    [Release information](release.md#qualification-summary).
+
+    One known intermittent startup issue can block a mission try when Gazebo
+    publishes no [`/clock`](https://github.com/openAMRobot/openamr-upperbody-sw/issues/135).
+    See [Upperbody #154](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154)
+    for the rc.2 qualification tracking. These observations cover simulation.
 
 Results of the candidate: [Release information](release.md#qualification-summary).
