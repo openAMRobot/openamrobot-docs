@@ -277,18 +277,17 @@ is repeated; this figure is from two legs, not a measurement over all runs. The 
     `ros-jazzy-launch-testing-ament-cmake` and `ros-jazzy-ament-cmake-pytest`. Running it from a workspace made by the
     bootstrap script is not covered by the clean-install check.
 
-!!! warning "Recorded run: strict qualification is still open"
-    A recorded run of the acceptance workflow (run 46622700569, upperbody-sw commit
-    `67bd4cf1d271da0ba8b5966eb4cd38cacea66d1c`) returned the strict verdict **NOT STRICT on all three attempts**:
+!!! warning "Strict qualification for rc.2 is still open"
+    The simulated Baseline 1 mission completed all eight phases in recorded runs. A
+    [strict two-leg dispatch](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/48367924865)
+    passed on Upperbody `main` on 9 December 2026 at commit `24edb9e`.
+    That dispatch was a simulation run on main. Qualification of the frozen rc.2
+    candidate is still pending. For the rc.1 candidate covered by this page, see
+    [Release information](release.md#qualification-summary).
 
-    | Attempt | Mission evidence | Strict verdict |
-    |---|---|---|
-    | 1 | The leg passed 8 of 8 phases. An earlier try was blocked by a missing `/clock`. | NOT STRICT |
-    | 2 | The mission job succeeded. The strict job found no leg records or pinned commits. | NOT STRICT |
-    | 3 | The leg passed 8 of 8 phases. Tote contacts outside the allowed phase reached 0.29 N and 0.402 N. | NOT STRICT |
-
-    In words: the simulated mission completed all eight phases in the recorded run; strict qualification remains
-    open. The follow-up is tracked in [upperbody-sw #154](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154).
-    All statements are simulation findings. Source: the Baseline 1 handoff of 9 December 2026 by the QA lead.
+    One known intermittent startup issue can block a mission try when Gazebo
+    publishes no [`/clock`](https://github.com/openAMRobot/openamr-upperbody-sw/issues/135).
+    See [Upperbody #154](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154)
+    for the rc.2 qualification tracking. These observations cover simulation.
 
 Results of the candidate: [Release information](release.md#qualification-summary).
