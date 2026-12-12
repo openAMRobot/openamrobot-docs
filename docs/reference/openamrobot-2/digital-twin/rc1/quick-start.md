@@ -45,6 +45,10 @@ git -C openamrobot-manifest checkout v2.0.0-rc.1
 bash openamrobot-manifest/tools/bootstrap_digital_twin.sh "$HOME/oamr_dt_ws"
 ```
 
+On a machine that has just booted for the first time, `apt-get update` can stop with
+`Could not get lock /var/lib/apt/lists/lock`: the automatic upgrade service holds it for the first minute or two.
+Nothing is wrong with the machine — wait a minute and run the line again.
+
 The `git checkout` line selects the release tag of the installer, which installs exactly the software this page
 describes. The [Installation](installation.md#install-with-the-bootstrap-script) page explains it and every step.
 
