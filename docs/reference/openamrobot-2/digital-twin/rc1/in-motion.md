@@ -13,10 +13,15 @@ description: Short simulation clips and a still of the OpenAMRobot 2.0 model in 
     - **Simulation only.** These are renderings of a MuJoCo model. They are not the real robot and are not evidence
       of hardware, safety or physical acceptance.
     - **Not the rc.1 Gazebo twin.** The [rc.1 quick start](quick-start.md) installs the Gazebo twin. These clips come
-      from the separate MuJoCo model, generated from the branch of upperbody-sw pull request #69 at commit `4c68dae`
-      (that pull request was not merged when this page was written), with platform-sw `8e7a454`. The rc.1 platform pin
-      is `2ac4070`, so the two are not the same state of the software.
-    - Recorded on 8 December 2026 by Manas Reddy Arumalla.
+      from the separate MuJoCo model of
+      [openamr-upperbody-sw](https://github.com/openAMRobot/openamr-upperbody-sw).
+    - **Recorded before the model was merged.** They were rendered on 8 December 2026 from the branch of pull request
+      #69 at commit `4c68dae`, with platform-sw `8e7a454`. On 11 December the pull request was merged into `main`
+      (commit `7ad75cd`), and later changes there differ from what you see here: the platform pin moved to the rc.1
+      release platform `2ac4070` (pull request #158), and the finger collision shape changed from one convex hull to
+      four convex pieces per finger (pull request #159). The clips have not been re-rendered, and the commands in the
+      notes below have not been re-run against `main`. Colours, motion and poses are those of the 8 December model.
+    - Recorded by Manas Reddy Arumalla.
 
 ## The twin from all sides (12 s)
 
