@@ -22,6 +22,25 @@ Source: [OpenAMRobot navigation concepts](../reference/openamr-platform-sw/conce
 where the robot is in that map. This differs from locating the robot on an
 already saved map. Source: [SLAM Toolbox](https://github.com/SteveMacenski/slam_toolbox).
 
+## ROS 2
+
+The Robot Operating System 2: open-source software libraries and tools that let the parts of a robot (sensors,
+navigation, arms, controllers) run as separate programs and exchange messages. OpenAMRobot is built on it; the other
+terms on this page, such as Nav2, belong to it.
+Source: [ROS 2 documentation](https://docs.ros.org/).
+
+## Jazzy
+
+The name of the ROS 2 release that rc.1 uses (ROS 2 Jazzy, on Ubuntu 24.04). Other ROS 2 releases are not supported
+for rc.1.
+Source: [rc.1 system requirements](../reference/openamrobot-2/digital-twin/rc1/requirements.md) and [troubleshooting](../reference/openamrobot-2/digital-twin/rc1/troubleshooting.md#wrong-ros-distribution).
+
+## DCO
+
+The Developer Certificate of Origin: a statement, added to every commit with `git commit -s`, that you have the right
+to submit the change. It does not replace the Contributor Agreement.
+Source: [documentation standard](https://github.com/openAMRobot/openamrobot-docs/blob/main/docs/DOCUMENTATION_STANDARD.md).
+
 ## ACT
 
 **Action Chunking with Transformers:** a method that learns from demonstrations

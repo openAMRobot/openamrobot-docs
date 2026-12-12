@@ -15,8 +15,8 @@ OpenAMRobot is an open-source robot platform with a mobile base, a lift and two 
 
 Before you start, read what does not work yet: [Known issues and limitations](reference/openamrobot-2/digital-twin/rc1/limitations.md).
 
-!!! tip "New: OpenAMRobot 2.0 Digital Twin rc.1"
-    Run the whole OpenAMRobot 2.0 robot in simulation on Ubuntu 24.04: [Start here](reference/openamrobot-2/digital-twin/rc1/index.md).
+!!! tip "Want to understand rc.1 before you install it?"
+    Read the [rc.1 overview](reference/openamrobot-2/digital-twin/rc1/index.md): what it contains, what it needs and what it does not do yet.
 
 New to the terminology? Read the [plain-English glossary](foundations/glossary.md).
 
