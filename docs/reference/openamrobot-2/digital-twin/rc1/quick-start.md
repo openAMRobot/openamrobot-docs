@@ -36,6 +36,26 @@ the profile the clean-install check in CI starts.
 - `sudo` rights and network access for the installation.
 - Two terminals. They are called Terminal 1 and Terminal 2 on all pages of this section.
 
+### How fast it will run on your machine
+
+The supported and tested setup is a native Ubuntu 24.04 machine with an x86_64 processor. The project has not measured
+a minimum for processor, memory or disk ([System requirements](requirements.md)). What has been seen, each time on one
+machine and not as a rule for that kind of machine:
+
+| Machine | What was seen |
+|---|---|
+| Hosted CI runner, 4 cores, no graphics card (tested) | real-time factor about 0.36 in `fast`; drive scenario 1.3 to 3.9 minutes |
+| Windows 11 with WSL2, 6 cores, 7.4 GiB for WSL (reported, not supported) | install, Gazebo, RViz and the drive worked; real-time factor 0.16 to 0.21 |
+| VirtualBox virtual machine, Ubuntu 24.04 (reported, not tested) | both scenarios passed, at a mean real-time factor of 0.02: about 99 minutes between the two |
+| 4-vCPU arm64 virtual machine (not supported) | install worked in 12 minutes; the drive scenario failed at a real-time factor of about 0.2, and the cause was not separated from the architecture |
+
+The real-time factor is the simulated time that passes per second of wall time; 1.0 is real time. A slow machine
+mostly makes the scenarios take longer, not fail, because the scenario limits are counted in simulation time. If you
+have a Windows or macOS computer, a virtual machine or a weak laptop, expect long waits; a native Ubuntu machine is the
+realistic recommendation. A hosted simulation environment for people without suitable hardware is being worked on; it
+does not exist yet. Separate a slow run from a real defect with
+[Troubleshooting, slow machines](troubleshooting.md#the-simulation-runs-very-slowly).
+
 ## 3. Install
 
 ```bash
@@ -44,6 +64,19 @@ git clone https://github.com/openAMRobot/openamrobot-manifest.git
 git -C openamrobot-manifest checkout v2.0.0-rc.1
 bash openamrobot-manifest/tools/bootstrap_digital_twin.sh "$HOME/oamr_dt_ws"
 ```
+
+**Terminal:** any terminal, in a directory where you may create a folder. Your home directory is fine. The third and
+fourth lines use a path relative to the folder `openamrobot-manifest` that the second line creates there, so run all
+four lines from the same directory.
+
+**Expected:** `git clone` prints `Cloning into 'openamrobot-manifest'...`. `git checkout` of a tag prints a note that
+you are in a detached HEAD state; that is expected, because a tag is not a branch. The script prints each of its steps
+and ends by printing the four environment lines of [Installation, step 6](installation.md#6-environment-of-every-new-terminal).
+It may print `rosdep init: already initialized`; that is harmless. The first run took between 5.5 and 9 minutes on a
+hosted runner with the previous candidate, and 12 minutes in a 4-vCPU arm64 virtual machine. It asks for your `sudo`
+password.
+
+**Next:** step 4, in a new terminal.
 
 On a machine that has just booted for the first time, `apt-get update` can stop with
 `Could not get lock /var/lib/apt/lists/lock`: the automatic upgrade service holds it for the first minute or two.
@@ -67,7 +100,11 @@ export CYCLONEDDS_URI='<CycloneDDS><Domain Id="any"><Discovery><MaxAutoParticipa
 ros2 launch openamrobot_build1_scene build1.launch.py profile:=fast rviz:=true
 ```
 
-Leave Terminal 1 running.
+**Directory:** any. **Expected:** the window and the lines listed under "What you should see" below. In CI, headless,
+the twin was ready 24 and 43 seconds after the launch command; with windows, on a slow machine, it takes longer.
+**Next:** open Terminal 2 and check that the twin is ready.
+
+Leave Terminal 1 running for the whole quick start: the demonstrations need it, and closing it stops the twin.
 
 !!! warning "This launch is for driving only"
     With `profile:=fast` and the default engine, run `scn01_drive` and nothing with the arms. `scn03_arms_reach`
@@ -123,6 +160,11 @@ ros2 run tf2_ros tf2_echo base_footprint lift_carriage_link
 A transform must print repeatedly; stop it with Ctrl+C. In RViz the robot model is drawn only when
 `/robot_description` and TF are present, so a complete robot in RViz is the visual form of the same check.
 
+**Expected:** `ros2 topic info /clock -v` shows one publisher; `ros2 topic echo --once /odom` prints one message and
+returns; `tf2_echo` prints a transform about once a second until you stop it. If any of them prints nothing, or a
+command hangs, see [Troubleshooting, No /clock](troubleshooting.md#no-clock). **Next:** run the drive demonstration
+straight away; do not wait several minutes first (see the note after the table in step 5).
+
 You do not have to wait by hand before the next step: the scenario runner waits for the stack itself and names what
 is missing if it gives up.
 
@@ -148,6 +190,16 @@ spot.
 The log is `build1_logs/scn01_drive.json` in the directory where you ran the command. Print the exit code with
 `echo $?` straight after the command.
 
+**Directory:** a directory you can write to, because the log folder `build1_logs/` is created in it; from a read-only
+directory the scenario stops with `OSError: [Errno 30] Read-only file system`. **Expected:** the robot drives forward
+and turns, then the prompt returns with exit code 0. **Next:** step 6, in the same terminal and the same launch.
+
+!!! note "Run it soon after the readiness check"
+    If you wait several minutes between the readiness check and this command, the scenario can stop after about one
+    second with "Gazebo did not start: no /clock or no ground truth" although the twin is running. This is a known
+    defect of the scenario's wait ([openamr-upperbody-sw issue 161](https://github.com/openAMRobot/openamr-upperbody-sw/issues/161)),
+    not a fault of your machine. See [Troubleshooting](troubleshooting.md#the-scenario-says-gazebo-did-not-start-although-the-simulation-is-running).
+
 In the automated installation test this scenario ended with exit code 0 on both fresh machines, with the software
 this page installs. No duration is quoted here: the CI step
 that contains it also contains the start-up wait, and took between 3 and 4 minutes in total on a hosted runner.
@@ -164,7 +216,20 @@ The lift carriage travels to its stops (0.350 m, 0.0 m, 0.175 m, 0.350 m, 0.0 m)
 was reached within 0.003 m and the controller never reported success before arrival. The clean-install check in CI
 runs this scenario in the same launch, after the drive.
 
+**Directory:** the same as in step 5. **Expected:** exit code 0, and the lift carriage visibly travels the column in the
+Gazebo window. On a very slow machine this scenario takes a long time (about 21 real minutes per lift move were reported
+at a real-time factor of 0.02). **Next:** step 7 to stop, or the next page.
+
 For arms and grippers, stop this launch first and follow [Grasp](demonstrations.md#4-grasp).
+
+### What a successful result looks like
+
+- Terminal 2: `echo $?` printed `0` after both scenarios.
+- `build1_logs/scn01_drive.json` and `build1_logs/scn16_lift_stops.json` exist in the directory where you ran them.
+- Gazebo and RViz showed the robot driving, turning and raising the lift.
+
+That is the whole quick start. It proves that the software and the model agree with each other in simulation; it is not
+a hardware or safety result.
 
 ## 7. Stop
 
@@ -181,6 +246,18 @@ Two things can look like errors and are known:
 
 If a process is left over, see [Troubleshooting, shutdown](troubleshooting.md#shutdown). Do not end processes by a
 broad name pattern on a machine that runs anything else.
+
+## If something does not work
+
+| What you see | Where to look |
+|---|---|
+| `apt-get update` stops with "Could not get lock" | wait a minute and run it again (step 3) |
+| the install or the launch stops early | [Troubleshooting](troubleshooting.md): Installation, Workspace, Launch |
+| no `/clock`, or the launch prints `BLOCKED` | [No /clock](troubleshooting.md#no-clock) |
+| a scenario stops after about one second with "Gazebo did not start" | [the scenario readiness defect](troubleshooting.md#the-scenario-says-gazebo-did-not-start-although-the-simulation-is-running) |
+| everything works but is very slow | [Slow machines](troubleshooting.md#the-simulation-runs-very-slowly) |
+| `rviz2` reports an error, or a process stays after Ctrl+C | step 7 and [Shutdown](troubleshooting.md#shutdown) |
+| a limit that is already known | [Known issues and limitations](limitations.md) |
 
 ## 8. Where next
 
