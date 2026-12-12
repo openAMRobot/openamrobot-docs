@@ -1,11 +1,11 @@
 ---
-title: Hardware architecture
+title: Reference mobile base: hardware architecture
 tags: [builder, integrator]
 status: experimental
 description: Understand the validated OpenAMRobot base platform, its subsystem boundaries, and the difference between the reference build and roadmap options.
 ---
 
-# Hardware architecture
+# Reference mobile base: hardware architecture
 
 **Canonical source:** [`openamr-platform-hw/product-architecture.md`](https://github.com/openAMRobot/openamr-platform-hw/blob/main/product-architecture.md)
 **Applies to:** the documented OpenAMRobot reference mobile base; verify repository revision before changing hardware or firmware.
