@@ -1,5 +1,7 @@
 ---
 title: Prepare
+search:
+  exclude: true
 ---
 
 <section class="oamr-hero oamr-hero--compact"><div><span class="oamr-status oamr-status--planned">Under development</span><h1>Prepare</h1><p>Plan and verify prepare as part of a controlled physical build.</p></div><img src="https://avatars.githubusercontent.com/u/175850144?v=4" alt="OpenAMRobot logo"></section>
