@@ -1,5 +1,7 @@
 ---
 title: Named Locations
+search:
+  exclude: true
 ---
 
 <section class="oamr-hero oamr-hero--compact"><div><span class="oamr-status oamr-status--planned">Under development</span><h1>Named Locations</h1><p>Guide an operator through named locations using task language.</p></div><img src="https://avatars.githubusercontent.com/u/175850144?v=4" alt="OpenAMRobot logo"></section>
