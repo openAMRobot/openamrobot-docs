@@ -16,7 +16,7 @@ description: Generate the MuJoCo model of OpenAMRobot 2.0 from the robot descrip
 About 15 minutes, no GPU needed.
 
 **Written by** Manas Reddy Arumalla, who ran every step on a fresh clone of `main` at commit `21a82d9` on 12 December 2026.
-**Run on WSL by** Tushar Goel, whose five fixes are in.
+**Run on WSL (Windows 11, Ubuntu 24.04) by** Tushar Goel at the same commit `21a82d9`; his five fixes are in. Run evidence of the author: [PR 131, comment of 13 December 2026](https://github.com/openAMRobot/openamrobot-docs/pull/131#issuecomment-7675761632).
 This page does not belong to the rc.1 release: it describes the rc.2 work on the `main` branch of
 [openamr-upperbody-sw](https://github.com/openAMRobot/openamr-upperbody-sw), and `main` moves on.
 
