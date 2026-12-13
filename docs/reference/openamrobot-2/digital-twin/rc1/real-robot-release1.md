@@ -56,6 +56,8 @@ export CYCLONEDDS_URI='<CycloneDDS><Domain><Discovery><ParticipantIndex>auto</Pa
 
 The project's decision is that the stack should ship its own CycloneDDS configuration with the raised limit, loaded by bring-up, the UI and the command-line tools through `CYCLONEDDS_URI`. Until that exists, set it yourself in every shell.
 
+**See also:** workspace CycloneDDS configuration is in development (platform-sw #235) and the lab profile in platform-sw #237.
+
 ## Build rc.1 next to the old software
 
 **Terminal:** a terminal on the robot. **Directory:** the `ros2` folder of your rc.1 checkout of `openamr-platform-sw`, with `openamrobot-interfaces` and `sllidar_ros2` cloned into its `src/` folder.
@@ -79,8 +81,8 @@ On the tested unit this built 11 packages in under 2 minutes at 50 °C. The `sou
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-source <rc1-workspace>/ros2/install/setup.bash
-source <ui-workspace>/ros2/install/setup.bash
+source "$RC1_WORKSPACE"/ros2/install/setup.bash
+source "$UI_WORKSPACE"/ros2/install/setup.bash
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ROS_DOMAIN_ID=0
 export CYCLONEDDS_URI='<CycloneDDS><Domain><Discovery><ParticipantIndex>auto</ParticipantIndex><MaxAutoParticipantIndex>120</MaxAutoParticipantIndex></Discovery></Domain></CycloneDDS>'
 ros2 launch openamr_ui_bringup ui.launch.py use_sim_time:=false
@@ -93,18 +95,18 @@ The UI listens on port 5050 of the Pi. The documentation's `installation.md` sou
 1. Start the rc.1 bring-up for the real robot (`bringup.launch.py sim:=false`): Nav2, AMCL, stop gate, `twist_mux`, velocity smoother and collision monitor.
 2. Check the scan before anything else: `/scan` must have data. If it is silent, fix the LiDAR (above) first.
 3. Start the UI (above).
-4. **The stop lock is on at start.** Release it with the Resume button. The first press is rejected ("action-status discovery grace period not yet elapsed"): a 0.5 s timer starts at the first attempt, and a second press passes. This is known.
+4. **The stop lock is on at start.** Release it with the Resume button. The first press is rejected ("action-status discovery grace period not yet elapsed"): the second press passes. This is known and tracked in platform-sw #236.
 5. Set the start pose (below). Only then expect navigation.
 6. Test manual driving with the wheels off the ground: forward, left, right and stop worked. **Reverse is clamped to zero by design** (decision D-19, `velocity_smoother` `min_velocity: [0.0, 0.0, -0.5]`).
 
 After a reboot nothing starts by itself: the robot software is idle until you start the launches by hand.
 
 !!! danger "Do not publish on /cmd_vel directly"
-    A local web teleop script that publishes `geometry_msgs/Twist` on `/cmd_vel` bypasses the stop lock and the collision monitor under the full rc.1 stack. Use it only with the base-only bring-up, for mapping.
+    Direct publishing of `geometry_msgs/Twist` on `/cmd_vel` bypasses the stop lock and the collision monitor under the full rc.1 stack. Direct publishing belongs only to approved bench procedures; it must not appear in production or public documentation.
 
 ## Localization and the start pose
 
-- AMCL waited for a start pose although `set_initial_pose: true` is in `nav2_params.yaml`: it logged "Please set the initial pose" until `/initialpose` was published. Set the pose from the UI's Map page (Set pose) after every launch.
+ - AMCL requires a start pose: it logs "Please set the initial pose" until `/initialpose` is published. This is by design—on a real robot the robot rarely starts at the map origin, so `bringup.launch.py` sets `set_initial_pose:=false`. Set the pose from the UI's Map page (Set pose) after every launch.
 - If Nav2 aborted because there were no scans, recover with the pose first, then a lifecycle reset and startup of `lifecycle_manager_navigation` (command 3, then command 0 of `/lifecycle_manager_navigation/manage_nodes`).
 - Maps: the operator built a new map with `slam_toolbox` under rc.1 (241 x 180 cells at 0.05 m). The UI's Maps page "Start mapping" and "Save" still use the old gmapping path (`mapping_launch.py`, `map_server map_saver`); that was read in the source and not exercised.
 - Navigation goals stay unavailable until sensor data, localization and TF are valid; that is the project's stated intention for the stack.
@@ -135,7 +137,7 @@ With the full stack and the UI, the load average was 13 to 27 on 4 cores, and `e
 | `ros2 topic echo` prints nothing, the UI nodes do not start, "Failed to find a free participant index" | the 32 CycloneDDS participants are used up | set `CYCLONEDDS_URI` as above in that shell |
 | `/scan` is silent, Nav2 aborts bring-up | the LiDAR did not start scanning | replug the USB cable; use one driver only; see LiDAR |
 | "Please set the initial pose" and no navigation | AMCL has no start pose | set the pose on the UI's Map page |
-| Resume is rejected the first time | the 0.5 s discovery grace period | press Resume again |
+| Resume is rejected the first time | the discovery grace period | press Resume again (tracked in platform-sw #236) |
 | the UI shows simulated time or nothing moves | `use_sim_time` is true | launch with `use_sim_time:=false` |
 | the stop gate fails at import | `openamr_nav_msgs` is not built | add `openamrobot-interfaces` to the workspace |
 | the build stops in `openamrobot_docking` | `openamrobot_gazebo` was skipped | include it in the build |
