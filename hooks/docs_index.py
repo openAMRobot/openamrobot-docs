@@ -52,6 +52,16 @@ def private_word(text: str):
     return None
 
 
+def contains_private_term(value: object) -> bool:
+    if isinstance(value, str):
+        return private_word(value) is not None
+    if isinstance(value, dict):
+        return any(contains_private_term(key) or contains_private_term(item) for key, item in value.items())
+    if isinstance(value, list):
+        return any(contains_private_term(item) for item in value)
+    return False
+
+
 def skipped(src_uri: str) -> bool:
     return src_uri in SKIP_FILES or src_uri.startswith(SKIP_PREFIXES)
 
@@ -84,7 +94,7 @@ def is_stub(meta: dict) -> bool:
     return bool(isinstance(search, dict) and search.get("exclude"))
 
 
-def page_record(src_uri: str, url: str, title: str, markdown: str, meta: dict, section: str, commit: str) -> dict:
+def page_record(src_uri: str, url: str, title: str, markdown: str, meta: dict, section: str, commit: str | None) -> dict:
     description = str(meta.get("description") or "").strip()
     return {
         "url": url,
@@ -109,7 +119,7 @@ def build_index(pages: list[dict], facts: dict, site_url: str, built_from: str) 
         "schema_version": SCHEMA_VERSION,
         "site_url": site_url,
         "built_from_commit": built_from,
-        "note": "Template stub pages are not listed. Each page names its source file and the commit it was built from.",
+        "note": "Template stub pages are not listed. source_commit is the last commit to change the source file, or null when per-file history is unavailable.",
         "facts": out_facts,
         "pages": pages,
     }
@@ -129,7 +139,7 @@ def render_llms(index: dict) -> str:
     lines += [
         "## Machine-readable index",
         "",
-        "- [docs-index.json](%sdocs-index.json): every page above with its source file and commit, and the release facts" % index["site_url"],
+        "- [docs-index.json](%sdocs-index.json): every page above with its source file, commit when available, and the release facts" % index["site_url"],
         "- [llms-full.txt](%sllms-full.txt): the text of every page above" % index["site_url"],
         "",
     ]
@@ -140,8 +150,10 @@ def render_full(index: dict, texts: dict[str, str]) -> str:
     chunks = []
     for p in index["pages"]:
         body = texts.get(p["url"], "")
+        source_commit = p["source_commit"]
+        short_commit = source_commit[:12] if source_commit else "unknown"
         chunks.append(
-            "# %s\n\nURL: %s\nSource: %s (commit %s)\n\n%s\n" % (p["title"], p["url"], p["source_file"], p["source_commit"][:12], body.strip())
+            "# %s\n\nURL: %s\nSource: %s (commit %s)\n\n%s\n" % (p["title"], p["url"], p["source_file"], short_commit, body.strip())
         )
     return "\n---\n\n".join(chunks)
 
@@ -159,11 +171,8 @@ def on_page_markdown(markdown, page, config, files):
     hit = private_word(markdown)
     if hit:
         raise ValueError("docs_index: %s contains a private term; the index is not written" % page.file.src_uri)
-    root = Path(config["config_file_path"]).resolve().parent
-    src = "docs/" + page.file.src_uri
-    commit = _git(root, "log", "-1", "--format=%H", "--", src) or _git(root, "rev-parse", "HEAD")
     site_url = config["site_url"]
-    rec = page_record(page.file.src_uri, site_url + page.url, page.title or "", markdown, page.meta, section_of(page) or fallback_section(page.file.src_uri), commit)
+    rec = page_record(page.file.src_uri, site_url + page.url, page.title or "", markdown, page.meta, section_of(page) or fallback_section(page.file.src_uri), None)
     rec["_text"] = strip_front_matter(markdown)
     _PAGES.append(rec)
     return markdown
@@ -178,7 +187,18 @@ def on_post_build(config):
     pages = [{k: v for k, v in p.items() if k != "_text"} for p in _PAGES]
     texts = {p["url"]: p["_text"] for p in _PAGES}
     _PAGES.clear()
+    if _git(root, "rev-parse", "--is-shallow-repository") == "false":
+        for page in pages:
+            page["source_commit"] = _git(root, "log", "-1", "--format=%H", "--", page["source_file"]) or None
     index = build_index(pages, facts, config["site_url"], built_from)
-    (site_dir / "docs-index.json").write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (site_dir / "llms.txt").write_text(render_llms(index), encoding="utf-8")
-    (site_dir / "llms-full.txt").write_text(render_full(index, texts), encoding="utf-8")
+    outputs = {
+        "docs-index.json": index,
+        "llms.txt": render_llms(index),
+        "llms-full.txt": render_full(index, texts),
+    }
+    for name, value in outputs.items():
+        if contains_private_term(value):
+            raise ValueError(f"docs_index: {name} contains a private term; the index is not written")
+    outputs["docs-index.json"] = json.dumps(index, indent=2, ensure_ascii=False) + "\n"
+    for name, value in outputs.items():
+        (site_dir / name).write_text(value, encoding="utf-8")
