@@ -47,7 +47,7 @@ machine and not as a rule for that kind of machine:
 | Hosted CI runner, 4 cores, no graphics card (tested) | real-time factor about 0.36 in `fast`; drive scenario 1.3 to 3.9 minutes |
 | Windows 11 with WSL2, 6 cores, 7.4 GiB for WSL (reported, not supported) | install, Gazebo, RViz and the drive worked; real-time factor 0.16 to 0.21 |
 | VirtualBox virtual machine, Ubuntu 24.04 (reported, not tested) | both scenarios passed, at a mean real-time factor of 0.02: about 99 minutes between the two |
-| 4-vCPU arm64 virtual machine (not supported) | install worked in 12 minutes; the drive scenario failed at a real-time factor of about 0.2, and the cause was not separated from the architecture |
+| 4-vCPU arm64 virtual machine (not supported) | install worked in 12 minutes; on a fresh launch the drive scenario failed (the Nav2 goal ended with status 6 and the base moved 0.0 m) at a real-time factor of about 0.2, and the cause was not separated from the architecture. A second, instant failure after a pause on the same machine was the readiness defect of step 5, which has nothing to do with arm64 |
 
 The real-time factor is the simulated time that passes per second of wall time; 1.0 is real time. A slow machine
 mostly makes the scenarios take longer, not fail, because the scenario limits are counted in simulation time. If you
@@ -198,7 +198,9 @@ and turns, then the prompt returns with exit code 0. **Next:** step 6, in the sa
     If you wait several minutes between the readiness check and this command, the scenario can stop after about one
     second with "Gazebo did not start: no /clock or no ground truth" although the twin is running. This is a known
     defect of the scenario's wait ([openamr-upperbody-sw issue 161](https://github.com/openAMRobot/openamr-upperbody-sw/issues/161)),
-    not a fault of your machine. See [Troubleshooting](troubleshooting.md#the-scenario-says-gazebo-did-not-start-although-the-simulation-is-running).
+    not a fault of your machine. It is fixed on the main branch of openamr-upperbody-sw since 12 December 2026
+    ([pull request 163](https://github.com/openAMRobot/openamr-upperbody-sw/pull/163)), but not in the rc.1 tag that this
+    page installs. See [Troubleshooting](troubleshooting.md#the-scenario-says-gazebo-did-not-start-although-the-simulation-is-running).
 
 In the automated installation test this scenario ended with exit code 0 on both fresh machines, with the software
 this page installs. No duration is quoted here: the CI step
@@ -217,7 +219,11 @@ was reached within 0.003 m and the controller never reported success before arri
 runs this scenario in the same launch, after the drive.
 
 **Directory:** the same as in step 5. **Expected:** exit code 0, and the lift carriage visibly travels the column in the
-Gazebo window. On a very slow machine this scenario takes a long time (about 21 real minutes per lift move were reported
+Gazebo window. On a machine that runs close to real time, this scenario can also stop after about one second with
+"Gazebo did not start" (the same defect as in step 5), because every scenario starts its wait from zero and gives up once
+the simulator clock is past 120 s at its start; this can happen two minutes after the launch, without any pause of
+yours, and has not yet been reported from a desktop machine. If it happens, stop the launch (step 7), start it again and
+run the lift scenario first. On a very slow machine this scenario takes a long time (about 21 real minutes per lift move were reported
 at a real-time factor of 0.02). **Next:** step 7 to stop, or the next page.
 
 For arms and grippers, stop this launch first and follow [Grasp](demonstrations.md#4-grasp).
