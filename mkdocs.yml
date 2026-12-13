@@ -105,6 +105,7 @@ nav:
   - Glossary: foundations/glossary.md
 - Build and operate:
   - Hardware and bill of materials: reference/openamrobot-2/hardware-architecture.md
+  - Bring up rc.1 on a real robot (Release 1): reference/openamrobot-2/digital-twin/rc1/real-robot-release1.md
   - Build:
     - build/index.md
     - Bring-up:
