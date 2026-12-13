@@ -305,7 +305,9 @@ Unless an entry says otherwise, run the commands in a terminal with the four env
   its 120 s budget in simulated time from zero, but the twin's clock already reads its current age when the scenario
   starts, so the budget can be used up before the first check. A reader hit it after pausing about seven minutes
   between the readiness check and the scenario; the code owner confirmed that it can also happen on a fast machine
-  without a pause. The fix is not merged yet.
+  without a pause: every scenario starts its wait from zero, so on a machine near real time a later scenario (the lift
+  in the quick start) can hit it two minutes after the launch. The fix, [pull request 163](https://github.com/openAMRobot/openamr-upperbody-sw/pull/163),
+  has been on the main branch of openamr-upperbody-sw since 12 December 2026; it is not in the rc.1 tag.
 - **Check:** first confirm that the clock really advances. A registered publisher is not enough:
 
     ```bash
@@ -320,7 +322,8 @@ Unless an entry says otherwise, run the commands in a terminal with the four env
     [No /clock](#no-clock). If the clock advances and the ground truth is there, and a scenario that you started
     late fails at once, this entry fits.
 - **Fix:** stop the launch with Ctrl+C, start a fresh one, and run the scenario straight after the readiness check.
-  This shortens the time the clock has run; it does not remove the defect.
+  This shortens the time the clock has run; it does not remove the defect in the rc.1 tag. If the lift scenario is the
+  one that stops, start the launch again and run the lift scenario first.
 - **Report when:** you hit it with a fresh launch and no pause. Add the launch log to issue 161.
 
 ### A scenario ends BLOCKED

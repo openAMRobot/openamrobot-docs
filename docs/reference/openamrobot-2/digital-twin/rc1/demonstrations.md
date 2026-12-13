@@ -277,4 +277,17 @@ is repeated; this figure is from two legs, not a measurement over all runs. The 
     `ros-jazzy-launch-testing-ament-cmake` and `ros-jazzy-ament-cmake-pytest`. Running it from a workspace made by the
     bootstrap script is not covered by the clean-install check.
 
+!!! warning "Strict qualification for rc.2 is still open"
+    The simulated Baseline 1 mission completed all eight phases in recorded runs. A
+    [strict two-leg dispatch](https://github.com/openAMRobot/openamr-upperbody-sw/actions/runs/48367924865)
+    passed on Upperbody `main` on 9 December 2026 at commit `24edb9e`.
+    That dispatch was a simulation run on main. Qualification of the frozen rc.2
+    candidate is still pending. For the rc.1 candidate covered by this page, see
+    [Release information](release.md#qualification-summary).
+
+    One known intermittent startup issue can block a mission try when Gazebo
+    publishes no [`/clock`](https://github.com/openAMRobot/openamr-upperbody-sw/issues/135).
+    See [Upperbody #154](https://github.com/openAMRobot/openamr-upperbody-sw/issues/154)
+    for the rc.2 qualification tracking. These observations cover simulation.
+
 Results of the candidate: [Release information](release.md#qualification-summary).
