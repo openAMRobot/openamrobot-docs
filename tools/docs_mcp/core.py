@@ -8,6 +8,7 @@ and only reads from one base: a local directory (the built site) or an https bas
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import math
@@ -44,6 +45,7 @@ def tokens(text: str) -> list[str]:
 
 def parse_full(text: str) -> dict[str, str]:
     """Map page URL to its text from llms-full.txt."""
+    text = text.replace("\r\n", "\n")
     marks = list(HEADER.finditer(text))
     out = {}
     for i, m in enumerate(marks):
@@ -71,7 +73,6 @@ class Docs:
                 self._df[w] = self._df.get(w, 0) + 1
         self._coverage = None
 
-    # -- provenance carried by every answer
     def provenance(self, p: dict) -> dict:
         return {"url": p["url"], "source_file": p["source_file"], "source_commit": p["source_commit"],
                 "built_from_commit": self.index["built_from_commit"]}
@@ -124,7 +125,7 @@ class Docs:
         raise KeyError("no such page in the index: use a url or source_file returned by search_docs or list_pages")
 
     def list_pages(self, section: str | None = None) -> list[dict]:
-        return [{"title": p["title"], "url": p["url"], "section": p["section"], "description": p["description"]}
+        return [{"title": p["title"], "section": p["section"], "description": p["description"], **self.provenance(p)}
                 for p in self.pages if not section or p["section"].lower() == section.lower()]
 
     def release_facts(self) -> list[dict]:
@@ -134,8 +135,21 @@ class Docs:
         """Rows of the public roadmap table bom_coverage.csv: which BOM lines are drawn in the 3D model. This is model
         coverage, not delivery or verification status."""
         if self._coverage is None:
-            rows = list(csv.DictReader(io.StringIO(read_bytes(self.base, COVERAGE_FILE).decode("utf-8"))))
-            self._coverage = [{k: r.get(k, "") for k in COVERAGE_FIELDS} for r in rows]
+            data = read_bytes(self.base, COVERAGE_FILE)
+            coverage = self.index.get("model_coverage")
+            if coverage is not None:
+                if hashlib.sha256(data).hexdigest() != coverage["sha256"]:
+                    raise ValueError("model coverage table does not match the docs index. Reload both files from the same site build.")
+                provenance = self.provenance(coverage)
+            else:
+                provenance = {
+                    "url": self.index["site_url"].rstrip("/") + "/" + COVERAGE_FILE,
+                    "source_file": "docs/" + COVERAGE_FILE,
+                    "source_commit": None,
+                    "built_from_commit": None,
+                }
+            rows = csv.DictReader(io.StringIO(data.decode("utf-8")))
+            self._coverage = [{**{k: row.get(k, "") for k in COVERAGE_FIELDS}, **provenance} for row in rows]
         q = tokens(query)
         out = []
         for r in self._coverage:

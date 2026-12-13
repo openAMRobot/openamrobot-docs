@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import importlib.util
 import json
 import pathlib
@@ -11,6 +12,7 @@ sys.path.insert(0, str(HERE))
 import core  # noqa: E402
 
 COMMIT = "c" * 40
+COVERAGE_COMMIT = "d" * 40
 PAGES = [
     {"url": "https://x.org/a/", "title": "Quick start", "description": "Install and drive the twin", "section": "Try", "status": "active",
      "tags": [], "source_file": "docs/a.md", "source_commit": COMMIT, "words": 9},
@@ -22,12 +24,23 @@ FULL = ("# Quick start\n\nURL: https://x.org/a/\nSource: docs/a.md (commit %s)\n
 CSV = "id,part,part_number,qty,subsystem,onboard,class,geometry_source,position_source,model_qty,model_component,mass_kg,mass_source,drawn,reason_not_drawn\nLFT-001,Lift column,PN,1,Lift,y,CAD,g,p,1,lift,3.2,m,y,\n"
 
 
-def make_base():
+def make_base(*, coverage_provenance=True, line_ending="\n"):
     d = pathlib.Path(tempfile.mkdtemp())
-    (d / "docs-index.json").write_text(json.dumps({"schema_version": 1, "site_url": "https://x.org/", "built_from_commit": COMMIT, "facts": [{"id": "f", "value": "v", "source": "docs/a.md"}], "pages": PAGES}))
-    (d / "llms-full.txt").write_text(FULL)
-    (d / "assets/roadmap/model").mkdir(parents=True)
-    (d / core.COVERAGE_FILE).write_text(CSV)
+    index = {"schema_version": 1, "site_url": "https://x.org/", "built_from_commit": COMMIT,
+             "facts": [{"id": "f", "value": "v", "source": "docs/a.md"}], "pages": PAGES}
+    (d / core.FULL_FILE).write_bytes(FULL.replace("\n", line_ending).encode("utf-8"))
+    coverage_path = d / core.COVERAGE_FILE
+    coverage_path.parent.mkdir(parents=True)
+    coverage_data = CSV.encode("utf-8")
+    coverage_path.write_bytes(coverage_data)
+    if coverage_provenance:
+        index["model_coverage"] = {
+            "url": "https://x.org/" + core.COVERAGE_FILE,
+            "source_file": "docs/" + core.COVERAGE_FILE,
+            "source_commit": COVERAGE_COMMIT,
+            "sha256": hashlib.sha256(coverage_data).hexdigest(),
+        }
+    (d / core.INDEX_FILE).write_text(json.dumps(index), encoding="utf-8")
     return str(d)
 
 
@@ -57,13 +70,42 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(len(r["text"]), 5)
         self.assertTrue(r["truncated"])
 
+    def test_windows_line_endings_preserve_page_text_and_search_snippets(self):
+        docs = core.Docs(make_base(line_ending="\r\n"))
+        self.assertIn("three stops", docs.get_page("docs/b.md")["text"])
+        self.assertIn("scn01_drive", docs.search("drive demonstration")[0]["snippet"])
+
+    def test_list_pages_returns_source_references(self):
+        page, = self.docs.list_pages(section="build")
+        self.assertEqual(page["source_file"], "docs/b.md")
+        self.assertEqual(page["source_commit"], COMMIT)
+        self.assertEqual(page["built_from_commit"], COMMIT)
+        self.assertIn("three stops", self.docs.get_page(page["source_file"])["text"])
+
     def test_facts_carry_a_source(self):
         self.assertEqual(self.docs.release_facts()[0]["source"], "docs/a.md")
 
-    def test_part_coverage_is_public_columns_only(self):
-        rows = self.docs.part_model_coverage("lift")
-        self.assertEqual(rows[0]["id"], "LFT-001")
-        self.assertNotIn("part_number", rows[0])
+    def test_part_coverage_returns_public_columns_and_verified_source(self):
+        row, = self.docs.part_model_coverage("lift")
+        self.assertEqual(row["id"], "LFT-001")
+        self.assertNotIn("part_number", row)
+        self.assertEqual(row["url"], "https://x.org/" + core.COVERAGE_FILE)
+        self.assertEqual(row["source_file"], "docs/" + core.COVERAGE_FILE)
+        self.assertEqual(row["source_commit"], COVERAGE_COMMIT)
+        self.assertEqual(row["built_from_commit"], COMMIT)
+
+    def test_older_index_reports_unknown_coverage_revisions(self):
+        docs = core.Docs(make_base(coverage_provenance=False))
+        row, = docs.part_model_coverage("lift")
+        self.assertEqual(row["url"], "https://x.org/" + core.COVERAGE_FILE)
+        self.assertIsNone(row["source_commit"])
+        self.assertIsNone(row["built_from_commit"])
+
+    def test_coverage_from_a_different_build_is_rejected(self):
+        base = make_base()
+        (pathlib.Path(base) / core.COVERAGE_FILE).write_bytes((CSV + "\n").encode("utf-8"))
+        with self.assertRaisesRegex(ValueError, "table does not match the docs index"):
+            core.Docs(base).part_model_coverage("lift")
 
     def test_base_must_be_a_directory_or_https(self):
         for bad in ("http://x.org/", "file:///etc/"):
@@ -89,6 +131,8 @@ class ProtocolTests(unittest.TestCase):
                 self.assertTrue(tools and all(t.annotations.read_only_hint for t in tools))
                 ok = await c.call_tool("search_docs", {"query": "lift"})
                 self.assertFalse(ok.is_error)
+                coverage = await c.call_tool("get_part_model_coverage", {"query": "lift"})
+                self.assertFalse(coverage.is_error)
                 bad = await c.call_tool("get_page", {"ref": "../../etc/passwd"})
                 self.assertTrue(bad.is_error)
 

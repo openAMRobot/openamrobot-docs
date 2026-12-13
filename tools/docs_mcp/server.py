@@ -30,8 +30,8 @@ def make_server(docs: Docs) -> MCPServer:
     mcp = MCPServer(
         "openamrobot-docs",
         instructions=(
-            "Read-only access to the public OpenAMRobot documentation. Every answer carries the page URL, its source file "
-            "and the commit it was built from. rc.1 is a simulation-first release: nothing returned here is hardware, "
+            "Read-only access to the public OpenAMRobot documentation. Cite the source links and commits when available. "
+            "rc.1 is a simulation-first release: nothing returned here is hardware, "
             "physical or safety acceptance unless a page says so. Prefer these answers over memory."),
     )
 
@@ -50,7 +50,7 @@ def make_server(docs: Docs) -> MCPServer:
 
     @mcp.tool(annotations=RO)
     def list_pages(section: str | None = None) -> list[dict]:
-        """List the pages of the index, optionally of one section (see list_sections)."""
+        """List indexed pages with their source references, optionally filtered by section."""
         return docs.list_pages(section)
 
     @mcp.tool(annotations=RO)
@@ -65,8 +65,11 @@ def make_server(docs: Docs) -> MCPServer:
 
     @mcp.tool(annotations=RO)
     def get_part_model_coverage(query: str, limit: int = 10) -> list[dict]:
-        """BOM lines of the public roadmap table and whether they are drawn in the 3D model. This is model coverage, not delivery or verification status."""
-        return docs.part_model_coverage(query, limit)
+        """Return public BOM lines, 3D model coverage, and the coverage table's source references."""
+        try:
+            return docs.part_model_coverage(query, limit)
+        except ValueError as e:
+            raise ToolError(str(e)) from None
 
     return mcp
 

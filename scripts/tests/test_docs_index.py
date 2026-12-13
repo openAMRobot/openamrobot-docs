@@ -123,6 +123,29 @@ class IndexTests(unittest.TestCase):
                 self.assertEqual(index["pages"][0]["source_commit"], expected)
                 self.assertIn(f"(commit {header})", (root / "llms-full.txt").read_text(encoding="utf-8"))
 
+    def test_build_records_published_coverage_digest_and_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = pathlib.Path(tmp)
+            coverage_path = site / di.MODEL_COVERAGE_FILE
+            coverage_path.parent.mkdir(parents=True)
+            data = b"id,drawn\nP1,yes\n"
+            coverage_path.write_bytes(data)
+            source_file = "docs/" + di.MODEL_COVERAGE_FILE
+            config = {"config_file_path": site / "mkdocs.yml", "site_dir": site, "site_url": "https://example.org/"}
+            responses = {
+                ("rev-parse", "HEAD"): "b" * 40,
+                ("rev-parse", "--is-shallow-repository"): "false",
+                ("log", "-1", "--format=%H", "--", source_file): COMMIT,
+            }
+            with patch.object(di, "_PAGES", []), patch.object(di, "_git", side_effect=lambda _, *args: responses[args]):
+                di.on_post_build(config)
+            index = json.loads((site / "docs-index.json").read_text(encoding="utf-8"))
+            coverage = index["model_coverage"]
+            self.assertEqual(coverage["url"], config["site_url"] + di.MODEL_COVERAGE_FILE)
+            self.assertEqual(coverage["source_file"], source_file)
+            self.assertEqual(coverage["source_commit"], COMMIT)
+            self.assertEqual(coverage["sha256"], hashlib.sha256(data).hexdigest())
+
 
 if __name__ == "__main__":
     unittest.main()

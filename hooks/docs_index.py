@@ -22,6 +22,7 @@ import subprocess
 import yaml
 
 SCHEMA_VERSION = 1
+MODEL_COVERAGE_FILE = "assets/roadmap/model/bom_coverage.csv"
 SUMMARY = (
     "OpenAMRobot is an open-source mobile manipulator: a ROS 2 mobile base, a lift and two OpenArm 2.0 arms. "
     "These pages document it. Today the documented, runnable path is the rc.1 Digital Twin in simulation on "
@@ -187,10 +188,21 @@ def on_post_build(config):
     pages = [{k: v for k, v in p.items() if k != "_text"} for p in _PAGES]
     texts = {p["url"]: p["_text"] for p in _PAGES}
     _PAGES.clear()
-    if _git(root, "rev-parse", "--is-shallow-repository") == "false":
-        for page in pages:
-            page["source_commit"] = _git(root, "log", "-1", "--format=%H", "--", page["source_file"]) or None
     index = build_index(pages, facts, config["site_url"], built_from)
+    sources = pages
+    coverage_path = site_dir / MODEL_COVERAGE_FILE
+    if coverage_path.is_file():
+        coverage = {
+            "url": config["site_url"] + MODEL_COVERAGE_FILE,
+            "source_file": "docs/" + MODEL_COVERAGE_FILE,
+            "source_commit": None,
+            "sha256": hashlib.sha256(coverage_path.read_bytes()).hexdigest(),
+        }
+        index["model_coverage"] = coverage
+        sources = [*pages, coverage]
+    if _git(root, "rev-parse", "--is-shallow-repository") == "false":
+        for source in sources:
+            source["source_commit"] = _git(root, "log", "-1", "--format=%H", "--", source["source_file"]) or None
     outputs = {
         "docs-index.json": index,
         "llms.txt": render_llms(index),
