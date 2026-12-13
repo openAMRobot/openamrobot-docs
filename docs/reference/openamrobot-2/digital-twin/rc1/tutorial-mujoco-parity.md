@@ -16,7 +16,7 @@ description: Generate the MuJoCo model of OpenAMRobot 2.0 from the robot descrip
 About 15 minutes, no GPU needed.
 
 **Written by** Manas Reddy Arumalla, who ran every step on a fresh clone of `main` at commit `21a82d9` on 12 December 2026.
-**Run on WSL by** Tushar Goel, whose five fixes are in.
+**Run on WSL by** Tushar Goel at the same commit `21a82d9`, whose five fixes are in.
 This page does not belong to the rc.1 release: it describes the rc.2 work on the `main` branch of
 [openamr-upperbody-sw](https://github.com/openAMRobot/openamr-upperbody-sw), and `main` moves on.
 
@@ -141,6 +141,8 @@ OPENARM_MUJOCO=~/twin/upstream/openarm_mujoco \
 Expected: `174 passed, 2 xfailed`, in about a minute and a half. `parity.md` appears in `~/twin/openamr-upperbody-sw`.
 
 The two xfails are known results, recorded with their measurement; step 6 explains them. A missing or wrong checkout fails with `BLOCKED` in the message. It is never skipped and never passes.
+
+The recorded parity report and test log for the reference run at commit `21a82d9` are retained in the openamr-upperbody-sw repository and evidence directory on the development system. The expected test counts (174 passed, 2 xfailed) and the parity measurements documented in step 6 below are from that run.
 
 ## 6. Read the parity table
 
