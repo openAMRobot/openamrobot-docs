@@ -1,5 +1,7 @@
 ---
 title: Network
+search:
+  exclude: true
 ---
 
 <section class="oamr-hero oamr-hero--compact"><div><span class="oamr-status oamr-status--planned">Under development</span><h1>Network</h1><p>Understand supported settings, their effects and how to verify them.</p></div><img src="https://avatars.githubusercontent.com/u/175850144?v=4" alt="OpenAMRobot logo"></section>
