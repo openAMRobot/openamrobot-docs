@@ -102,10 +102,10 @@ body.render .panel,body.render .hud,body.render .stamp,body.render .colayer,body
 @media (max-width:760px){.intro dl{grid-template-columns:1fr}.intro dt{margin-top:4px}.rm-nav .snap{margin-left:0;width:100%}main.rm{padding:10px}.hint{display:none}.grp button{padding:7px 8px}}
 @media print{.rm-nav{position:static}.panel{position:static;max-height:none}.hud{display:none}}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
-</style>
+.rm-nav .docs-link{color:#fff;text-decoration:underline;text-underline-offset:2px;font:600 12.5px/1.2 var(--f-label);white-space:nowrap}.rm-nav .docs-link:hover{text-decoration-thickness:2px}.rm-note{margin:0;padding:8px 16px;background:#fff6e8;border-bottom:1.5px dashed #a64d00;color:#5c3c00;font:14px/1.4 var(--f-body,inherit)}</style>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a><nav class="rm-nav" aria-label="Roadmap pages"><a class="brand" href="index.html">OpenAMRobot 2.0 Roadmap</a><ul><li><a href="index.html">Overview</a></li><li><a href="robot.html">Robot</a></li><li><a href="exploded.html" aria-current="page">Exploded view</a></li><li><a href="hardware.html">Hardware</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="progress.html">Progress</a></li></ul><span class="snap">Snapshot 8 Dec 2026</span></nav>
+<a class="skip" href="#content">Skip to content</a><nav class="rm-nav" aria-label="Roadmap pages"><a class="brand" href="index.html">OpenAMRobot 2.0 Roadmap</a><ul><li><a href="index.html">Overview</a></li><li><a href="robot.html">Robot</a></li><li><a href="exploded.html" aria-current="page">Exploded view</a></li><li><a href="hardware.html">Hardware</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="progress.html">Progress</a></li></ul><a class="docs-link" href="../../reference/openamrobot-2/hardware-architecture/">Docs: hardware and bill of materials</a><a class="docs-link" href="../../">Docs home</a><span class="snap">Snapshot 8 Dec 2026</span></nav><div class="rm-note" role="note"><b>Illustrative model for rc.2.</b> This 3D model is built from CAD and tables. Its parity check against the combined robot model of the simulators (combined_robot.xacro) only warns: items outside tolerance are marked with a drift chip, and the check becomes blocking after rc.2. The simulators do not use this model.</div>
 <section class="xv" id="viewer" aria-label="Exploded view of OpenAMRobot 2.0">
   <div class="stage" id="stage">
     <div class="hud">
