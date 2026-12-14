@@ -6,31 +6,31 @@
   {
    "n": 1,
    "title": "Chassis structure",
-   "text": "Steel deck, front, rear and side panels, four corner supports and the centre bracket of CAD v0.2, the base design shared with release 001.",
+   "text": "Steel deck (base R8), front, rear and side panels, four corner supports and the centre bracket, with the panel parts (key switch, SB50, LED modules).",
    "frame": "base"
   },
   {
    "n": 2,
    "title": "Drive and castors",
-   "text": "Two hub motor wheels with brakes (brake side inboard) on the drive axle and four swivel castors under the deck corners. The motor driver sits on its mount on the deck.",
+   "text": "Two hub motor wheels with brakes on the wheel brackets WHB-01 and WHB-02 with the tyre guards WHB-03, four swivel castors, the motor driver under the drive bridge ZB-01.",
    "frame": "base"
   },
   {
    "n": 3,
    "title": "Power and safety",
-   "text": "Power and safety in the rear section: 4 + 4 EVE LF105 cells upright in two removable side pocket trays joined by the keyed connector PWR-018 on the series link across the centre, the main fuse F0, the SAFE bus fuse block FB-B and the charge fuse at the positions proposed on 2 Nov 2026. The on/off switch of the robot, the lockable battery disconnect QS1 (BOM 7.17-F PWR-004), sits in the rear panel at its horizontal centre, knob and key outside (owner statement of 8 Dec 2026; the CAD of 6 Dec 2026 has the switch and its opening 26.0 mm to the left of the centre line). Not placed yet (BOM 7.17-F of 3 Dec 2026, a design issue): the fuse block FB-A, the two stop relays K1 and K2, the precharge and RESET relays and the precharge parts. The safety relay unit and the contactors of the 9 Nov 2026 snapshot are removed. The space at the rear panel is reserved for a later wireless charging receiver; the current robots charge through the SB50 connector behind the opening on the left of the rear panel. The base E-stop (robot left) and the RESET button (robot right) on the front panel.",
+   "text": "Rear tower TW-01 and TW-02 with the power and stop circuit parts (FB-A, F0, K1, K2, relays, terminals), 4 + 4 cells in two printed trays and the battery management. The stop circuit is not approved: no powered work.",
    "frame": "base"
   },
   {
    "n": 4,
    "title": "Compute and base controller",
-   "text": "Front electronics bay: the MEC-005 plate on the base sheet with the Jetson Orin NX 8 GB compute unit, the NUCLEO-H723ZG base controller, the CAN transceiver boards, the 5 V converter and the USB parts, at positions proposed by the model for the BOM 7.17-F part set (no safety relay unit, no 24 V converters, no FB-C); the IMU board stays on the electronics bracket at imu_link.",
+   "text": "Bridge ELB-01 rev L, 135 mm clear, with the two cartridges: compute and base controller on the deck. Variant A (default): Orin on the J401 carrier on ELP-L. Option B: Thor and converter on the lower panel LWP-01 under the bridge. Never both.",
    "frame": "base"
   },
   {
    "n": 5,
    "title": "Near-field sensors, LiDAR and base camera",
-   "text": "Four ultrasonic sensors (MB1240 in BOM 7.17-F; the drawn bodies are the earlier outline) and two ToF cliff sensors in the panel positions with their mounts, the 2D LiDAR on its support and spacer, and the base RGB-D camera behind the front slot.",
+   "text": "Sensors: LiDAR on the flat tongue of the bridge on its plate LDR-04, base camera, ultrasonic and ToF sensors in the panel inserts.",
    "frame": "base"
   },
   {
@@ -234,16 +234,6 @@
     ]
    }
   },
-  "driver_mount": {
-   "stage": 2,
-   "offsets": {
-    "driver_mount": [
-     0,
-     0,
-     0.22
-    ]
-   }
-  },
   "battery": {
    "stage": 3,
    "offsets": {
@@ -302,97 +292,6 @@
   "wireless_charging_receiver": {
    "stage": 3,
    "offsets": {}
-  },
-  "electronics_bracket": {
-   "stage": 4,
-   "offsets": {
-    "electronics_bracket": [
-     0,
-     0,
-     0.3
-    ]
-   }
-  },
-  "compute": {
-   "stage": 4,
-   "offsets": {
-    "compute": [
-     0,
-     0,
-     0.44
-    ]
-   },
-   "open": {
-    "compute": [
-     -0.17,
-     -0.016,
-     0.413
-    ]
-   }
-  },
-  "controller_plate": {
-   "stage": 4,
-   "offsets": {
-    "controller_plate": [
-     0,
-     0,
-     0.37
-    ]
-   }
-  },
-  "base_controller": {
-   "stage": 4,
-   "offsets": {
-    "base_controller": [
-     0,
-     0,
-     0.41
-    ]
-   },
-   "open": {
-    "base_controller": [
-     0.102,
-     0.144,
-     0.327
-    ]
-   }
-  },
-  "imu": {
-   "stage": 4,
-   "offsets": {
-    "imu": [
-     0,
-     0,
-     0.47
-    ]
-   },
-   "open": {
-    "imu": [
-     0.193,
-     0.253,
-     0.402
-    ]
-   }
-  },
-  "lidar_support": {
-   "stage": 5,
-   "offsets": {
-    "lidar_support": [
-     0.12,
-     0,
-     0.3
-    ]
-   }
-  },
-  "lidar_spacer": {
-   "stage": 5,
-   "offsets": {
-    "lidar_spacer": [
-     0.15,
-     0,
-     0.37
-    ]
-   }
   },
   "lidar": {
    "stage": 5,
@@ -746,930 +645,6 @@
    "stage": 8,
    "offsets": {}
   },
-  "bay_can1": {
-   "stage": 4,
-   "offsets": {
-    "bay_can1": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_can1": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_can3": {
-   "stage": 4,
-   "offsets": {
-    "bay_can3": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_can3": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_rsd60": {
-   "stage": 4,
-   "offsets": {
-    "bay_rsd60": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_rsd60": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_pwr032": {
-   "stage": 4,
-   "offsets": {
-    "bay_pwr032": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_pwr032": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_usbpd": {
-   "stage": 4,
-   "offsets": {
-    "bay_usbpd": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_usbpd": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_usbhub": {
-   "stage": 4,
-   "offsets": {
-    "bay_usbhub": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_usbhub": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_usbcan": {
-   "stage": 4,
-   "offsets": {
-    "bay_usbcan_1": [
-     0,
-     0,
-     0.32
-    ],
-    "bay_usbcan_2": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_usbcan_1": [
-     0,
-     0,
-     0.16
-    ],
-    "bay_usbcan_2": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "bay_lidar_uart": {
-   "stage": 4,
-   "offsets": {
-    "bay_lidar_uart": [
-     0,
-     0,
-     0.32
-    ]
-   },
-   "open": {
-    "bay_lidar_uart": [
-     0,
-     0,
-     0.16
-    ]
-   }
-  },
-  "rz_fbb": {
-   "stage": 3,
-   "offsets": {
-    "rz_fbb": [
-     -0.25,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "rz_fbb": [
-     -0.12,
-     0,
-     0.14
-    ]
-   }
-  },
-  "rz_pwr017": {
-   "stage": 3,
-   "offsets": {
-    "rz_pwr017_1": [
-     -0.25,
-     0,
-     0.3
-    ],
-    "rz_pwr017_2": [
-     -0.25,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "rz_pwr017_1": [
-     -0.12,
-     0,
-     0.14
-    ],
-    "rz_pwr017_2": [
-     -0.12,
-     0,
-     0.14
-    ]
-   }
-  },
-  "rz_f0": {
-   "stage": 3,
-   "offsets": {
-    "rz_f0": [
-     -0.25,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "rz_f0": [
-     -0.12,
-     0,
-     0.14
-    ]
-   }
-  },
-  "rz_bms": {
-   "stage": 3,
-   "offsets": {
-    "rz_bms": [
-     -0.25,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "rz_bms": [
-     -0.12,
-     0,
-     0.14
-    ]
-   }
-  },
-  "rz_fchg": {
-   "stage": 3,
-   "offsets": {
-    "rz_fchg": [
-     -0.25,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "rz_fchg": [
-     -0.12,
-     0,
-     0.14
-    ]
-   }
-  },
-  "bay_plate": {
-   "stage": 4,
-   "offsets": {
-    "bay_plate": [
-     0,
-     0,
-     0.28
-    ]
-   },
-   "open": {
-    "bay_plate": [
-     0,
-     0,
-     0.14
-    ]
-   }
-  },
-  "side_plates": {
-   "stage": 4,
-   "offsets": {
-    "side_plates": [
-     0,
-     0,
-     0.28
-    ]
-   },
-   "open": {
-    "side_plates": [
-     0,
-     0,
-     0.14
-    ]
-   }
-  },
-  "ch_central": {
-   "stage": 9,
-   "offsets": {
-    "ch_branch_power": [
-     0,
-     0,
-     0.45
-    ],
-    "ch_branch_signal": [
-     0,
-     0,
-     0.45
-    ],
-    "ch_central_power": [
-     0,
-     0,
-     0.45
-    ],
-    "ch_central_signal": [
-     0,
-     0,
-     0.45
-    ]
-   },
-   "open": {
-    "ch_branch_power": [
-     0,
-     0,
-     0.2
-    ],
-    "ch_branch_signal": [
-     0,
-     0,
-     0.2
-    ],
-    "ch_central_power": [
-     0,
-     0,
-     0.2
-    ],
-    "ch_central_signal": [
-     0,
-     0,
-     0.2
-    ]
-   }
-  },
-  "rz_disc": {
-   "stage": 3,
-   "offsets": {
-    "rz_disc": [
-     -0.44,
-     0,
-     0
-    ]
-   },
-   "open": {
-    "rz_disc": [
-     -0.34,
-     0.0,
-     0.0
-    ]
-   }
-  },
-  "rz_sb50": {
-   "stage": 3,
-   "offsets": {
-    "rz_sb50": [
-     0,
-     0,
-     0.2
-    ]
-   },
-   "open": {
-    "rz_sb50": [
-     0,
-     0,
-     0.12
-    ]
-   }
-  },
-  "tz_receiver": {
-   "stage": 3,
-   "offsets": {
-    "tz_receiver": [
-     0,
-     0,
-     -0.25
-    ]
-   },
-   "open": {
-    "tz_receiver": [
-     0,
-     0,
-     0.12
-    ]
-   }
-  },
-  "fan": {
-   "stage": 4,
-   "offsets": {
-    "fan": [
-     0,
-     0,
-     0.2
-    ]
-   },
-   "open": {
-    "fan": [
-     0,
-     0,
-     0.12
-    ]
-   }
-  },
-  "feedthru": {
-   "stage": 4,
-   "offsets": {
-    "feedthru_1": [
-     0,
-     0,
-     0.2
-    ],
-    "feedthru_2": [
-     0,
-     0,
-     0.2
-    ]
-   },
-   "open": {
-    "feedthru_1": [
-     0,
-     0,
-     0.12
-    ],
-    "feedthru_2": [
-     0,
-     0,
-     0.12
-    ]
-   }
-  },
-  "lift_node": {
-   "stage": 7,
-   "offsets": {
-    "lift_node": [
-     0,
-     0,
-     0.2
-    ]
-   },
-   "open": {
-    "lift_node": [
-     0,
-     0,
-     0.12
-    ]
-   }
-  },
-  "shims": {
-   "stage": 3,
-   "offsets": {
-    "shims_1": [
-     0,
-     0,
-     0.2
-    ],
-    "shims_2": [
-     0,
-     0,
-     0.2
-    ],
-    "shims_3": [
-     0,
-     0,
-     0.2
-    ],
-    "shims_4": [
-     0,
-     0,
-     0.2
-    ]
-   },
-   "open": {
-    "shims_1": [
-     0,
-     0,
-     0.12
-    ],
-    "shims_2": [
-     0,
-     0,
-     0.12
-    ],
-    "shims_3": [
-     0,
-     0,
-     0.12
-    ],
-    "shims_4": [
-     0,
-     0,
-     0.12
-    ]
-   }
-  },
-  "tz_metal_free_zone": {
-   "stage": 3,
-   "offsets": {
-    "tz_metal_free_zone": [
-     0,
-     0,
-     -0.25
-    ]
-   },
-   "open": {
-    "tz_metal_free_zone": [
-     0,
-     0,
-     -0.12
-    ]
-   }
-  },
-  "base_cutout": {
-   "stage": 1,
-   "offsets": {
-    "base_cutout": [
-     0,
-     0,
-     -0.2
-    ]
-   },
-   "open": {
-    "base_cutout": [
-     0,
-     0,
-     -0.1
-    ]
-   }
-  },
-  "battery_cells": {
-   "stage": 3,
-   "offsets": {
-    "battery_cells_left": [
-     0,
-     0,
-     0.3
-    ],
-    "battery_cells_right": [
-     0,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "battery_cells_left": [
-     0,
-     0,
-     0.14
-    ],
-    "battery_cells_right": [
-     0,
-     0,
-     0.14
-    ]
-   }
-  },
-  "battery_tray": {
-   "stage": 3,
-   "offsets": {
-    "battery_tray_left": [
-     0,
-     0,
-     0.25
-    ],
-    "battery_tray_right": [
-     0,
-     0,
-     0.25
-    ]
-   },
-   "open": {
-    "battery_tray_left": [
-     0,
-     0,
-     0.12
-    ],
-    "battery_tray_right": [
-     0,
-     0,
-     0.12
-    ]
-   }
-  },
-  "battery_series_link": {
-   "stage": 3,
-   "offsets": {
-    "battery_series_link": [
-     0,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "battery_series_link": [
-     0,
-     0,
-     0.14
-    ]
-   }
-  },
-  "rz_batcon": {
-   "stage": 3,
-   "offsets": {
-    "rz_batcon": [
-     0,
-     0,
-     0.3
-    ]
-   },
-   "open": {
-    "rz_batcon": [
-     0,
-     0,
-     0.14
-    ]
-   }
-  },
-  "rear_plate": {
-   "stage": 3,
-   "offsets": {
-    "rear_plate": [
-     -0.25,
-     0,
-     0.25
-    ]
-   },
-   "open": {
-    "rear_plate": [
-     -0.12,
-     0,
-     0.1
-    ]
-   }
-  },
-  "rear_mounts": {
-   "stage": 3,
-   "offsets": {
-    "rp_fbb_shelf": [
-     -0.25,
-     0,
-     0.25
-    ],
-    "rp_bus_standoffs": [
-     -0.25,
-     0,
-     0.25
-    ],
-    "rp_bms_bracket": [
-     -0.25,
-     0,
-     0.25
-    ],
-    "rp_busn_bracket": [
-     -0.25,
-     0,
-     0.25
-    ],
-    "rp_corner_plate_l": [
-     -0.25,
-     0,
-     0.25
-    ]
-   },
-   "open": {
-    "rp_fbb_shelf": [
-     -0.12,
-     0,
-     0.1
-    ],
-    "rp_bus_standoffs": [
-     -0.12,
-     0,
-     0.1
-    ],
-    "rp_bms_bracket": [
-     -0.12,
-     0,
-     0.1
-    ],
-    "rp_busn_bracket": [
-     -0.12,
-     0,
-     0.1
-    ],
-    "rp_corner_plate_l": [
-     -0.12,
-     0,
-     0.1
-    ]
-   }
-  },
-  "motor_brackets": {
-   "stage": 2,
-   "offsets": {
-    "motor_brackets_1": [
-     0,
-     0,
-     0.25
-    ],
-    "motor_brackets_2": [
-     0,
-     0,
-     0.25
-    ],
-    "motor_brackets_3": [
-     0,
-     0,
-     0.25
-    ],
-    "motor_brackets_4": [
-     0,
-     0,
-     0.25
-    ]
-   },
-   "open": {
-    "motor_brackets_1": [
-     0,
-     0,
-     0.12
-    ],
-    "motor_brackets_2": [
-     0,
-     0,
-     0.12
-    ],
-    "motor_brackets_3": [
-     0,
-     0,
-     0.12
-    ],
-    "motor_brackets_4": [
-     0,
-     0,
-     0.12
-    ]
-   }
-  },
-  "harness_bat": {
-   "stage": 9,
-   "offsets": {
-    "harness_bat_base": [
-     0,
-     0,
-     0.45
-    ]
-   },
-   "open": {
-    "harness_bat_base": [
-     0,
-     0,
-     0.2
-    ]
-   }
-  },
-  "harness_safe": {
-   "stage": 9,
-   "offsets": {
-    "harness_safe_base": [
-     0,
-     0,
-     0.45
-    ]
-   },
-   "open": {
-    "harness_safe_base": [
-     0,
-     0,
-     0.2
-    ]
-   }
-  },
-  "harness_lv": {
-   "stage": 9,
-   "offsets": {
-    "harness_lv_base": [
-     0,
-     0,
-     0.45
-    ]
-   },
-   "open": {
-    "harness_lv_base": [
-     0,
-     0,
-     0.2
-    ]
-   }
-  },
-  "harness_sig": {
-   "stage": 9,
-   "offsets": {
-    "harness_sig_base": [
-     0,
-     0,
-     0.45
-    ]
-   },
-   "open": {
-    "harness_sig_base": [
-     0,
-     0,
-     0.2
-    ]
-   }
-  },
-  "harness_fittings": {
-   "stage": 9,
-   "offsets": {
-    "harness_fittings_base": [
-     0,
-     0,
-     0.45
-    ]
-   },
-   "open": {
-    "harness_fittings_base": [
-     0,
-     0,
-     0.2
-    ]
-   }
-  },
-  "wheel_guards": {
-   "stage": 9,
-   "offsets": {
-    "wheel_guard_left": [
-     0,
-     0,
-     0.45
-    ],
-    "wheel_guard_right": [
-     0,
-     0,
-     0.45
-    ]
-   },
-   "open": {
-    "wheel_guard_left": [
-     0,
-     0,
-     0.2
-    ],
-    "wheel_guard_right": [
-     0,
-     0,
-     0.2
-    ]
-   }
-  },
-  "lift_energy_chain": {
-   "stage": 8,
-   "offsets": {
-    "lift_energy_chain": [
-     0,
-     -0.2,
-     0.1
-    ],
-    "lift_energy_chain_moving": [
-     0,
-     -0.2,
-     0.1
-    ]
-   },
-   "open": {
-    "lift_energy_chain": [
-     0,
-     0,
-     0
-    ],
-    "lift_energy_chain_moving": [
-     0,
-     0,
-     0
-    ]
-   }
-  },
-  "can_terms": {
-   "stage": 9,
-   "offsets": {
-    "can_term_1": [
-     0,
-     0,
-     0.45
-    ],
-    "can_term_2": [
-     0,
-     0,
-     0.45
-    ]
-   },
-   "open": {
-    "can_term_1": [
-     0,
-     0,
-     0.2
-    ],
-    "can_term_2": [
-     0,
-     0,
-     0.2
-    ]
-   }
-  },
-  "fasteners": {
-   "stage": 9,
-   "offsets": {
-    "fasteners_base": [
-     0,
-     0,
-     0.45
-    ]
-   },
-   "open": {
-    "fasteners_base": [
-     0,
-     0,
-     0.2
-    ]
-   }
-  },
-  "fasteners_upper": {
-   "stage": 8,
-   "offsets": {
-    "fasteners_mov": [
-     0,
-     0,
-     0.1
-    ]
-   },
-   "open": {
-    "fasteners_mov": [
-     0,
-     0,
-     0
-    ]
-   }
-  },
   "junction_box": {
    "stage": 7,
    "offsets": {
@@ -1729,10 +704,1354 @@
      1.0
     ]
    }
+  },
+  "lift_node": {
+   "stage": 7,
+   "offsets": {
+    "lift_node": [
+     0,
+     0,
+     0.2
+    ]
+   },
+   "open": {
+    "lift_node": [
+     0,
+     0,
+     0.12
+    ]
+   }
+  },
+  "battery_cells": {
+   "stage": 3,
+   "offsets": {
+    "r23_battery_cells_339": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_battery_cells_340": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_battery_cells_341": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_battery_cells_342": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_battery_cells_449": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_battery_cells_450": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_battery_cells_451": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_battery_cells_452": [
+     -0.25,
+     0,
+     0.3
+    ]
+   },
+   "open": {
+    "r23_battery_cells_339": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_battery_cells_340": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_battery_cells_341": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_battery_cells_342": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_battery_cells_449": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_battery_cells_450": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_battery_cells_451": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_battery_cells_452": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "battery_tray": {
+   "stage": 3,
+   "offsets": {
+    "r23_battery_tray_343": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_battery_tray_453": [
+     -0.25,
+     0,
+     0.3
+    ]
+   },
+   "open": {
+    "r23_battery_tray_343": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_battery_tray_453": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "lift_energy_chain": {
+   "stage": 8,
+   "offsets": {
+    "lift_energy_chain": [
+     0,
+     -0.2,
+     0.1
+    ],
+    "lift_energy_chain_moving": [
+     0,
+     -0.2,
+     0.1
+    ]
+   },
+   "open": {
+    "lift_energy_chain": [
+     0,
+     0,
+     0
+    ],
+    "lift_energy_chain_moving": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "fasteners_upper": {
+   "stage": 8,
+   "offsets": {
+    "fasteners_mov": [
+     0,
+     0,
+     0.1
+    ]
+   },
+   "open": {
+    "fasteners_mov": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "electronics_bridge": {
+   "stage": 4,
+   "offsets": {
+    "r23_electronics_bridge_2033": [
+     0.1,
+     0,
+     0.42
+    ]
+   },
+   "open": {
+    "r23_electronics_bridge_2033": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "cartridges": {
+   "stage": 4,
+   "offsets": {
+    "r23_cartridges_3038": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_cartridges_3039": [
+     0.1,
+     0,
+     0.42
+    ]
+   },
+   "open": {
+    "r23_cartridges_3038": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_cartridges_3039": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "compute": {
+   "stage": 4,
+   "offsets": {
+    "r23_compute_a": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_compute_b": [
+     0.1,
+     0,
+     0.42
+    ]
+   },
+   "open": {
+    "r23_compute_a": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_compute_b": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "compute_converter": {
+   "stage": 4,
+   "offsets": {
+    "r23_compute_converter_b2979": [
+     0.1,
+     0,
+     0.42
+    ]
+   },
+   "open": {
+    "r23_compute_converter_b2979": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "lower_panel": {
+   "stage": 4,
+   "offsets": {
+    "r23_lower_panel_b2980": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_lower_panel_b2981": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_lower_panel_b2988": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_lower_panel_b2991": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_lower_panel_b3002": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_lower_panel_b3005": [
+     0.1,
+     0,
+     0.42
+    ]
+   },
+   "open": {
+    "r23_lower_panel_b2980": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_lower_panel_b2981": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_lower_panel_b2988": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_lower_panel_b2991": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_lower_panel_b3002": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_lower_panel_b3005": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "base_controller": {
+   "stage": 4,
+   "offsets": {
+    "r23_base_controller_ab": [
+     0.1,
+     0,
+     0.42
+    ]
+   },
+   "open": {
+    "r23_base_controller_ab": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "imu": {
+   "stage": 4,
+   "offsets": {
+    "r23_imu_2060": [
+     0.1,
+     0,
+     0.42
+    ]
+   },
+   "open": {
+    "r23_imu_2060": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "deck_boards": {
+   "stage": 4,
+   "offsets": {
+    "r23_deck_boards_1065": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_boards_1066": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_boards_3035": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_boards_3036": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_boards_3037": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_boards_3040": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_boards_3041": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_boards_3046": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_boards_3047": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_boards_3048": [
+     0.1,
+     0,
+     0.42
+    ]
+   },
+   "open": {
+    "r23_deck_boards_1065": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_boards_1066": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_boards_3035": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_boards_3036": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_boards_3037": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_boards_3040": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_boards_3041": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_boards_3046": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_boards_3047": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_boards_3048": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "deck_connectors": {
+   "stage": 4,
+   "offsets": {
+    "r23_deck_connectors_2046": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2047": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2048": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2049": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2050": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2051": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2052": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2053": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2054": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2055": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2056": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2057": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2058": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_2059": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r23_deck_connectors_3057": [
+     0.1,
+     0,
+     0.42
+    ]
+   },
+   "open": {
+    "r23_deck_connectors_2046": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2047": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2048": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2049": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2050": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2051": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2052": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2053": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2054": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2055": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2056": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2057": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2058": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_2059": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_deck_connectors_3057": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "lidar_plate": {
+   "stage": 5,
+   "offsets": {
+    "r23_lidar_plate_454": [
+     0.18,
+     0,
+     0.36
+    ]
+   },
+   "open": {
+    "r23_lidar_plate_454": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "drive_bridge": {
+   "stage": 2,
+   "offsets": {
+    "r23_drive_bridge_3058": [
+     0,
+     0,
+     -0.12
+    ],
+    "r23_drive_bridge_3059": [
+     0,
+     0,
+     -0.12
+    ],
+    "r23_drive_bridge_3060": [
+     0,
+     0,
+     -0.12
+    ]
+   },
+   "open": {
+    "r23_drive_bridge_3058": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_drive_bridge_3059": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_drive_bridge_3060": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "lane_parts": {
+   "stage": 9,
+   "offsets": {
+    "r23_lane_parts_3071": [
+     0,
+     0,
+     0.2
+    ],
+    "r23_lane_parts_3072": [
+     0,
+     0,
+     0.2
+    ],
+    "r23_lane_parts_3073": [
+     0,
+     0,
+     0.2
+    ],
+    "r23_lane_parts_3074": [
+     0,
+     0,
+     0.2
+    ]
+   }
+  },
+  "wheel_brackets": {
+   "stage": 2,
+   "offsets": {
+    "r23_wheel_brackets_344": [
+     0,
+     0,
+     -0.12
+    ],
+    "r23_wheel_brackets_345": [
+     0,
+     0,
+     -0.12
+    ],
+    "r23_wheel_brackets_347": [
+     0,
+     0,
+     -0.12
+    ],
+    "r23_wheel_brackets_358": [
+     0,
+     0,
+     -0.12
+    ],
+    "r23_wheel_brackets_429": [
+     0,
+     0,
+     -0.12
+    ],
+    "r23_wheel_brackets_430": [
+     0,
+     0,
+     -0.12
+    ]
+   },
+   "open": {
+    "r23_wheel_brackets_344": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_wheel_brackets_345": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_wheel_brackets_347": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_wheel_brackets_358": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_wheel_brackets_429": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_wheel_brackets_430": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "rear_tower": {
+   "stage": 3,
+   "offsets": {
+    "r23_rear_tower_1859": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_1865": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_1866": [
+     -0.25,
+     0,
+     0.3
+    ]
+   },
+   "open": {
+    "r23_rear_tower_1859": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_1865": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_1866": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "rear_tower_parts": {
+   "stage": 3,
+   "offsets": {
+    "r23_rear_tower_parts_1860": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1861": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1862": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1863": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1864": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1867": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1868": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1869": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1870": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1871": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1872": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1873": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1874": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1875": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1876": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1877": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1878": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1879": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1880": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1881": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1882": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1883": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1884": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1885": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1886": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1887": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1888": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1889": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1890": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1891": [
+     -0.25,
+     0,
+     0.3
+    ],
+    "r23_rear_tower_parts_1892": [
+     -0.25,
+     0,
+     0.3
+    ]
+   },
+   "open": {
+    "r23_rear_tower_parts_1860": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1861": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1862": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1863": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1864": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1867": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1868": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1869": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1870": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1871": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1872": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1873": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1874": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1875": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1876": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1877": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1878": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1879": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1880": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1881": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1882": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1883": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1884": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1885": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1886": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1887": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1888": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1889": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1890": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1891": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_rear_tower_parts_1892": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "bms": {
+   "stage": 3,
+   "offsets": {
+    "r23_bms_1932": [
+     -0.25,
+     0,
+     0.3
+    ]
+   },
+   "open": {
+    "r23_bms_1932": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "panel_parts": {
+   "stage": 1,
+   "offsets": {
+    "r23_panel_parts_1935": [
+     0,
+     0,
+     0.3
+    ],
+    "r23_panel_parts_1938": [
+     0,
+     0,
+     0.3
+    ],
+    "r23_panel_parts_1981": [
+     0,
+     0,
+     0.3
+    ],
+    "r23_panel_parts_1982": [
+     0,
+     0,
+     0.3
+    ],
+    "r23_panel_parts_1997": [
+     0,
+     0,
+     0.3
+    ],
+    "r23_panel_parts_2001": [
+     0,
+     0,
+     0.3
+    ],
+    "r23_panel_parts_2011": [
+     0,
+     0,
+     0.3
+    ],
+    "r23_panel_parts_2017": [
+     0,
+     0,
+     0.3
+    ],
+    "r23_panel_parts_2019": [
+     0,
+     0,
+     0.3
+    ],
+    "r23_panel_parts_2021": [
+     0,
+     0,
+     0.3
+    ]
+   },
+   "open": {
+    "r23_panel_parts_1935": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_panel_parts_1938": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_panel_parts_1981": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_panel_parts_1982": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_panel_parts_1997": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_panel_parts_2001": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_panel_parts_2011": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_panel_parts_2017": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_panel_parts_2019": [
+     0,
+     0,
+     0.1
+    ],
+    "r23_panel_parts_2021": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "lift_backing_plate": {
+   "stage": 7,
+   "offsets": {
+    "r23_lift_backing_plate_1667": [
+     0,
+     0,
+     0.12
+    ]
+   },
+   "open": {
+    "r23_lift_backing_plate_1667": [
+     0,
+     0,
+     0.1
+    ]
+   }
+  },
+  "lift_foot_cover": {
+   "stage": 7,
+   "offsets": {
+    "r23_lift_foot_cover_1770": [
+     0,
+     0,
+     0.12
+    ],
+    "r23_lift_foot_cover_1771": [
+     0,
+     0,
+     0.12
+    ],
+    "r23_lift_foot_cover_1772": [
+     0,
+     0,
+     0.12
+    ],
+    "r23_lift_foot_cover_1773": [
+     0,
+     0,
+     0.12
+    ],
+    "r23_lift_foot_cover_1774": [
+     0,
+     0,
+     0.12
+    ],
+    "r23_lift_foot_cover_1775": [
+     0,
+     0,
+     0.12
+    ],
+    "r23_lift_foot_cover_1776": [
+     0,
+     0,
+     0.12
+    ],
+    "r23_lift_foot_cover_1777": [
+     0,
+     0,
+     0.12
+    ],
+    "r23_lift_foot_cover_1778": [
+     0,
+     0,
+     0.12
+    ]
+   }
+  },
+  "chest_cover": {
+   "stage": 8,
+   "offsets": {
+    "r23_chest_cover_1838": [
+     0.18,
+     0,
+     0.1
+    ]
+   }
+  },
+  "harness_rev23": {
+   "stage": 9,
+   "offsets": {
+    "r23_harness_a": [
+     0,
+     0,
+     0.2
+    ],
+    "r23_harness_b": [
+     0,
+     0,
+     0.2
+    ]
+   }
   }
  },
  "labels": {
-  "compute": "Jetson Orin NX 8 GB compute unit",
+  "compute": "Compute (A: Orin on J401; B: Thor)",
   "base_controller": "NUCLEO-H723ZG",
   "motor_driver": "Motor driver",
   "lidar": "RPLIDAR S3",
@@ -1742,24 +2061,8 @@
   "tof": "ToF",
   "second_estop": "Second E-stop",
   "getac_tablet": "Getac ZX80",
-  "rear_plate": "G10 power plate",
-  "rz_f0": "F0 main fuse",
-  "rz_fbb": "FB-B",
-  "rz_bms": "Battery management",
-  "rz_pwr017": "BUS+ / BUS-",
-  "tz_receiver": "Wireless charging space (reserved)",
   "battery_cells": "Cells, 4 + 4 LF105",
   "battery_tray": "Battery trays",
-  "rz_batcon": "PWR-018",
-  "ch_central": "Central channels",
-  "wheel_guards": "Over-wheel guards",
-  "harness_fittings": "Tie points",
-  "side_plates": "Side zone plates",
-  "bay_usbpd": "USB-PD",
-  "bay_pwr032": "3.3 V",
-  "bay_usbhub": "USB hub",
-  "bay_usbcan": "USB-CAN-FD",
-  "bay_lidar_uart": "LiDAR UART",
   "lift_energy_chain": "Cable chain",
   "lift_column": "Lift column",
   "lift_base_plate": "Lift base plate MEC-019 (tapped)",
@@ -1769,7 +2072,24 @@
   "camera_light_housing": "Camera and light housing",
   "lift_box": "Lift electronics boxes",
   "chain_brackets": "Chain supports",
-  "rz_disc": "On/off switch (PWR-004)"
+  "electronics_bridge": "Bridge ELB-01 rev L",
+  "cartridges": "Cartridges ELP-L, ELP-R",
+  "compute_converter": "DDR-240B-24 (option B)",
+  "lower_panel": "Lower panel LWP-01 (option B)",
+  "deck_boards": "Deck boards",
+  "deck_connectors": "Deck connectors",
+  "lidar_plate": "LiDAR plate LDR-04",
+  "drive_bridge": "Drive bridge ZB-01",
+  "lane_parts": "Lane yokes, riser duct",
+  "wheel_brackets": "Wheel brackets",
+  "rear_tower": "Rear tower",
+  "rear_tower_parts": "Power section",
+  "bms": "Battery management",
+  "panel_parts": "Panel parts",
+  "lift_backing_plate": "Arch backing plate",
+  "lift_foot_cover": "Lift foot cover",
+  "chest_cover": "Chest cover UPR-F01",
+  "harness_rev23": "Harness, PRELIMINARY"
  },
  "views": {
   "about": "open_base: the opened base (cover and flanges lifted and faded, panels out, internal components raised for reading; not assembly positions; the upper body is hidden). cutaway: opacity of the closing parts.",
@@ -1882,7 +2202,7 @@
     "names": true,
     "labels": [
      "battery_cells",
-     "rear_plate",
+     "rear_tower",
      "compute",
      "base_controller",
      "motor_driver",
@@ -1902,7 +2222,7 @@
     "names": true,
     "labels": [
      "battery_cells",
-     "rear_plate",
+     "rear_tower",
      "compute",
      "base_controller",
      "motor_driver",
@@ -1917,9 +2237,7 @@
     "t": 28.5,
     "frame": [
      "battery_cells",
-     "battery_tray",
-     "battery_series_link",
-     "rz_batcon"
+     "battery_tray"
     ],
     "min_r": 0.24,
     "zoom": 1.3,
@@ -1930,13 +2248,11 @@
     "labels": [
      "battery_cells",
      "battery_tray",
-     "rz_batcon",
      "motor_driver"
     ],
     "focus": [
      "battery_cells",
-     "battery_tray",
-     "rz_batcon"
+     "battery_tray"
     ],
     "caption": "Battery: 4 + 4 EVE LF105 cells (8S LiFePO4) upright in two removable side trays, joined by the keyed connector PWR-018"
    },
@@ -1944,9 +2260,7 @@
     "t": 31,
     "frame": [
      "battery_cells",
-     "battery_tray",
-     "battery_series_link",
-     "rz_batcon"
+     "battery_tray"
     ],
     "min_r": 0.24,
     "zoom": 1.3,
@@ -1957,13 +2271,11 @@
     "labels": [
      "battery_cells",
      "battery_tray",
-     "rz_batcon",
      "motor_driver"
     ],
     "focus": [
      "battery_cells",
-     "battery_tray",
-     "rz_batcon"
+     "battery_tray"
     ]
    },
    {
@@ -2143,13 +2455,10 @@
     "el": 42,
     "caption": "Rear power bay, cover off: F0 at the plate front and FB-B on its shelf, as proposed on 2 Nov 2026; the on/off switch (lockable disconnect) at the centre of the rear panel. FB-A, the stop relays K1 and K2 and the precharge parts of BOM 7.17-F are not placed yet",
     "frame": [
-     "rear_plate",
-     "rz_f0",
-     "rz_fbb",
-     "rz_bms",
-     "rz_pwr017",
-     "rz_disc",
-     "tz_receiver"
+     "rear_tower",
+     "rear_tower_parts",
+     "bms",
+     "panel_parts"
     ],
     "min_r": 0.2,
     "hide": [
@@ -2160,15 +2469,12 @@
     ],
     "names": true,
     "labels": [
-     "rz_f0",
-     "rz_fbb",
-     "rear_plate",
-     "rz_pwr017",
-     "rz_disc"
+     "rear_tower_parts",
+     "rear_tower",
+     "panel_parts"
     ],
     "focus": [
-     "rz_f0",
-     "rz_fbb"
+     "rear_tower_parts"
     ],
     "t": 50,
     "zoom": 0.85
@@ -2177,13 +2483,10 @@
     "az": 135,
     "el": 42,
     "frame": [
-     "rear_plate",
-     "rz_f0",
-     "rz_fbb",
-     "rz_bms",
-     "rz_pwr017",
-     "rz_disc",
-     "tz_receiver"
+     "rear_tower",
+     "rear_tower_parts",
+     "bms",
+     "panel_parts"
     ],
     "min_r": 0.2,
     "hide": [
@@ -2194,15 +2497,12 @@
     ],
     "names": true,
     "labels": [
-     "rz_f0",
-     "rz_fbb",
-     "rear_plate",
-     "rz_pwr017",
-     "rz_disc"
+     "rear_tower_parts",
+     "rear_tower",
+     "panel_parts"
     ],
     "focus": [
-     "rz_f0",
-     "rz_fbb"
+     "rear_tower_parts"
     ],
     "t": 52.5,
     "zoom": 0.85
@@ -2212,13 +2512,10 @@
     "el": 16,
     "caption": "Space reserved at the rear panel for a later wireless charging receiver (none fitted on the current robots; manual charging through the SB50 connector); the battery management unit on edge in the right side gap",
     "frame": [
-     "rear_plate",
-     "rz_f0",
-     "rz_fbb",
-     "rz_bms",
-     "rz_pwr017",
-     "rz_disc",
-     "tz_receiver"
+     "rear_tower",
+     "rear_tower_parts",
+     "bms",
+     "panel_parts"
     ],
     "min_r": 0.2,
     "hide": [
@@ -2231,14 +2528,12 @@
     ],
     "names": true,
     "labels": [
-     "rz_bms",
-     "tz_receiver",
-     "rear_plate",
-     "rz_fbb"
+     "bms",
+     "rear_tower",
+     "rear_tower_parts"
     ],
     "focus": [
-     "rz_bms",
-     "tz_receiver"
+     "bms"
     ],
     "t": 54,
     "zoom": 0.9
@@ -2247,13 +2542,10 @@
     "az": -135,
     "el": 16,
     "frame": [
-     "rear_plate",
-     "rz_f0",
-     "rz_fbb",
-     "rz_bms",
-     "rz_pwr017",
-     "rz_disc",
-     "tz_receiver"
+     "rear_tower",
+     "rear_tower_parts",
+     "bms",
+     "panel_parts"
     ],
     "min_r": 0.2,
     "hide": [
@@ -2266,14 +2558,12 @@
     ],
     "names": true,
     "labels": [
-     "rz_bms",
-     "tz_receiver",
-     "rear_plate",
-     "rz_fbb"
+     "bms",
+     "rear_tower",
+     "rear_tower_parts"
     ],
     "focus": [
-     "rz_bms",
-     "tz_receiver"
+     "bms"
     ],
     "t": 56.5,
     "zoom": 0.9
@@ -2292,15 +2582,14 @@
     ],
     "names": true,
     "labels": [
-     "ch_central",
-     "wheel_guards",
-     "harness_fittings",
-     "side_plates",
-     "rear_plate"
+     "harness_rev23",
+     "wheel_brackets",
+     "cartridges",
+     "rear_tower"
     ],
     "focus": [
-     "ch_central",
-     "wheel_guards"
+     "harness_rev23",
+     "wheel_brackets"
     ],
     "t": 58.5
    },
@@ -2317,15 +2606,14 @@
     ],
     "names": true,
     "labels": [
-     "ch_central",
-     "wheel_guards",
-     "harness_fittings",
-     "side_plates",
-     "rear_plate"
+     "harness_rev23",
+     "wheel_brackets",
+     "cartridges",
+     "rear_tower"
     ],
     "focus": [
-     "ch_central",
-     "wheel_guards"
+     "harness_rev23",
+     "wheel_brackets"
     ],
     "t": 63
    },
@@ -2334,12 +2622,8 @@
     "el": 58,
     "caption": "Front bay side zones: on the robot's left the USB-PD supply and the 3.3 V regulator, on its right the USB hub, the USB-CAN-FD adapters and the LiDAR UART adapter",
     "frame": [
-     "side_plates",
-     "bay_usbpd",
-     "bay_pwr032",
-     "bay_usbhub",
-     "bay_usbcan",
-     "bay_lidar_uart"
+     "cartridges",
+     "deck_boards"
     ],
     "min_r": 0.2,
     "hide": [
@@ -2350,14 +2634,10 @@
     ],
     "names": true,
     "labels": [
-     "bay_usbpd",
-     "bay_pwr032",
-     "bay_usbhub",
-     "bay_usbcan",
-     "bay_lidar_uart"
+     "deck_boards"
     ],
     "focus": [
-     "side_plates"
+     "cartridges"
     ],
     "t": 65
    },
@@ -2365,12 +2645,8 @@
     "az": -5,
     "el": 58,
     "frame": [
-     "side_plates",
-     "bay_usbpd",
-     "bay_pwr032",
-     "bay_usbhub",
-     "bay_usbcan",
-     "bay_lidar_uart"
+     "cartridges",
+     "deck_boards"
     ],
     "min_r": 0.2,
     "hide": [
@@ -2381,14 +2657,10 @@
     ],
     "names": true,
     "labels": [
-     "bay_usbpd",
-     "bay_pwr032",
-     "bay_usbhub",
-     "bay_usbcan",
-     "bay_lidar_uart"
+     "deck_boards"
     ],
     "focus": [
-     "side_plates"
+     "cartridges"
     ],
     "t": 69.5
    },
@@ -2540,47 +2812,31 @@
   ]
  },
  "generated": [
-  "base_cutout",
+  "base_controller",
   "battery_cells",
-  "battery_series_link",
   "battery_tray",
-  "bay_can1",
-  "bay_can3",
-  "bay_lidar_uart",
-  "bay_plate",
-  "bay_pwr032",
-  "bay_rsd60",
-  "bay_usbcan",
-  "bay_usbhub",
-  "bay_usbpd",
-  "can_terms",
-  "ch_central",
-  "fan",
-  "fasteners",
+  "bms",
+  "cartridges",
+  "chest_cover",
+  "compute",
+  "compute_converter",
+  "deck_boards",
+  "deck_connectors",
+  "drive_bridge",
+  "electronics_bridge",
   "fasteners_upper",
-  "feedthru",
-  "harness_bat",
-  "harness_fittings",
-  "harness_lv",
-  "harness_safe",
-  "harness_sig",
+  "harness_rev23",
+  "imu",
+  "lane_parts",
+  "lidar_plate",
+  "lift_backing_plate",
   "lift_energy_chain",
+  "lift_foot_cover",
   "lift_node",
-  "motor_brackets",
-  "rear_mounts",
-  "rear_plate",
-  "rz_batcon",
-  "rz_bms",
-  "rz_disc",
-  "rz_f0",
-  "rz_fbb",
-  "rz_fchg",
-  "rz_pwr017",
-  "rz_sb50",
-  "shims",
-  "side_plates",
-  "tz_metal_free_zone",
-  "tz_receiver",
-  "wheel_guards"
+  "lower_panel",
+  "panel_parts",
+  "rear_tower",
+  "rear_tower_parts",
+  "wheel_brackets"
  ]
 }

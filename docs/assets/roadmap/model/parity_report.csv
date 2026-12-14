@@ -1,282 +1,337 @@
 configuration,urdf,roadmap,mode,status,dx_mm,dy_mm,dz_mm,dpos_mm,dsize_mm,drot_deg,size_urdf_mm,size_roadmap_mm,note
-bp000 L1000,base_link#0,front_panel + rear_panel + side_panel_left + side_panel_right + base_plate + centre_bracket + electronics_bracket + support_front_left + support_front_right + support_rear_left + support_rear_right + lidar_support + lidar_spacer + camera_mount + ultrasonic_mount_front_left + ultrasonic_mount_front_right + ultrasonic_mount_rear_left + ultrasonic_mount_rear_right + tof_mount_front + tof_mount_rear + driver_mount + controller_plate,aabb,not compared (URDF visual not readable),,,,,,,,,base_chassis.stl: CAD v0.2 sheet metal and printed mounts
-bp000 L1000,base_link#1,cover + cover_flange_front + cover_flange_rear,aabb,not compared (URDF visual not readable),,,,,,,,,base_covers.stl
-bp000 L1000,base_link#2,motor_driver + compute + base_controller + battery + estop + reset_button,aabb,not compared (URDF visual not readable),,,,,,,,,"C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position"
-bp000 L1000,fl_caster_link,castor_front_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,fr_caster_link,castor_front_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,bl_caster_link,castor_rear_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,br_caster_link,castor_rear_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,left_wheel_link,hub_motor_wheel_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,right_wheel_link,hub_motor_wheel_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,lidar_link,lidar,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,base_camera_link,base_camera,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,imu_link,imu,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,us_front_left,ultrasonic_front_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,us_front_right,ultrasonic_front_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,us_rear_left,ultrasonic_rear_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,us_rear_right,ultrasonic_rear_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,tof_front,tof_front,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,tof_rear,tof_rear,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1000,lift_column_base_link,lift_column#0,aabb,out of tolerance,0.0,0.0,0.0,0.0,40.0,,240.0x60.0x505.0,280.0x62.4x505.0,static DOLD profile
-bp000 L1000,lift_carriage_link,lift_column#1,aabb,out of tolerance,-0.0,0.0,0.0,0.0,2.4,,209.5x53.3x470.0,211.9x55.7x470.0,moving inner stage and head plate
-bp000 L1000,adapter_plate_link,adapter_plate,aabb,matched,0.0,0.0,0.0,0.0,0.0,,425.0x100.0x10.0,425.0x100.0x10.0,"A6 (owner, 2 Nov 2026): one-piece adapter plate with a 65 mm rear extension behind the column rear face (425 x 100 x 10 mm) that carries the flag rod; the combined model keeps the plate flush with the column rear face (P-03 rev20.1 item 25 D2) until the P-03 and M-01 entry"
-bp000 L1000,arm_profile_link,arm_profile,aabb,out of tolerance,0.0,0.0,0.0,0.0,3.6,,120.0x60.0x340.0,122.4x63.6x340.0,MISUMI HFS6-60120 arm post
-bp000 L1000,head_camera_bracket_link,head_camera_bracket,aabb,matched,0.0,0.0,-0.0,0.0,0.0,,30.0x30.0x39.0,30.0x30.0x39.0,
-bp000 L1000,head_camera_link,head_camera,aabb,matched,0.0,0.0,0.0,0.0,0.0,0.0,38.2x124.5x39.7,38.2x124.5x39.7,owner 8 Nov 2026: lens 60 mm ahead of J1_A (P-03 rev20.4; combined model follows in openamr-upperbody-sw #48)
-bp000 L1000,getac_tablet_link,getac_tablet,aabb,matched,0.0,0.0,0.0,0.0,0.0,,17.6x149.8x234.0,17.6x149.8x234.0,"A3 (owner, 2 Nov 2026): Getac portrait, centre 40 mm lower, fixed mount (combined model has the superseded landscape tablet until the P-03 entry)"
-bp000 L1000,head_light_link,head_light,aabb,pending (intended),0.5,0.0,0.0,0.5,1.0,,20.0x158.0x17.0,21.0x158.0x17.0,"A3 (owner, 2 Nov 2026): light bar top 10 mm below the Getac bottom (combined model 30 mm below the superseded landscape tablet)"
-bp000 L1000,second_estop_link,second_estop,aabb,pending (intended),-0.0,0.0,0.0,0.0,17.0,,64.0x50.0x82.0,47.0x40.0x82.0,"A5 (owner, 2 Nov 2026): the roadmap draws the second E-stop on the adapter plate behind the post, button up; the combined model keeps the static-column datum until the P-03 and M-01 entry"
+bp000 L1000,base_link#0,front_panel + rear_panel + side_panel_left + side_panel_right + base_plate + centre_bracket + electronics_bracket + support_front_left + support_front_right + support_rear_left + support_rear_right + lidar_support + lidar_spacer + camera_mount + ultrasonic_mount_front_left + ultrasonic_mount_front_right + ultrasonic_mount_rear_left + ultrasonic_mount_rear_right + tof_mount_front + tof_mount_rear + driver_mount + controller_plate,aabb,out of tolerance,-0.54,0.0,-0.31,0.62,1.11,,781.1x582.0x244.6,780.0x582.0x244.0,base_chassis.stl: CAD v0.2 sheet metal and printed mounts
+bp000 L1000,base_link#1,cover + cover_flange_front + cover_flange_rear,aabb,matched,0.0,0.0,-0.0,0.0,0.01,,771.6x575.6x63.0,771.6x575.6x63.0,base_covers.stl
+bp000 L1000,base_link#2,motor_driver + compute + base_controller + battery + estop + reset_button,aabb,pending (intended),-2.5,-2.98,-0.56,3.93,8.96,,696.0x311.0x208.9,701.0x320.0x210.0,"C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position"
+bp000 L1000,fl_caster_link,castor_front_left,aabb,matched,-0.01,0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1000,fr_caster_link,castor_front_right,aabb,matched,-0.01,-0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1000,bl_caster_link,castor_rear_left,aabb,matched,-0.01,0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1000,br_caster_link,castor_rear_right,aabb,matched,-0.01,-0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1000,left_wheel_link,hub_motor_wheel_left,aabb,matched,0.0,0.0,0.04,0.04,0.06,,200.0x167.8x200.0,200.1x167.8x200.0,
+bp000 L1000,right_wheel_link,hub_motor_wheel_right,aabb,matched,0.0,-0.0,0.04,0.04,0.06,,200.0x167.8x200.0,200.1x167.8x200.0,
+bp000 L1000,lidar_link,lidar,aabb,out of tolerance,-9.0,0.2,-0.15,9.0,0.06,,55.6x55.6x41.3,55.7x55.6x41.3,
+bp000 L1000,base_camera_link,base_camera,aabb,matched,0.0,0.0,0.0,0.0,0.0,,33.2x124.0x33.2,33.2x124.0x33.2,
+bp000 L1000,imu_link,r23_imu_2060,aabb,out of tolerance,106.7,-74.0,-19.5,131.31,12.9,,42.9x25.4x2.5,30.0x30.0x7.5,
+bp000 L1000,us_front_left,ultrasonic_front_left,aabb,matched,-0.0,0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1000,us_front_right,ultrasonic_front_right,aabb,matched,-0.0,0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1000,us_rear_left,ultrasonic_rear_left,aabb,matched,-0.0,-0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1000,us_rear_right,ultrasonic_rear_right,aabb,matched,-0.0,-0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1000,tof_front,tof_front,aabb,out of tolerance,0.3,0.0,1.22,1.26,2.96,,16.1x35.0x23.1,19.0x35.0x24.2,
+bp000 L1000,tof_rear,tof_rear,aabb,out of tolerance,-0.3,0.0,1.22,1.26,2.96,,16.1x35.0x23.1,19.0x35.0x24.2,
+bp000 L1000,lift_column_base_link,lift_column#0,aabb,out of tolerance,0.0,0.0,-5.0,5.0,40.0,,240.0x60.0x505.0,280.0x62.4x495.0,static DOLD profile
+bp000 L1000,lift_carriage_link,lift_column#1,aabb,out of tolerance,-0.0,0.0,-10.0,10.0,2.4,,209.5x53.3x470.0,211.9x55.7x470.0,moving inner stage and head plate
+bp000 L1000,adapter_plate_link,adapter_plate,aabb,pending (intended),-0.0,0.0,-10.0,10.0,0.0,,425.0x100.0x10.0,425.0x100.0x10.0,"A6 (owner, 2 Nov 2026): one-piece adapter plate with a 65 mm rear extension behind the column rear face (425 x 100 x 10 mm) that carries the flag rod; the combined model keeps the plate flush with the column rear face (P-03 rev20.1 item 25 D2) until the P-03 and M-01 entry"
+bp000 L1000,arm_profile_link,arm_profile,aabb,out of tolerance,30.0,0.0,-10.0,31.62,57.6,,120.0x60.0x340.0,62.4x63.6x340.0,MISUMI HFS6-60120 arm post
+bp000 L1000,head_camera_bracket_link,head_camera_bracket,aabb,out of tolerance,23.26,0.0,9.31,25.05,142.0,,30.0x30.0x39.0,114.5x172.0x77.6,
+bp000 L1000,head_camera_link,head_camera,aabb,pending (intended),25.6,0.0,-9.6,27.34,0.0,0.0,38.2x124.5x39.7,38.2x124.5x39.7,owner 8 Nov 2026: lens 60 mm ahead of J1_A (P-03 rev20.4; combined model follows in openamr-upperbody-sw #48)
+bp000 L1000,getac_tablet_link,getac_tablet,aabb,pending (intended),-100.0,0.0,105.4,145.29,84.2,,17.6x149.8x234.0,17.6x234.0x149.8,"A3 (owner, 2 Nov 2026): Getac portrait, centre 40 mm lower, fixed mount (combined model has the superseded landscape tablet until the P-03 entry)"
+bp000 L1000,head_light_link,head_light,aabb,not compared (not drawn on the page),,,,,,,,,"A3 (owner, 2 Nov 2026): light bar top 10 mm below the Getac bottom (combined model 30 mm below the superseded landscape tablet)"
+bp000 L1000,second_estop_link,second_estop,aabb,pending (intended),-10.0,0.0,-1.25,10.08,26.5,,64.0x50.0x82.0,37.6x37.6x55.5,"A5 (owner, 2 Nov 2026): the roadmap draws the second E-stop on the adapter plate behind the post, button up; the combined model keeps the static-column datum until the P-03 and M-01 entry"
 bp000 L1000,lift_stop_sensor_l1000_link + lift_stop_sensor_l1175_link + lift_stop_sensor_l1350_link,lift_stop_sensors + lift_sensor_brackets,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): sensors on the rear face of the static column, centred in y, sensing faces toward +y; the combined model keeps the side face until the P-03 and M-01 entry"
 bp000 L1000,lift_flag_rod_link,flag_rod,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): rod behind the column under the adapter-plate rear extension; the combined model keeps the side-face position until the P-03 and M-01 entry"
 bp000 L1000,lift_flag_link,lift_flag,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): flag on the rod behind the column, 2 mm off the rear-face sensors (part of the rod position)"
-bp000 L1000,openarm_left_base_link,openarm_left:base,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_left_link1,openarm_left:link1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_left_link2,openarm_left:link2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_left_link3,openarm_left:link3,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_left_link4,openarm_left:link4,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_left_link5,openarm_left:link5,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_left_link6,openarm_left:link6,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_left_ee_base_link,openarm_left:link7,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_left_ee_link1,openarm_left:finger1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_left_ee_link2,openarm_left:finger2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_right_base_link,openarm_right:base,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_right_link1,openarm_right:link1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_right_link2,openarm_right:link2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_right_link3,openarm_right:link3,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_right_link4,openarm_right:link4,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_right_link5,openarm_right:link5,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_right_link6,openarm_right:link6,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_right_ee_base_link,openarm_right:link7,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_right_ee_link1,openarm_right:finger1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1000,openarm_right_ee_link2,openarm_right:finger2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,base_link#0,front_panel + rear_panel + side_panel_left + side_panel_right + base_plate + centre_bracket + electronics_bracket + support_front_left + support_front_right + support_rear_left + support_rear_right + lidar_support + lidar_spacer + camera_mount + ultrasonic_mount_front_left + ultrasonic_mount_front_right + ultrasonic_mount_rear_left + ultrasonic_mount_rear_right + tof_mount_front + tof_mount_rear + driver_mount + controller_plate,aabb,not compared (URDF visual not readable),,,,,,,,,base_chassis.stl: CAD v0.2 sheet metal and printed mounts
-bp000 L1175,base_link#1,cover + cover_flange_front + cover_flange_rear,aabb,not compared (URDF visual not readable),,,,,,,,,base_covers.stl
-bp000 L1175,base_link#2,motor_driver + compute + base_controller + battery + estop + reset_button,aabb,not compared (URDF visual not readable),,,,,,,,,"C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position"
-bp000 L1175,fl_caster_link,castor_front_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,fr_caster_link,castor_front_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,bl_caster_link,castor_rear_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,br_caster_link,castor_rear_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,left_wheel_link,hub_motor_wheel_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,right_wheel_link,hub_motor_wheel_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,lidar_link,lidar,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,base_camera_link,base_camera,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,imu_link,imu,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,us_front_left,ultrasonic_front_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,us_front_right,ultrasonic_front_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,us_rear_left,ultrasonic_rear_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,us_rear_right,ultrasonic_rear_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,tof_front,tof_front,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,tof_rear,tof_rear,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1175,lift_column_base_link,lift_column#0,aabb,out of tolerance,0.0,0.0,0.0,0.0,40.0,,240.0x60.0x505.0,280.0x62.4x505.0,static DOLD profile
-bp000 L1175,lift_carriage_link,lift_column#1,aabb,out of tolerance,-0.0,0.0,-0.0,0.0,2.4,,209.5x53.3x470.0,211.9x55.7x470.0,moving inner stage and head plate
-bp000 L1175,adapter_plate_link,adapter_plate,aabb,matched,0.0,0.0,0.0,0.0,0.0,,425.0x100.0x10.0,425.0x100.0x10.0,"A6 (owner, 2 Nov 2026): one-piece adapter plate with a 65 mm rear extension behind the column rear face (425 x 100 x 10 mm) that carries the flag rod; the combined model keeps the plate flush with the column rear face (P-03 rev20.1 item 25 D2) until the P-03 and M-01 entry"
-bp000 L1175,arm_profile_link,arm_profile,aabb,out of tolerance,0.0,0.0,0.0,0.0,3.6,,120.0x60.0x340.0,122.4x63.6x340.0,MISUMI HFS6-60120 arm post
-bp000 L1175,head_camera_bracket_link,head_camera_bracket,aabb,matched,0.0,0.0,-0.0,0.0,0.0,,30.0x30.0x39.0,30.0x30.0x39.0,
-bp000 L1175,head_camera_link,head_camera,aabb,matched,0.0,0.0,0.0,0.0,0.0,0.0,38.2x124.5x39.7,38.2x124.5x39.7,owner 8 Nov 2026: lens 60 mm ahead of J1_A (P-03 rev20.4; combined model follows in openamr-upperbody-sw #48)
-bp000 L1175,getac_tablet_link,getac_tablet,aabb,matched,0.0,0.0,0.0,0.0,0.0,,17.6x149.8x234.0,17.6x149.8x234.0,"A3 (owner, 2 Nov 2026): Getac portrait, centre 40 mm lower, fixed mount (combined model has the superseded landscape tablet until the P-03 entry)"
-bp000 L1175,head_light_link,head_light,aabb,pending (intended),0.5,0.0,0.0,0.5,1.0,,20.0x158.0x17.0,21.0x158.0x17.0,"A3 (owner, 2 Nov 2026): light bar top 10 mm below the Getac bottom (combined model 30 mm below the superseded landscape tablet)"
-bp000 L1175,second_estop_link,second_estop,aabb,pending (intended),-0.0,0.0,0.0,0.0,17.0,,64.0x50.0x82.0,47.0x40.0x82.0,"A5 (owner, 2 Nov 2026): the roadmap draws the second E-stop on the adapter plate behind the post, button up; the combined model keeps the static-column datum until the P-03 and M-01 entry"
+bp000 L1000,openarm_left_base_link,openarm_left:base,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_left_link1,openarm_left:link1,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_left_link2,openarm_left:link2,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_left_link3,openarm_left:link3,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_left_link4,openarm_left:link4,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_left_link5,openarm_left:link5,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_left_link6,openarm_left:link6,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_left_ee_base_link,openarm_left:link7,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_left_ee_link1,openarm_left:finger1,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_left_ee_link2,openarm_left:finger2,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_right_base_link,openarm_right:base,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_right_link1,openarm_right:link1,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_right_link2,openarm_right:link2,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_right_link3,openarm_right:link3,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_right_link4,openarm_right:link4,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_right_link5,openarm_right:link5,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_right_link6,openarm_right:link6,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_right_ee_base_link,openarm_right:link7,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_right_ee_link1,openarm_right:finger1,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1000,openarm_right_ee_link2,openarm_right:finger2,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,base_link#0,front_panel + rear_panel + side_panel_left + side_panel_right + base_plate + centre_bracket + electronics_bracket + support_front_left + support_front_right + support_rear_left + support_rear_right + lidar_support + lidar_spacer + camera_mount + ultrasonic_mount_front_left + ultrasonic_mount_front_right + ultrasonic_mount_rear_left + ultrasonic_mount_rear_right + tof_mount_front + tof_mount_rear + driver_mount + controller_plate,aabb,out of tolerance,-0.54,0.0,-0.31,0.62,1.11,,781.1x582.0x244.6,780.0x582.0x244.0,base_chassis.stl: CAD v0.2 sheet metal and printed mounts
+bp000 L1175,base_link#1,cover + cover_flange_front + cover_flange_rear,aabb,matched,0.0,0.0,-0.0,0.0,0.01,,771.6x575.6x63.0,771.6x575.6x63.0,base_covers.stl
+bp000 L1175,base_link#2,motor_driver + compute + base_controller + battery + estop + reset_button,aabb,pending (intended),-2.5,-2.98,-0.56,3.93,8.96,,696.0x311.0x208.9,701.0x320.0x210.0,"C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position"
+bp000 L1175,fl_caster_link,castor_front_left,aabb,matched,-0.01,0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1175,fr_caster_link,castor_front_right,aabb,matched,-0.01,-0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1175,bl_caster_link,castor_rear_left,aabb,matched,-0.01,0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1175,br_caster_link,castor_rear_right,aabb,matched,-0.01,-0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1175,left_wheel_link,hub_motor_wheel_left,aabb,matched,0.0,0.0,0.04,0.04,0.06,,200.0x167.8x200.0,200.1x167.8x200.0,
+bp000 L1175,right_wheel_link,hub_motor_wheel_right,aabb,matched,0.0,-0.0,0.04,0.04,0.06,,200.0x167.8x200.0,200.1x167.8x200.0,
+bp000 L1175,lidar_link,lidar,aabb,out of tolerance,-9.0,0.2,-0.15,9.0,0.06,,55.6x55.6x41.3,55.7x55.6x41.3,
+bp000 L1175,base_camera_link,base_camera,aabb,matched,0.0,0.0,0.0,0.0,0.0,,33.2x124.0x33.2,33.2x124.0x33.2,
+bp000 L1175,imu_link,r23_imu_2060,aabb,out of tolerance,106.7,-74.0,-19.5,131.31,12.9,,42.9x25.4x2.5,30.0x30.0x7.5,
+bp000 L1175,us_front_left,ultrasonic_front_left,aabb,matched,-0.0,0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1175,us_front_right,ultrasonic_front_right,aabb,matched,-0.0,0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1175,us_rear_left,ultrasonic_rear_left,aabb,matched,-0.0,-0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1175,us_rear_right,ultrasonic_rear_right,aabb,matched,-0.0,-0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1175,tof_front,tof_front,aabb,out of tolerance,0.3,0.0,1.22,1.26,2.96,,16.1x35.0x23.1,19.0x35.0x24.2,
+bp000 L1175,tof_rear,tof_rear,aabb,out of tolerance,-0.3,0.0,1.22,1.26,2.96,,16.1x35.0x23.1,19.0x35.0x24.2,
+bp000 L1175,lift_column_base_link,lift_column#0,aabb,out of tolerance,0.0,0.0,-5.0,5.0,40.0,,240.0x60.0x505.0,280.0x62.4x495.0,static DOLD profile
+bp000 L1175,lift_carriage_link,lift_column#1,aabb,out of tolerance,-0.0,0.0,-10.0,10.0,2.4,,209.5x53.3x470.0,211.9x55.7x470.0,moving inner stage and head plate
+bp000 L1175,adapter_plate_link,adapter_plate,aabb,pending (intended),-0.0,0.0,-10.0,10.0,0.0,,425.0x100.0x10.0,425.0x100.0x10.0,"A6 (owner, 2 Nov 2026): one-piece adapter plate with a 65 mm rear extension behind the column rear face (425 x 100 x 10 mm) that carries the flag rod; the combined model keeps the plate flush with the column rear face (P-03 rev20.1 item 25 D2) until the P-03 and M-01 entry"
+bp000 L1175,arm_profile_link,arm_profile,aabb,out of tolerance,30.0,0.0,-10.0,31.62,57.6,,120.0x60.0x340.0,62.4x63.6x340.0,MISUMI HFS6-60120 arm post
+bp000 L1175,head_camera_bracket_link,head_camera_bracket,aabb,out of tolerance,23.26,0.0,9.31,25.05,142.0,,30.0x30.0x39.0,114.5x172.0x77.6,
+bp000 L1175,head_camera_link,head_camera,aabb,pending (intended),25.6,0.0,-9.6,27.34,0.0,0.0,38.2x124.5x39.7,38.2x124.5x39.7,owner 8 Nov 2026: lens 60 mm ahead of J1_A (P-03 rev20.4; combined model follows in openamr-upperbody-sw #48)
+bp000 L1175,getac_tablet_link,getac_tablet,aabb,pending (intended),-100.0,0.0,105.4,145.29,84.2,,17.6x149.8x234.0,17.6x234.0x149.8,"A3 (owner, 2 Nov 2026): Getac portrait, centre 40 mm lower, fixed mount (combined model has the superseded landscape tablet until the P-03 entry)"
+bp000 L1175,head_light_link,head_light,aabb,not compared (not drawn on the page),,,,,,,,,"A3 (owner, 2 Nov 2026): light bar top 10 mm below the Getac bottom (combined model 30 mm below the superseded landscape tablet)"
+bp000 L1175,second_estop_link,second_estop,aabb,pending (intended),-10.0,0.0,-1.25,10.08,26.5,,64.0x50.0x82.0,37.6x37.6x55.5,"A5 (owner, 2 Nov 2026): the roadmap draws the second E-stop on the adapter plate behind the post, button up; the combined model keeps the static-column datum until the P-03 and M-01 entry"
 bp000 L1175,lift_stop_sensor_l1000_link + lift_stop_sensor_l1175_link + lift_stop_sensor_l1350_link,lift_stop_sensors + lift_sensor_brackets,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): sensors on the rear face of the static column, centred in y, sensing faces toward +y; the combined model keeps the side face until the P-03 and M-01 entry"
 bp000 L1175,lift_flag_rod_link,flag_rod,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): rod behind the column under the adapter-plate rear extension; the combined model keeps the side-face position until the P-03 and M-01 entry"
 bp000 L1175,lift_flag_link,lift_flag,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): flag on the rod behind the column, 2 mm off the rear-face sensors (part of the rod position)"
-bp000 L1175,openarm_left_base_link,openarm_left:base,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_left_link1,openarm_left:link1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_left_link2,openarm_left:link2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_left_link3,openarm_left:link3,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_left_link4,openarm_left:link4,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_left_link5,openarm_left:link5,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_left_link6,openarm_left:link6,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_left_ee_base_link,openarm_left:link7,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_left_ee_link1,openarm_left:finger1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_left_ee_link2,openarm_left:finger2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_right_base_link,openarm_right:base,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_right_link1,openarm_right:link1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_right_link2,openarm_right:link2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_right_link3,openarm_right:link3,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_right_link4,openarm_right:link4,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_right_link5,openarm_right:link5,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_right_link6,openarm_right:link6,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_right_ee_base_link,openarm_right:link7,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_right_ee_link1,openarm_right:finger1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1175,openarm_right_ee_link2,openarm_right:finger2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,base_link#0,front_panel + rear_panel + side_panel_left + side_panel_right + base_plate + centre_bracket + electronics_bracket + support_front_left + support_front_right + support_rear_left + support_rear_right + lidar_support + lidar_spacer + camera_mount + ultrasonic_mount_front_left + ultrasonic_mount_front_right + ultrasonic_mount_rear_left + ultrasonic_mount_rear_right + tof_mount_front + tof_mount_rear + driver_mount + controller_plate,aabb,not compared (URDF visual not readable),,,,,,,,,base_chassis.stl: CAD v0.2 sheet metal and printed mounts
-bp000 L1350,base_link#1,cover + cover_flange_front + cover_flange_rear,aabb,not compared (URDF visual not readable),,,,,,,,,base_covers.stl
-bp000 L1350,base_link#2,motor_driver + compute + base_controller + battery + estop + reset_button,aabb,not compared (URDF visual not readable),,,,,,,,,"C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position"
-bp000 L1350,fl_caster_link,castor_front_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,fr_caster_link,castor_front_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,bl_caster_link,castor_rear_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,br_caster_link,castor_rear_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,left_wheel_link,hub_motor_wheel_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,right_wheel_link,hub_motor_wheel_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,lidar_link,lidar,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,base_camera_link,base_camera,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,imu_link,imu,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,us_front_left,ultrasonic_front_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,us_front_right,ultrasonic_front_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,us_rear_left,ultrasonic_rear_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,us_rear_right,ultrasonic_rear_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,tof_front,tof_front,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,tof_rear,tof_rear,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp000 L1350,lift_column_base_link,lift_column#0,aabb,out of tolerance,0.0,0.0,0.0,0.0,40.0,,240.0x60.0x505.0,280.0x62.4x505.0,static DOLD profile
-bp000 L1350,lift_carriage_link,lift_column#1,aabb,out of tolerance,-0.0,0.0,-0.0,0.0,2.4,,209.5x53.3x470.0,211.9x55.7x470.0,moving inner stage and head plate
-bp000 L1350,adapter_plate_link,adapter_plate,aabb,matched,0.0,0.0,0.0,0.0,0.0,,425.0x100.0x10.0,425.0x100.0x10.0,"A6 (owner, 2 Nov 2026): one-piece adapter plate with a 65 mm rear extension behind the column rear face (425 x 100 x 10 mm) that carries the flag rod; the combined model keeps the plate flush with the column rear face (P-03 rev20.1 item 25 D2) until the P-03 and M-01 entry"
-bp000 L1350,arm_profile_link,arm_profile,aabb,out of tolerance,0.0,0.0,-0.0,0.0,3.6,,120.0x60.0x340.0,122.4x63.6x340.0,MISUMI HFS6-60120 arm post
-bp000 L1350,head_camera_bracket_link,head_camera_bracket,aabb,matched,0.0,0.0,-0.0,0.0,0.0,,30.0x30.0x39.0,30.0x30.0x39.0,
-bp000 L1350,head_camera_link,head_camera,aabb,matched,0.0,0.0,-0.0,0.0,0.0,0.0,38.2x124.5x39.7,38.2x124.5x39.7,owner 8 Nov 2026: lens 60 mm ahead of J1_A (P-03 rev20.4; combined model follows in openamr-upperbody-sw #48)
-bp000 L1350,getac_tablet_link,getac_tablet,aabb,matched,0.0,0.0,0.0,0.0,0.0,,17.6x149.8x234.0,17.6x149.8x234.0,"A3 (owner, 2 Nov 2026): Getac portrait, centre 40 mm lower, fixed mount (combined model has the superseded landscape tablet until the P-03 entry)"
-bp000 L1350,head_light_link,head_light,aabb,pending (intended),0.5,0.0,0.0,0.5,1.0,,20.0x158.0x17.0,21.0x158.0x17.0,"A3 (owner, 2 Nov 2026): light bar top 10 mm below the Getac bottom (combined model 30 mm below the superseded landscape tablet)"
-bp000 L1350,second_estop_link,second_estop,aabb,pending (intended),-0.0,0.0,0.0,0.0,17.0,,64.0x50.0x82.0,47.0x40.0x82.0,"A5 (owner, 2 Nov 2026): the roadmap draws the second E-stop on the adapter plate behind the post, button up; the combined model keeps the static-column datum until the P-03 and M-01 entry"
+bp000 L1175,openarm_left_base_link,openarm_left:base,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_left_link1,openarm_left:link1,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_left_link2,openarm_left:link2,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_left_link3,openarm_left:link3,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_left_link4,openarm_left:link4,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_left_link5,openarm_left:link5,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_left_link6,openarm_left:link6,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_left_ee_base_link,openarm_left:link7,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_left_ee_link1,openarm_left:finger1,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_left_ee_link2,openarm_left:finger2,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_right_base_link,openarm_right:base,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_right_link1,openarm_right:link1,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_right_link2,openarm_right:link2,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_right_link3,openarm_right:link3,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_right_link4,openarm_right:link4,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_right_link5,openarm_right:link5,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_right_link6,openarm_right:link6,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_right_ee_base_link,openarm_right:link7,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_right_ee_link1,openarm_right:finger1,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1175,openarm_right_ee_link2,openarm_right:finger2,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,base_link#0,front_panel + rear_panel + side_panel_left + side_panel_right + base_plate + centre_bracket + electronics_bracket + support_front_left + support_front_right + support_rear_left + support_rear_right + lidar_support + lidar_spacer + camera_mount + ultrasonic_mount_front_left + ultrasonic_mount_front_right + ultrasonic_mount_rear_left + ultrasonic_mount_rear_right + tof_mount_front + tof_mount_rear + driver_mount + controller_plate,aabb,out of tolerance,-0.54,0.0,-0.31,0.62,1.11,,781.1x582.0x244.6,780.0x582.0x244.0,base_chassis.stl: CAD v0.2 sheet metal and printed mounts
+bp000 L1350,base_link#1,cover + cover_flange_front + cover_flange_rear,aabb,matched,0.0,0.0,-0.0,0.0,0.01,,771.6x575.6x63.0,771.6x575.6x63.0,base_covers.stl
+bp000 L1350,base_link#2,motor_driver + compute + base_controller + battery + estop + reset_button,aabb,pending (intended),-2.5,-2.98,-0.56,3.93,8.96,,696.0x311.0x208.9,701.0x320.0x210.0,"C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position"
+bp000 L1350,fl_caster_link,castor_front_left,aabb,matched,-0.01,0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1350,fr_caster_link,castor_front_right,aabb,matched,-0.01,-0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1350,bl_caster_link,castor_rear_left,aabb,matched,-0.01,0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1350,br_caster_link,castor_rear_right,aabb,matched,-0.01,-0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp000 L1350,left_wheel_link,hub_motor_wheel_left,aabb,matched,0.0,0.0,0.04,0.04,0.06,,200.0x167.8x200.0,200.1x167.8x200.0,
+bp000 L1350,right_wheel_link,hub_motor_wheel_right,aabb,matched,0.0,-0.0,0.04,0.04,0.06,,200.0x167.8x200.0,200.1x167.8x200.0,
+bp000 L1350,lidar_link,lidar,aabb,out of tolerance,-9.0,0.2,-0.15,9.0,0.06,,55.6x55.6x41.3,55.7x55.6x41.3,
+bp000 L1350,base_camera_link,base_camera,aabb,matched,0.0,0.0,0.0,0.0,0.0,,33.2x124.0x33.2,33.2x124.0x33.2,
+bp000 L1350,imu_link,r23_imu_2060,aabb,out of tolerance,106.7,-74.0,-19.5,131.31,12.9,,42.9x25.4x2.5,30.0x30.0x7.5,
+bp000 L1350,us_front_left,ultrasonic_front_left,aabb,matched,-0.0,0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1350,us_front_right,ultrasonic_front_right,aabb,matched,-0.0,0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1350,us_rear_left,ultrasonic_rear_left,aabb,matched,-0.0,-0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1350,us_rear_right,ultrasonic_rear_right,aabb,matched,-0.0,-0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp000 L1350,tof_front,tof_front,aabb,out of tolerance,0.3,0.0,1.22,1.26,2.96,,16.1x35.0x23.1,19.0x35.0x24.2,
+bp000 L1350,tof_rear,tof_rear,aabb,out of tolerance,-0.3,0.0,1.22,1.26,2.96,,16.1x35.0x23.1,19.0x35.0x24.2,
+bp000 L1350,lift_column_base_link,lift_column#0,aabb,out of tolerance,0.0,0.0,-5.0,5.0,40.0,,240.0x60.0x505.0,280.0x62.4x495.0,static DOLD profile
+bp000 L1350,lift_carriage_link,lift_column#1,aabb,out of tolerance,-0.0,0.0,-10.0,10.0,2.4,,209.5x53.3x470.0,211.9x55.7x470.0,moving inner stage and head plate
+bp000 L1350,adapter_plate_link,adapter_plate,aabb,pending (intended),-0.0,0.0,-10.0,10.0,0.0,,425.0x100.0x10.0,425.0x100.0x10.0,"A6 (owner, 2 Nov 2026): one-piece adapter plate with a 65 mm rear extension behind the column rear face (425 x 100 x 10 mm) that carries the flag rod; the combined model keeps the plate flush with the column rear face (P-03 rev20.1 item 25 D2) until the P-03 and M-01 entry"
+bp000 L1350,arm_profile_link,arm_profile,aabb,out of tolerance,30.0,0.0,-10.0,31.62,57.6,,120.0x60.0x340.0,62.4x63.6x340.0,MISUMI HFS6-60120 arm post
+bp000 L1350,head_camera_bracket_link,head_camera_bracket,aabb,out of tolerance,23.26,0.0,9.31,25.05,142.0,,30.0x30.0x39.0,114.5x172.0x77.6,
+bp000 L1350,head_camera_link,head_camera,aabb,pending (intended),25.6,0.0,-9.6,27.34,0.0,0.0,38.2x124.5x39.7,38.2x124.5x39.7,owner 8 Nov 2026: lens 60 mm ahead of J1_A (P-03 rev20.4; combined model follows in openamr-upperbody-sw #48)
+bp000 L1350,getac_tablet_link,getac_tablet,aabb,pending (intended),-100.0,0.0,105.4,145.29,84.2,,17.6x149.8x234.0,17.6x234.0x149.8,"A3 (owner, 2 Nov 2026): Getac portrait, centre 40 mm lower, fixed mount (combined model has the superseded landscape tablet until the P-03 entry)"
+bp000 L1350,head_light_link,head_light,aabb,not compared (not drawn on the page),,,,,,,,,"A3 (owner, 2 Nov 2026): light bar top 10 mm below the Getac bottom (combined model 30 mm below the superseded landscape tablet)"
+bp000 L1350,second_estop_link,second_estop,aabb,pending (intended),-10.0,0.0,-1.25,10.08,26.5,,64.0x50.0x82.0,37.6x37.6x55.5,"A5 (owner, 2 Nov 2026): the roadmap draws the second E-stop on the adapter plate behind the post, button up; the combined model keeps the static-column datum until the P-03 and M-01 entry"
 bp000 L1350,lift_stop_sensor_l1000_link + lift_stop_sensor_l1175_link + lift_stop_sensor_l1350_link,lift_stop_sensors + lift_sensor_brackets,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): sensors on the rear face of the static column, centred in y, sensing faces toward +y; the combined model keeps the side face until the P-03 and M-01 entry"
 bp000 L1350,lift_flag_rod_link,flag_rod,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): rod behind the column under the adapter-plate rear extension; the combined model keeps the side-face position until the P-03 and M-01 entry"
 bp000 L1350,lift_flag_link,lift_flag,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): flag on the rod behind the column, 2 mm off the rear-face sensors (part of the rod position)"
-bp000 L1350,openarm_left_base_link,openarm_left:base,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_left_link1,openarm_left:link1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_left_link2,openarm_left:link2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_left_link3,openarm_left:link3,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_left_link4,openarm_left:link4,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_left_link5,openarm_left:link5,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_left_link6,openarm_left:link6,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_left_ee_base_link,openarm_left:link7,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_left_ee_link1,openarm_left:finger1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_left_ee_link2,openarm_left:finger2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_right_base_link,openarm_right:base,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_right_link1,openarm_right:link1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_right_link2,openarm_right:link2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_right_link3,openarm_right:link3,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_right_link4,openarm_right:link4,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_right_link5,openarm_right:link5,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_right_link6,openarm_right:link6,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_right_ee_base_link,openarm_right:link7,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_right_ee_link1,openarm_right:finger1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp000 L1350,openarm_right_ee_link2,openarm_right:finger2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,base_link#0,front_panel + rear_panel + side_panel_left + side_panel_right + base_plate + centre_bracket + electronics_bracket + support_front_left + support_front_right + support_rear_left + support_rear_right + lidar_support + lidar_spacer + camera_mount + ultrasonic_mount_front_left + ultrasonic_mount_front_right + ultrasonic_mount_rear_left + ultrasonic_mount_rear_right + tof_mount_front + tof_mount_rear + driver_mount + controller_plate,aabb,not compared (URDF visual not readable),,,,,,,,,base_chassis.stl: CAD v0.2 sheet metal and printed mounts
-bp050 L1000,base_link#1,cover + cover_flange_front + cover_flange_rear,aabb,not compared (URDF visual not readable),,,,,,,,,base_covers.stl
-bp050 L1000,base_link#2,motor_driver + compute + base_controller + battery + estop + reset_button,aabb,not compared (URDF visual not readable),,,,,,,,,"C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position"
-bp050 L1000,fl_caster_link,castor_front_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,fr_caster_link,castor_front_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,bl_caster_link,castor_rear_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,br_caster_link,castor_rear_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,left_wheel_link,hub_motor_wheel_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,right_wheel_link,hub_motor_wheel_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,lidar_link,lidar,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,base_camera_link,base_camera,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,imu_link,imu,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,us_front_left,ultrasonic_front_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,us_front_right,ultrasonic_front_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,us_rear_left,ultrasonic_rear_left,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,us_rear_right,ultrasonic_rear_right,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,tof_front,tof_front,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,tof_rear,tof_rear,aabb,not compared (URDF visual not readable),,,,,,,,,
-bp050 L1000,lift_column_base_link,lift_column#0,aabb,out of tolerance,0.0,0.0,0.0,0.0,40.0,,240.0x60.0x505.0,280.0x62.4x505.0,static DOLD profile
-bp050 L1000,lift_carriage_link,lift_column#1,aabb,out of tolerance,0.0,0.0,0.0,0.0,2.4,,209.5x53.3x470.0,211.9x55.7x470.0,moving inner stage and head plate
-bp050 L1000,adapter_plate_link,adapter_plate,aabb,matched,0.0,0.0,0.0,0.0,0.0,,425.0x100.0x10.0,425.0x100.0x10.0,"A6 (owner, 2 Nov 2026): one-piece adapter plate with a 65 mm rear extension behind the column rear face (425 x 100 x 10 mm) that carries the flag rod; the combined model keeps the plate flush with the column rear face (P-03 rev20.1 item 25 D2) until the P-03 and M-01 entry"
-bp050 L1000,arm_profile_link,arm_profile,aabb,out of tolerance,0.0,0.0,0.0,0.0,3.6,,120.0x60.0x340.0,122.4x63.6x340.0,MISUMI HFS6-60120 arm post
-bp050 L1000,head_camera_bracket_link,head_camera_bracket,aabb,matched,0.0,0.0,-0.0,0.0,0.0,,30.0x30.0x39.0,30.0x30.0x39.0,
-bp050 L1000,head_camera_link,head_camera,aabb,matched,0.0,0.0,0.0,0.0,0.0,0.0,38.2x124.5x39.7,38.2x124.5x39.7,owner 8 Nov 2026: lens 60 mm ahead of J1_A (P-03 rev20.4; combined model follows in openamr-upperbody-sw #48)
-bp050 L1000,getac_tablet_link,getac_tablet,aabb,matched,0.0,0.0,0.0,0.0,0.0,,17.6x149.8x234.0,17.6x149.8x234.0,"A3 (owner, 2 Nov 2026): Getac portrait, centre 40 mm lower, fixed mount (combined model has the superseded landscape tablet until the P-03 entry)"
-bp050 L1000,head_light_link,head_light,aabb,pending (intended),0.5,0.0,0.0,0.5,1.0,,20.0x158.0x17.0,21.0x158.0x17.0,"A3 (owner, 2 Nov 2026): light bar top 10 mm below the Getac bottom (combined model 30 mm below the superseded landscape tablet)"
-bp050 L1000,second_estop_link,second_estop,aabb,pending (intended),-0.0,0.0,0.0,0.0,17.0,,64.0x50.0x82.0,47.0x40.0x82.0,"A5 (owner, 2 Nov 2026): the roadmap draws the second E-stop on the adapter plate behind the post, button up; the combined model keeps the static-column datum until the P-03 and M-01 entry"
+bp000 L1350,openarm_left_base_link,openarm_left:base,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_left_link1,openarm_left:link1,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_left_link2,openarm_left:link2,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_left_link3,openarm_left:link3,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_left_link4,openarm_left:link4,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_left_link5,openarm_left:link5,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_left_link6,openarm_left:link6,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_left_ee_base_link,openarm_left:link7,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_left_ee_link1,openarm_left:finger1,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_left_ee_link2,openarm_left:finger2,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_right_base_link,openarm_right:base,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_right_link1,openarm_right:link1,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_right_link2,openarm_right:link2,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_right_link3,openarm_right:link3,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_right_link4,openarm_right:link4,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_right_link5,openarm_right:link5,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_right_link6,openarm_right:link6,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_right_ee_base_link,openarm_right:link7,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_right_ee_link1,openarm_right:finger1,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp000 L1350,openarm_right_ee_link2,openarm_right:finger2,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,base_link#0,front_panel + rear_panel + side_panel_left + side_panel_right + base_plate + centre_bracket + electronics_bracket + support_front_left + support_front_right + support_rear_left + support_rear_right + lidar_support + lidar_spacer + camera_mount + ultrasonic_mount_front_left + ultrasonic_mount_front_right + ultrasonic_mount_rear_left + ultrasonic_mount_rear_right + tof_mount_front + tof_mount_rear + driver_mount + controller_plate,aabb,out of tolerance,-0.54,0.0,-0.31,0.62,1.11,,781.1x582.0x244.6,780.0x582.0x244.0,base_chassis.stl: CAD v0.2 sheet metal and printed mounts
+bp050 L1000,base_link#1,cover + cover_flange_front + cover_flange_rear,aabb,matched,0.0,0.0,-0.0,0.0,0.01,,771.6x575.6x63.0,771.6x575.6x63.0,base_covers.stl
+bp050 L1000,base_link#2,motor_driver + compute + base_controller + battery + estop + reset_button,aabb,pending (intended),-2.5,-2.98,-0.56,3.93,8.96,,696.0x311.0x208.9,701.0x320.0x210.0,"C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position"
+bp050 L1000,fl_caster_link,castor_front_left,aabb,matched,-0.01,0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp050 L1000,fr_caster_link,castor_front_right,aabb,matched,-0.01,-0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp050 L1000,bl_caster_link,castor_rear_left,aabb,matched,-0.01,0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp050 L1000,br_caster_link,castor_rear_right,aabb,matched,-0.01,-0.0,-0.01,0.01,0.02,,62.5x60.0x52.0,62.5x60.0x52.0,
+bp050 L1000,left_wheel_link,hub_motor_wheel_left,aabb,matched,0.0,0.0,0.04,0.04,0.06,,200.0x167.8x200.0,200.1x167.8x200.0,
+bp050 L1000,right_wheel_link,hub_motor_wheel_right,aabb,matched,0.0,-0.0,0.04,0.04,0.06,,200.0x167.8x200.0,200.1x167.8x200.0,
+bp050 L1000,lidar_link,lidar,aabb,out of tolerance,-9.0,0.2,-0.15,9.0,0.06,,55.6x55.6x41.3,55.7x55.6x41.3,
+bp050 L1000,base_camera_link,base_camera,aabb,matched,0.0,0.0,0.0,0.0,0.0,,33.2x124.0x33.2,33.2x124.0x33.2,
+bp050 L1000,imu_link,r23_imu_2060,aabb,out of tolerance,106.7,-74.0,-19.5,131.31,12.9,,42.9x25.4x2.5,30.0x30.0x7.5,
+bp050 L1000,us_front_left,ultrasonic_front_left,aabb,matched,-0.0,0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp050 L1000,us_front_right,ultrasonic_front_right,aabb,matched,-0.0,0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp050 L1000,us_rear_left,ultrasonic_rear_left,aabb,matched,-0.0,-0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp050 L1000,us_rear_right,ultrasonic_rear_right,aabb,matched,-0.0,-0.03,0.0,0.03,0.02,,32.6x34.7x34.8,32.6x34.7x34.8,
+bp050 L1000,tof_front,tof_front,aabb,out of tolerance,0.3,0.0,1.22,1.26,2.96,,16.1x35.0x23.1,19.0x35.0x24.2,
+bp050 L1000,tof_rear,tof_rear,aabb,out of tolerance,-0.3,0.0,1.22,1.26,2.96,,16.1x35.0x23.1,19.0x35.0x24.2,
+bp050 L1000,lift_column_base_link,lift_column#0,aabb,out of tolerance,0.0,0.0,-5.0,5.0,40.0,,240.0x60.0x505.0,280.0x62.4x495.0,static DOLD profile
+bp050 L1000,lift_carriage_link,lift_column#1,aabb,out of tolerance,0.0,0.0,-10.0,10.0,2.4,,209.5x53.3x470.0,211.9x55.7x470.0,moving inner stage and head plate
+bp050 L1000,adapter_plate_link,adapter_plate,aabb,pending (intended),-0.0,0.0,-10.0,10.0,0.0,,425.0x100.0x10.0,425.0x100.0x10.0,"A6 (owner, 2 Nov 2026): one-piece adapter plate with a 65 mm rear extension behind the column rear face (425 x 100 x 10 mm) that carries the flag rod; the combined model keeps the plate flush with the column rear face (P-03 rev20.1 item 25 D2) until the P-03 and M-01 entry"
+bp050 L1000,arm_profile_link,arm_profile,aabb,out of tolerance,30.0,0.0,-10.0,31.62,57.6,,120.0x60.0x340.0,62.4x63.6x340.0,MISUMI HFS6-60120 arm post
+bp050 L1000,head_camera_bracket_link,head_camera_bracket,aabb,out of tolerance,23.26,0.0,9.31,25.05,142.0,,30.0x30.0x39.0,114.5x172.0x77.6,
+bp050 L1000,head_camera_link,head_camera,aabb,pending (intended),25.6,0.0,-9.6,27.34,0.0,0.0,38.2x124.5x39.7,38.2x124.5x39.7,owner 8 Nov 2026: lens 60 mm ahead of J1_A (P-03 rev20.4; combined model follows in openamr-upperbody-sw #48)
+bp050 L1000,getac_tablet_link,getac_tablet,aabb,pending (intended),-100.0,0.0,105.4,145.29,84.2,,17.6x149.8x234.0,17.6x234.0x149.8,"A3 (owner, 2 Nov 2026): Getac portrait, centre 40 mm lower, fixed mount (combined model has the superseded landscape tablet until the P-03 entry)"
+bp050 L1000,head_light_link,head_light,aabb,not compared (not drawn on the page),,,,,,,,,"A3 (owner, 2 Nov 2026): light bar top 10 mm below the Getac bottom (combined model 30 mm below the superseded landscape tablet)"
+bp050 L1000,second_estop_link,second_estop,aabb,pending (intended),-10.0,0.0,-1.25,10.08,26.5,,64.0x50.0x82.0,37.6x37.6x55.5,"A5 (owner, 2 Nov 2026): the roadmap draws the second E-stop on the adapter plate behind the post, button up; the combined model keeps the static-column datum until the P-03 and M-01 entry"
 bp050 L1000,lift_stop_sensor_l1000_link + lift_stop_sensor_l1175_link + lift_stop_sensor_l1350_link,lift_stop_sensors + lift_sensor_brackets,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): sensors on the rear face of the static column, centred in y, sensing faces toward +y; the combined model keeps the side face until the P-03 and M-01 entry"
 bp050 L1000,lift_flag_rod_link,flag_rod,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): rod behind the column under the adapter-plate rear extension; the combined model keeps the side-face position until the P-03 and M-01 entry"
 bp050 L1000,lift_flag_link,lift_flag,aabb,not compared (not drawn on the page),,,,,,,,,"A6 (owner, 2 Nov 2026): flag on the rod behind the column, 2 mm off the rear-face sensors (part of the rod position)"
-bp050 L1000,openarm_left_base_link,openarm_left:base,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_left_link1,openarm_left:link1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_left_link2,openarm_left:link2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_left_link3,openarm_left:link3,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_left_link4,openarm_left:link4,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_left_link5,openarm_left:link5,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_left_link6,openarm_left:link6,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_left_ee_base_link,openarm_left:link7,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_left_ee_link1,openarm_left:finger1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_left_ee_link2,openarm_left:finger2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_right_base_link,openarm_right:base,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_right_link1,openarm_right:link1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_right_link2,openarm_right:link2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_right_link3,openarm_right:link3,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_right_link4,openarm_right:link4,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_right_link5,openarm_right:link5,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_right_link6,openarm_right:link6,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_right_ee_base_link,openarm_right:link7,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_right_ee_link1,openarm_right:finger1,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-bp050 L1000,openarm_right_ee_link2,openarm_right:finger2,frame,matched,0.0,0.0,0.0,0.0,n/a (upstream mesh),0.0,,,
-all,camera_link,,unmapped,unmapped (URDF only),,,,,,,,,legacy 0.04 x 0.08 x 0.04 box at the PLATFORM-PIN 131e500 (removed on platform-sw main by #106); the 2.0 base camera is base_camera_link
+bp050 L1000,openarm_left_base_link,openarm_left:base,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_left_link1,openarm_left:link1,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_left_link2,openarm_left:link2,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_left_link3,openarm_left:link3,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_left_link4,openarm_left:link4,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_left_link5,openarm_left:link5,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_left_link6,openarm_left:link6,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_left_ee_base_link,openarm_left:link7,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_left_ee_link1,openarm_left:finger1,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_left_ee_link2,openarm_left:finger2,frame,out of tolerance,30.0,-1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_right_base_link,openarm_right:base,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_right_link1,openarm_right:link1,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_right_link2,openarm_right:link2,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_right_link3,openarm_right:link3,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_right_link4,openarm_right:link4,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_right_link5,openarm_right:link5,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_right_link6,openarm_right:link6,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_right_ee_base_link,openarm_right:link7,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_right_ee_link1,openarm_right:finger1,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+bp050 L1000,openarm_right_ee_link2,openarm_right:finger2,frame,out of tolerance,30.0,1.0,-10.0,31.64,n/a (upstream mesh),0.0,,,
+all,compute_j401_link,,unmapped,unmapped (URDF only),,,,,,,,,not in link_map.yaml
 all,left_wrist_camera_link,,unmapped,unmapped (URDF only),,,,,,,,,"drawn on robot.html as a page fitting, not a registry part (conflicts: wrist cameras)"
 all,right_wrist_camera_link,,unmapped,unmapped (URDF only),,,,,,,,,"drawn on robot.html as a page fitting, not a registry part (conflicts: wrist cameras)"
-all,base_link,base_cutout,roadmap only,pending (intended),,,,,,,,,A1: base-sheet cut-out prepared for the receiver at the rear (ghost; base_chassis.stl has the CAD v0.2 sheet)
-all,base_link,battery_cells_left,roadmap only,roadmap only,,,,,,,,,"offset [-0.204, 0.179, 0.061] m in base_link"
-all,base_link,battery_cells_right,roadmap only,roadmap only,,,,,,,,,"offset [-0.204, -0.179, 0.061] m in base_link"
-all,base_link,battery_series_link,roadmap only,pending (intended),,,,,,,,,A1: series link across the centre
-all,base_link,battery_tray_left,roadmap only,roadmap only,,,,,,,,,"offset [-0.204, 0.179, 0.059] m in base_link"
-all,base_link,battery_tray_right,roadmap only,roadmap only,,,,,,,,,"offset [-0.204, -0.179, 0.059] m in base_link"
-all,base_link,bay_can1,roadmap only,roadmap only,,,,,,,,,"offset [0.121, 0.0725, -0.0352] m in base_link"
-all,base_link,bay_can3,roadmap only,roadmap only,,,,,,,,,"offset [0.121, 0.0475, -0.0352] m in base_link"
-all,base_link,bay_lidar_uart,roadmap only,roadmap only,,,,,,,,,"offset [0.15, -0.175, -0.0303] m in base_link"
-all,base_link,bay_plate,roadmap only,roadmap only,,,,,,,,,"offset [0.2355, 0, -0.0425] m in base_link"
-all,base_link,bay_pwr032,roadmap only,roadmap only,,,,,,,,,"offset [0.1425, 0.227, -0.0303] m in base_link"
-all,base_link,bay_rsd60,roadmap only,roadmap only,,,,,,,,,"offset [0.214, 0.1395, -0.0103] m in base_link"
-all,base_link,bay_usbcan_1,roadmap only,roadmap only,,,,,,,,,"offset [0.16, -0.1925, -0.0277] m in base_link"
-all,base_link,bay_usbcan_2,roadmap only,roadmap only,,,,,,,,,"offset [0.225, -0.1925, -0.0277] m in base_link"
-all,base_link,bay_usbhub,roadmap only,roadmap only,,,,,,,,,"offset [0.2025, -0.2275, -0.0132] m in base_link"
-all,base_link,bay_usbpd,roadmap only,roadmap only,,,,,,,,,"offset [0.155, 0.2445, -0.0252] m in base_link"
-all,base_link,can_term_1,roadmap only,roadmap only,,,,,,,,,"offset [-0.0538, 0.03, 0.058] m in base_link"
-all,base_link,can_term_2,roadmap only,roadmap only,,,,,,,,,"offset [0.2117, -0.128, -0.013] m in base_link"
-all,base_link,ch_branch_power,roadmap only,roadmap only,,,,,,,,,"offset [-0.04, 0.1605, 0.128] m in base_link"
-all,base_link,ch_branch_signal,roadmap only,roadmap only,,,,,,,,,"offset [-0.04, -0.1605, 0.128] m in base_link"
-all,base_link,ch_central_power,roadmap only,roadmap only,,,,,,,,,"offset [-0.0185, 0.0625, 0.128] m in base_link"
-all,base_link,ch_central_signal,roadmap only,roadmap only,,,,,,,,,"offset [-0.0185, -0.0625, 0.128] m in base_link"
-all,lift_column_base_link,dp_lift,roadmap only,roadmap only,,,,,,,,,"offset [-0.06, 0, 0.035] m in lift_column_base_link"
-all,base_link,fan,roadmap only,roadmap only,,,,,,,,,"offset [0.18, 0, 0.1755] m in base_link"
-all,base_link,fasteners_base,roadmap only,roadmap only,,,,,,,,,"offset [0.1492, 0, 0.09] m in base_link"
-all,lift_carriage_link,fasteners_mov,roadmap only,roadmap only,,,,,,,,,"offset [0.1658, 0, 0.1285] m in lift_carriage_link"
-all,base_link,feedthru_1,roadmap only,roadmap only,,,,,,,,,"offset [0.2, -0.272, 0.087] m in base_link"
-all,base_link,feedthru_2,roadmap only,roadmap only,,,,,,,,,"offset [0.245, -0.272, 0.087] m in base_link"
-all,lift_carriage_link,getac_pocket,roadmap only,roadmap only,,,,,,,,,"offset [0.2553, 0, 0.1927] m in lift_carriage_link"
-all,base_link,harness_bat_base,roadmap only,roadmap only,,,,,,,,,"offset [-0.2313, -0.0686, 0.0766] m in base_link"
-all,lift_column_base_link,harness_bat_col,roadmap only,roadmap only,,,,,,,,,"offset [-0.136, -0.035, 0.051] m in lift_column_base_link"
-all,lift_carriage_link,harness_bat_mov,roadmap only,roadmap only,,,,,,,,,"offset [0.0119, 0.075, -0.011] m in lift_carriage_link"
-all,base_link,harness_fittings_base,roadmap only,roadmap only,,,,,,,,,"offset [0.0072, -0.0175, 0.0763] m in base_link"
-all,lift_column_base_link,harness_fittings_col,roadmap only,roadmap only,,,,,,,,,"offset [-0.1327, -0.0117, 0.2061] m in lift_column_base_link"
-all,lift_carriage_link,harness_fittings_mov,roadmap only,roadmap only,,,,,,,,,"offset [-0.0073, 0, 0.1624] m in lift_carriage_link"
-all,base_link,harness_lv_base,roadmap only,roadmap only,,,,,,,,,"offset [0.1371, 0.058, 0.0936] m in base_link"
-all,lift_carriage_link,harness_lv_mov,roadmap only,roadmap only,,,,,,,,,"offset [0.012, 0.075, 0.0031] m in lift_carriage_link"
-all,base_link,harness_safe_base,roadmap only,roadmap only,,,,,,,,,"offset [-0.1122, 0.0025, 0.1325] m in base_link"
-all,lift_carriage_link,harness_safe_mov,roadmap only,roadmap only,,,,,,,,,"offset [-0.0344, 0.0002, 0.0446] m in lift_carriage_link"
-all,base_link,harness_sig_base,roadmap only,roadmap only,,,,,,,,,"offset [0.0069, -0.0259, 0.0885] m in base_link"
-all,lift_column_base_link,harness_sig_col,roadmap only,roadmap only,,,,,,,,,"offset [-0.136, -0.035, 0.051] m in lift_column_base_link"
-all,lift_carriage_link,harness_sig_mov,roadmap only,roadmap only,,,,,,,,,"offset [-0.0041, 0.0002, 0.1433] m in lift_carriage_link"
-all,lift_column_base_link,harness_sleeve,roadmap only,roadmap only,,,,,,,,,"offset [-0.138, -0.061, 0.2117] m in lift_column_base_link"
-all,lift_column_base_link,harness_sleeve_left,roadmap only,roadmap only,,,,,,,,,"offset [-0.1207, 0, 0.041] m in lift_column_base_link"
+all,base_link,camera_light_housing,roadmap only,roadmap only,,,,,,,,,"offset [0.3327, -0.0017, 0.9707] m in base_link"
+all,base_link,chain_brackets,roadmap only,roadmap only,,,,,,,,,"offset [-0.1075, 0.0076, 0.6884] m in base_link"
+all,lift_carriage_link,fasteners_mov,roadmap only,roadmap only,,,,,,,,,"offset [0.1658, 0, 0.1185] m in lift_carriage_link"
+all,base_link,imu,roadmap only,roadmap only,,,,,,,,,"offset [0.0393, 0, 0.1202] m in base_link"
+all,base_link,junction_box,roadmap only,roadmap only,,,,,,,,,"offset [0.1275, 0, 0.766] m in base_link"
 all,base_link,lift_base_plate,roadmap only,pending (intended),,,,,,,,,"B3 (2 Nov 2026, decided): one 10 mm 6082-T6 plate on the centre-frame arch; the combined model has no plate visual (base_plate_top_z only)"
-all,lift_column_base_link,lift_energy_chain,roadmap only,roadmap only,,,,,,,,,"offset [-0.216, -0.0045, 0.2258] m in lift_column_base_link"
-all,lift_carriage_link,lift_energy_chain_moving,roadmap only,roadmap only,,,,,,,,,"offset [-0.0655, 0.0805, -0.052] m in lift_carriage_link"
+all,base_link,lift_box,roadmap only,roadmap only,,,,,,,,,"offset [-0.1323, 0, 0.399] m in base_link"
+all,lift_column_base_link,lift_energy_chain,roadmap only,roadmap only,,,,,,,,,"offset [-0.216, -0.0045, 0.2181] m in lift_column_base_link"
+all,lift_carriage_link,lift_energy_chain_moving,roadmap only,roadmap only,,,,,,,,,"offset [-0.0655, 0.0805, -0.062] m in lift_carriage_link"
 all,lift_column_base_link,lift_node,roadmap only,roadmap only,,,,,,,,,"offset [-0.136, 0, 0.051] m in lift_column_base_link"
-all,base_link,motor_brackets_1,roadmap only,roadmap only,,,,,,,,,"offset [0, 0.1066, -0.0095] m in base_link"
-all,base_link,motor_brackets_2,roadmap only,roadmap only,,,,,,,,,"offset [0, 0.2496, -0.0095] m in base_link"
-all,base_link,motor_brackets_3,roadmap only,roadmap only,,,,,,,,,"offset [0, -0.1066, -0.0095] m in base_link"
-all,base_link,motor_brackets_4,roadmap only,roadmap only,,,,,,,,,"offset [0, -0.2496, -0.0095] m in base_link"
-all,lift_carriage_link,rear_estop_housing,roadmap only,pending (intended),,,,,,,,,"A5 (owner, 2 Nov 2026): housing of the second E-stop on the adapter plate, button up"
-all,base_link,rear_plate,roadmap only,roadmap only,,,,,,,,,"offset [-0.2515, 0, 0.0205] m in base_link"
-all,base_link,rp_bms_bracket,roadmap only,roadmap only,,,,,,,,,"offset [-0.201, -0.2885, 0.035] m in base_link"
-all,base_link,rp_bus_standoffs,roadmap only,roadmap only,,,,,,,,,"offset [-0.28, -0.005, 0.04] m in base_link"
-all,base_link,rp_busn_bracket,roadmap only,roadmap only,,,,,,,,,"offset [-0.308, -0.14, 0] m in base_link"
-all,base_link,rp_corner_plate_l,roadmap only,roadmap only,,,,,,,,,"offset [-0.315, 0.1305, -0.0425] m in base_link"
-all,base_link,rp_fbb_shelf,roadmap only,roadmap only,,,,,,,,,"offset [-0.2475, 0, 0.1345] m in base_link"
-all,base_link,rz_batcon,roadmap only,roadmap only,,,,,,,,,"offset [-0.15, 0, 0.1648] m in base_link"
-all,base_link,rz_bms,roadmap only,roadmap only,,,,,,,,,"offset [-0.201, -0.276, 0.0358] m in base_link"
-all,base_link,rz_disc,roadmap only,roadmap only,,,,,,,,,"offset [-0.376, 0.0, 0.0691] m in base_link"
-all,base_link,rz_f0,roadmap only,roadmap only,,,,,,,,,"offset [-0.1625, -0.0105, 0.0517] m in base_link"
-all,base_link,rz_fbb,roadmap only,roadmap only,,,,,,,,,"offset [-0.2475, 0, 0.1607] m in base_link"
-all,base_link,rz_fchg,roadmap only,roadmap only,,,,,,,,,"offset [-0.317, 0.148, -0.0243] m in base_link"
-all,base_link,rz_pwr017_1,roadmap only,roadmap only,,,,,,,,,"offset [-0.28, -0.0065, 0.0788] m in base_link"
-all,base_link,rz_pwr017_2,roadmap only,roadmap only,,,,,,,,,"offset [-0.306, -0.14, 0.0528] m in base_link"
-all,base_link,rz_sb50,roadmap only,roadmap only,,,,,,,,,"offset [-0.35, 0.1, 0.052] m in base_link"
-all,base_link,shims_1,roadmap only,roadmap only,,,,,,,,,"offset [0.2751, 0.215, -0.0465] m in base_link"
-all,base_link,shims_2,roadmap only,roadmap only,,,,,,,,,"offset [0.2751, -0.215, -0.0465] m in base_link"
-all,base_link,shims_3,roadmap only,roadmap only,,,,,,,,,"offset [-0.275, 0.215, -0.0465] m in base_link"
-all,base_link,shims_4,roadmap only,roadmap only,,,,,,,,,"offset [-0.275, -0.215, -0.0465] m in base_link"
-all,base_link,side_plates,roadmap only,roadmap only,,,,,,,,,"offset [0.205, 0, -0.0425] m in base_link"
-all,lift_carriage_link,slot_cover_strips,roadmap only,roadmap only,,,,,,,,,"offset [0.21, 0, 0.29] m in lift_carriage_link"
-all,base_link,tz_metal_free_zone,roadmap only,pending (intended),,,,,,,,,owner 8 Nov 2026: no metal within 20 mm of the receiver sides and 15 mm above it (keep-out ghost)
-all,base_link,tz_receiver,roadmap only,pending (intended),,,,,,,,,"A1 (owner, 2 Nov 2026): TZBOT WCM-500-24 receiver prepared at the rear panel on the centre line, installed later (wireless charging prepared in 2.0); not in the base URDF"
-all,base_link,wheel_guard_left,roadmap only,roadmap only,,,,,,,,,"offset [0, 0.2615, 0.119] m in base_link"
-all,base_link,wheel_guard_right,roadmap only,roadmap only,,,,,,,,,"offset [0, -0.2615, 0.119] m in base_link"
+all,base_link,post_duct,roadmap only,roadmap only,,,,,,,,,"offset [0.2305, 0, 0.936] m in base_link"
+all,base_link,r23_base_controller_ab,roadmap only,roadmap only,,,,,,,,,"offset [0.171, -0.164, 0.1145] m in base_link"
+all,base_link,r23_battery_cells_339,roadmap only,roadmap only,,,,,,,,,"offset [-0.2091, 0.1903, 0.0693] m in base_link"
+all,base_link,r23_battery_cells_340,roadmap only,roadmap only,,,,,,,,,"offset [-0.2091, 0.2266, 0.0693] m in base_link"
+all,base_link,r23_battery_cells_341,roadmap only,roadmap only,,,,,,,,,"offset [-0.2091, 0.154, 0.0693] m in base_link"
+all,base_link,r23_battery_cells_342,roadmap only,roadmap only,,,,,,,,,"offset [-0.2091, 0.1176, 0.0693] m in base_link"
+all,base_link,r23_battery_cells_449,roadmap only,roadmap only,,,,,,,,,"offset [-0.219, -0.1903, 0.0693] m in base_link"
+all,base_link,r23_battery_cells_450,roadmap only,roadmap only,,,,,,,,,"offset [-0.219, -0.2266, 0.0693] m in base_link"
+all,base_link,r23_battery_cells_451,roadmap only,roadmap only,,,,,,,,,"offset [-0.219, -0.154, 0.0693] m in base_link"
+all,base_link,r23_battery_cells_452,roadmap only,roadmap only,,,,,,,,,"offset [-0.219, -0.1176, 0.0693] m in base_link"
+all,base_link,r23_battery_tray_343,roadmap only,roadmap only,,,,,,,,,"offset [-0.214, 0.1671, 0.0035] m in base_link"
+all,base_link,r23_battery_tray_453,roadmap only,roadmap only,,,,,,,,,"offset [-0.214, -0.1801, 0.009] m in base_link"
+all,base_link,r23_bms_1932,roadmap only,roadmap only,,,,,,,,,"offset [-0.197, -0.2578, 0.061] m in base_link"
+all,base_link,r23_cartridges_3038,roadmap only,roadmap only,,,,,,,,,"offset [0.2128, 0.132, 0.0987] m in base_link"
+all,base_link,r23_cartridges_3039,roadmap only,roadmap only,,,,,,,,,"offset [0.214, -0.128, 0.1107] m in base_link"
+all,lift_carriage_link,r23_chest_cover_1838,roadmap only,roadmap only,,,,,,,,,"offset [0.2273, 0, 0.063] m in lift_carriage_link"
+all,base_link,r23_compute_a,roadmap only,roadmap only,,,,,,,,,"offset [0.217, 0.169, 0.1163] m in base_link"
+all,base_link,r23_compute_b,roadmap only,roadmap only,,,,,,,,,"offset [0.1972, 0.02, -0.0126] m in base_link"
+all,base_link,r23_compute_converter_b2979,roadmap only,roadmap only,,,,,,,,,"offset [0.2112, -0.1656, 0.0216] m in base_link"
+all,base_link,r23_deck_boards_1065,roadmap only,roadmap only,,,,,,,,,"offset [-0.0721, 0.03, 0.3432] m in base_link"
+all,base_link,r23_deck_boards_1066,roadmap only,roadmap only,,,,,,,,,"offset [-0.0721, 0.03, 0.3528] m in base_link"
+all,base_link,r23_deck_boards_3035,roadmap only,roadmap only,,,,,,,,,"offset [0.27, -0.164, 0.1147] m in base_link"
+all,base_link,r23_deck_boards_3036,roadmap only,roadmap only,,,,,,,,,"offset [0.252, -0.038, 0.1072] m in base_link"
+all,base_link,r23_deck_boards_3037,roadmap only,roadmap only,,,,,,,,,"offset [0.2595, -0.0855, 0.1147] m in base_link"
+all,base_link,r23_deck_boards_3040,roadmap only,roadmap only,,,,,,,,,"offset [0.252, 0.089, 0.1062] m in base_link"
+all,base_link,r23_deck_boards_3041,roadmap only,roadmap only,,,,,,,,,"offset [0.254, -0.0645, 0.1145] m in base_link"
+all,base_link,r23_deck_boards_3046,roadmap only,roadmap only,,,,,,,,,"offset [0.2275, -0.21, 0.1072] m in base_link"
+all,base_link,r23_deck_boards_3047,roadmap only,roadmap only,,,,,,,,,"offset [0.2275, -0.12, 0.1072] m in base_link"
+all,base_link,r23_deck_boards_3048,roadmap only,roadmap only,,,,,,,,,"offset [0.2275, -0.174, 0.1072] m in base_link"
+all,base_link,r23_deck_connectors_2046,roadmap only,roadmap only,,,,,,,,,"offset [0.1513, 0.045, 0.1172] m in base_link"
+all,base_link,r23_deck_connectors_2047,roadmap only,roadmap only,,,,,,,,,"offset [0.1513, 0.045, 0.1307] m in base_link"
+all,base_link,r23_deck_connectors_2048,roadmap only,roadmap only,,,,,,,,,"offset [0.1647, -0.028, 0.1172] m in base_link"
+all,base_link,r23_deck_connectors_2049,roadmap only,roadmap only,,,,,,,,,"offset [0.1647, -0.028, 0.1307] m in base_link"
+all,base_link,r23_deck_connectors_2050,roadmap only,roadmap only,,,,,,,,,"offset [0.22, -0.028, 0.1172] m in base_link"
+all,base_link,r23_deck_connectors_2051,roadmap only,roadmap only,,,,,,,,,"offset [0.22, -0.028, 0.1307] m in base_link"
+all,base_link,r23_deck_connectors_2052,roadmap only,roadmap only,,,,,,,,,"offset [0.1647, -0.044, 0.1292] m in base_link"
+all,base_link,r23_deck_connectors_2053,roadmap only,roadmap only,,,,,,,,,"offset [0.1647, -0.044, 0.1427] m in base_link"
+all,base_link,r23_deck_connectors_2054,roadmap only,roadmap only,,,,,,,,,"offset [0.22, -0.044, 0.1292] m in base_link"
+all,base_link,r23_deck_connectors_2055,roadmap only,roadmap only,,,,,,,,,"offset [0.22, -0.044, 0.1427] m in base_link"
+all,base_link,r23_deck_connectors_2056,roadmap only,roadmap only,,,,,,,,,"offset [0.1827, -0.06, 0.1412] m in base_link"
+all,base_link,r23_deck_connectors_2057,roadmap only,roadmap only,,,,,,,,,"offset [0.1827, -0.06, 0.1547] m in base_link"
+all,base_link,r23_deck_connectors_2058,roadmap only,roadmap only,,,,,,,,,"offset [0.231, -0.0621, 0.1047] m in base_link"
+all,base_link,r23_deck_connectors_2059,roadmap only,roadmap only,,,,,,,,,"offset [0.231, -0.0882, 0.1047] m in base_link"
+all,base_link,r23_deck_connectors_3057,roadmap only,roadmap only,,,,,,,,,"offset [0.2745, 0.034, 0.0982] m in base_link"
+all,base_link,r23_drive_bridge_3058,roadmap only,roadmap only,,,,,,,,,"offset [-0.112, 0.06, 0.059] m in base_link"
+all,base_link,r23_drive_bridge_3059,roadmap only,roadmap only,,,,,,,,,"offset [-0.0541, 0, 0.04] m in base_link"
+all,base_link,r23_drive_bridge_3060,roadmap only,roadmap only,,,,,,,,,"offset [-0.033, 0, 0.0345] m in base_link"
+all,base_link,r23_electronics_bridge_2033,roadmap only,roadmap only,,,,,,,,,"offset [0.246, 0, 0.0241] m in base_link"
+all,base_link,r23_harness_a,roadmap only,roadmap only,,,,,,,,,"offset [0.0001, -0.0208, 0.3649] m in base_link"
+all,base_link,r23_harness_b,roadmap only,roadmap only,,,,,,,,,"offset [0.0061, -0.0208, 0.3649] m in base_link"
+all,base_link,r23_lane_parts_3071,roadmap only,roadmap only,,,,,,,,,"offset [-0.12, 0, -0.03] m in base_link"
+all,base_link,r23_lane_parts_3072,roadmap only,roadmap only,,,,,,,,,"offset [-0.005, 0, -0.03] m in base_link"
+all,base_link,r23_lane_parts_3073,roadmap only,roadmap only,,,,,,,,,"offset [0.1, 0, -0.03] m in base_link"
+all,base_link,r23_lane_parts_3074,roadmap only,roadmap only,,,,,,,,,"offset [-0.136, -0.039, 0.0885] m in base_link"
+all,base_link,r23_lidar_plate_454,roadmap only,roadmap only,,,,,,,,,"offset [0.3224, -0.0001, 0.0932] m in base_link"
+all,base_link,r23_lift_backing_plate_1667,roadmap only,roadmap only,,,,,,,,,"offset [0, 0, 0.189] m in base_link"
+all,lift_column_base_link,r23_lift_foot_cover_1770,roadmap only,roadmap only,,,,,,,,,"offset [0.114, -0.039, 0.031] m in lift_column_base_link"
+all,lift_column_base_link,r23_lift_foot_cover_1771,roadmap only,roadmap only,,,,,,,,,"offset [-0.118, -0.043, 0.031] m in lift_column_base_link"
+all,lift_column_base_link,r23_lift_foot_cover_1772,roadmap only,roadmap only,,,,,,,,,"offset [-0.114, 0.039, 0.031] m in lift_column_base_link"
+all,lift_column_base_link,r23_lift_foot_cover_1773,roadmap only,roadmap only,,,,,,,,,"offset [0.118, 0.043, 0.031] m in lift_column_base_link"
+all,lift_column_base_link,r23_lift_foot_cover_1774,roadmap only,roadmap only,,,,,,,,,"offset [0, -0.0882, 0.0123] m in lift_column_base_link"
+all,lift_column_base_link,r23_lift_foot_cover_1775,roadmap only,roadmap only,,,,,,,,,"offset [0, 0.0882, 0.0123] m in lift_column_base_link"
+all,lift_column_base_link,r23_lift_foot_cover_1776,roadmap only,roadmap only,,,,,,,,,"offset [0.2382, 0, 0.0123] m in lift_column_base_link"
+all,lift_column_base_link,r23_lift_foot_cover_1777,roadmap only,roadmap only,,,,,,,,,"offset [-0.2382, 0, 0.0123] m in lift_column_base_link"
+all,lift_column_base_link,r23_lift_foot_cover_1778,roadmap only,roadmap only,,,,,,,,,"offset [0.1479, 0, 0.0638] m in lift_column_base_link"
+all,base_link,r23_lower_panel_b2980,roadmap only,roadmap only,,,,,,,,,"offset [0.1975, -0.094, -0.001] m in base_link"
+all,base_link,r23_lower_panel_b2981,roadmap only,roadmap only,,,,,,,,,"offset [0.1975, 0.108, -0.001] m in base_link"
+all,base_link,r23_lower_panel_b2988,roadmap only,roadmap only,,,,,,,,,"offset [0.196, -0.102, 0.0189] m in base_link"
+all,base_link,r23_lower_panel_b2991,roadmap only,roadmap only,,,,,,,,,"offset [0.1507, -0.1656, 0.0216] m in base_link"
+all,base_link,r23_lower_panel_b3002,roadmap only,roadmap only,,,,,,,,,"offset [0.196, 0.142, 0.0189] m in base_link"
+all,base_link,r23_lower_panel_b3005,roadmap only,roadmap only,,,,,,,,,"offset [0.1507, 0.1895, 0.0216] m in base_link"
+all,base_link,r23_panel_parts_1935,roadmap only,roadmap only,,,,,,,,,"offset [0.3865, -0.13, 0.0956] m in base_link"
+all,base_link,r23_panel_parts_1938,roadmap only,roadmap only,,,,,,,,,"offset [0.3865, 0.13, 0.0956] m in base_link"
+all,base_link,r23_panel_parts_1981,roadmap only,roadmap only,,,,,,,,,"offset [0.348, 0.0393, -0.006] m in base_link"
+all,base_link,r23_panel_parts_1982,roadmap only,roadmap only,,,,,,,,,"offset [0.348, -0.0437, -0.006] m in base_link"
+all,base_link,r23_panel_parts_1997,roadmap only,roadmap only,,,,,,,,,"offset [-0.3865, 0.13, 0.0956] m in base_link"
+all,base_link,r23_panel_parts_2001,roadmap only,roadmap only,,,,,,,,,"offset [-0.3865, -0.13, 0.0956] m in base_link"
+all,base_link,r23_panel_parts_2011,roadmap only,roadmap only,,,,,,,,,"offset [-0.3763, 0.026, 0.0691] m in base_link"
+all,base_link,r23_panel_parts_2017,roadmap only,roadmap only,,,,,,,,,"offset [-0.333, -0.113, -0.006] m in base_link"
+all,base_link,r23_panel_parts_2019,roadmap only,roadmap only,,,,,,,,,"offset [-0.391, 0.1, 0.0215] m in base_link"
+all,base_link,r23_panel_parts_2021,roadmap only,roadmap only,,,,,,,,,"offset [-0.3525, 0.1, 0.0497] m in base_link"
+all,base_link,r23_rear_tower_1859,roadmap only,roadmap only,,,,,,,,,"offset [-0.2485, 0, 0.067] m in base_link"
+all,base_link,r23_rear_tower_1865,roadmap only,roadmap only,,,,,,,,,"offset [-0.2325, 0, 0.0375] m in base_link"
+all,base_link,r23_rear_tower_1866,roadmap only,roadmap only,,,,,,,,,"offset [-0.2255, 0, 0.121] m in base_link"
+all,base_link,r23_rear_tower_parts_1860,roadmap only,roadmap only,,,,,,,,,"offset [-0.331, 0.036, 0.002] m in base_link"
+all,base_link,r23_rear_tower_parts_1861,roadmap only,roadmap only,,,,,,,,,"offset [-0.1895, 0.012, 0.032] m in base_link"
+all,base_link,r23_rear_tower_parts_1862,roadmap only,roadmap only,,,,,,,,,"offset [-0.19, 0.012, 0.0775] m in base_link"
+all,base_link,r23_rear_tower_parts_1863,roadmap only,roadmap only,,,,,,,,,"offset [-0.2325, -0.0285, 0.1468] m in base_link"
+all,base_link,r23_rear_tower_parts_1864,roadmap only,roadmap only,,,,,,,,,"offset [-0.2251, 0.067, 0.1522] m in base_link"
+all,base_link,r23_rear_tower_parts_1867,roadmap only,roadmap only,,,,,,,,,"offset [-0.3015, 0.014, 0.09] m in base_link"
+all,base_link,r23_rear_tower_parts_1868,roadmap only,roadmap only,,,,,,,,,"offset [-0.308, -0.027, 0.104] m in base_link"
+all,base_link,r23_rear_tower_parts_1869,roadmap only,roadmap only,,,,,,,,,"offset [-0.308, -0.048, 0.104] m in base_link"
+all,base_link,r23_rear_tower_parts_1870,roadmap only,roadmap only,,,,,,,,,"offset [-0.308, -0.069, 0.104] m in base_link"
+all,base_link,r23_rear_tower_parts_1871,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0, -0.0083] m in base_link"
+all,base_link,r23_rear_tower_parts_1872,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0.0705, 0.0055] m in base_link"
+all,base_link,r23_rear_tower_parts_1873,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0.0629, 0.0192] m in base_link"
+all,base_link,r23_rear_tower_parts_1874,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0.0567, 0.0192] m in base_link"
+all,base_link,r23_rear_tower_parts_1875,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0.0505, 0.0192] m in base_link"
+all,base_link,r23_rear_tower_parts_1876,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0.0443, 0.0192] m in base_link"
+all,base_link,r23_rear_tower_parts_1877,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0.0381, 0.0192] m in base_link"
+all,base_link,r23_rear_tower_parts_1878,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0.0319, 0.0192] m in base_link"
+all,base_link,r23_rear_tower_parts_1879,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0.0257, 0.0192] m in base_link"
+all,base_link,r23_rear_tower_parts_1880,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0.0195, 0.0192] m in base_link"
+all,base_link,r23_rear_tower_parts_1881,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0.0133, 0.0192] m in base_link"
+all,base_link,r23_rear_tower_parts_1882,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, 0.0076, 0.018] m in base_link"
+all,base_link,r23_rear_tower_parts_1883,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, -0.0085, 0.0295] m in base_link"
+all,base_link,r23_rear_tower_parts_1884,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, -0.0355, 0.0295] m in base_link"
+all,base_link,r23_rear_tower_parts_1885,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, -0.0516, 0.018] m in base_link"
+all,base_link,r23_rear_tower_parts_1886,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, -0.0568, 0.018] m in base_link"
+all,base_link,r23_rear_tower_parts_1887,roadmap only,roadmap only,,,,,,,,,"offset [-0.2745, -0.0639, 0.0055] m in base_link"
+all,base_link,r23_rear_tower_parts_1888,roadmap only,roadmap only,,,,,,,,,"offset [-0.323, -0.0505, 0.0368] m in base_link"
+all,base_link,r23_rear_tower_parts_1889,roadmap only,roadmap only,,,,,,,,,"offset [-0.3365, -0.0505, 0.0367] m in base_link"
+all,base_link,r23_rear_tower_parts_1890,roadmap only,roadmap only,,,,,,,,,"offset [-0.323, -0.0695, 0.0114] m in base_link"
+all,base_link,r23_rear_tower_parts_1891,roadmap only,roadmap only,,,,,,,,,"offset [-0.3365, -0.0695, 0.0112] m in base_link"
+all,base_link,r23_rear_tower_parts_1892,roadmap only,roadmap only,,,,,,,,,"offset [-0.304, 0.141, 0.057] m in base_link"
+all,base_link,r23_wheel_brackets_344,roadmap only,roadmap only,,,,,,,,,"offset [0, -0.263, 0.0357] m in base_link"
+all,base_link,r23_wheel_brackets_345,roadmap only,roadmap only,,,,,,,,,"offset [0, 0.263, 0.0357] m in base_link"
+all,base_link,r23_wheel_brackets_347,roadmap only,roadmap only,,,,,,,,,"offset [0, -0.1303, 0.0071] m in base_link"
+all,base_link,r23_wheel_brackets_358,roadmap only,roadmap only,,,,,,,,,"offset [0, 0.1303, 0.0071] m in base_link"
+all,base_link,r23_wheel_brackets_429,roadmap only,roadmap only,,,,,,,,,"offset [0, -0.2038, 0.0484] m in base_link"
+all,base_link,r23_wheel_brackets_430,roadmap only,roadmap only,,,,,,,,,"offset [0, 0.2038, 0.0484] m in base_link"
+all,base_link,screen_pockets,roadmap only,roadmap only,,,,,,,,,"offset [0.2088, 0, 1.0092] m in base_link"
+all,lift_carriage_link,slot_cover_strips,roadmap only,roadmap only,,,,,,,,,"offset [0.225, 0, 0.28] m in lift_carriage_link"

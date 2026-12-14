@@ -1,9 +1,9 @@
 {
  "fingerprint": {
-  "model/model.js": "4596e415dfde696642b8fb08c2fc7dbfdc2a13ee918b3abcb93cea66fa0a0d32",
-  "model/exploded.json": "2bc8a78633af33c6929f6b7447d921fd8ad9c164a8c0b61e41f2e7383246b117",
-  "robot.html": "23a643cf44b4cfc853bca0346e28215afd534eccdc9806cfe274c764dace12da",
-  "exploded.html": "f722c69fc931a4857a5fd2c011d5f5093dd379623d62ea04fe1b0013bbad36d5"
+  "model/model.js": "b5f0aa50f5c193ce5be35c961c0572010170f67267a881cedf5aa65bec248f92",
+  "model/exploded.json": "960d2f8fecd1eb81dd5dbd8038e997dcdbc63efd2514812177a9c191b5dfdd45",
+  "robot.html": "993af3d55ee026d313f474494189e2911005c2c00513cd747a917ca46e931360",
+  "exploded.html": "7de59cd0494bc6c23df0f650ec7b4ab5595e82d63ecb9cf2b40659a72222d1c7"
  },
  "robot_state": {
   "lift": 0.99,
@@ -31,7 +31,7 @@
   ]
  },
  "exploded_home_offset_m": 0,
- "parts": 126,
+ "parts": 180,
  "mismatches": [],
  "errors": [],
  "rows": [
@@ -325,23 +325,6 @@
    "mismatch": []
   },
   {
-   "comp": "driver_mount",
-   "part": "driver_mount",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 2,
-   "offset": [
-    0,
-    0,
-    0.22
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
    "comp": "battery",
    "part": "battery",
    "robot_drawn": false,
@@ -388,125 +371,6 @@
    ],
    "robot_meshes": 3,
    "exploded_meshes": 3,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "electronics_bracket",
-   "part": "electronics_bracket",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.3
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "compute",
-   "part": "compute",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.44
-   ],
-   "robot_meshes": 4,
-   "exploded_meshes": 4,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "controller_plate",
-   "part": "controller_plate",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.37
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "base_controller",
-   "part": "base_controller",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.41
-   ],
-   "robot_meshes": 3,
-   "exploded_meshes": 3,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "imu",
-   "part": "imu",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.47
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "lidar_support",
-   "part": "lidar_support",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 5,
-   "offset": [
-    0.12,
-    0,
-    0.3
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "lidar_spacer",
-   "part": "lidar_spacer",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 5,
-   "offset": [
-    0.15,
-    0,
-    0.37
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -1107,465 +971,6 @@
    "mismatch": []
   },
   {
-   "comp": "bay_can1",
-   "part": "bay_can1",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 6,
-   "exploded_meshes": 6,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_can3",
-   "part": "bay_can3",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 6,
-   "exploded_meshes": 6,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_rsd60",
-   "part": "bay_rsd60",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_pwr032",
-   "part": "bay_pwr032",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 6,
-   "exploded_meshes": 6,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_usbpd",
-   "part": "bay_usbpd",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_usbhub",
-   "part": "bay_usbhub",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_usbcan",
-   "part": "bay_usbcan_1",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_usbcan",
-   "part": "bay_usbcan_2",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_lidar_uart",
-   "part": "bay_lidar_uart",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.32
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_fbb",
-   "part": "rz_fbb",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_pwr017",
-   "part": "rz_pwr017_1",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_pwr017",
-   "part": "rz_pwr017_2",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_f0",
-   "part": "rz_f0",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_bms",
-   "part": "rz_bms",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_fchg",
-   "part": "rz_fchg",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "bay_plate",
-   "part": "bay_plate",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.28
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "side_plates",
-   "part": "side_plates",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.28
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "ch_central",
-   "part": "ch_branch_power",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 3,
-   "exploded_meshes": 3,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "ch_central",
-   "part": "ch_branch_signal",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 3,
-   "exploded_meshes": 3,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "ch_central",
-   "part": "ch_central_power",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 4,
-   "exploded_meshes": 4,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "ch_central",
-   "part": "ch_central_signal",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 4,
-   "exploded_meshes": 4,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_disc",
-   "part": "rz_disc",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.44,
-    0,
-    0
-   ],
-   "robot_meshes": 4,
-   "exploded_meshes": 4,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_sb50",
-   "part": "rz_sb50",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "tz_receiver",
-   "part": "tz_receiver",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    -0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "fan",
-   "part": "fan",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "feedthru",
-   "part": "feedthru_1",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "feedthru",
-   "part": "feedthru_2",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
    "comp": "lift_node",
    "part": "lift_node",
    "robot_drawn": true,
@@ -1578,499 +983,6 @@
    ],
    "robot_meshes": 1,
    "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "shims",
-   "part": "shims_1",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "shims",
-   "part": "shims_2",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "shims",
-   "part": "shims_3",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "shims",
-   "part": "shims_4",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "tz_metal_free_zone",
-   "part": "tz_metal_free_zone",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    -0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "base_cutout",
-   "part": "base_cutout",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 1,
-   "offset": [
-    0,
-    0,
-    -0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "battery_cells",
-   "part": "battery_cells_left",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.3
-   ],
-   "robot_meshes": 12,
-   "exploded_meshes": 12,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "battery_cells",
-   "part": "battery_cells_right",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.3
-   ],
-   "robot_meshes": 12,
-   "exploded_meshes": 12,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "battery_tray",
-   "part": "battery_tray_left",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.25
-   ],
-   "robot_meshes": 6,
-   "exploded_meshes": 6,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "battery_tray",
-   "part": "battery_tray_right",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.25
-   ],
-   "robot_meshes": 6,
-   "exploded_meshes": 6,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "battery_series_link",
-   "part": "battery_series_link",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.3
-   ],
-   "robot_meshes": 3,
-   "exploded_meshes": 3,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rz_batcon",
-   "part": "rz_batcon",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    0,
-    0,
-    0.3
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rear_plate",
-   "part": "rear_plate",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rear_mounts",
-   "part": "rp_fbb_shelf",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rear_mounts",
-   "part": "rp_bus_standoffs",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rear_mounts",
-   "part": "rp_bms_bracket",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rear_mounts",
-   "part": "rp_busn_bracket",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "rear_mounts",
-   "part": "rp_corner_plate_l",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 3,
-   "offset": [
-    -0.25,
-    0,
-    0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "motor_brackets",
-   "part": "motor_brackets_1",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 2,
-   "offset": [
-    0,
-    0,
-    0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "motor_brackets",
-   "part": "motor_brackets_2",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 2,
-   "offset": [
-    0,
-    0,
-    0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "motor_brackets",
-   "part": "motor_brackets_3",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 2,
-   "offset": [
-    0,
-    0,
-    0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "motor_brackets",
-   "part": "motor_brackets_4",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 2,
-   "offset": [
-    0,
-    0,
-    0.25
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "harness_bat",
-   "part": "harness_bat_base",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 91,
-   "exploded_meshes": 91,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "harness_safe",
-   "part": "harness_safe_base",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 48,
-   "exploded_meshes": 48,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "harness_lv",
-   "part": "harness_lv_base",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 25,
-   "exploded_meshes": 25,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "harness_sig",
-   "part": "harness_sig_base",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 356,
-   "exploded_meshes": 356,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "harness_fittings",
-   "part": "harness_fittings_base",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 116,
-   "exploded_meshes": 116,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "wheel_guards",
-   "part": "wheel_guard_left",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "wheel_guards",
-   "part": "wheel_guard_right",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 2,
-   "exploded_meshes": 2,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2103,59 +1015,8 @@
     -0.2,
     0.1
    ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "can_terms",
-   "part": "can_term_1",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "can_terms",
-   "part": "can_term_2",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "fasteners",
-   "part": "fasteners_base",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 9,
-   "offset": [
-    0,
-    0,
-    0.45
-   ],
-   "robot_meshes": 24,
-   "exploded_meshes": 24,
+   "robot_meshes": 3,
+   "exploded_meshes": 3,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -2171,10 +1032,2067 @@
     0,
     0.1
    ],
-   "robot_meshes": 8,
-   "exploded_meshes": 8,
+   "robot_meshes": 13,
+   "exploded_meshes": 13,
    "same_transform": true,
    "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "electronics_bridge",
+   "part": "r23_electronics_bridge_2033",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "cartridges",
+   "part": "r23_cartridges_3038",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "cartridges",
+   "part": "r23_cartridges_3039",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "compute",
+   "part": "r23_compute_a",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "compute",
+   "part": "r23_compute_b",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "compute_converter",
+   "part": "r23_compute_converter_b2979",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "lower_panel",
+   "part": "r23_lower_panel_b2980",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "lower_panel",
+   "part": "r23_lower_panel_b2981",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "lower_panel",
+   "part": "r23_lower_panel_b2988",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "lower_panel",
+   "part": "r23_lower_panel_b2991",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "lower_panel",
+   "part": "r23_lower_panel_b3002",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "lower_panel",
+   "part": "r23_lower_panel_b3005",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "base_controller",
+   "part": "r23_base_controller_ab",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "imu",
+   "part": "r23_imu_2060",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_boards",
+   "part": "r23_deck_boards_1065",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_boards",
+   "part": "r23_deck_boards_1066",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_boards",
+   "part": "r23_deck_boards_3035",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_boards",
+   "part": "r23_deck_boards_3036",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_boards",
+   "part": "r23_deck_boards_3037",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_boards",
+   "part": "r23_deck_boards_3040",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_boards",
+   "part": "r23_deck_boards_3041",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_boards",
+   "part": "r23_deck_boards_3046",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_boards",
+   "part": "r23_deck_boards_3047",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_boards",
+   "part": "r23_deck_boards_3048",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2046",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2047",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2048",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2049",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2050",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2051",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2052",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2053",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2054",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2055",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2056",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2057",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2058",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_2059",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r23_deck_connectors_3057",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lidar_plate",
+   "part": "r23_lidar_plate_454",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 5,
+   "offset": [
+    0.18,
+    0,
+    0.36
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "drive_bridge",
+   "part": "r23_drive_bridge_3058",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "drive_bridge",
+   "part": "r23_drive_bridge_3059",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "drive_bridge",
+   "part": "r23_drive_bridge_3060",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lane_parts",
+   "part": "r23_lane_parts_3071",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 9,
+   "offset": [
+    0,
+    0,
+    0.2
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lane_parts",
+   "part": "r23_lane_parts_3072",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 9,
+   "offset": [
+    0,
+    0,
+    0.2
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lane_parts",
+   "part": "r23_lane_parts_3073",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 9,
+   "offset": [
+    0,
+    0,
+    0.2
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lane_parts",
+   "part": "r23_lane_parts_3074",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 9,
+   "offset": [
+    0,
+    0,
+    0.2
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "wheel_brackets",
+   "part": "r23_wheel_brackets_344",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "wheel_brackets",
+   "part": "r23_wheel_brackets_345",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "wheel_brackets",
+   "part": "r23_wheel_brackets_347",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "wheel_brackets",
+   "part": "r23_wheel_brackets_358",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "wheel_brackets",
+   "part": "r23_wheel_brackets_429",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "wheel_brackets",
+   "part": "r23_wheel_brackets_430",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower",
+   "part": "r23_rear_tower_1859",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower",
+   "part": "r23_rear_tower_1865",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower",
+   "part": "r23_rear_tower_1866",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1860",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1861",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1862",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1863",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1864",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1867",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1868",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1869",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1870",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1871",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1872",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1873",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1874",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1875",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1876",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1877",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1878",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1879",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1880",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1881",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1882",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1883",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1884",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1885",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1886",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1887",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1888",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1889",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1890",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1891",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "rear_tower_parts",
+   "part": "r23_rear_tower_parts_1892",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "bms",
+   "part": "r23_bms_1932",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "battery_cells",
+   "part": "r23_battery_cells_339",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "battery_cells",
+   "part": "r23_battery_cells_340",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "battery_cells",
+   "part": "r23_battery_cells_341",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "battery_cells",
+   "part": "r23_battery_cells_342",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "battery_cells",
+   "part": "r23_battery_cells_449",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "battery_cells",
+   "part": "r23_battery_cells_450",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "battery_cells",
+   "part": "r23_battery_cells_451",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "battery_cells",
+   "part": "r23_battery_cells_452",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "battery_tray",
+   "part": "r23_battery_tray_343",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "battery_tray",
+   "part": "r23_battery_tray_453",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 3,
+   "offset": [
+    -0.25,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "panel_parts",
+   "part": "r23_panel_parts_1935",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 1,
+   "offset": [
+    0,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "panel_parts",
+   "part": "r23_panel_parts_1938",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 1,
+   "offset": [
+    0,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "panel_parts",
+   "part": "r23_panel_parts_1981",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 1,
+   "offset": [
+    0,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "panel_parts",
+   "part": "r23_panel_parts_1982",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 1,
+   "offset": [
+    0,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "panel_parts",
+   "part": "r23_panel_parts_1997",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 1,
+   "offset": [
+    0,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "panel_parts",
+   "part": "r23_panel_parts_2001",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 1,
+   "offset": [
+    0,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "panel_parts",
+   "part": "r23_panel_parts_2011",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 1,
+   "offset": [
+    0,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "panel_parts",
+   "part": "r23_panel_parts_2017",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 1,
+   "offset": [
+    0,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "panel_parts",
+   "part": "r23_panel_parts_2019",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 1,
+   "offset": [
+    0,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "panel_parts",
+   "part": "r23_panel_parts_2021",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 1,
+   "offset": [
+    0,
+    0,
+    0.3
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lift_backing_plate",
+   "part": "r23_lift_backing_plate_1667",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lift_foot_cover",
+   "part": "r23_lift_foot_cover_1770",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lift_foot_cover",
+   "part": "r23_lift_foot_cover_1771",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lift_foot_cover",
+   "part": "r23_lift_foot_cover_1772",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lift_foot_cover",
+   "part": "r23_lift_foot_cover_1773",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lift_foot_cover",
+   "part": "r23_lift_foot_cover_1774",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lift_foot_cover",
+   "part": "r23_lift_foot_cover_1775",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lift_foot_cover",
+   "part": "r23_lift_foot_cover_1776",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lift_foot_cover",
+   "part": "r23_lift_foot_cover_1777",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "lift_foot_cover",
+   "part": "r23_lift_foot_cover_1778",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "chest_cover",
+   "part": "r23_chest_cover_1838",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 8,
+   "offset": [
+    0.18,
+    0,
+    0.1
+   ],
+   "robot_meshes": 3,
+   "exploded_meshes": 3,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "harness_rev23",
+   "part": "r23_harness_a",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 9,
+   "offset": [
+    0,
+    0,
+    0.2
+   ],
+   "robot_meshes": 72,
+   "exploded_meshes": 72,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "harness_rev23",
+   "part": "r23_harness_b",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 9,
+   "offset": [
+    0,
+    0,
+    0.2
+   ],
+   "robot_meshes": 75,
+   "exploded_meshes": 75,
+   "same_transform": true,
+   "hidden_option": true,
    "mismatch": []
   }
  ]
