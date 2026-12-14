@@ -292,8 +292,8 @@ def main():
     insert("hardware.html", "hardware", hardware_block(), r'<section class="card" id="hwdrift">')
     insert("architecture.html", "architecture", architecture_block(), r'<section class="card"')
     insert("index.html", "index", index_block(), r'<section class="card"')
-    insert("robot.html", "robot", model_block("robot.html"), r'<section class="card"')
-    insert("exploded.html", "exploded", model_block("exploded.html"), r'<section class="card"')
+    insert("robot.html", "robot", model_block("robot.html"), r'<section class="(?:card|cta)"')
+    insert("exploded.html", "exploded", model_block("exploded.html"), r'<section class="(?:card|vid)"')
     print("rev23 page sections written: hardware, architecture, index, robot, exploded")
 
 

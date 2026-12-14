@@ -281,7 +281,8 @@ class KnownContacts(unittest.TestCase):
 
     def test_changed_overlap_fails(self):
         def raise_rx(P):
-            P["geometry"]["tz_receiver"]["prims"][0]["p"][2] += 0.001
+            G = P["geometry"] if "tz_receiver" in P["geometry"] else P["rev23"]["superseded"]["geometry"]   # hardware rev23
+            G["tz_receiver"]["prims"][0]["p"][2] += 0.001
         self.assertTrue(any("overlap 1.0 mm" in e for e in self.run_check(raise_rx)))
 
     def test_missing_issue_row_fails(self):
@@ -731,3 +732,36 @@ class Rev23Checks(unittest.TestCase):
         self.assertTrue(C.rev23_harness_errors(good, page))
         page = {"a.html": "<!--REV23:a--><p>harness PRELIMINARY</p><!--/REV23:a-->"}
         self.assertEqual(C.rev23_harness_errors(good, page), [])
+
+
+class Rev23PartialRefresh(unittest.TestCase):
+    """Hardware rev23 (14 Dec 2026): what the check accepts for a partial refresh, and only that."""
+    NEW = '<span class="snap">Snapshot 14 Dec 2026</span><footer class="rm-foot"><p>Snapshot 14 Dec 2026. '
+    STAMP = '<p class="src small mute">source · 8 Dec 2026</p>'
+
+    def test_old_stamp_needs_the_footer_sentence(self):
+        bare = self.NEW + "</p></footer>" + self.STAMP
+        said = self.NEW + "Text below that is not marked rev23 or 14 Dec 2026 is as of the snapshot of 8 Dec 2026.</p></footer>" + self.STAMP
+        self.assertEqual(set(C.page_snapshot_dates(bare)), {"14 Dec 2026", "8 Dec 2026"})
+        self.assertEqual(set(C.page_snapshot_dates(said)), {"14 Dec 2026"})
+
+    def test_footer_cannot_excuse_the_label_date(self):
+        t = self.NEW.replace("14 Dec", "8 Dec") + "is as of the snapshot of 8 Dec 2026.</p></footer>"
+        self.assertEqual(set(C.page_snapshot_dates(t)), {"8 Dec 2026"})
+
+    def test_public_link_admits_only_the_pack_copy(self):
+        ok = "https://github.com/openAMRobot/openamrobot-docs/blob/main/scripts/roadmap_model/rev23/README.md"
+        self.assertTrue(C.PUBLIC_LINK.match(ok))
+        self.assertFalse(C.PUBLIC_LINK.match("https://github.com/openAMRobot/openamrobot-docs/blob/main/STATE.md"))
+        self.assertTrue(C.PUBLIC_LINK.match("https://github.com/openAMRobot/openamr-platform-hw/blob/main/README.md"))
+
+    def test_superseded_parts_come_from_placement(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        os.makedirs(os.path.join(d, "model"))
+        with open(os.path.join(d, "model", "placement.json"), "w") as f:
+            json.dump({"rev23": {"superseded": {"geometry": {"rz_f0": {}}, "components": [{"id": "bay_usbcan"}]}}}, f)
+        self.assertEqual(C.rev23_superseded(d), {"rz_f0", "bay_usbcan"})
+        with open(os.path.join(d, "model", "placement.json"), "w") as f:
+            json.dump({}, f)
+        self.assertEqual(C.rev23_superseded(d), set())

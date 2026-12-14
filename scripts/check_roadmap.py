@@ -62,7 +62,8 @@ NAV = [("index.html", "Overview"), ("robot.html", "Robot"), ("exploded.html", "E
 STAGES_NOTE = "Subsystem grouping for orientation. Not an assembly instruction; the 2.0 assembly guide is in preparation."
 GEOMETRY = {"cad", "envelope", "primitive", "none"}
 GLB_CLASSES = {"chassis", "component", "envelope"}
-PUBLIC_LINK = re.compile(r"^https://github\.com/openAMRobot/(?:openamr-platform-hw|openamr-platform-sw|openamr-upperbody-hw)/(?:blob|tree)/main/\S+$")
+PUBLIC_LINK = re.compile(r"^https://github\.com/openAMRobot/(?:(?:openamr-platform-hw|openamr-platform-sw|openamr-upperbody-hw)/(?:blob|tree)/main/\S+"
+                         r"|openamrobot-docs/(?:blob|tree)/main/scripts/roadmap_model/rev23/\S*)$")   # rev23: the data pack copy in this repository
 EXPLODED_MAX_BYTES = 350 * 1024
 EXPLODED_CONTROLS = ["b-asm", "b-explode", "b-open", "b-cut", "b-reset", "b-nums", "b-hq", "b-tour", "b-pause", "b-stop", "b-rec"]
 MEDIA = ["media/openamrobot-2-tour-1080p.mp4", "media/openamrobot-2-tour-1080x1350.mp4"]
@@ -258,6 +259,34 @@ def apply_registry_patch(registry, place):
     rp = place.get("registry_patch") or {}
     gone = set(rp.get("drop", [])) | {c.get("id") for c in place.get("components", []) if c.get("rev23")}
     return [c for c in registry if c.get("id") not in gone] + place.get("components", [])
+
+
+def page_snapshot_dates(t):
+    """Snapshot dates a page states: its label, footer, section stamps, system map and data refresh heading. A partial
+    refresh (hardware rev23, 14 Dec 2026): a stamp of an earlier snapshot stays valid when the footer says that text not
+    marked with the new date is as of that earlier snapshot."""
+    found = re.findall(r'<span class="snap">Snapshot (%s)</span>' % DATE, t)
+    found += re.findall(r'<footer class="rm-foot"><p>Snapshot (%s)\.' % DATE, t)
+    found += re.findall(r'<p class="src small mute">(?:(?!</p>).)*? · (%s)</p>' % DATE, t, flags=re.S)
+    found += re.findall(r"system map, (%s)" % DATE, t)
+    found += re.findall(r"<h2>Data refresh, (%s)</h2>" % DATE, t)
+    kept = set(re.findall(r"is as of the snapshot of (%s)" % DATE, t))
+    primary = set(re.findall(r'<span class="snap">Snapshot (%s)</span>' % DATE, t))
+    if primary and kept and kept.isdisjoint(primary):
+        found = [d for d in found if d not in kept]
+    return found
+
+
+def rev23_superseded(root):
+    """Part ids of the build.py layout that hardware rev23 replaces (placement.json rev23.superseded.geometry). build.py
+    still writes them and rev23.py moves them out of the drawn model; the routed harness study (cable_list.csv), the finish
+    rules and the known contacts of that layout may name them."""
+    try:
+        P = json.load(open(os.path.join(root, "model", "placement.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    sup = (P.get("rev23") or {}).get("superseded") or {}
+    return set(sup.get("geometry") or {}) | {c.get("id") for c in sup.get("components") or []}
 
 
 def glb_nodes(payload, prims=False):
@@ -838,7 +867,10 @@ def check_known_contacts(root, err):
     except OSError as e:
         err("known contacts", "cannot read the model files: %s" % e)
         return
-    G = P.get("geometry", {})
+    # hardware rev23 supersedes the receiver envelope of the build.py layout; the reserved space and its issue row stay,
+    # so the check reads the envelope from placement.json rev23.superseded
+    G = dict(((P.get("rev23") or {}).get("superseded") or {}).get("geometry") or {})
+    G.update(P.get("geometry", {}))
     for kc in KNOWN_CONTACTS:
         if kc["a"] not in G:
             err("known contacts", "%s: part missing in placement.json" % kc["a"])
@@ -1023,7 +1055,7 @@ def check_finish(root, err, comps, glb_prims):
         err("finish.json", str(e))
         return
     classes = fin.get("classes", {})
-    parts = set(glb_prims)
+    parts = set(glb_prims) | rev23_superseded(root)
     for c in comps:
         parts.update(c.get("parts", []))
     for pid in list(fin.get("parts", {})) + list(fin.get("class_of", {})):
@@ -1637,12 +1669,13 @@ def check_model_sources(root, html, err):
     for c in model_components(js):
         drawn.update(c.get("nodes", []) + c.get("parts", []) + [c["id"]])
     drawn.update(["openarm_left", "openarm_right"])
+    study = rev23_superseded(os.path.dirname(mdir))   # the routed harness study of the build.py layout (rev23 harness: harness.py)
     with open(os.path.join(mdir, "cable_list.csv"), encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if not r["route_length_m"]:
                 continue
             for end in ("from_part", "to_part"):
-                if r[end] not in drawn:
+                if r[end] not in drawn and r[end] not in study:
                     err("cable_list.csv", "%s %s %s is not a drawn part" % (r["id"], end, r[end]))
             for end, xyz in (("from_part", r["from_xyz"]), ("to_part", r["to_xyz"])):
                 b = boxes.get(r[end])
@@ -2346,13 +2379,9 @@ def main():
     dates = {}
     for p in PAGES:
         t = html[p]
-        found = re.findall(r'<span class="snap">Snapshot (%s)</span>' % DATE, t)
-        found += re.findall(r'<footer class="rm-foot"><p>Snapshot (%s)\.' % DATE, t)
-        found += re.findall(r'<p class="src small mute">(?:(?!</p>).)*? · (%s)</p>' % DATE, t, flags=re.S)
-        found += re.findall(r"system map, (%s)" % DATE, t)
-        found += re.findall(r"<h2>Data refresh, (%s)</h2>" % DATE, t)
         if len(re.findall(r'<span class="snap">', t)) != 1 or len(re.findall(r'<footer class="rm-foot"><p>Snapshot ', t)) != 1:
             err(p, "expected one snapshot label and one footer")
+        found = page_snapshot_dates(t)
         dates[p] = set(found)
     alld = set().union(*dates.values())
     if len(alld) != 1:

@@ -118,7 +118,8 @@ STAGE_TEXT = {
 TOUR_MAP = {"rear_plate": "rear_tower", "rz_f0": "rear_tower_parts", "rz_fbb": "rear_tower_parts", "rz_bms": "bms",
             "rz_pwr017": "rear_tower_parts", "rz_disc": "panel_parts", "tz_receiver": None, "battery_series_link": None,
             "rz_batcon": None, "side_plates": "cartridges", "bay_usbpd": "deck_boards", "bay_pwr032": "deck_boards",
-            "bay_usbhub": "deck_boards", "bay_usbcan": "deck_boards", "bay_lidar_uart": "deck_boards"}
+            "bay_usbhub": "deck_boards", "bay_usbcan": "deck_boards", "bay_lidar_uart": "deck_boards",
+            "wheel_guards": "wheel_brackets", "ch_central": HARNESS_ID, "harness_fittings": HARNESS_ID}
 LABELS = {"electronics_bridge": "Bridge ELB-01 rev L", "cartridges": "Cartridges ELP-L, ELP-R",
           "compute": "Compute (A: Orin on J401; B: Thor)", "compute_converter": "DDR-240B-24 (option B)",
           "lower_panel": "Lower panel LWP-01 (option B)", "deck_boards": "Deck boards", "deck_connectors": "Deck connectors",
@@ -273,8 +274,10 @@ def harness_prims(v):
         a = [(l + h) / 2 for l, h in zip(lo, hi)]
         bpt = list(a)
         a[ax], bpt[ax] = lo[ax] + d / 2, hi[ax] - d / 2
-        if ext[ax] < d:
+        if ext[ax] <= d:
             a[ax], bpt[ax] = lo[ax], hi[ax]
+        if max(abs(p - q) for p, q in zip(a, bpt)) < 1e-4:
+            continue   # a segment box with no length (a pass-through point): nothing to draw
         cables = re.findall(r"\bC\d+[a-z]?\b", name.split(":")[-1])
         c = HARNESS["P"] if any(cls.get(k) == "P" for k in cables) else HARNESS["S"]
         out.append({"t": "tube", "pts": [[R(x) for x in a], [R(x) for x in bpt]], "r": R(d / 2, 5), "c": c, "n": name[:80]})
@@ -486,6 +489,9 @@ def main():
     for k in E["tour"]["keys"]:
         if "hide" in k:
             k["hide"] = list(dict.fromkeys(TOUR_MAP.get(h, h) for h in k["hide"] if TOUR_MAP.get(h, h)))
+        for w in ("labels", "focus"):   # tour keys of the build.py layout point at the rev23 component that replaces the part
+            if w in k:
+                k[w] = list(dict.fromkeys(TOUR_MAP.get(h, h) for h in k[w] if TOUR_MAP.get(h, h)))
         if isinstance(k.get("frame"), list):
             k["frame"] = list(dict.fromkeys(TOUR_MAP.get(h, h) for h in k["frame"] if TOUR_MAP.get(h, h)))
     E["views"]["open_base"]["frame"] = [x for x in E["views"]["open_base"]["frame"] if x not in gone]

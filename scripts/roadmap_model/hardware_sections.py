@@ -432,6 +432,8 @@ def decisions_section():
 def lift_rear_html(an):
     """A6: lift stop sensors on the rear face of the static column, the one-piece adapter plate with its rear extension, the flag rod."""
     lr = an["lift_rear"]
+    if "removed" in lr:   # owner decision of 7 Dec 2026 (and hardware rev23): no lift stop sensors and no flag rod
+        return "<h3>Lift stop sensors and flag rod (A6)</h3><p>Removed: %s. Hardware rev23 has no lift stop sensors either.</p>" % E(lr["removed"])
     L = lr["layout"]
     f = load_yaml(os.path.join(HERE, "facts.yaml"))["lift_rear"]
     cl = lr["clearances_mm"]
