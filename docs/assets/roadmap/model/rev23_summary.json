@@ -275,7 +275,7 @@
   "electronics_bracket",
   "driver_mount"
  ],
- "bom_rows_repointed": 0,
+ "bom_rows_repointed": 30,
  "a_only": [
   "r23_compute_a",
   "r23_harness_a"
