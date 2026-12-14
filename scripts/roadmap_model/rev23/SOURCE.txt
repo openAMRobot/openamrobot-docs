@@ -1,0 +1,3 @@
+OpenAMRobot_2.0_rev23_roadmap_data_pack_issue2_2026-12-14.zip
+sha256 32b42ab432c6de33cd100604c8365e37f1a7160e817818f53a3f34dd87aea328
+logo: botshare_logo_for_roadmap.zip sha256 1142183ff423442ae84ab35c19d6aa8f5f00824d1d2f1997e58e1dabf2ed8579

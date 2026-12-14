@@ -1,0 +1,39 @@
+cable,description,cable_type,od_mm,class,from,to,route_mm,cut_mm
+C00,series link between the two 4S trays (8S system),"25 mm2, keyed connector",10.5,P,left tray -,right tray +,354,460
+C01,left tray + to main fuse F0,25 mm2 red,10.5,P,left tray +,F0 Class T fuse block,72,160
+C02,F0 to key switch QS1,25 mm2 red,10.5,P,F0 Class T fuse block,key switch QS1,71,160
+C03,QS1 to SafetyHub input,25 mm2 red,10.5,P,key switch QS1,FB-A SafetyHub 150,88,180
+C04a,right tray - to BMS B-,25 mm2 black,10.5,P,right tray -,Daly BMS B-,70,160
+C04b,BMS P- to negative stud bar,25 mm2 black,10.5,P,Daly BMS P-,negative stud bar,556,670
+C05,F-TRAC to contactor K1,10 mm2 red,7.0,P,F-TRAC holder,K1 contactor,78,170
+C06,"K2 and negative to the ZLAC driver, twisted",2 x 10 mm2,14.0,P,K2 contactor,ZLAC8015D driver,203,300
+C07,"arm L power pair, SafetyHub to arm L through R-PWR and the chain",2 x igus CF300.UL.60.01.D 6 mm2,9.9,P,FB-A SafetyHub 150,arm L base J1,2210,2410
+C09,"arm R power pair, SafetyHub to arm R through R-PWR and the chain",2 x igus CF300.UL.60.01.D 6 mm2,9.9,P,FB-A SafetyHub 150,arm R base J1,2186,2380
+C11,SB50 charge connector to F-CHG and negative,2 x 6 mm2,11.0,P,Anderson SB50,F-CHG holder,15,160
+C13,F-CHG to the charge tap at F0,6 mm2 red,5.5,P,F-CHG holder,F0 Class T fuse block,77,170
+C14,"compute feed, fuse position F-CMP (10 A variant A, 15 A variant B, proposed) to the connector J-CMP",2 x 2.5 mm2,8.0,P,FB-A SafetyHub 150,J-CMP,529,700
+C16,lift motor pair to box B (IFX007T),2 x 2.5 mm2,8.0,P,FB-A SafetyHub 150,IFX007T shield (box B),656,830
+C18,front emergency stop to J-STOP-F,4 x 0.5 shielded,6.5,S,front emergency stop,J-STOP-F,959,1210
+C19,upper emergency stop to J-STOP-R (chain),igus CF10.UL.05.04,7.5,S,lid emergency stop,J-STOP-R,2138,2450
+C20,RESET to J-STOP-F,6 x 0.5 shielded,7.0,S,RESET push button,J-STOP-F,967,1220
+C22,CAN1 to the ZLAC driver,CAN 2 x 2 x 0.34 shielded,7.0,S,J-CAN1,ZLAC8015D driver,873,1060
+C24,CAN3 and lift logic 5 V to box B (NUCLEO-G474RE),CAN shielded + 2 x 0.5,7.5,S,J-LIFT,NUCLEO-G474RE (box B),1189,1450
+C25,Jetson Thor RJ45 to NUCLEO-H723ZG,Cat 6 patch cable,6.0,S,Jetson AGX Thor RJ45,NUCLEO-H723ZG RJ45 CN14,489,720
+C26,Jetson Thor to the base camera,"USB 3, locking",5.5,S,Jetson AGX Thor USB-A,Orbbec Gemini 336L,188,400
+C27,"Jetson Thor to the ZED Mini, ends at R-SIG (path to the moving upper body open)",USB 3 Type-C,5.5,S,Jetson AGX Thor USB-C,R-SIG riser connector,935,1190
+C29f,front sensor insert to J-FS,14 x 0.25 shielded,7.5,S,J-FI,J-FS,414,640
+C29r,rear sensor insert to J-RS,14 x 0.25 shielded,7.5,S,J-RI,J-RS,843,1090
+C31,screen supply pair to the USB-C PD supply in box A,2 x 0.75 mm2,6.0,P,FB-A SafetyHub 150,USB-C PD supply (box A),440,610
+C32,hub supply pair to the USB hub in box B,2 x 0.75 mm2,6.0,P,FB-A SafetyHub 150,USB hub (box B),576,750
+C33,fan pair to J-PWR-L,2 x 0.75 mm2,6.0,P,FB-A SafetyHub 150,J-PWR-L,702,880
+C34,5 V converter input pair,2 x 1.5 mm2,7.0,P,FB-A SafetyHub 150,RSD-60G-5 input,1121,1320
+C36a,24 V brake supply to the left brake lead,2 x 0.75 mm2,6.0,P,SD-50B-24 output,left hub motor brake lead,251,350
+C36b,24 V brake supply to the right brake lead,2 x 0.75 mm2,6.0,P,SD-50B-24 output,right hub motor brake lead,171,260
+C37,5 V converter output to J-5V,2 x 2.5 mm2,8.0,P,RSD-60G-5 output,J-5V,234,450
+C38,5 V from J-LID to the LiDAR adapter,2 x 0.75 mm2,6.0,S,J-LID,LiDAR USB-UART adapter,216,430
+C39,RESET contact to the controller (J-IO),2 x 0.34,4.5,S,RESET push button,J-IO,489,720
+C40,Jetson Thor to the USB hub in box B,USB 3,5.5,S,Jetson AGX Thor USB-A,USB hub (box B),1233,1500
+C41,LiDAR adapter to the LiDAR junction J-LDR on the bridge tongue,supplied cable set,4.5,S,LiDAR USB-UART adapter,J-LDR,140,350
+C42,LiDAR adapter to the Jetson Thor,USB 2,4.5,S,LiDAR USB-UART adapter,Jetson AGX Thor USB-A,213,430
+C43,"variant B lead: J-CMP to the DDR-240B-24 input [mechanical addition, electrical number pending]",2 x 2.5 mm2,8.0,P,J-CMP,DDR-240B-24 input,445,670
+C44,"variant B lead: DDR-240B-24 output to the Jetson Thor Micro-Fit input [mechanical addition, electrical number pending]","4 x 0.75 mm2 (2 x 2 in parallel), Molex Micro-Fit plug",6.5,P,DDR-240B-24 output,Jetson AGX Thor power input,231,450

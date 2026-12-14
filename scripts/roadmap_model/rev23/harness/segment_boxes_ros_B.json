@@ -1,0 +1,602 @@
+{
+"Harness PRELIMINARY H1 segment 01: C00 (d 10)": [
+-0.1662,
+-0.1071,
+0.2689,
+-0.1458,
+0.2271,
+0.2921
+],
+"Harness PRELIMINARY H1 segment 02: C01 (d 10)": [
+-0.15,
+0.0537,
+0.2657,
+-0.1357,
+0.1052,
+0.2943
+],
+"Harness PRELIMINARY H1 segment 03: C02 (d 10)": [
+-0.3379,
+0.0415,
+0.1948,
+-0.3143,
+0.0722,
+0.2345
+],
+"Harness PRELIMINARY H1 segment 04: C03 (d 10)": [
+-0.3379,
+0.0067,
+0.1682,
+-0.3153,
+0.0173,
+0.2464
+],
+"Harness PRELIMINARY H1 segment 05: C04a (d 10)": [
+-0.164,
+-0.2585,
+0.2347,
+-0.141,
+-0.2268,
+0.274
+],
+"Harness PRELIMINARY H1 segment 06: C04b (d 10)": [
+-0.3377,
+-0.2687,
+0.1125,
+-0.1948,
+0.0409,
+0.2609
+],
+"Harness PRELIMINARY H6 segment 07: C05 (d 7)": [
+-0.1941,
+0.0406,
+0.1747,
+-0.1375,
+0.0641,
+0.1894
+],
+"Harness PRELIMINARY H6 segment 08: C06 (d 14)": [
+-0.177,
+-0.0032,
+0.1747,
+-0.0616,
+0.027,
+0.2384
+],
+"Harness PRELIMINARY H1 segment 09: C11 (d 11)": [
+-0.3265,
+0.1005,
+0.1415,
+-0.3155,
+0.1155,
+0.1525
+],
+"Harness PRELIMINARY H1 segment 10: C13 (d 6)": [
+-0.3069,
+0.0929,
+0.2205,
+-0.2972,
+0.1442,
+0.2542
+],
+"Harness PRELIMINARY H5 segment 11: C07 C09 C14 C16 C31 C32 C33 C34 (d 25)": [
+-0.1486,
+-0.017,
+0.2154,
+-0.1234,
+-0.016,
+0.2406
+],
+"Harness PRELIMINARY H5 segment 12: C07 C09 C16 C31 C32 (d 21)": [
+-0.1495,
+-0.0302,
+0.2175,
+-0.0968,
+0.0403,
+0.298
+],
+"Harness PRELIMINARY H7 segment 13: C07 C09 C16 C31 C32 (d 21)": [
+-0.1495,
+-0.0501,
+0.3174,
+-0.0604,
+0.0416,
+0.345
+],
+"Harness PRELIMINARY H5 segment 14: C14 C33 C34 (d 14)": [
+-0.143,
+-0.0257,
+0.0638,
+-0.129,
+0.056,
+0.228
+],
+"Harness PRELIMINARY H5 segment 15: C14 C33 C34 (flat 30 x 12 in the lane yokes)": [
+-0.136,
+0.041,
+0.067,
+0.114,
+0.071,
+0.078
+],
+"Harness PRELIMINARY H5 segment 16: C14 C33 (d 12)": [
+0.1082,
+0.0393,
+0.0668,
+0.1217,
+0.056,
+0.09
+],
+"Harness PRELIMINARY H5 segment 17: C14 (d 8)": [
+0.112,
+0.041,
+0.09,
+0.12,
+0.049,
+0.096
+],
+"Harness PRELIMINARY H5 segment 18: C33 (d 6)": [
+0.1125,
+0.0277,
+0.0857,
+0.131,
+0.0485,
+0.232
+],
+"Harness PRELIMINARY H5 segment 19: C34 (d 7)": [
+0.1086,
+-0.0239,
+0.0656,
+0.274,
+0.056,
+0.1554
+],
+"Harness PRELIMINARY H2 segment 20: C25 C34 (d 11)": [
+0.2687,
+-0.2552,
+0.1408,
+0.2793,
+-0.017,
+0.2182
+],
+"Harness PRELIMINARY H5 segment 21: C34 (d 7)": [
+0.2643,
+-0.2473,
+0.2123,
+0.2772,
+-0.225,
+0.2225
+],
+"Harness PRELIMINARY H5 segment 22: C37 (d 8)": [
+0.2258,
+-0.2382,
+0.2112,
+0.2671,
+-0.0813,
+0.2469
+],
+"Harness PRELIMINARY H6 segment 23: C36a C36b (d 10)": [
+-0.0398,
+-0.0449,
+0.182,
+-0.008,
+-0.0351,
+0.2068
+],
+"Harness PRELIMINARY H6 segment 24: C36a (d 6)": [
+-0.0115,
+-0.04,
+0.1144,
+0.0029,
+0.0878,
+0.2053
+],
+"Harness PRELIMINARY H6 segment 25: C36b (d 6)": [
+-0.0115,
+-0.0878,
+0.1144,
+0.0029,
+-0.04,
+0.2049
+],
+"Harness PRELIMINARY H2 segment 26: C18 (d 6)": [
+0.1933,
+0.004,
+0.1467,
+0.344,
+0.1338,
+0.1532
+],
+"Harness PRELIMINARY H2 segment 27: C18 C20 C22 C24 C27 C29f C39 C40 (d 21)": [
+0.182,
+-0.0065,
+0.1395,
+0.2,
+0.0145,
+0.1605
+],
+"Harness PRELIMINARY H2 segment 28: C18 C20 C22 C24 C27 C29r C40 (d 20)": [
+0.1057,
+-0.0686,
+0.0725,
+0.1956,
+0.004,
+0.1623
+],
+"Harness PRELIMINARY H2 segment 29: C18 C20 C22 C24 C27 C29r C40 (flat 30 x 12 in the lane yokes)": [
+0.11,
+-0.07,
+0.067,
+0.118,
+-0.04,
+0.078
+],
+"Harness PRELIMINARY H2 segment 30: C18 C20 C22 C24 C27 C29r C40 (flat 30 x 12 in the lane yokes)": [
+-0.1,
+-0.07,
+0.067,
+0.11,
+-0.04,
+0.078
+],
+"Harness PRELIMINARY H2 segment 31: C18 C20 C24 C27 C29r C40 (flat 30 x 12 in the lane yokes)": [
+-0.136,
+-0.07,
+0.067,
+-0.1,
+-0.04,
+0.078
+],
+"Harness PRELIMINARY H2 segment 32: C18 C19 C20 C29r (d 16)": [
+-0.333,
+-0.0632,
+0.0643,
+-0.136,
+-0.0468,
+0.0807
+],
+"Harness PRELIMINARY H2 segment 33: C18 C19 C20 (d 14)": [
+-0.336,
+-0.062,
+0.0655,
+-0.333,
+-0.048,
+0.0795
+],
+"Harness PRELIMINARY H2 segment 34: C18 C20 (d 11)": [
+-0.3415,
+-0.0565,
+0.067,
+-0.3305,
+-0.0455,
+0.0856
+],
+"Harness PRELIMINARY H2 segment 35: C20 C39 (d 10)": [
+0.1914,
+-0.1348,
+0.1452,
+0.344,
+0.004,
+0.1548
+],
+"Harness PRELIMINARY H2 segment 36: C29f C29r C39 (d 13)": [
+0.1754,
+-0.0026,
+0.15,
+0.1886,
+0.0106,
+0.2282
+],
+"Harness PRELIMINARY H2 segment 37: C29f C39 (d 10)": [
+0.177,
+-0.001,
+0.2282,
+0.187,
+0.009,
+0.2702
+],
+"Harness PRELIMINARY H2 segment 38: C39 (d 4)": [
+0.1797,
+-0.0632,
+0.2612,
+0.1842,
+0.004,
+0.2734
+],
+"Harness PRELIMINARY H2 segment 39: C29f (d 8)": [
+0.1931,
+0.004,
+0.0842,
+0.341,
+0.0469,
+0.1572
+],
+"Harness PRELIMINARY H2 segment 40: C29f (d 8)": [
+0.1609,
+-0.0495,
+0.2492,
+0.1855,
+0.0053,
+0.276
+],
+"Harness PRELIMINARY H2 segment 41: C29r (d 8)": [
+-0.3367,
+-0.1181,
+0.0674,
+-0.3292,
+-0.055,
+0.0856
+],
+"Harness PRELIMINARY H2 segment 42: C29r (d 8)": [
+0.1595,
+-0.0216,
+0.2244,
+0.182,
+0.0095,
+0.2319
+],
+"Harness PRELIMINARY H2 segment 43: C22 (d 7)": [
+0.1958,
+-0.0482,
+0.2282,
+0.2246,
+0.0095,
+0.2757
+],
+"Harness PRELIMINARY H2 segment 44: C22 C24 (d 12)": [
+0.1941,
+-0.0019,
+0.15,
+0.2059,
+0.0099,
+0.2282
+],
+"Harness PRELIMINARY H2 segment 45: C22 (d 7)": [
+-0.105,
+-0.0585,
+0.0725,
+-0.0656,
+-0.0515,
+0.233
+],
+"Harness PRELIMINARY H2 segment 46: C24 (d 8)": [
+0.1951,
+-0.0216,
+0.2244,
+0.2245,
+0.004,
+0.2319
+],
+"Harness PRELIMINARY H2 segment 47: C19 C24 C27 C40 (d 15)": [
+-0.1436,
+-0.0654,
+0.0725,
+-0.1284,
+-0.0307,
+0.298
+],
+"Harness PRELIMINARY H2 segment 48: C24 C40 (d 11)": [
+-0.1431,
+-0.0454,
+0.322,
+-0.0916,
+-0.0325,
+0.3468
+],
+"Harness PRELIMINARY H7 segment 49: C19 (d 8)": [
+-0.1414,
+-0.0449,
+0.3218,
+-0.0933,
+-0.0341,
+0.3467
+],
+"Harness PRELIMINARY H2 segment 50: C19 (d 8)": [
+-0.3397,
+-0.0741,
+0.0674,
+-0.3322,
+-0.055,
+0.0856
+],
+"Harness PRELIMINARY H2 segment 51: C41 (d 4)": [
+0.2263,
+0.0305,
+0.2019,
+0.2774,
+0.0925,
+0.2257
+],
+"Harness PRELIMINARY H2 segment 52: C38 (d 6)": [
+0.227,
+-0.0656,
+0.2112,
+0.2536,
+0.0941,
+0.2393
+],
+"Harness PRELIMINARY H5 segment 53: C43 (d 8)": [
+0.1111,
+-0.1707,
+0.0652,
+0.2799,
+0.0497,
+0.1381
+],
+"Harness PRELIMINARY H5 segment 54: C44 (d 6)": [
+0.2534,
+-0.1702,
+0.0794,
+0.2856,
+-0.0554,
+0.1752
+],
+"Harness PRELIMINARY H2 segment 55: C25 (d 6)": [
+0.2534,
+-0.02,
+0.0801,
+0.2789,
+-0.014,
+0.15
+],
+"Harness PRELIMINARY H2 segment 56: C25 (d 6)": [
+0.1758,
+-0.2502,
+0.2152,
+0.274,
+-0.234,
+0.2212
+],
+"Harness PRELIMINARY H2 segment 57: C26 (d 6)": [
+0.2534,
+0.0264,
+0.0806,
+0.356,
+0.0642,
+0.1445
+],
+"Harness PRELIMINARY H2 segment 58: C27 C40 (d 9)": [
+0.2,
+-0.0036,
+0.0795,
+0.2696,
+0.1071,
+0.1571
+],
+"Harness PRELIMINARY H2 segment 59: C42 (d 4)": [
+0.2534,
+0.0867,
+0.0903,
+0.3167,
+0.0912,
+0.2142
+],
+"Harness PRELIMINARY H7 segment 60: C07 C09 C16 C19 C24 C31 C32 C40 (lift boxes, entry to box A)": [
+-0.104,
+-0.044,
+0.345,
+-0.07,
+-0.031,
+0.378
+],
+"Harness PRELIMINARY H7 segment 61: C31 (lift boxes, branch to the USB-C PD supply)": [
+-0.089,
+-0.031,
+0.3741,
+-0.083,
+0.0339,
+0.3855
+],
+"Harness PRELIMINARY H7 segment 62: C07 C09 C16 C19 C24 C32 C40 (lift boxes, channel box A to box B)": [
+-0.104,
+-0.044,
+0.378,
+-0.07,
+-0.031,
+0.572
+],
+"Harness PRELIMINARY H7 segment 63: C32 C40 (lift boxes, branch to the USB hub)": [
+-0.095,
+-0.031,
+0.569,
+-0.0772,
+-0.0205,
+0.575
+],
+"Harness PRELIMINARY H7 segment 64: C07 C09 C16 C19 C24 (lift boxes, channel in box B)": [
+-0.104,
+-0.044,
+0.572,
+-0.07,
+-0.031,
+0.64
+],
+"Harness PRELIMINARY H7 segment 65: C16 C24 (lift boxes, branch to the lift controller)": [
+-0.099,
+-0.031,
+0.636,
+-0.0752,
+-0.0085,
+0.644
+],
+"Harness PRELIMINARY H7 segment 66: C07 C09 C19 (lift boxes, channel top in box B)": [
+-0.103,
+-0.044,
+0.64,
+-0.073,
+-0.031,
+0.699
+],
+"Harness PRELIMINARY H7 segment 67: C07 C09 C19 (chain cables, arch, energy chain)": [
+-0.1902,
+-0.0805,
+0.3855,
+-0.0686,
+0.0925,
+0.849
+],
+"Harness PRELIMINARY H7 segment 68: C07 C09 C19 (chain end duct to the junction box)": [
+-0.1962,
+0.005,
+0.8475,
+0.02,
+0.092,
+0.8585
+],
+"Harness PRELIMINARY H7 segment 69: C07 C09 C19 (junction box to the arm connectors and the lid stop)": [
+0.0102,
+-0.0478,
+0.848,
+0.1956,
+0.0452,
+0.8665
+],
+"Harness PRELIMINARY H7 segment 70: C07 C09 C14 C16 C31 C32 C33 C34 (SafetyHub outputs through the riser back wall)": [
+-0.1499,
+-0.03,
+0.2245,
+-0.136,
+-0.002,
+0.2315
+],
+"R-PWR riser connector, upper module power (C07 C09 C16 C31 C32) [envelope, type open, electrical lead]": [
+-0.155,
+0.01,
+0.298,
+-0.123,
+0.046,
+0.322
+],
+"R-SIG riser connector, upper module signal (C19 C24 C27 C40) [envelope, type open, electrical lead]": [
+-0.15,
+-0.05,
+0.298,
+-0.122,
+-0.03,
+0.322
+],
+"J-ARM-L arm L power connector in UPR-J01, mates with the OpenArm 2.0 supply lead [envelope, type open, electrical lead]": [
+0.196,
+0.03,
+0.838,
+0.216,
+0.046,
+0.86
+],
+"J-ARM-R arm R power connector in UPR-J01, mates with the OpenArm 2.0 supply lead [envelope, type open, electrical lead]": [
+0.196,
+-0.046,
+0.838,
+0.216,
+-0.03,
+0.86
+],
+"J-CMP compute feed connector, 2 poles, 20 A or more [envelope, type open, electrical lead]": [
+0.108,
+0.037,
+0.096,
+0.124,
+0.053,
+0.126
+]
+}
