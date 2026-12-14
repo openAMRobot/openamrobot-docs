@@ -1,13 +1,13 @@
 # OpenAMRobot licensing standard
 
-OpenAMRobot uses asset-appropriate permissive licences for original material that **Botshare LTD** owns, that was assigned to it, or that contributors license to it under the [contributor agreements](https://github.com/openAMRobot/.github/blob/main/CLA.md) with the right to sublicense.
+OpenAMRobot uses asset-appropriate permissive licences for original material that **Botshare LTD** owns, that was assigned to it, or that contributors license to it under the [contributor agreements](CLA.md) with the right to sublicense.
 
 | Material | Licence |
 |---|---|
 | Software, firmware, scripts, configuration, APIs, tests, and code examples | [MIT](https://spdx.org/licenses/MIT.html) |
 | Documentation, diagrams, tutorials, original images, and other authored content | [Creative Commons Attribution 4.0 International](https://spdx.org/licenses/CC-BY-4.0.html) |
 | CAD, PCB and schematic source, mechanical/electrical design files, manufacturing source, and CAD-derived robot geometry | [CERN Open Hardware Licence Version 2 — Permissive](https://spdx.org/licenses/CERN-OHL-P-2.0.html) |
-| Datasets, recordings, simulation assets, AI models and weights | Stated per asset after individual review. Default: CC BY 4.0 for suitable datasets, MIT for models and weights. See the [Third-Party Material Policy](https://github.com/openAMRobot/.github/blob/main/THIRD_PARTY_POLICY.md). |
+| Datasets, recordings, simulation assets, AI models and weights | Stated per asset after individual review. Default: CC BY 4.0 for suitable datasets, MIT for models and weights. See the [Third-Party Material Policy](THIRD_PARTY_POLICY.md). |
 
 Copyright (c) 2021–2026 OpenAMRobot (Botshare LTD) and OpenAMRobot contributors.
 
