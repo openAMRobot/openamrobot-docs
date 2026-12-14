@@ -2,12 +2,8 @@
  "fingerprint": {
   "model/model.js": "b5f0aa50f5c193ce5be35c961c0572010170f67267a881cedf5aa65bec248f92",
   "model/exploded.json": "960d2f8fecd1eb81dd5dbd8038e997dcdbc63efd2514812177a9c191b5dfdd45",
-  "robot.html": "1a0ac349edbd67280c0f8bca8781af4e997c36454a0f66e07f6248edcdc3a00e",
-  "exploded.html": "92abeae485b360de1222459fb4b59bb5a34805c05aba63fa92a60168c8152177"
-  "model/model.js": "cb23e8ae37361d02981aa9bc3f3178a9ce511b983e4b1db8c6a4175af7ab04b0",
-  "model/exploded.json": "2bc8a78633af33c6929f6b7447d921fd8ad9c164a8c0b61e41f2e7383246b117",
-  "robot.html": "0cc80b4cb90a31fa558fb16c2a4de8fbdd7961096a69d5a258df8a0009d703bd",
-  "exploded.html": "d855b1594e99bbb468df73cd95be0fed350fd8ac66fd5863dd027b5df1a5c0f8"
+  "robot.html": "716207baafb861e7b7559cbaf62d570494712045822b417425e25e89969273ad",
+  "exploded.html": "410370f76be5e6df00c59184fce8d781899119c4c3b30b1081d67dfbe36c5416"
  },
  "robot_state": {
   "lift": 0.99,

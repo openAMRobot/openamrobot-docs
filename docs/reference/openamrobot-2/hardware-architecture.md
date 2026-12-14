@@ -13,6 +13,7 @@ description: The OpenAMRobot 2.0 electronics, compute, base controller, drives, 
 
 !!! warning "Hardware rev23 (14 December 2026)"
     CAD and documents. Nothing is cut, printed, assembled, powered or measured. The stop circuit is not approved by the electrical lead, so no powered work is allowed. Compute: variant A, the standard build, is a Jetson Orin on the J401 carrier on cartridge ELP-L; option B is the Jetson AGX Thor Developer Kit with a DDR-240B-24 converter on the lower panel LWP-01; never both in one robot. One compute fuse position in FB-A: 10 A for A or 15 A for B, both proposed. The current state is on the [Hardware roadmap page](/assets/roadmap/hardware.html#rev23); the table below is history.
+
 **Where it is on the robot:** see the parts in 3D in the [exploded view](/assets/roadmap/exploded.html) of the interactive roadmap (numbered parts and the build stages), and the parts lists and power distribution on its [Hardware page](/assets/roadmap/hardware.html). The roadmap shows an illustrative model built from CAD and tables.
 
 !!! warning "Superseded in part since the 7 December 2026 snapshot"
