@@ -274,6 +274,7 @@ plugins:
         "tracks/developer.md": "paths/developer.md"
 hooks:
   - hooks/page_context.py
+  - hooks/docs_index.py
 
 extra:
   social:
