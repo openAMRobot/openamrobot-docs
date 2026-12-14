@@ -15,13 +15,13 @@ description: Short simulation clips and a still of the OpenAMRobot 2.0 model in 
     - **Not the rc.1 Gazebo twin.** The [rc.1 quick start](quick-start.md) installs the Gazebo twin. These clips come
       from the separate MuJoCo model of
       [openamr-upperbody-sw](https://github.com/openAMRobot/openamr-upperbody-sw).
-    - **Recorded before the model was merged.** They were rendered on 8 December 2026 from the branch of pull request
-      #69 at commit `4c68dae`, with platform-sw `8e7a454`. On 11 December the pull request was merged into `main`
-      (commit `7ad75cd`), and later changes there differ from what you see here: the platform pin moved to the rc.1
-      release platform `2ac4070` (pull request #158), and the finger collision shape changed from one convex hull to
-      four convex pieces per finger (pull request #159). The clips have not been re-rendered, and the commands in the
-      notes below have not been re-run against `main`. Colours, motion and poses are those of the 8 December model.
-    - Recorded by Manas Reddy Arumalla.
+    - **Which model.** The clips were re-rendered on 13 December 2026 from the `main` branch of openamr-upperbody-sw at
+      commit `21a82d9`, which includes the MuJoCo model merged on 11 December (pull request #69), the rc.1 release
+      platform pin `2ac4070` (#158), the finger collision pieces (#159) and the Gazebo parity report (#152). The first
+      version of 8 December came from the unmerged branch of #69. The scenes, lengths and camera paths are the same; the
+      robot stands 2 mm lower now (drive wheel radius 0.098 m). The new finger collision pieces are not visible in the
+      renders. `main` moves on, so a later model change can make the clips out of date.
+    - Recorded by Manas Reddy Arumalla; the commands are in the notes below.
 
 ## The twin from all sides (12 s)
 
