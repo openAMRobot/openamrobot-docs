@@ -327,7 +327,40 @@
     var m = M.PLACE.meta[c.id];
     if (m) for (var k in m) if (c[k] === undefined) c[k] = m[k];
   });
-  if (M.PLACE && M.PLACE.components) M.COMPONENTS = M.COMPONENTS.concat(M.PLACE.components);
+  if (M.PLACE && M.PLACE.components) {
+    // hardware rev23 (scripts/roadmap_model/rev23.py): registry components whose geometry rev23 removed are dropped;
+    // a rev23 component with the id of a registry component replaces it
+    var RP = M.PLACE.registry_patch || {}, drop = {};
+    (RP.drop || []).forEach(function (id) { drop[id] = true; });
+    M.PLACE.components.forEach(function (c) { if (c.rev23) drop[c.id] = true; });
+    M.COMPONENTS = M.COMPONENTS.filter(function (c) { return !drop[c.id]; }).concat(M.PLACE.components);
+  }
+  M.BASE_URL = (function () { var s = document.currentScript; return s && s.src ? s.src.replace(/[^/]*$/, '') : 'model/'; })();
+  // Compute variant of hardware rev23 (placement.json variants): 'A' (default, Orin on the J401 carrier) or 'B' (option,
+  // Thor with its converter on the lower panel LWP-01). Never both: the parts of the other variant are hidden.
+  M.VARIANT = (M.PLACE && M.PLACE.variants && M.PLACE.variants['default']) || 'A';
+  (function () { var m = /[?&]variant=([AB])\b/.exec(location.search || ''); if (m) M.VARIANT = m[1]; })();  // ?variant=B
+  M.variantOf = function (pid) { var V = M.PLACE && M.PLACE.variants; return (V && V.parts[pid]) || 'AB'; };
+  M.setVariant = function (R, v) {
+    var V = M.PLACE && M.PLACE.variants;
+    M.VARIANT = R.variant = v;
+    if (!V) return;
+    for (var pid in V.parts) (R.parts[pid] || []).forEach(function (g) {
+      // a part of the other variant moves into a hidden holder in its own parent (same frame), so that page code that
+      // shows or hides parts cannot show it
+      var on = V.parts[pid] === 'AB' || V.parts[pid] === v, home = g.userData.vParent || g.parent;
+      g.userData.vParent = home;
+      if (!home.userData.vOff) {
+        home.userData.vOff = new R.THREE.Group();
+        home.userData.vOff.name = 'other_variant';
+        home.userData.vOff.visible = false;
+        home.add(home.userData.vOff);
+      }
+      if (on && g.parent !== home) home.add(g);
+      if (!on && g.parent === home) home.userData.vOff.add(g);
+    });
+    if (R.root) R.root.updateMatrixWorld(true);
+  };
 
   // The robot materials that are not per part (the GLB nodes get theirs in M.base). alu, aluDark and anod:
   // aluminium of the lift column, lift stage and head bracket (class of lift_column, satin); lens: ZED Mini lenses (sensor glass class);
@@ -762,6 +795,24 @@
     return [];
   }
 
+  // The logo of the Product Owner on the front face of the chest cover UPR-F01 (placement.json logo, files in model/logo/,
+  // copied from botshare_logo_for_roadmap.zip, not redrawn): word above the two lower screws, emblem below; orange.
+  function chestLogo(THREE, g, L) {
+    var B = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
+    ['word', 'emblem'].forEach(function (k) {
+      var e = L[k], tex = new THREE.TextureLoader().load(M.BASE_URL + e.file, function () { if (M.onTexture) M.onTexture(); });
+      if ('colorSpace' in tex) tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(e.w, e.h), new THREE.MeshStandardMaterial({map: tex, transparent: true,
+        alphaTest: 0.35, roughness: 0.55, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2}));
+      m.quaternion.setFromRotationMatrix(B);
+      m.position.set(e.x, e.y, e.z);
+      m.name = 'logo_' + k;
+      m.userData.logo = true;
+      g.add(m);
+    });
+  }
+
   // ---------------------------------------------------------------- placement parts (model/placement.json)
   // Each geometry entry becomes a part group in its parent (base: robot root, floor frame; col: lift assembly;
   // mov: lift stage). Primitives: box (s size, p centre, r rotation), cyl (r, h, p, ax axis), tube (pts polyline, r),
@@ -832,6 +883,7 @@
         if (q.n) m.name = q.n;
         g.add(m);
       });
+      if (P.logo && P.logo.part === pid) chestLogo(THREE, g, P.logo);
       (parents[e.group] || R.root).add(g);
       out.push(g);
     }
@@ -841,11 +893,20 @@
   // the layout of placement.json (rotation about their own centre, then translation; base_link frame) and hides the GLB nodes that
   // placement.json replaces (hide_glb: the single-row battery envelope, replaced by the cells in the two side pockets, A1).
   M.setFrontBay = function (R) {
-    var F = M.PLACE && M.PLACE.front_bay;
+    var F = M.PLACE && M.PLACE.front_bay, THREE_ = R.THREE;
     if (!F) return;
     var opt = F['default'];
     R.frontBay = opt;
     (M.PLACE.hide_glb || []).forEach(function (id) { (R.parts[id] || []).forEach(function (g) { g.visible = false; g.userData.hidden = true; }); });
+    // rev23: GLB nodes kept as meshes but moved to their rev23 box (glb_place: centre x, y and the bottom z of the box)
+    var GP = M.PLACE.glb_place || {};
+    R.root.updateMatrixWorld(true);
+    for (var gid in GP) (R.parts[gid] || []).forEach(function (g) {
+      g.position.set(0, 0, 0);
+      g.updateMatrixWorld(true);
+      var b = new THREE_.Box3().setFromObject(g), c = b.getCenter(new THREE_.Vector3());
+      g.position.set(GP[gid].centre[0] - c.x, GP[gid].centre[1] - c.y, GP[gid].min_z - b.min.z);
+    });
     var rel = (F.relocate || {})[opt] || {};
     (F.relocatable || []).forEach(function (id) {
       (R.parts[id] || []).forEach(function (g) {
@@ -873,7 +934,7 @@
   // scene items that are not registry parts) differs.
   M.build = function (THREE, o) {
     o = o || {};
-    var D = M.DIMS, mats = M.materials(THREE), R = {mats: mats, parts: {}, baseIds: {}, arms: {}};
+    var D = M.DIMS, mats = M.materials(THREE), R = {mats: mats, parts: {}, baseIds: {}, arms: {}, THREE: THREE};
     var add = function (id, g) { (R.parts[id] = R.parts[id] || []).push(g); };
     var root = R.root = new THREE.Group();
     root.name = 'OpenAMRobot';
@@ -909,6 +970,7 @@
     if (o.fittings) R.fit.wrist = wristCameras(THREE, root, mats);
     M.setFrontBay(R);
     M.prepare(THREE, root);
+    M.setVariant(R, o.variant || M.VARIANT);
     return R;
   };
 })();

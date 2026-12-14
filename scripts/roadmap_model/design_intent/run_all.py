@@ -54,7 +54,7 @@ def main():
                           "solids": [sub for sub, _ in as_list(part)], "step_bytes": os.path.getsize(step),
                           "stl_bytes": os.path.getsize(stl), "reimport_valid": ok, "mass_kg": round(mass, 3)})
             print("%-32s solids %d valid %s mass %.3f kg  stl %d kB" % (variant, len(back), ok, mass, os.path.getsize(stl) // 1024))
-        entry = {"letter": LETTER[item], "item": item, "bom": meta["bom"], "status": "design intent",
+        entry = {"letter": LETTER[item], "item": item, "bom": meta["bom"], "status": meta.get("status", "design intent"),
                  "existing_cad": meta.get("existing_cad"), "method": meta["method"], "thickness_mm": meta["thickness_mm"],
                  "mass_kg": round(primary_mass, 3), "mass_basis": "per set as exported, volume x density",
                  "placement": meta["placement"], "placement_note": meta.get("placement_note", ""),
