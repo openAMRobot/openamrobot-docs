@@ -1,9 +1,17 @@
-# High-resolution stills (stills 01 to 08: 14 Dec 2026; 09 and 10: 4 Nov 2026)
+# High-resolution stills (stills 01 to 08: 14 Dec 2026, hardware rev23; 09 and 10: 4 Nov 2026)
 
 Ten stills of the OpenAMRobot 2.0 roadmap model for the pitch deck and the site, 2560 x 1440 JPEG (quality 90), full look,
 with the caption line "OpenAMRobot 2.0, roadmap model, simulation visualization" burned in at the bottom. They are renders of
 the shared roadmap model (`docs/assets/roadmap/model/`), not photographs or footage of the real robot. The store scenes
 are a visualization of a grocery store, not a deployment. They are not linked from the roadmap pages (page budget).
+
+Hardware rev23 (snapshot of 14 Dec 2026): stills 01 to 08 were rendered again on 14 Dec 2026 from the regenerated model: the base
+from the rev23 issue 2 CAD boxes (bridge ELB-01 rev L with the LiDAR on its tongue, cartridges ELP-L and ELP-R, deck content 4.2 mm
+higher, rear tower, battery trays), compute variant A (Orin on the J401 carrier; option B is not shown), the lift foot cover and the
+chest cover UPR-F01 with the orange logo of the Product Owner (word above the two lower screws, emblem below). The harness in stills
+04 to 06 is PRELIMINARY: rev22 cable numbers, per variant, not confirmed by the electrical lead. Status: CAD and documents. Nothing is
+cut, printed, assembled, powered or measured. The stop circuit is not approved by the electrical lead, so no powered work is allowed.
+The text below that is not marked rev23 is as of the earlier renders.
 
 Colour scheme (14 Dec 2026): stills 01 to 08 were rendered again on 14 Dec 2026 with the colour scheme of the Product Owner decision of 14 Dec 2026 (side panels black, cover with its flanges and the front and rear panels satin aluminium, printed outside parts black, every sheet metal and printed part under the cover in the brand orange; colours from the part-class rules of `model/finish.json`). Geometry is that of the 8 Dec 2026 renders. This is the target look of the robot: it is not yet in the hardware package; the drawings and the BOM of rev23 still carry the old finishes, the next hardware run brings them in line. The orange logo on the chest is not drawn (the model has no chest cover part and the repository holds no logo mark file). Stills 09 and 10 keep the colours of 4 Nov 2026. Record: `evidence/2026-12-14-colour-scheme/`.
 
@@ -24,14 +32,14 @@ harness register of BOM 7.17-F, which is not a cut list.
 
 | File | View | Model date |
 |---|---|---|
-| `01_robot_front_three_quarter_L1000.jpg` | Robot, front three-quarter, lift retracted (arm axis 990 mm) | 8 Dec 2026, colours of 14 Dec 2026 |
-| `02_robot_rear_three_quarter_L1350.jpg` | Robot, rear three-quarter, lift extended (arm axis 1340 mm): cable chain at the rear, cable duct and screen pockets with the tablet on the rear face of the post; the junction box runs under the duct to the post; the on/off switch at the centre of the rear panel | 8 Dec 2026, colours of 14 Dec 2026 |
-| `03_robot_side.jpg` | Robot, side view: second E-stop in the junction box lid on the adapter plate; the junction box runs to the arm post | 8 Dec 2026, colours of 14 Dec 2026 |
-| `04_base_cover_off_harness.jpg` | Base with the cover off, top three-quarter: side corridors, central channels, tie points | 8 Dec 2026, colours of 14 Dec 2026 |
-| `05_rear_power_module.jpg` | Rear power module close-up, as placed in the updated model (the safety relay unit and the contactors are gone; the relays that replace them have no confirmed outline and are not drawn); the on/off switch in the rear panel | 8 Dec 2026, colours of 14 Dec 2026 |
-| `06_front_bay_side_zones.jpg` | Front bay with the side zones (power left, signal right) | 8 Dec 2026, colours of 14 Dec 2026 |
-| `07_lift_column_rear.jpg` | Lift column, rear close-up: cable chain and chain supports at the rear, no cable channel beside the lift | 8 Dec 2026, colours of 14 Dec 2026 |
-| `08_exploded_view.jpg` | Exploded view by subsystem | 8 Dec 2026, colours of 14 Dec 2026 |
+| `01_robot_front_three_quarter_L1000.jpg` | Robot, front three-quarter, lift retracted (arm axis 990 mm) | 14 Dec 2026 (rev23, colours of 14 Dec 2026) |
+| `02_robot_rear_three_quarter_L1350.jpg` | Robot, rear three-quarter, lift extended (arm axis 1340 mm): cable chain at the rear, cable duct and screen pockets with the tablet on the rear face of the post; the junction box runs under the duct to the post; the on/off switch at the centre of the rear panel | 14 Dec 2026 (rev23, colours of 14 Dec 2026) |
+| `03_robot_side.jpg` | Robot, side view: second E-stop in the junction box lid on the adapter plate; the junction box runs to the arm post | 14 Dec 2026 (rev23, colours of 14 Dec 2026) |
+| `04_base_cover_off_harness.jpg` | Base with the cover off, top three-quarter: side corridors, central channels, tie points | 14 Dec 2026 (rev23, colours of 14 Dec 2026) |
+| `05_rear_power_module.jpg` | Rear power module close-up, as placed in the updated model (the safety relay unit and the contactors are gone; the relays that replace them have no confirmed outline and are not drawn); the on/off switch in the rear panel | 14 Dec 2026 (rev23, colours of 14 Dec 2026) |
+| `06_front_bay_side_zones.jpg` | Front bay with the side zones (power left, signal right) | 14 Dec 2026 (rev23, colours of 14 Dec 2026) |
+| `07_lift_column_rear.jpg` | Lift column, rear close-up: cable chain and chain supports at the rear, no cable channel beside the lift | 14 Dec 2026 (rev23, colours of 14 Dec 2026) |
+| `08_exploded_view.jpg` | Exploded view by subsystem | 14 Dec 2026 (rev23, colours of 14 Dec 2026) |
 | `09_store_picking_from_shelf.jpg` | Robot in the store, picking from a shelf (sim time 15.6 s) | 4 Nov 2026 |
 | `10_store_at_dock.jpg` | Robot at the dock (sim time 255.9 s) | 4 Nov 2026 |
 
