@@ -705,3 +705,29 @@ class AuditChecksOf8Dec(unittest.TestCase):
         first = body.split("<tr>")[1]
         hw = hw.replace("<tr>" + first, "", 1)
         self.assertTrue(any("conflicts table" in m2 for _, m2 in self.run_check(C.check_hardware_conflicts, ROOT, hw)))
+
+
+class Rev23Checks(unittest.TestCase):
+    """Hardware rev23 (14 Dec 2026): a page that names a removed part or lacks the status words fails, and so does a rev23
+    harness view without PRELIMINARY."""
+    OK = "<p>%s</p>" % C.REV23_STATUS
+
+    def test_clean_page_passes(self):
+        self.assertEqual(C.rev23_page_errors("x.html", self.OK + "<p>LiDAR plate LDR-04 on the tongue</p>"), [])
+
+    def test_removed_part_fails(self):
+        for name in ("LDR-01", "OAMR2-LDR-03", "THB-02", "DDH-01"):
+            self.assertTrue(C.rev23_page_errors("x.html", self.OK + "<p>%s</p>" % name), name)
+
+    def test_missing_status_fails(self):
+        self.assertTrue(C.rev23_page_errors("x.html", "<p>rev23</p>"))
+
+    def test_harness_label(self):
+        good = {"components": [{"id": "harness_rev23", "rev23": True, "name": "Harness, PRELIMINARY"}]}
+        bad = {"components": [{"id": "harness_rev23", "rev23": True, "name": "Harness"}]}
+        self.assertEqual(C.rev23_harness_errors(good, {}), [])
+        self.assertTrue(C.rev23_harness_errors(bad, {}))
+        page = {"a.html": "<!--REV23:a--><p>harness routes</p><!--/REV23:a-->"}
+        self.assertTrue(C.rev23_harness_errors(good, page))
+        page = {"a.html": "<!--REV23:a--><p>harness PRELIMINARY</p><!--/REV23:a-->"}
+        self.assertEqual(C.rev23_harness_errors(good, page), [])

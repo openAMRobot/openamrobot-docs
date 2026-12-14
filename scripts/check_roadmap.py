@@ -247,8 +247,17 @@ def model_components(js):
         raise ValueError("model.js has no COMPONENTS-JSON block")
     comps = json.loads(m.group(1))
     if PLACEMENT and "M.PLACE.components" in js:
-        comps = comps + PLACEMENT.get("components", [])
+        comps = apply_registry_patch(comps, PLACEMENT)
     return comps
+
+
+def apply_registry_patch(registry, place):
+    """Registry of model.js after its load step: the components that placement.json registry_patch drops (hardware rev23:
+    their geometry is gone) or replaces (a rev23 component of the same id) leave the registry, then placement.json
+    components are appended. model.js does the same at load."""
+    rp = place.get("registry_patch") or {}
+    gone = set(rp.get("drop", [])) | {c.get("id") for c in place.get("components", []) if c.get("rev23")}
+    return [c for c in registry if c.get("id") not in gone] + place.get("components", [])
 
 
 def glb_nodes(payload, prims=False):
@@ -326,7 +335,8 @@ def check_model(root, html, err):
             err("model.js", "component %s is not drawn but names geometry" % cid)
         if c.get("geometry") != "none" and not (c.get("nodes") or c.get("parts")):
             err("model.js", "component %s is drawn but names no geometry" % cid)
-    for nid in sorted(set(glb) - used):
+    hidden = set((PLACEMENT or {}).get("hide_glb", []))   # rev23: nodes the model hides (their part was removed or replaced)
+    for nid in sorted(set(glb) - used - hidden):
         err("model.js", "GLB node %s belongs to no component" % nid)
     stages = ex.get("stages", [])
     if [s.get("n") for s in stages] != list(range(1, len(stages) + 1)) or not stages:
@@ -2171,6 +2181,35 @@ def check_capability_view(html, err):
         err("index.html", "the overview does not link to the capability coverage (progress.html#coverage)")
 
 
+# Hardware rev23 (14 Dec 2026): parts removed in rev23 that no page names, and the PRELIMINARY label of the rev23 harness.
+REV23_GONE = re.compile(r"\b(?:OAMR2-)?(?:LDR-0[123]|THB-0[12]|DDH-01)\b")
+REV23_STATUS = "Nothing is cut, printed, assembled, powered or measured."
+
+
+def rev23_page_errors(name, text):
+    """A page of the rev23 snapshot names no removed part and states the rev23 status."""
+    out = []
+    hit = REV23_GONE.search(text)
+    if hit:
+        out.append("names %s, a part removed in hardware rev23" % hit.group(0))
+    if REV23_STATUS not in text:
+        out.append("does not state the rev23 status (%s)" % REV23_STATUS)
+    return out
+
+
+def rev23_harness_errors(place, html_pages):
+    """Every view of the rev23 harness says PRELIMINARY: its component label, and every page block that shows it."""
+    out = []
+    for c in (place or {}).get("components", []):
+        if c.get("rev23") and c["id"].startswith("harness") and "PRELIMINARY" not in (c.get("label", "") + c.get("name", "")):
+            out.append("component %s is a rev23 harness view without PRELIMINARY" % c["id"])
+    for p, t in html_pages.items():
+        for blk in re.findall(r"<!--REV23:\w+-->.*?<!--/REV23:\w+-->", t, flags=re.S):
+            if re.search(r"harness", blk, flags=re.I) and "PRELIMINARY" not in blk:
+                out.append("%s: a rev23 section shows the harness without PRELIMINARY" % p)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=os.path.join(os.path.dirname(__file__), "..", "docs", "assets", "roadmap"))
@@ -2360,6 +2399,13 @@ def main():
     check_known_contacts(args.dir, err)
     check_reference_pages(args.dir, err)
     check_self_check(args.dir, err)
+    # 6b. hardware rev23: removed parts, status words, PRELIMINARY harness
+    if (PLACEMENT or {}).get("rev23"):
+        for p in PAGES:
+            for e in rev23_page_errors(p, html[p]):
+                err(p, e)
+        for e in rev23_harness_errors(PLACEMENT, html):
+            err("model", e)
 
     # 7. STATE.md figures (read from the generated files)
     try:
