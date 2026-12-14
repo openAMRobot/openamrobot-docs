@@ -61,6 +61,21 @@ These are not defects. They are what rc.1 does not contain.
 
 Placeholders in the model, without an issue number: castors are fixed joints; the geometric track of 0.400 m is a placeholder; floor and wheel friction are estimates; camera parameters are working values; the IMU has no noise model; hub motor holding brakes are not modelled; the device emulators follow documents and proposals that are not confirmed for the delivered units. Many acceptance limits are marked in the source as estimated guard values.
 
+### Wheel track: which number belongs to what
+
+| Number | What it is |
+|---|---|
+| 0.400 m | the geometric track of the simulation model, a placeholder |
+| 0.411 m | the effective track that odometry uses ([openamr-upperbody-sw #136](https://github.com/openAMRobot/openamr-upperbody-sw/issues/136)) |
+| 0.4012 m | the track read from the STEP file of the 2.0 design ([#96](https://github.com/openAMRobot/openamr-upperbody-sw/issues/96)) |
+| 0.46 m | measured on the existing lab robot, not on 2.0 |
+
+On 12 December 2026 the project lead set the nominal wheel radius to 0.100 m and left the track as it is. Source: the model owner's note of 14 December 2026.
+
+### Grippers on the default physics engine
+
+With the default engine (DART) the grippers do not move in the `fast` and `fine` profiles; for the right gripper this is [openamr-upperbody-sw #101](https://github.com/openAMRobot/openamr-upperbody-sw/issues/101), still open. The grasp demonstration therefore uses the Bullet Featherstone engine (see [Demonstrations](demonstrations.md#4-grasp)). The quick start launch prints a `KNOWN LIMIT:` line about it.
+
 ## Resolved before rc.1
 
 Kept for the record. They are not current defects.
