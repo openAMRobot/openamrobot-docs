@@ -1,0 +1,36 @@
+# Facts that the machine-readable index (docs-index.json) carries next to the pages.
+# Each fact names the docs page it is taken from (`source`), and the upstream place to check it (`verify_in`).
+# The index adds the commit of this repository that the fact was built from. Change a fact here only when its
+# source page changes; the text pages remain the record and this file is a copy for tools.
+schema_version: 1
+facts:
+  - id: release.rc1.tag
+    value: "v2.0.0-rc.1"
+    text: "The rc.1 Digital Twin is installed from the tag v2.0.0-rc.1 of openamrobot-manifest. rc.1 is a simulation-first release candidate; it is not hardware, physical or safety acceptance."
+    source: docs/reference/openamrobot-2/digital-twin/rc1/installation.md
+    verify_in: https://github.com/openAMRobot/openamrobot-manifest/tree/v2.0.0-rc.1
+  - id: release.rc1.pin.platform_sw
+    value: "2ac40702deaf3533f9612a1e05d1ea9bb41b996c"
+    text: "openamr-platform-sw commit pinned by rc.1."
+    source: docs/reference/openamrobot-2/digital-twin/rc1/installation.md
+    verify_in: https://github.com/openAMRobot/openamrobot-manifest/blob/v2.0.0-rc.1/releases/v2.0.0-rc.1-digital-twin.repos
+  - id: release.rc1.pin.upperbody_sw
+    value: "6687f65b8bd03f83ef6c38a7ddaf47eb3bfd18ac"
+    text: "openamr-upperbody-sw commit pinned by rc.1."
+    source: docs/reference/openamrobot-2/digital-twin/rc1/installation.md
+    verify_in: https://github.com/openAMRobot/openamrobot-manifest/blob/v2.0.0-rc.1/releases/v2.0.0-rc.1-digital-twin.repos
+  - id: release.rc1.pin.interfaces
+    value: "50ed777be7990edbd3465f33fd97a158e7e3b88b"
+    text: "openamrobot-interfaces commit pinned by rc.1."
+    source: docs/reference/openamrobot-2/digital-twin/rc1/installation.md
+    verify_in: https://github.com/openAMRobot/openamrobot-manifest/blob/v2.0.0-rc.1/releases/v2.0.0-rc.1-digital-twin.repos
+  - id: environment.rc1.supported
+    value: "Ubuntu 24.04 x86_64, ROS 2 Jazzy, Gazebo Harmonic, CycloneDDS"
+    text: "The tested and supported setup of the rc.1 Digital Twin. arm64, Jetson, other Ubuntu releases, WSL, containers and virtual machines are not supported or not tested; no minimum CPU, memory or disk is stated because none was measured."
+    source: docs/reference/openamrobot-2/digital-twin/rc1/requirements.md
+    verify_in: https://github.com/openAMRobot/openamrobot-manifest/blob/v2.0.0-rc.1/tools/bootstrap_digital_twin.sh
+  - id: scope.rc1.simulation_only
+    value: "simulation only"
+    text: "Every result of the rc.1 Digital Twin is simulation evidence. Nothing is hardware, physical acceptance or safety evidence."
+    source: docs/reference/openamrobot-2/digital-twin/rc1/quick-start.md
+    verify_in: https://docs.openamrobot.ai/reference/openamrobot-2/digital-twin/rc1/limitations/
