@@ -31,6 +31,15 @@ As of 9 November 2026 (owner decisions of 2, 3 and 8 Nov 2026; decision baseline
 
 The figures above are checked by `scripts/check_roadmap.py` against the generated files (`scripts/sync_audit.json`, `bom_coverage.csv`, `geometry_issues.csv`, `scripts/roadmap_model/parity_summary.json`); it fails when they disagree.
 
+## Colour scheme of 14 December 2026
+
+Branch `claude/eloquent-archimedes-v1fmlf`, base `30b7077`. Evidence: `evidence/2026-12-14-colour-scheme/`. Product Owner decision of 14 Dec 2026 (register entry COLOUR-SCHEME in openAMRobot/.github, same branch).
+
+- `docs/assets/roadmap/model/finish.json` (schema oamr-finish/3) holds the scheme as four part-class rules: outside_sheet (cover, flanges, front and rear panel satin aluminium #C9CDD1; side panels black #2A2C2F matt), inside_sheet and inside_printed (brand orange #FF9500, the `--botshare-orange` of `docs/stylesheets/brand.css`), outside_printed (black #2A2C2F, accents in the same orange). Each rule lists the part ids of the current model and the rev23 part numbers (sheet and printed part lists of the rev23 roadmap data pack, issue 2 of 14 Dec 2026). No RAL code is named. `model.js` colours GLB, upper-body and placement parts from the rules; no page sets a part colour by hand. `scripts/check_roadmap.py` checks the rules (`finish_scheme_errors`).
+- `hardware.html` has a generated Finish section (`hardware_sections.py`, `finish_section`): part group, target colour, state. Its text: decided 14 Dec 2026, not yet in the hardware package; the drawings and the BOM of rev23 still carry the old finishes, the next hardware run brings them in line.
+- Rendered again on 14 Dec 2026: stills 01 to 08, `model/exploded-static.png`, the two tour posters (frame 780). Not rendered again: the two tour videos (they still show the colours of 8 Dec 2026 behind the new posters), the store video, its poster, the store pictures and stills 09 and 10 (model of 4 Nov 2026), the dark-store simulation (`tools/dark-store-sim`, its own model).
+- Open: the orange chest logo is not drawn. The model has no chest cover (UPR-F01 is a rev23 part), and the repositories hold no logo mark file (`docs/assets/openamrobot-logo.jpg` is a product illustration). The rev23 geometry itself is not imported by this change.
+
 ## Roadmap audit of 8 December 2026
 
 Branch `roadmap/2026-12-08-audit-software-firmware-hardware`. Evidence: `evidence/2026-12-08-roadmap-audit/`.

@@ -276,6 +276,33 @@ def mech_section():
     return section("mechparts", "Mechanical parts (design-intent files of 9 Nov 2026)", body, "M-01 rev19.7, P-03 rev20.2, decisions.yaml 5ed600e, design_intent/index.json (files of 9 Nov 2026, not regenerated)")
 
 
+FINISH_STATE = "decided 14 Dec 2026; not yet in the drawings and BOM"
+
+
+def finish_section():
+    """Finish table (part group, target colour, state) from the rules of model/finish.json, the one source of the model colours."""
+    fin = json.load(open(os.path.join(MODEL, "finish.json"), encoding="utf-8"))
+    col, fns = fin["colours"], fin["finishes"]
+
+    def colour(r):
+        c = col[r["colour"]]
+        return ('<span class="sw2" style="background:%s;border-color:#26323a"></span>%s, %s (sRGB %s)'
+                % (E(c["srgb"]), E(c["name"]), E(r["finish"]), E(c["srgb"])))
+    rows = []
+    for name, r in fin["rules"].items():
+        for v in r.get("variants", {}).values():
+            rows.append([E("%s: %s" % (r["label"], v["label"])), colour(v), E(FINISH_STATE)])
+        rows.append([E("%s: %s" % (r["label"], r["parts_label"])), colour(r), E(FINISH_STATE)])
+    rows.append([E("Arms, lift profiles, wheels, buttons; base plate"), E("unchanged"), E("unchanged")])
+    rows.append([E("Purchased components"), E("their own colour"), E("unchanged")])
+    rows.append([E("Logo on the chest"), E("brand orange"), E("decided 14 Dec 2026; not drawn in the model views (no chest plate part and no logo mark file in this repository)")])
+    body = ("<p>Target look of the robot, Product Owner decision of 14 Dec 2026. %s Every 3D view, exploded view, still and poster of "
+            "the roadmap takes its colours from the four part-class rules of %s; no page sets a colour by hand. Colours are sRGB values "
+            "for the screen; no paint code is chosen yet.</p>"
+            % (E(fin["scheme"]["state"]), A("model/finish.json", "model/finish.json"))) + table(["Part group", "Target colour", "State"], rows)
+    return section("finish", "Finish (colour scheme of 14 Dec 2026)", body, "Product Owner decision of 14 Dec 2026; model/finish.json")
+
+
 def new_note(rows):
     """Note on the issues that the build of 7 Dec 2026 added (shown while they are in the file)."""
     ids = {r["id"] for r in rows}
@@ -519,7 +546,7 @@ def parity_section():
 
 def main():
     s = open(PAGE, encoding="utf-8").read()
-    secs = [decisions_section(), frontbay_section(), model_section(), mech_section(), issues_section(), parity_section(), conflicts_section()]
+    secs = [decisions_section(), frontbay_section(), model_section(), finish_section(), mech_section(), issues_section(), parity_section(), conflicts_section()]
     s = re.sub(r"<!--GEN:(\w+)-->.*?<!--/GEN:\1-->", "", s, flags=re.S)
     anchor = s.index('<section class="card" id="hwdrift">')
     end = s.index("</section>", anchor) + len("</section>")

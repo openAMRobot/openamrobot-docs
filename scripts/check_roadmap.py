@@ -928,6 +928,82 @@ def state_errors(state_text, figures, snapshot):
     return out
 
 
+FINISH_RULES = ("outside_sheet", "inside_sheet", "inside_printed", "outside_printed")  # colour scheme of 14 Dec 2026, one rule per part class
+FINISH_ORANGE_RULES = ("inside_sheet", "inside_printed", "outside_printed.accents")
+
+
+def brand_orange(root):
+    """--botshare-orange of the site stylesheet (docs/stylesheets/brand.css), upper case, or None."""
+    try:
+        css = open(os.path.join(root, "..", "..", "stylesheets", "brand.css"), encoding="utf-8").read()
+    except OSError:
+        return None
+    m = re.search(r"--botshare-orange:\s*(#[0-9a-fA-F]{6})", css)
+    return m.group(1).upper() if m else None
+
+
+def finish_rule_entries(fin):
+    """(name, rule or variant) of every rule of finish.json and of its variants ("rule.variant")."""
+    out = []
+    for name, r in (fin.get("rules") or {}).items():
+        out.append((name, r))
+        for k, v in (r.get("variants") or {}).items():
+            out.append(("%s.%s" % (name, k), v))
+    return out
+
+
+def finish_scheme_errors(fin, known_parts, orange):
+    """The colour scheme of 14 Dec 2026 in model/finish.json: the four part-class rules, each part and part number in one rule
+    only, known colours, finishes and classes, one orange equal to the brand orange of the site stylesheet, no paint codes."""
+    out = []
+    if fin.get("schema") != "oamr-finish/3":
+        out.append("schema must be oamr-finish/3 (part-class rules)")
+    if tuple(fin.get("rules") or ()) != FINISH_RULES:
+        out.append("rules must be exactly %s, in that order" % ", ".join(FINISH_RULES))
+    if re.search(r"\bRAL\b", json.dumps(fin)):
+        out.append("names a RAL code; no paint code is chosen (decision of 14 Dec 2026)")
+    cols, fns, cls = fin.get("colours", {}), fin.get("finishes", {}), fin.get("classes", {})
+    for cid, c in cols.items():
+        if not re.match(r"^#[0-9A-F]{6}$", str(c.get("srgb"))):
+            out.append("colour %s: srgb must be #RRGGBB in upper case" % cid)
+    if orange is None:
+        out.append("the site stylesheet defines no --botshare-orange")
+    elif (cols.get("brand_orange") or {}).get("srgb") != orange:
+        out.append("brand_orange must be the site orange %s" % orange)
+    seen, pns = {}, {}
+    for name, r in finish_rule_entries(fin) + [("keeps", fin.get("keeps") or {})]:
+        if name != "keeps":
+            if r.get("colour") not in cols:
+                out.append("rule %s: unknown colour %s" % (name, r.get("colour")))
+            if r.get("finish") not in fns:
+                out.append("rule %s: unknown finish %s" % (name, r.get("finish")))
+            if r.get("class") not in cls:
+                out.append("rule %s: unknown class %s" % (name, r.get("class")))
+        for pid in r.get("parts", []):
+            if pid not in known_parts:
+                out.append("rule %s: part %s is neither a GLB node nor a part of model.js" % (name, pid))
+            if pid in seen:
+                out.append("part %s is in rule %s and in rule %s" % (pid, seen[pid], name))
+            seen[pid] = name
+            if pid in fin.get("parts", {}) or (name != "keeps" and pid in fin.get("class_of", {})):
+                out.append("part %s of rule %s is also set outside the rules" % (pid, name))
+        for pn in r.get("part_numbers", []):
+            if pn in pns:
+                out.append("part number %s is in rule %s and in rule %s" % (pn, pns[pn], name))
+            pns[pn] = name
+    for pid, e in (fin.get("parts") or {}).items():
+        if e.get("colour") not in cols or e.get("finish") not in fns:
+            out.append("part %s: unknown colour or finish" % pid)
+    rules = dict(finish_rule_entries(fin))
+    for name in FINISH_ORANGE_RULES:
+        if (rules.get(name) or {}).get("colour") != "brand_orange":
+            out.append("rule %s must be brand_orange (one orange everywhere)" % name)
+    for cid, c in cols.items():
+        if cid != "brand_orange" and "orange" in (cid + " " + str(c.get("name"))).lower():
+            out.append("colour %s: a second orange; use brand_orange" % cid)
+    return out
+
+
 def check_finish(root, err, comps, glb_prims):
     """model/finish.json: classes of known parts, primitives that exist, known texture names."""
     try:
@@ -943,6 +1019,8 @@ def check_finish(root, err, comps, glb_prims):
     for pid in list(fin.get("parts", {})) + list(fin.get("class_of", {})):
         if pid not in parts:
             err("finish.json", "part %s is neither a GLB node nor a part of model.js" % pid)
+    for msg in finish_scheme_errors(fin, parts, brand_orange(root)):
+        err("finish.json", msg)
     for pid, cl in fin.get("class_of", {}).items():
         for key, name in ({"*": cl} if isinstance(cl, str) else cl).items():
             if name not in classes:

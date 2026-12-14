@@ -196,6 +196,63 @@ class SelfCheck(unittest.TestCase):
         self.assertTrue(C.self_check_errors({"self_check": {}}))
 
 
+class FinishSchemeTest(unittest.TestCase):
+    """Colour scheme of 14 Dec 2026 (model/finish.json): four part-class rules, one orange equal to the site orange, no paint codes."""
+
+    def setUp(self):
+        self.fin = json.load(open(os.path.join(MODEL, "finish.json"), encoding="utf-8"))
+        self.orange = C.brand_orange(ROOT)
+        self.known = {pid for _, r in C.finish_rule_entries(self.fin) for pid in r.get("parts", [])} | set(self.fin["keeps"]["parts"])
+
+    def errors(self, fin):
+        return C.finish_scheme_errors(fin, self.known, self.orange)
+
+    def test_committed_scheme_passes(self):
+        self.assertEqual(self.orange, "#FF9500")
+        self.assertEqual(self.errors(self.fin), [])
+        rules = dict(C.finish_rule_entries(self.fin))
+        col = lambda name: self.fin["colours"][rules[name]["colour"]]["srgb"]
+        self.assertEqual(col("outside_sheet"), "#C9CDD1")
+        self.assertEqual(col("outside_sheet.side_panels"), "#2A2C2F")
+        self.assertEqual(col("outside_printed"), "#2A2C2F")
+        for name in ("inside_sheet", "inside_printed", "outside_printed.accents"):
+            self.assertEqual(col(name), "#FF9500")
+        self.assertIn("cover", rules["outside_sheet"]["parts"])
+        self.assertIn("ELB-01", rules["inside_sheet"]["part_numbers"])
+        self.assertIn("OAMR2-BASE-01", self.fin["keeps"]["part_numbers"])
+
+    def test_paint_code_fails(self):
+        fin = copy.deepcopy(self.fin)
+        fin["colours"]["black"]["name"] = "Black RAL 9005"
+        self.assertTrue(any("RAL" in e for e in self.errors(fin)))
+
+    def test_second_orange_fails(self):
+        fin = copy.deepcopy(self.fin)
+        fin["colours"]["latch_orange"] = {"name": "Latch orange", "srgb": "#F58A1F"}
+        fin["rules"]["outside_printed"]["variants"]["accents"]["colour"] = "latch_orange"
+        errs = self.errors(fin)
+        self.assertTrue(any("second orange" in e for e in errs))
+        self.assertTrue(any("one orange everywhere" in e for e in errs))
+
+    def test_orange_differs_from_site_fails(self):
+        fin = copy.deepcopy(self.fin)
+        fin["colours"]["brand_orange"]["srgb"] = "#F58A1F"
+        self.assertTrue(any("site orange" in e for e in self.errors(fin)))
+
+    def test_part_in_two_rules_fails(self):
+        fin = copy.deepcopy(self.fin)
+        fin["rules"]["inside_printed"]["parts"].append("cover")
+        fin["rules"]["inside_printed"]["part_numbers"].append("ELB-01")
+        errs = self.errors(fin)
+        self.assertTrue(any("part cover is in rule" in e for e in errs))
+        self.assertTrue(any("part number ELB-01 is in rule" in e for e in errs))
+
+    def test_missing_rule_fails(self):
+        fin = copy.deepcopy(self.fin)
+        del fin["rules"]["outside_printed"]
+        self.assertTrue(any("rules must be exactly" in e for e in self.errors(fin)))
+
+
 if __name__ == "__main__":
     unittest.main()
 
