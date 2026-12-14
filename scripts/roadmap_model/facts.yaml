@@ -1,9 +1,9 @@
-# Section B facts of record that the model uses. Documents in force as of 8 Dec 2026 (audit cutoff 03:52 UTC); the geometry facts below date from 1 to 9 Nov 2026
+# Section B facts of record that the model uses. Snapshot 14 Dec 2026: hardware rev23 issue 2 (block rev23 below) over the documents in force as of 8 Dec 2026 (audit cutoff 03:52 UTC); the geometry facts below date from 1 to 9 Nov 2026
 # unless a line says otherwise. The lift stop sensor, flag rod and receiver frame facts are kept as a record: those parts are no longer drawn.
 # Units: metres, kilograms, radians unless stated. Frame: base_footprint (floor under the drive-axle midpoint,
 # x forward, y left, z up, REP 103/105). base_link = base_footprint + base_link_z.
-snapshot: "8 Dec 2026"
-window: "9 Nov to 8 Dec 2026"
+snapshot: "14 Dec 2026"
+window: "9 Dec to 14 Dec 2026"
 documents:
   P-03: rev20.6 (8 Nov 2026; item 30, decision baseline of 8 Nov 2026, D-01 to D-34; no newer revision on 8 Dec 2026, the owner decisions of 26 Nov to 8 Dec 2026 are not yet entered in it)
   E-01: rev1.8 (8 Nov 2026; design text only since rev1.6; not re-read on 7 Dec 2026; the stop chain of BOM 7.17-F sheet 04 is newer and under correction)
@@ -16,6 +16,26 @@ documents:
   decisions: .github decisions.yaml last changed at 87c8486 (openAMRobot/.github#90, merged 10 Nov 2026; P-03 rev20.4 to rev20.6; it lags the owner decisions of 26 Nov to 8 Dec 2026; its update is the open draft pull request openAMRobot/.github#105, head 19a356d, which holds the decisions to 7 Dec 2026)
   datums: openamr-upperbody-sw datums.yaml 2026-11-01.d (a8c304d; .c to .d adds the lift velocity and effort limits only, no geometry)
   sensor_frames: openamr-platform-sw sensor_frames.yaml (4926f40)
+# Hardware rev23 issue 2 (roadmap data pack of 14 Dec 2026, scripts/roadmap_model/rev23/SOURCE.txt). rev23.py builds the base
+# from the pack; this block keeps the page texts on the same values. CAD and documents only: nothing is cut, printed, assembled,
+# powered or measured, and the stop circuit is not approved by the electrical lead, so no powered work is allowed.
+rev23:
+  pack: "OpenAMRobot_2.0_rev23_roadmap_data_pack_issue2_2026-12-14.zip"
+  status: "CAD and documents. Nothing is cut, printed, assembled, powered or measured. The stop circuit is not approved by the electrical lead, so no powered work is allowed."
+  variants: {A: "default: Jetson Orin on the J401 carrier on cartridge ELP-L", B: "option: Jetson AGX Thor Developer Kit with DDR-240B-24 on the lower panel LWP-01 under the bridge", rule: "never both in one view, table row or mass total"}
+  compute_fuse: {position: FB-A, A: "10 A proposed", B: "15 A proposed"}
+  bridge: {part: ELB-01, rev: L, clear_mm: 135, was_mm: 130.8, front_legs: 2, tongue: "flat trapezoid, no flanges or slots, R6 tip corners", mass_kg: 1.421}
+  removed: [OAMR2-LDR-01, OAMR2-LDR-02, OAMR2-LDR-03, THB-01, THB-02, DDH-01]
+  deck_content_dz_mm: 4.2     # IMU, NUCLEO, J401, cartridges (frames_changed_rev22_to_rev23.json)
+  lidar_dz_mm: 0.7
+  lift_base_joint: {screws: "4 x ISO 4762 M8 x 25 with wedge-locking washers", torque_nm: "18 proposed", tool: "6 mm hex key stored in the lift foot cover"}
+  base_sheet_rev: R8
+  lift_foot_cover: "LFS-01-A rev B"
+  harness: "PRELIMINARY: rev22 cable numbers, per variant; C14 ends in J-CMP; C14a (A) or C43 and C44 (B)"
+  mechanical_bom_rev: "3.0"
+  assembly_guide: {rev: "3.0", steps: 31, option_b_only: [9]}
+  traceability: {findings: 54, done: 23, partly: 13, waiting: 8, not_worked: 8, this_update: 2}
+  colours: {orange: "#FF9500", black: "#2A2C2F", satin: "#C9CDD1"}
 # Facts of record of the roadmap audit of 8 Dec 2026 (cutoff 03:52 UTC). The model build does not read this block; it keeps the page
 # texts, conflicts.yaml and the next model build on one source. Nothing here is measured on a robot.
 audit_2026_12_08:
