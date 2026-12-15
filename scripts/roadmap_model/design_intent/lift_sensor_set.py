@@ -57,7 +57,9 @@ META = {
         {"joint": "corner bracket to plate", "part": "ISO 4762 screw (into tapped plate)", "size": "M4 x 10", "qty": 1, "standard": "ISO 4762", "class": "proposed"},
         {"joint": "flag to rod", "part": "ISO 7380 screw + short M4 T-nut", "size": "M4 x 8", "qty": 2, "standard": "ISO 7380", "class": "proposed"},
     ],
-    "next_step": "Confirm the rear T-slot of the DOLD profile and the BEF-WN-M12 outline (issue #23); M-09.",
+    "next_step": "None. What replaces the stop sensors for lift referencing is not released.",
+    # 7 Dec 2026 (owner decision of 26 Nov 2026, BOM 7.17-F): withdrawn; rev23 of 13 Dec 2026 has no lift stop sensors either
+    "status": "withdrawn on 7 Dec 2026: the lift stop sensor set is not fitted (BOM 7.17-F lists LFT-001 to LFT-007 as not fitted; owner decision of 26 Nov 2026). The files are kept as a record of the 2 Nov 2026 design intent",
 }
 
 

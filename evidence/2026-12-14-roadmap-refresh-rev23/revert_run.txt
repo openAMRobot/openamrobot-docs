@@ -1,0 +1,7 @@
+# check_roadmap.py restored to base 12aac3f, tests of this branch kept (run from scripts/tests)
+$ python3 -m unittest discover -s scripts/tests
+      1 AttributeError: module 'check_roadmap' has no attribute 'REV23_STATUS'
+      1 ERROR: test_check_roadmap (unittest.loader._FailedTest.test_check_roadmap)
+      1 FAILED (errors=1)
+      1 ImportError: Failed to import test module: test_check_roadmap
+      1 Ran 61 tests in 0.080s

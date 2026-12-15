@@ -658,7 +658,7 @@
   },
   "CBL-P02": {
    "route_m": 0.15,
-   "direct_m": 0.182,
+   "direct_m": 0.214,
    "local": true,
    "bend_ok": true,
    "worst_corner": {
@@ -724,13 +724,13 @@
   }
  ],
  "coverage": {
-  "CAD-derived": 7,
-  "envelope": 12,
+  "CAD-derived": 9,
+  "envelope": 13,
   "not drawn": 57,
   "placeholder": 6,
   "primitive": 6,
   "proposed": 42,
-  "provisional": 16
+  "provisional": 13
  },
  "onboard": 113,
  "records": 146

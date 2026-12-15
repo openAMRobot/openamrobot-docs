@@ -1,0 +1,73 @@
+loom,segment,cables,od_mm,length_mm,r_min_mm,tight_bends,body_name
+H1 battery loop,1,C00,10.5,354,63,2,Harness PRELIMINARY H1 segment 01: C00 (d 10)
+H1 battery loop,2,C01,10.5,72,63,3,Harness PRELIMINARY H1 segment 02: C01 (d 10)
+H1 battery loop,3,C02,10.5,71,63,3,Harness PRELIMINARY H1 segment 03: C02 (d 10)
+H1 battery loop,4,C03,10.5,88,63,2,Harness PRELIMINARY H1 segment 04: C03 (d 10)
+H1 battery loop,5,C04a,10.5,70,63,2,Harness PRELIMINARY H1 segment 05: C04a (d 10)
+H1 battery loop,6,C04b,10.5,556,63,2,Harness PRELIMINARY H1 segment 06: C04b (d 10)
+H6 drive and brake,7,C05,7.0,78,42,2,Harness PRELIMINARY H6 segment 07: C05 (d 7)
+H6 drive and brake,8,C06,14.0,203,84,5,Harness PRELIMINARY H6 segment 08: C06 (d 14)
+H1 battery loop,9,C11,11.0,15,66,1,Harness PRELIMINARY H1 segment 09: C11 (d 11)
+H1 battery loop,10,C13,5.5,77,33,1,Harness PRELIMINARY H1 segment 10: C13 (d 6)
+H5 power spine and front power,11,C07 C09 C14 C16 C31 C32 C33 C34,25.2,1,70,0,Harness PRELIMINARY H5 segment 11: C07 C09 C14 C16 C31 C32 C33 C34 (d 25)
+H5 power spine and front power,12,C07 C09 C16 C31 C32,21.0,170,70,3,Harness PRELIMINARY H5 segment 12: C07 C09 C16 C31 C32 (d 21)
+"H7 upper (lift boxes, chain, junction box)",13,C07 C09 C16 C31 C32,21.0,154,70,3,Harness PRELIMINARY H7 segment 13: C07 C09 C16 C31 C32 (d 21)
+H5 power spine and front power,14,C14 C33 C34,14.0,228,48,1,Harness PRELIMINARY H5 segment 14: C14 C33 C34 (d 14)
+H5 power spine and front power,15,C14 C33 C34,0,250,48,0,Harness PRELIMINARY H5 segment 15: C14 C33 C34 (flat 30 x 12 in the lane yokes)
+H5 power spine and front power,16,C14 C33,11.5,30,48,2,Harness PRELIMINARY H5 segment 16: C14 C33 (d 12)
+H5 power spine and front power,17,C14,8.0,6,48,0,Harness PRELIMINARY H5 segment 17: C14 (d 8)
+H5 power spine and front power,18,C33,6.0,164,36,2,Harness PRELIMINARY H5 segment 18: C33 (d 6)
+H5 power spine and front power,19,C14a C33,11.5,15,48,0,Harness PRELIMINARY H5 segment 19: C14a C33 (d 12)
+H5 power spine and front power,20,C34,7.0,629,42,5,Harness PRELIMINARY H5 segment 20: C34 (d 7)
+H5 power spine and front power,21,C37,8.0,234,48,4,Harness PRELIMINARY H5 segment 21: C37 (d 8)
+H6 drive and brake,22,C36a C36b,9.8,43,36,1,Harness PRELIMINARY H6 segment 22: C36a C36b (d 10)
+H6 drive and brake,23,C36a,6.0,208,36,2,Harness PRELIMINARY H6 segment 23: C36a (d 6)
+H6 drive and brake,24,C36b,6.0,128,36,2,Harness PRELIMINARY H6 segment 24: C36b (d 6)
+H2 signal spine and front signal,25,C18,6.5,270,39,2,Harness PRELIMINARY H2 segment 25: C18 (d 6)
+H2 signal spine and front signal,26,C18 C20 C22 C24 C29f C39,19.0,18,45,0,Harness PRELIMINARY H2 segment 26: C18 C20 C22 C24 C29f C39 (d 19)
+H2 signal spine and front signal,27,C18 C20 C22 C24 C27 C29r C40,20.4,200,45,2,Harness PRELIMINARY H2 segment 27: C18 C20 C22 C24 C27 C29r C40 (d 20)
+H2 signal spine and front signal,28,C18 C20 C22 C24 C27 C29r C40,0,8,45,0,Harness PRELIMINARY H2 segment 28: C18 C20 C22 C24 C27 C29r C40 (flat 30 x 12 in the lane yokes)
+H2 signal spine and front signal,29,C18 C20 C22 C24 C27 C29r C40,0,210,45,0,Harness PRELIMINARY H2 segment 29: C18 C20 C22 C24 C27 C29r C40 (flat 30 x 12 in the lane yokes)
+H2 signal spine and front signal,30,C18 C20 C24 C27 C29r C40,0,36,45,0,Harness PRELIMINARY H2 segment 30: C18 C20 C24 C27 C29r C40 (flat 30 x 12 in the lane yokes)
+H2 signal spine and front signal,31,C18 C19 C20 C29r,16.4,197,75,0,Harness PRELIMINARY H2 segment 31: C18 C19 C20 C29r (d 16)
+H2 signal spine and front signal,32,C18 C19 C20,14.0,3,75,0,Harness PRELIMINARY H2 segment 32: C18 C19 C20 (d 14)
+H2 signal spine and front signal,33,C18 C20,11.0,17,42,1,Harness PRELIMINARY H2 segment 33: C18 C20 (d 11)
+H2 signal spine and front signal,34,C20 C39,9.6,278,42,2,Harness PRELIMINARY H2 segment 34: C20 C39 (d 10)
+H2 signal spine and front signal,35,C29f C29r C39,13.2,78,45,0,Harness PRELIMINARY H2 segment 35: C29f C29r C39 (d 13)
+H2 signal spine and front signal,36,C29f C39,10.1,42,45,0,Harness PRELIMINARY H2 segment 36: C29f C39 (d 10)
+H2 signal spine and front signal,37,C39,4.5,73,27,1,Harness PRELIMINARY H2 segment 37: C39 (d 4)
+H2 signal spine and front signal,38,C29f,7.5,204,45,2,Harness PRELIMINARY H2 segment 38: C29f (d 8)
+H2 signal spine and front signal,39,C29f,7.5,72,45,1,Harness PRELIMINARY H2 segment 39: C29f (d 8)
+H2 signal spine and front signal,40,C29r,7.5,71,45,1,Harness PRELIMINARY H2 segment 40: C29r (d 8)
+H2 signal spine and front signal,41,C29r,7.5,43,45,1,Harness PRELIMINARY H2 segment 41: C29r (d 8)
+H2 signal spine and front signal,42,C22,7.0,131,42,3,Harness PRELIMINARY H2 segment 42: C22 (d 7)
+H2 signal spine and front signal,43,C22 C24,11.8,78,45,0,Harness PRELIMINARY H2 segment 43: C22 C24 (d 12)
+H2 signal spine and front signal,44,C22,7.0,228,42,2,Harness PRELIMINARY H2 segment 44: C22 (d 7)
+H2 signal spine and front signal,45,C24,7.5,46,45,2,Harness PRELIMINARY H2 segment 45: C24 (d 8)
+H2 signal spine and front signal,46,C19 C24 C27 C40,15.1,231,75,2,Harness PRELIMINARY H2 segment 46: C19 C24 C27 C40 (d 15)
+H2 signal spine and front signal,47,C24 C40,10.7,61,45,2,Harness PRELIMINARY H2 segment 47: C24 C40 (d 11)
+"H7 upper (lift boxes, chain, junction box)",48,C19,7.5,62,75,2,Harness PRELIMINARY H7 segment 48: C19 (d 8)
+H2 signal spine and front signal,49,C19,7.5,27,75,1,Harness PRELIMINARY H2 segment 49: C19 (d 8)
+H2 signal spine and front signal,50,C27 C40,8.9,382,33,4,Harness PRELIMINARY H2 segment 50: C27 C40 (d 9)
+H2 signal spine and front signal,51,C25,6.0,520,36,5,Harness PRELIMINARY H2 segment 51: C25 (d 6)
+H2 signal spine and front signal,52,C26,5.5,270,33,7,Harness PRELIMINARY H2 segment 52: C26 (d 6)
+H2 signal spine and front signal,53,C42,4.5,56,27,2,Harness PRELIMINARY H2 segment 53: C42 (d 4)
+H2 signal spine and front signal,54,C41,4.5,140,27,6,Harness PRELIMINARY H2 segment 54: C41 (d 4)
+H2 signal spine and front signal,55,C38,6.0,216,36,3,Harness PRELIMINARY H2 segment 55: C38 (d 6)
+H5 power spine and front power,56,C14a,8.0,102,48,0,Harness PRELIMINARY H5 segment 56: C14a (d 8)
+"H7 lift boxes, entry to box A",57,C07 C09 C16 C19 C24 C31 C32 C40,flat 34 x 13,33,,0,"Harness PRELIMINARY H7 segment 57: C07 C09 C16 C19 C24 C31 C32 C40 (lift boxes, entry to box A)"
+"H7 lift boxes, branch to the USB-C PD supply",58,C31,cables side by side,68,,0,"Harness PRELIMINARY H7 segment 58: C31 (lift boxes, branch to the USB-C PD supply)"
+"H7 lift boxes, channel box A to box B",59,C07 C09 C16 C19 C24 C32 C40,flat 34 x 13,194,,0,"Harness PRELIMINARY H7 segment 59: C07 C09 C16 C19 C24 C32 C40 (lift boxes, channel box A to box B)"
+"H7 lift boxes, branch to the USB hub",60,C32 C40,cables side by side,10,,0,"Harness PRELIMINARY H7 segment 60: C32 C40 (lift boxes, branch to the USB hub)"
+"H7 lift boxes, channel in box B",61,C07 C09 C16 C19 C24,flat 34 x 13,68,,0,"Harness PRELIMINARY H7 segment 61: C07 C09 C16 C19 C24 (lift boxes, channel in box B)"
+"H7 lift boxes, branch to the lift controller",62,C16 C24,cables side by side,22,,0,"Harness PRELIMINARY H7 segment 62: C16 C24 (lift boxes, branch to the lift controller)"
+"H7 lift boxes, channel top in box B",63,C07 C09 C19,flat 30 x 13,59,,0,"Harness PRELIMINARY H7 segment 63: C07 C09 C19 (lift boxes, channel top in box B)"
+"H7 chain cables, arch, energy chain",64,C07 C09 C19,cables side by side,1078,,0,"Harness PRELIMINARY H7 segment 64: C07 C09 C19 (chain cables, arch, energy chain)"
+H7 chain end duct to the junction box,65,C07 C09 C19,flat 22 x 11,241,,0,Harness PRELIMINARY H7 segment 65: C07 C09 C19 (chain end duct to the junction box)
+H7 junction box to the arm connectors and the lid stop,66,C07 C09 C19,cables side by side,230,,0,Harness PRELIMINARY H7 segment 66: C07 C09 C19 (junction box to the arm connectors and the lid stop)
+H5 SafetyHub outputs through the riser back wall,67,C07 C09 C14 C16 C31 C32 C33 C34,flat 28 x 7,14,,0,Harness PRELIMINARY H7 segment 67: C07 C09 C14 C16 C31 C32 C33 C34 (SafetyHub outputs through the riser back wall)
+connector,68,,,0,,0,"R-PWR riser connector, upper module power (C07 C09 C16 C31 C32) [envelope, type open, electrical lead]"
+connector,69,,,0,,0,"R-SIG riser connector, upper module signal (C19 C24 C27 C40) [envelope, type open, electrical lead]"
+connector,70,,,0,,0,"J-ARM-L arm L power connector in UPR-J01, mates with the OpenArm 2.0 supply lead [envelope, type open, electrical lead]"
+connector,71,,,0,,0,"J-ARM-R arm R power connector in UPR-J01, mates with the OpenArm 2.0 supply lead [envelope, type open, electrical lead]"
+connector,72,,,0,,0,"J-CMP compute feed connector, 2 poles, 20 A or more [envelope, type open, electrical lead]"

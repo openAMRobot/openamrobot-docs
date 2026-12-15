@@ -1,0 +1,214 @@
+combined_robot.urdf 103464 bytes
+combined_robot_bp050.urdf 103464 bytes
+tof_mount_hole22                 solids 2 valid True mass 0.021 kg  stl 82 kB
+tof_mount_window30x23            solids 2 valid True mass 0.020 kg  stl 77 kB
+ultrasonic_mount                 solids 2 valid True mass 0.009 kg  stl 27 kB
+ultrasonic_mount_tilt3           solids 2 valid True mass 0.011 kg  stl 28 kB
+ultrasonic_mount_tilt6           solids 2 valid True mass 0.014 kg  stl 28 kB
+gemini_mount                     solids 2 valid True mass 0.079 kg  stl 104 kB
+zed_bracket                      solids 2 valid True mass 0.437 kg  stl 70 kB
+getac_pocket                     solids 5 valid True mass 0.461 kg  stl 69 kB
+lift_base_plate                  solids 1 valid True mass 1.291 kg  stl 85 kB
+adapter_post                     solids 7 valid True mass 1.546 kg  stl 106 kB
+rear_estop_housing               solids 2 valid True mass 0.080 kg  stl 53 kB
+motor_bracket                    solids 1 valid True mass 0.279 kg  stl 22 kB
+lift_sensor_set                  solids 9 valid True mass 0.652 kg  stl 42 kB
+battery_tray                     solids 4 valid True mass 1.479 kg  stl 55 kB
+index.json: 11 items
+GI-080 (manual layout): no fit [] clashes ['rear_plate / ultrasonic_mount_rear_left 0.0 mm', 'rz_fchg / ultrasonic_mount_rear_left 0.0 mm', 'rear_plate / ultrasonic_mount_rear_right 0.0 mm', 'rear_plate / tof_mount_rear 0.0 mm', 'rz_disc / tof_mount_rear 0.0 mm']
+front bay: {'single': (11, [])}
+{
+"nofit": [],
+"coverage": {
+"CAD-derived": 9,
+"envelope": 13,
+"not drawn": 57,
+"placeholder": 6,
+"primitive": 6,
+"proposed": 42,
+"provisional": 13
+},
+"onboard": 113,
+"records": 146
+}
+K1/K2: not placed: suffix-specific drawing required
+rev23: 121 parts, 23 components, 70 superseded parts, A only 2, B only 9
+parts 188 errors 0
+self-check vs page: 168 parts, max deviation 0.737 mm [('r23_harness_a', 0.0007368483543396254), ('r23_harness_b', 0.0007368483543396254), ('r23_chest_cover_1838', 0.0005999999999999894)]
+{"blocker": 0, "major": 14, "minor": 27} {"L1000": [88.3, [0.0284, -0.0018, 0.3165]], "L1350": [88.3, [0.0284, -0.0018, 0.3917]]} {"L1000": {"margin_fore_m": 0.2467, "margin_aft_m": 0.3034, "margin_lat_m": 0.2132, "a_max_fore": 7.64, "a_max_lat": 6.61, "com_z": 0.3165}, "L1350": {"margin_fore_m": 0.2467, "margin_aft_m": 0.3034, "margin_lat_m": 0.2132, "a_max_fore": 6.18, "a_max_lat": 5.34, "com_z": 0.3917}}
+{
+ "totals": {
+  "L1000": {
+   "mass_kg": 88.29,
+   "com_m": [
+    0.0278,
+    -0.0026,
+    0.317
+   ],
+   "frame": "base_footprint, bp000"
+  },
+  "L1350": {
+   "mass_kg": 88.29,
+   "com_m": [
+    0.0278,
+    -0.0026,
+    0.3922
+   ],
+   "frame": "base_footprint, bp000"
+  }
+ },
+ "comparison": {
+  "combined_model_urdf_kg": {
+   "base": 58.163,
+   "equipment": 0.7,
+   "lift": 9.132,
+   "lift_carriage": 6.721,
+   "openarm": 12.26,
+   "sensors": 0.133
+  },
+  "combined_model_total_kg": 87.11,
+  "roadmap_kg": {
+   "openarm": 12.26,
+   "sensors": 0.13,
+   "base": 60.21,
+   "equipment": 0.7,
+   "lift": 8.98,
+   "lift_carriage": 6.01
+  },
+  "roadmap_total_kg": 88.29,
+  "base_urdf_kg": 58.16,
+  "note": "Each part is counted once, on the URDF link where it sits (mass_ledger.yaml). The platform-sw and upper-body URDFs read every listed link from this file and test the expanded URDF against it. The combined model at the PLATFORM-PIN still carries 58.2 kg on the base links; this export gives 60.2 kg."
+ }
+}
+rev23 mass: A 90.39 kg, B 91.14 kg (B without the Thor)
+configs 4 errors 0
+{"mapped_items": 50, "matched": 12, "out_of_tolerance": 29, "pending": 6, "not_compared": 4, "unmapped_urdf": 3, "roadmap_only": 133, "unmapped_roadmap": 0}
+hardware.html sections written
+rev23 page sections written: hardware, architecture, index, robot, exploded
+/tmp/claude-0/s/996170693497/scratchpad/venv/lib/python3.13/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+solids 208 -> /home/user/openamrobot-docs/docs/assets/roadmap/model/export/openamrobot2_layout.step 6062233
+{"parts":180,"mismatches":0,"robot_state":{"lift":0.99,"bp":"bp000","hp":30},"exploded_home_offset_m":0,"errors":0}
+Roadmap check passed: 6 pages, snapshot 14 Dec 2026.
+./home/user/openamrobot-docs/scripts/tests/test_bom715.py:106: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/hardware.html' mode='r' encoding='utf-8'>
+  s = open(PAGE, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/openamrobot-docs/scripts/tests/test_bom715.py:113: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/hardware.html' mode='r' encoding='utf-8'>
+  s = open(PAGE, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............/home/user/openamrobot-docs/scripts/tests/test_bom717f.py:113: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/hardware.html' mode='r' encoding='utf-8'>
+  cls.s = open(PAGE, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................./home/user/openamrobot-docs/scripts/tests/test_bom_procurement_2026_12_07.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/hardware.html' mode='r' encoding='utf-8'>
+  cls.s = open(PAGE, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.............../home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:663: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/index.html' mode='r' encoding='utf-8'>
+  return {n: open(os.path.join(ROOT, n), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:663: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/progress.html' mode='r' encoding='utf-8'>
+  return {n: open(os.path.join(ROOT, n), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:663: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/architecture.html' mode='r' encoding='utf-8'>
+  return {n: open(os.path.join(ROOT, n), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:663: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/hardware.html' mode='r' encoding='utf-8'>
+  return {n: open(os.path.join(ROOT, n), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........./home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:203: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/model/finish.json' mode='r' encoding='utf-8'>
+  self.fin = json.load(open(os.path.join(MODEL, "finish.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:980: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/../../stylesheets/brand.css' mode='r' encoding='utf-8'>
+  css = open(os.path.join(root, "..", "..", "stylesheets", "brand.css"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....................../home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:618: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/model/harness_routes.json' mode='r' encoding='utf-8'>
+  H = json.load(open(os.path.join(MODEL, "harness_routes.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:620: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/model/cable_list.csv' mode='r' encoding='utf-8'>
+  rows = list(csv.DictReader(open(os.path.join(MODEL, "cable_list.csv"), encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..................................../home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:265: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/model/placement.json' mode='r' encoding='utf-8'>
+  P = json.load(open(os.path.join(MODEL, "placement.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:266: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/model/geometry_issues.csv' mode='r' encoding='utf-8'>
+  rows = open(os.path.join(MODEL, "geometry_issues.csv"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:271: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3omi3s0u/model/placement.json' mode='w' encoding='utf-8'>
+  json.dump(P, open(os.path.join(d, "model", "placement.json"), "w", encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3omi3s0u/model/geometry_issues.csv' mode='w' encoding='utf-8'>
+  open(os.path.join(d, "model", "geometry_issues.csv"), "w", encoding="utf-8").write(rows)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:865: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3omi3s0u/model/placement.json' mode='r' encoding='utf-8'>
+  P = json.load(open(os.path.join(root, "model", "placement.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:866: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp3omi3s0u/model/geometry_issues.csv' mode='r' encoding='utf-8'>
+  rows = {r["parts"]: r for r in csv.DictReader(open(os.path.join(root, "model", "geometry_issues.csv"), encoding="utf-8"))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:271: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmppfzy4i1l/model/placement.json' mode='w' encoding='utf-8'>
+  json.dump(P, open(os.path.join(d, "model", "placement.json"), "w", encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmppfzy4i1l/model/geometry_issues.csv' mode='w' encoding='utf-8'>
+  open(os.path.join(d, "model", "geometry_issues.csv"), "w", encoding="utf-8").write(rows)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:865: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmppfzy4i1l/model/placement.json' mode='r' encoding='utf-8'>
+  P = json.load(open(os.path.join(root, "model", "placement.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:866: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmppfzy4i1l/model/geometry_issues.csv' mode='r' encoding='utf-8'>
+  rows = {r["parts"]: r for r in csv.DictReader(open(os.path.join(root, "model", "geometry_issues.csv"), encoding="utf-8"))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:271: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcu7p9zrh/model/placement.json' mode='w' encoding='utf-8'>
+  json.dump(P, open(os.path.join(d, "model", "placement.json"), "w", encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:272: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcu7p9zrh/model/geometry_issues.csv' mode='w' encoding='utf-8'>
+  open(os.path.join(d, "model", "geometry_issues.csv"), "w", encoding="utf-8").write(rows)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:865: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcu7p9zrh/model/placement.json' mode='r' encoding='utf-8'>
+  P = json.load(open(os.path.join(root, "model", "placement.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:866: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcu7p9zrh/model/geometry_issues.csv' mode='r' encoding='utf-8'>
+  rows = {r["parts"]: r for r in csv.DictReader(open(os.path.join(root, "model", "geometry_issues.csv"), encoding="utf-8"))}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............./home/user/openamrobot-docs/scripts/check_roadmap.py:285: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl4pp4qy3/model/placement.json' mode='r' encoding='utf-8'>
+  P = json.load(open(os.path.join(root, "model", "placement.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..../home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:30: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/model/source_snapshot.json' mode='r' encoding='utf-8'>
+  snap = json.load(open(os.path.join(MODEL, "source_snapshot.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:31: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/model/base_glb.js' mode='r' encoding='utf-8'>
+  payload = open(os.path.join(MODEL, "base_glb.js"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:32: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/model/model.js' mode='r' encoding='utf-8'>
+  js = open(os.path.join(MODEL, "model.js"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:1430: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/model/source_snapshot.json' mode='r' encoding='utf-8'>
+  oc = json.load(open(os.path.join(os.path.dirname(urdf_path), "source_snapshot.json"), encoding="utf-8")).get("owner_corrections", {})
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...../home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:109: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/scripts/check_roadmap.py' mode='r' encoding='utf-8'>
+  src = open(C.__file__, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......./home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:141: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/../../../STATE.md' mode='r' encoding='utf-8'>
+  text = open(os.path.join(ROOT, "..", "..", "..", "STATE.md"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:143: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/index.html' mode='r' encoding='utf-8'>
+  open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()).group(1)  # the pages' snapshot
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:932: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/scripts/sync_audit.json' mode='r' encoding='utf-8'>
+  a = json.load(open(os.path.join(repo, "scripts", "sync_audit.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:937: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/model/bom_coverage.csv' mode='r' encoding='utf-8'>
+  rows = list(csv.DictReader(open(os.path.join(root, "model", "bom_coverage.csv"), encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:942: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/model/geometry_issues.csv' mode='r' encoding='utf-8'>
+  rows = list(csv.DictReader(open(os.path.join(root, "model", "geometry_issues.csv"), encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/openamrobot-docs/scripts/check_roadmap.py:947: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/scripts/roadmap_model/parity_summary.json' mode='r' encoding='utf-8'>
+  p = json.load(open(os.path.join(repo, "scripts", "roadmap_model", "parity_summary.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../home/user/openamrobot-docs/scripts/tests/test_check_roadmap.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/openamrobot-docs/docs/assets/roadmap/../../../STATE.md' mode='r' encoding='utf-8'>
+  text = open(os.path.join(ROOT, "..", "..", "..", "STATE.md"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..................
+----------------------------------------------------------------------
+Ran 164 tests in 2.491s
+
+OK

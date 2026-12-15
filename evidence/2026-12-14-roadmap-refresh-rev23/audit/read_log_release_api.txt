@@ -1,0 +1,41 @@
+read start 2026-12-14T03:14:55Z
+== openamrobot-release
+15	open	true	-	328fc6f	main	2026-12-13T07:38:24Z	docs: label v0.0.1 compute and development plans as historical (#10)
+26	open	true	-	e2b6214	main	2026-12-12T16:38:52Z	Prepare RC.2 qualification and acceptance evidence
+14	closed	false	2026-12-12T02:04:15Z	b41cdf9	main	2026-12-12T02:04:15Z	ci: pin release actions and retain failure diagnostics
+24	open	true	-	bc63ec6	main	2026-12-09T13:25:24Z	Proposed: shared rules baseline for harness rollout step (a) (#11)
+16	open	true	-	4f91b73	main	2026-12-08T13:32:12Z	test: prepare installed consumer checks for interfaces contract 2
+49082633517	Repository quality	docs/issue10-legacy-compute	328fc6f	pull_request	completed	success	2026-12-13T07:36:01Z
+49082633068	Pinned rc.1 release	docs/issue10-legacy-compute	328fc6f	pull_request	completed	success	2026-12-13T07:36:01Z
+48916874631	Repository quality	main	5f74990	push	completed	success	2026-12-12T02:04:18Z
+48916874301	Navigation pinned install	main	5f74990	push	completed	success	2026-12-12T02:04:18Z
+48312128244	Repository quality	docs/rc2-qualification	94d5da5	pull_request	completed	success	2026-12-09T13:25:31Z
+48312127625	Pinned rc.1 release	docs/rc2-qualification	94d5da5	pull_request	completed	success	2026-12-09T13:25:30Z
+48310501843	Repository quality	docs/rc2-qualification	d99bbc4	pull_request	completed	success	2026-12-09T13:16:42Z
+48310501250	Pinned rc.1 release	docs/rc2-qualification	d99bbc4	pull_request	completed	success	2026-12-09T13:16:42Z
+48308898194	Repository quality	docs/rc2-qualification	a7afcfe	pull_request	completed	success	2026-12-09T13:07:51Z
+48308897432	Pinned rc.1 release	docs/rc2-qualification	a7afcfe	pull_request	completed	success	2026-12-09T13:07:50Z
+48306427073	Repository quality	docs/rc2-qualification	eb05a3d	pull_request	completed	success	2026-12-09T12:53:57Z
+48306426636	Pinned rc.1 release	docs/rc2-qualification	eb05a3d	pull_request	completed	success	2026-12-09T12:53:57Z
+48077396688	Repository quality	docs/rc2-qualification	97ef02d	pull_request	completed	success	2026-12-08T14:05:46Z
+48077396088	Pinned rc.1 release	docs/rc2-qualification	97ef02d	pull_request	completed	success	2026-12-08T14:05:45Z
+48071350131	Repository quality	docs/rc2-qualification	844140d	pull_request	completed	success	2026-12-08T13:32:58Z
+48071349930	Pinned rc.1 release	docs/rc2-qualification	844140d	pull_request	completed	success	2026-12-08T13:32:58Z
+48071232685	Repository quality	docs/issue10-legacy-compute	5336980	pull_request	completed	success	2026-12-08T13:32:19Z
+48071232044	Pinned rc.1 release	docs/issue10-legacy-compute	5336980	pull_request	completed	success	2026-12-08T13:32:18Z
+48071228277	Repository quality	test/interfaces-repin-readiness	4f91b73	pull_request	completed	success	2026-12-08T13:32:17Z
+48071227352	Pinned rc.1 release	test/interfaces-repin-readiness	4f91b73	pull_request	completed	success	2026-12-08T13:32:17Z
+48071227379	Navigation pinned install	test/interfaces-repin-readiness	4f91b73	pull_request	completed	failure	2026-12-08T13:32:17Z
+48071225311	Repository quality	ci/issue11-shared-rules	bc63ec6	pull_request	completed	success	2026-12-08T13:32:16Z
+48071224414	Pinned rc.1 release	ci/issue11-shared-rules	bc63ec6	pull_request	completed	success	2026-12-08T13:32:16Z
+47994210545	Pinned rc.1 release	ci/release-diagnostics	b41cdf9	pull_request	completed	success	2026-12-08T05:25:58Z
+47994210955	Repository quality	ci/release-diagnostics	b41cdf9	pull_request	completed	success	2026-12-08T05:25:58Z
+47994210516	Navigation pinned install	ci/release-diagnostics	b41cdf9	pull_request	completed	success	2026-12-08T05:25:58Z
+47994208548	Pinned rc.1 release	docs/rc2-qualification	3db8996	pull_request	completed	success	2026-12-08T05:25:57Z
+47994208973	Repository quality	docs/rc2-qualification	3db8996	pull_request	completed	success	2026-12-08T05:25:57Z
+5f74990	2026-12-12T02:04:14Z	ci: pin release actions and retain failure diagnostics (#14)
+b1bbe45	2026-12-06T23:49:00Z	Merge pull request #27 from openAMRobot/claude/contributors-2026-12-06
+d63e80f	2026-12-06T23:38:57Z	README: invite contributors (Join the team box)
+e3e6b4d	2026-11-29T01:14:50Z	Merge pull request #25 from openAMRobot/chore/dco-individual-remediation
+a2b29fa	2026-11-29T00:49:30Z	chore(dco): allow individual remediation commits
+read end 2026-12-14T03:16Z (audits: private, read as evidence only, not reproduced here)

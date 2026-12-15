@@ -1,0 +1,294 @@
+{
+ "pack": "OpenAMRobot_2.0_rev23_roadmap_data_pack_issue2_2026-12-14.zip",
+ "components": {
+  "electronics_bridge": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "cartridges": {
+   "parts": 2,
+   "variants": [
+    "AB"
+   ]
+  },
+  "compute": {
+   "parts": 2,
+   "variants": [
+    "A",
+    "B"
+   ]
+  },
+  "compute_converter": {
+   "parts": 1,
+   "variants": [
+    "B"
+   ]
+  },
+  "lower_panel": {
+   "parts": 6,
+   "variants": [
+    "B"
+   ]
+  },
+  "base_controller": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "imu": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "deck_boards": {
+   "parts": 10,
+   "variants": [
+    "AB"
+   ]
+  },
+  "deck_connectors": {
+   "parts": 15,
+   "variants": [
+    "AB"
+   ]
+  },
+  "lidar_plate": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "drive_bridge": {
+   "parts": 3,
+   "variants": [
+    "AB"
+   ]
+  },
+  "lane_parts": {
+   "parts": 4,
+   "variants": [
+    "AB"
+   ]
+  },
+  "wheel_brackets": {
+   "parts": 6,
+   "variants": [
+    "AB"
+   ]
+  },
+  "rear_tower": {
+   "parts": 3,
+   "variants": [
+    "AB"
+   ]
+  },
+  "rear_tower_parts": {
+   "parts": 31,
+   "variants": [
+    "AB"
+   ]
+  },
+  "bms": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "battery_cells": {
+   "parts": 8,
+   "variants": [
+    "AB"
+   ]
+  },
+  "battery_tray": {
+   "parts": 2,
+   "variants": [
+    "AB"
+   ]
+  },
+  "panel_parts": {
+   "parts": 10,
+   "variants": [
+    "AB"
+   ]
+  },
+  "lift_backing_plate": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "lift_foot_cover": {
+   "parts": 9,
+   "variants": [
+    "AB"
+   ]
+  },
+  "chest_cover": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "harness_rev23": {
+   "parts": 2,
+   "variants": [
+    "A",
+    "B"
+   ]
+  }
+ },
+ "superseded_parts": [
+  "base_cutout",
+  "battery_cells_left",
+  "battery_cells_right",
+  "battery_series_link",
+  "battery_tray_left",
+  "battery_tray_right",
+  "bay_can1",
+  "bay_can3",
+  "bay_lidar_uart",
+  "bay_plate",
+  "bay_pwr032",
+  "bay_rsd60",
+  "bay_usbcan_1",
+  "bay_usbcan_2",
+  "bay_usbhub",
+  "bay_usbpd",
+  "can_term_1",
+  "can_term_2",
+  "ch_branch_power",
+  "ch_branch_signal",
+  "ch_central_power",
+  "ch_central_signal",
+  "dp_lift",
+  "fan",
+  "fasteners_base",
+  "feedthru_1",
+  "feedthru_2",
+  "harness_bat_base",
+  "harness_bat_col",
+  "harness_bat_mov",
+  "harness_fittings_base",
+  "harness_fittings_col",
+  "harness_fittings_mov",
+  "harness_lv_base",
+  "harness_lv_mov",
+  "harness_safe_base",
+  "harness_safe_mov",
+  "harness_sig_base",
+  "harness_sig_col",
+  "harness_sig_mov",
+  "harness_sleeve",
+  "harness_sleeve_left",
+  "motor_brackets_1",
+  "motor_brackets_2",
+  "motor_brackets_3",
+  "motor_brackets_4",
+  "rear_plate",
+  "rp_bms_bracket",
+  "rp_bus_standoffs",
+  "rp_busn_bracket",
+  "rp_corner_plate_l",
+  "rp_fbb_shelf",
+  "rz_batcon",
+  "rz_bms",
+  "rz_disc",
+  "rz_f0",
+  "rz_fbb",
+  "rz_fchg",
+  "rz_pwr017_1",
+  "rz_pwr017_2",
+  "rz_sb50",
+  "shims_1",
+  "shims_2",
+  "shims_3",
+  "shims_4",
+  "side_plates",
+  "tz_metal_free_zone",
+  "tz_receiver",
+  "wheel_guard_left",
+  "wheel_guard_right"
+ ],
+ "superseded_components": [
+  "base_cutout",
+  "battery_cells",
+  "battery_series_link",
+  "battery_tray",
+  "bay_can1",
+  "bay_can3",
+  "bay_lidar_uart",
+  "bay_plate",
+  "bay_pwr032",
+  "bay_rsd60",
+  "bay_usbcan",
+  "bay_usbhub",
+  "bay_usbpd",
+  "can_terms",
+  "ch_central",
+  "dp_lift",
+  "fan",
+  "fasteners",
+  "feedthru",
+  "harness_bat",
+  "harness_fittings",
+  "harness_lv",
+  "harness_safe",
+  "harness_sig",
+  "harness_upper",
+  "motor_brackets",
+  "rear_mounts",
+  "rear_plate",
+  "rz_batcon",
+  "rz_bms",
+  "rz_disc",
+  "rz_f0",
+  "rz_fbb",
+  "rz_fchg",
+  "rz_pwr017",
+  "rz_sb50",
+  "shims",
+  "side_plates",
+  "tz_metal_free_zone",
+  "tz_receiver",
+  "wheel_guards"
+ ],
+ "hidden_glb": [
+  "base_controller",
+  "battery",
+  "compute",
+  "controller_plate",
+  "driver_mount",
+  "electronics_bracket",
+  "imu",
+  "lidar_spacer",
+  "lidar_support"
+ ],
+ "dropped_registry": [
+  "lidar_support",
+  "lidar_spacer",
+  "controller_plate",
+  "electronics_bracket",
+  "driver_mount"
+ ],
+ "bom_rows_repointed": 30,
+ "a_only": [
+  "r23_compute_a",
+  "r23_harness_a"
+ ],
+ "b_only": [
+  "r23_compute_b",
+  "r23_compute_converter_b2979",
+  "r23_harness_b",
+  "r23_lower_panel_b2980",
+  "r23_lower_panel_b2981",
+  "r23_lower_panel_b2988",
+  "r23_lower_panel_b2991",
+  "r23_lower_panel_b3002",
+  "r23_lower_panel_b3005"
+ ]
+}

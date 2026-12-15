@@ -236,15 +236,18 @@ def main():
                   "link_origin_m": [round(float(x), 4) for x in link_origin(link, 0.0)]})
     # count-once guard (owner decision 8 Nov 2026): the link breakdown holds every mass item of the analysis once, nothing more
     for stop in ("L1000", "L1350"):
-        per_bom = {}
+        per_bom, n_items = {}, {}
         for e in links[stop].values():
             for i in e["items"]:
                 per_bom[i["bom"]] = per_bom.get(i["bom"], 0.0) + i["mass_kg"]
+                n_items[i["bom"]] = n_items.get(i["bom"], 0) + 1
         want = {}
         for bid, m, c, comp in an["mass_items"][stop]:
             want[bid] = want.get(bid, 0.0) + m
         dup = [b for b in want if sum(1 for x in an["mass_items"][stop] if x[0] == b) > 1]
-        bad = {b: (round(per_bom.get(b, 0), 3), round(w, 3)) for b, w in want.items() if abs(per_bom.get(b, 0) - w) > 0.002}
+        bad = {b: (round(per_bom.get(b, 0), 3), round(w, 3)) for b, w in want.items()
+               if abs(per_bom.get(b, 0) - w) > max(0.002, 0.0005 * n_items.get(b, 1))}   # each item is rounded to 1 g (0.5 g at most);
+        # rev23 splits a BOM row over many CAD boxes, so the rounding allowance grows with the number of items
         if dup or bad or set(per_bom) - set(want):
             raise SystemExit("mass count-once check failed at %s: listed twice %s; link sum differs %s; extra %s" % (stop, dup, bad, sorted(set(per_bom) - set(want))))
     for bid, led in LEDGER["lines"].items():

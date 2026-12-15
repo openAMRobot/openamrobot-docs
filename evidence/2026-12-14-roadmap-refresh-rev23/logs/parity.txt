@@ -1,0 +1,39 @@
+{"mapped_items": 50, "matched": 12, "out_of_tolerance": 29, "pending": 6, "not_compared": 4, "unmapped_urdf": 3, "roadmap_only": 133, "unmapped_roadmap": 0}
+sources: {"openamrobot_description": {"repository": "openAMRobot/openamr-platform-sw", "commit": "fbfa613d47ad1085c787d45881e8e6771b54b41c", "role": "PLATFORM-PIN"}, "openamrobot_upperbody_description": {"repository": "openAMRobot/openamr-upperbody-sw", "commit": "adc627585b00abc6986573536dcd8b04f939fd1b", "role": "upperbody-sw PR 174 head (hardware/rev23-frames)"}, "openarm_description": {"repository": "enactic/openarm_description", "commit": "14ff67b638ff1c738a1b9a6be8aaa5ce5ed2c831", "role": "upstream pin"}}
+out of tolerance:
+  arm_profile_link / arm_profile
+  base_link#0 / front_panel + rear_panel + side_panel_left + side_panel_right + base_plate + centre_bracket + electronics_bracket + support_front_left + support_f
+  head_camera_bracket_link / head_camera_bracket
+  imu_link / r23_imu_2060
+  lidar_link / lidar
+  lift_carriage_link / lift_column#1
+  lift_column_base_link / lift_column#0
+  openarm_left_base_link / openarm_left:base
+  openarm_left_ee_base_link / openarm_left:link7
+  openarm_left_ee_link1 / openarm_left:finger1
+  openarm_left_ee_link2 / openarm_left:finger2
+  openarm_left_link1 / openarm_left:link1
+  openarm_left_link2 / openarm_left:link2
+  openarm_left_link3 / openarm_left:link3
+  openarm_left_link4 / openarm_left:link4
+  openarm_left_link5 / openarm_left:link5
+  openarm_left_link6 / openarm_left:link6
+  openarm_right_base_link / openarm_right:base
+  openarm_right_ee_base_link / openarm_right:link7
+  openarm_right_ee_link1 / openarm_right:finger1
+  openarm_right_ee_link2 / openarm_right:finger2
+  openarm_right_link1 / openarm_right:link1
+  openarm_right_link2 / openarm_right:link2
+  openarm_right_link3 / openarm_right:link3
+  openarm_right_link4 / openarm_right:link4
+  openarm_right_link5 / openarm_right:link5
+  openarm_right_link6 / openarm_right:link6
+  tof_front / tof_front
+  tof_rear / tof_rear
+pending:
+  adapter_plate_link: A6 (owner, 2 Nov 2026): one-piece adapter plate with a 65 mm rear extension behind the column rear face (425 x 100 x 10 mm) that carries the
+  base_link#2: C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; bas
+  getac_tablet_link: A3 (owner, 2 Nov 2026): Getac portrait, centre 40 mm lower, fixed mount (combined model has the superseded landscape tablet until the P-03 en
+  head_camera_link: owner 8 Nov 2026: lens 60 mm ahead of J1_A (P-03 rev20.4; combined model follows in openamr-upperbody-sw #48)
+  lift_base_plate: B3 (2 Nov 2026, decided): one 10 mm 6082-T6 plate on the centre-frame arch; the combined model has no plate visual (base_plate_top_z only)
+  second_estop_link: A5 (owner, 2 Nov 2026): the roadmap draws the second E-stop on the adapter plate behind the post, button up; the combined model keeps the sta

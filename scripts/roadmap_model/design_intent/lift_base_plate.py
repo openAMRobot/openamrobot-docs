@@ -66,7 +66,7 @@ META = {
         {"joint": "DOLD column foot to the lift base plate (from above through the foot tab holes into M8 tapped through MEC-019; no washer, medium threadlocker; D-20)", "part": "DIN 7984 low head socket cap screw, class 8.8", "size": "M8 x 14", "qty": 4, "standard": "DIN 7984", "class": "named"},
         {"joint": "lift base plate to the centre-frame arch (from above, through the arch top sheet into the backing plate; D-21)", "part": "ISO 4762 socket head cap screw class 8.8 + ISO 7089 washer", "size": "M8 x 25", "qty": 4, "standard": "ISO 4762 / ISO 7089", "class": "proposed"},
     ],
-    "next_step": "CAD owner (mechanical owner): model the 350 x 140 mm plate with both tapped tab-hole sets (260 x 30 mm) and the two lift cable openings; machining only after the DOLD drawing and a dry fit (D-20).",
+    "next_step": "CAD owner (mechanical owner): model the 350 x 140 mm plate with both tapped tab-hole sets (260 x 30 mm); machining only after the DOLD drawing and a dry fit (D-20).",
 }
 
 

@@ -196,6 +196,63 @@ class SelfCheck(unittest.TestCase):
         self.assertTrue(C.self_check_errors({"self_check": {}}))
 
 
+class FinishSchemeTest(unittest.TestCase):
+    """Colour scheme of 14 Dec 2026 (model/finish.json): four part-class rules, one orange equal to the site orange, no paint codes."""
+
+    def setUp(self):
+        self.fin = json.load(open(os.path.join(MODEL, "finish.json"), encoding="utf-8"))
+        self.orange = C.brand_orange(ROOT)
+        self.known = {pid for _, r in C.finish_rule_entries(self.fin) for pid in r.get("parts", [])} | set(self.fin["keeps"]["parts"])
+
+    def errors(self, fin):
+        return C.finish_scheme_errors(fin, self.known, self.orange)
+
+    def test_committed_scheme_passes(self):
+        self.assertEqual(self.orange, "#FF9500")
+        self.assertEqual(self.errors(self.fin), [])
+        rules = dict(C.finish_rule_entries(self.fin))
+        col = lambda name: self.fin["colours"][rules[name]["colour"]]["srgb"]
+        self.assertEqual(col("outside_sheet"), "#C9CDD1")
+        self.assertEqual(col("outside_sheet.side_panels"), "#2A2C2F")
+        self.assertEqual(col("outside_printed"), "#2A2C2F")
+        for name in ("inside_sheet", "inside_printed", "outside_printed.accents"):
+            self.assertEqual(col(name), "#FF9500")
+        self.assertIn("cover", rules["outside_sheet"]["parts"])
+        self.assertIn("ELB-01", rules["inside_sheet"]["part_numbers"])
+        self.assertIn("OAMR2-BASE-01", self.fin["keeps"]["part_numbers"])
+
+    def test_paint_code_fails(self):
+        fin = copy.deepcopy(self.fin)
+        fin["colours"]["black"]["name"] = "Black RAL 9005"
+        self.assertTrue(any("RAL" in e for e in self.errors(fin)))
+
+    def test_second_orange_fails(self):
+        fin = copy.deepcopy(self.fin)
+        fin["colours"]["latch_orange"] = {"name": "Latch orange", "srgb": "#F58A1F"}
+        fin["rules"]["outside_printed"]["variants"]["accents"]["colour"] = "latch_orange"
+        errs = self.errors(fin)
+        self.assertTrue(any("second orange" in e for e in errs))
+        self.assertTrue(any("one orange everywhere" in e for e in errs))
+
+    def test_orange_differs_from_site_fails(self):
+        fin = copy.deepcopy(self.fin)
+        fin["colours"]["brand_orange"]["srgb"] = "#F58A1F"
+        self.assertTrue(any("site orange" in e for e in self.errors(fin)))
+
+    def test_part_in_two_rules_fails(self):
+        fin = copy.deepcopy(self.fin)
+        fin["rules"]["inside_printed"]["parts"].append("cover")
+        fin["rules"]["inside_printed"]["part_numbers"].append("ELB-01")
+        errs = self.errors(fin)
+        self.assertTrue(any("part cover is in rule" in e for e in errs))
+        self.assertTrue(any("part number ELB-01 is in rule" in e for e in errs))
+
+    def test_missing_rule_fails(self):
+        fin = copy.deepcopy(self.fin)
+        del fin["rules"]["outside_printed"]
+        self.assertTrue(any("rules must be exactly" in e for e in self.errors(fin)))
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -224,7 +281,8 @@ class KnownContacts(unittest.TestCase):
 
     def test_changed_overlap_fails(self):
         def raise_rx(P):
-            P["geometry"]["tz_receiver"]["prims"][0]["p"][2] += 0.001
+            G = P["geometry"] if "tz_receiver" in P["geometry"] else P["rev23"]["superseded"]["geometry"]   # hardware rev23
+            G["tz_receiver"]["prims"][0]["p"][2] += 0.001
         self.assertTrue(any("overlap 1.0 mm" in e for e in self.run_check(raise_rx)))
 
     def test_missing_issue_row_fails(self):
@@ -648,3 +706,62 @@ class AuditChecksOf8Dec(unittest.TestCase):
         first = body.split("<tr>")[1]
         hw = hw.replace("<tr>" + first, "", 1)
         self.assertTrue(any("conflicts table" in m2 for _, m2 in self.run_check(C.check_hardware_conflicts, ROOT, hw)))
+
+
+class Rev23Checks(unittest.TestCase):
+    """Hardware rev23 (14 Dec 2026): a page that names a removed part or lacks the status words fails, and so does a rev23
+    harness view without PRELIMINARY."""
+    OK = "<p>%s</p>" % C.REV23_STATUS
+
+    def test_clean_page_passes(self):
+        self.assertEqual(C.rev23_page_errors("x.html", self.OK + "<p>LiDAR plate LDR-04 on the tongue</p>"), [])
+
+    def test_removed_part_fails(self):
+        for name in ("LDR-01", "OAMR2-LDR-03", "THB-02", "DDH-01"):
+            self.assertTrue(C.rev23_page_errors("x.html", self.OK + "<p>%s</p>" % name), name)
+
+    def test_missing_status_fails(self):
+        self.assertTrue(C.rev23_page_errors("x.html", "<p>rev23</p>"))
+
+    def test_harness_label(self):
+        good = {"components": [{"id": "harness_rev23", "rev23": True, "name": "Harness, PRELIMINARY"}]}
+        bad = {"components": [{"id": "harness_rev23", "rev23": True, "name": "Harness"}]}
+        self.assertEqual(C.rev23_harness_errors(good, {}), [])
+        self.assertTrue(C.rev23_harness_errors(bad, {}))
+        page = {"a.html": "<!--REV23:a--><p>harness routes</p><!--/REV23:a-->"}
+        self.assertTrue(C.rev23_harness_errors(good, page))
+        page = {"a.html": "<!--REV23:a--><p>harness PRELIMINARY</p><!--/REV23:a-->"}
+        self.assertEqual(C.rev23_harness_errors(good, page), [])
+
+
+class Rev23PartialRefresh(unittest.TestCase):
+    """Hardware rev23 (14 Dec 2026): what the check accepts for a partial refresh, and only that."""
+    NEW = '<span class="snap">Snapshot 14 Dec 2026</span><footer class="rm-foot"><p>Snapshot 14 Dec 2026. '
+    STAMP = '<p class="src small mute">source · 8 Dec 2026</p>'
+
+    def test_old_stamp_needs_the_footer_sentence(self):
+        bare = self.NEW + "</p></footer>" + self.STAMP
+        said = self.NEW + "Text below that is not marked rev23 or 14 Dec 2026 is as of the snapshot of 8 Dec 2026.</p></footer>" + self.STAMP
+        self.assertEqual(set(C.page_snapshot_dates(bare)), {"14 Dec 2026", "8 Dec 2026"})
+        self.assertEqual(set(C.page_snapshot_dates(said)), {"14 Dec 2026"})
+
+    def test_footer_cannot_excuse_the_label_date(self):
+        t = self.NEW.replace("14 Dec", "8 Dec") + "is as of the snapshot of 8 Dec 2026.</p></footer>"
+        self.assertEqual(set(C.page_snapshot_dates(t)), {"8 Dec 2026"})
+
+    def test_public_link_admits_only_the_pack_copy(self):
+        ok = "https://github.com/openAMRobot/openamrobot-docs/blob/main/scripts/roadmap_model/rev23/README.md"
+        self.assertTrue(C.PUBLIC_LINK.match(ok))
+        self.assertFalse(C.PUBLIC_LINK.match("https://github.com/openAMRobot/openamrobot-docs/blob/main/STATE.md"))
+        self.assertTrue(C.PUBLIC_LINK.match("https://github.com/openAMRobot/openamr-platform-hw/blob/main/README.md"))
+
+    def test_superseded_parts_come_from_placement(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        os.makedirs(os.path.join(d, "model"))
+        with open(os.path.join(d, "model", "placement.json"), "w") as f:
+            json.dump({"rev23": {"superseded": {"geometry": {"rz_f0": {}}, "components": [{"id": "bay_usbcan"}]}}}, f)
+        self.assertEqual(C.rev23_superseded(d), {"rz_f0", "bay_usbcan"})
+        with open(os.path.join(d, "model", "placement.json"), "w") as f:
+            json.dump({}, f)
+        self.assertEqual(C.rev23_superseded(d), set())

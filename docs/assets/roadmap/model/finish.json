@@ -1,111 +1,404 @@
 {
- "schema": "oamr-finish/2",
- "about": "Finish of the shared roadmap model, keyed by part id (GLB node ids of model/base_glb.js and upper-body part ids of model/model.js). colours: RAL reference and a standard sRGB approximation; a physical RAL sample governs. parts: the colour of a part. classes: physically based values of each material class (roughness, metalness and, where named, a small procedural texture generated in model.js at load; nothing is downloaded). class_of: the material class of a part, or of single primitives of a GLB node ('*' for the whole node, a primitive index for one primitive). A class sets roughness and metalness; the colour stays the one of parts, else the colour of the GLB or of model.js, unless the class names a colour. Parts in no class keep their previous values; parts in parts but in no class keep the roughness and metalness of their finish. Visual material classes for rendering, not a manufacturing or material specification. Visualization only.",
+ "schema": "oamr-finish/3",
+ "about": "Finish of the shared roadmap model: the colour scheme of the Product Owner decision of 14 Dec 2026 as one rule per part class (rules: outside_sheet, inside_sheet, inside_printed, outside_printed), plus the parts that keep their earlier colour (parts) and the material classes. A rule gives the colour, the finish and the material class of every part it lists; model.js colours every 3D view, exploded view, still and poster from it, and no page sets a part colour by hand. Part ids are GLB node ids of model/base_glb.js, upper-body part ids of model/model.js (model/upper_cad.json) and placement part ids of model/placement.json. classes: physically based values of each material class (roughness, metalness and, where named, a small procedural texture generated in model.js at load; nothing is downloaded). class_of: the material class of a part outside the rules, or of single primitives of a GLB node ('*' for the whole node, a primitive index for one primitive). Colours are standard sRGB values; no paint code is chosen yet, so none is named here. Visual material classes for rendering, not a manufacturing or material specification. Visualization only.",
+ "scheme": {
+  "decision": "Colour scheme, Product Owner decision of 14 Dec 2026 (decisions.yaml of openAMRobot/.github, entry HW-COLOUR-SCHEME)",
+  "state": "Decided 14 Dec 2026: the target look of the robot, shown on the roadmap. It is not yet in the hardware package: the drawings and the BOM of rev23 still carry the old finishes, the next hardware run brings them in line.",
+  "purchased": "Purchased components keep their own colour (colour of the GLB, of model.js or of placement.json).",
+  "unchanged": "Arms, lift profiles, wheels and buttons are unchanged. The base plate keeps its finish.",
+  "latches_and_accents": "Printed outside parts keep their existing orange latches and accents (rule outside_printed, variant accents), in the same orange.",
+  "logo": "The orange logo on the chest is decided but not drawn in the model views: the chest cover UPR-F01 (rev23, logo 71 x 49 mm) is not in the current roadmap model (full-robot CAD of 6 Dec 2026), and the repositories hold no logo mark file: docs/assets/openamrobot-logo.jpg is a product illustration with a dark wordmark, which cannot be applied in orange without restyling it. Open with the docs owner."
+ },
  "colours": {
-  "RAL 7035": {"name": "Light grey", "srgb": "#CBD0CC"},
-  "RAL 7016": {"name": "Anthracite grey (graphite)", "srgb": "#383E42"},
-  "RAL 9005": {"name": "Jet black", "srgb": "#0A0A0A"},
-  "RAL 5018": {"name": "Turquoise blue (cyan reference)", "srgb": "#3F888F"}
+  "brand_orange": {
+   "name": "Brand orange (site stylesheet docs/stylesheets/brand.css, --botshare-orange)",
+   "srgb": "#FF9500"
+  },
+  "black": {
+   "name": "Black",
+   "srgb": "#2A2C2F"
+  },
+  "satin_aluminium": {
+   "name": "Satin aluminium (the colour of the anodised aluminium profile of the lift)",
+   "srgb": "#C9CDD1"
+  },
+  "graphite": {
+   "name": "Graphite (arm post, unchanged)",
+   "srgb": "#383E42"
+  },
+  "jet_black": {
+   "name": "Jet black (adapter plate, unchanged)",
+   "srgb": "#0A0A0A"
+  },
+  "cyan": {
+   "name": "Cyan (slot cover strips, unchanged)",
+   "srgb": "#3F888F"
+  }
  },
  "finishes": {
-  "matte": {"roughness": 0.85, "metalness": 0.05},
-  "satin": {"roughness": 0.42, "metalness": 0.35}
+  "matt": {
+   "roughness": 0.85,
+   "metalness": 0.05
+  },
+  "satin": {
+   "roughness": 0.42,
+   "metalness": 0.35
+  }
  },
- "finishes_note": "matte and satin name the finish of a colour; roughness and metalness of a classed part come from its class.",
+ "finishes_note": "matt and satin name the finish of a colour; roughness and metalness of a classed part come from its class.",
+ "rules": {
+  "outside_sheet": {
+   "label": "Outside sheet metal",
+   "colour": "satin_aluminium",
+   "finish": "satin",
+   "class": "satin_coated_steel",
+   "parts": [
+    "cover",
+    "cover_flange_front",
+    "cover_flange_rear",
+    "front_panel",
+    "rear_panel"
+   ],
+   "parts_label": "Cover COV-01 with its two flanges, front panel and rear panel",
+   "variants": {
+    "side_panels": {
+     "label": "Side panels",
+     "colour": "black",
+     "finish": "matt",
+     "class": "powder_coated_steel",
+     "parts": [
+      "side_panel_left",
+      "side_panel_right"
+     ],
+     "part_numbers": [
+      "MMP.00.00.00.003"
+     ]
+    }
+   },
+   "part_numbers": [
+    "OAMR2-COV-01",
+    "MMP.01.00.00.002",
+    "MMP-FRONT-PANEL",
+    "MMP-REAR-PANEL"
+   ]
+  },
+  "inside_sheet": {
+   "label": "Inside sheet metal (every sheet metal part mounted on the base plate, under the cover)",
+   "colour": "brand_orange",
+   "finish": "matt",
+   "class": "powder_coated_steel",
+   "parts": [
+    "support_front_left",
+    "support_front_right",
+    "support_rear_left",
+    "support_rear_right",
+    "centre_bracket",
+    "lidar_support",
+    "lidar_spacer",
+    "electronics_bracket",
+    "controller_plate",
+    "driver_mount",
+    "bay_plate",
+    "side_plates",
+    "rear_plate",
+    "rp_fbb_shelf",
+    "rp_bms_bracket",
+    "rp_busn_bracket",
+    "rp_corner_plate_l",
+    "motor_brackets_1",
+    "motor_brackets_2",
+    "motor_brackets_3",
+    "motor_brackets_4",
+    "battery_tray_left",
+    "battery_tray_right"
+   ],
+   "parts_label": "Arch ARCH-01, electronics bridge ELB-01, drive bridge ZB-01, wheel brackets and tyre guards, rear tower frame and rear tower wall, corner supports, LiDAR adapter plate, battery holder parts, mounting plates and every other steel bracket inside; the base plate keeps its finish",
+   "part_numbers": [
+    "OAMR2-ARCH-01",
+    "ELB-01",
+    "ZB-01",
+    "OAMR2-WHB-01",
+    "OAMR2-WHB-02",
+    "OAMR2-WHB-03",
+    "TW-01",
+    "TW-02",
+    "MMP.05.00.00.001",
+    "MMP.05.00.00.002",
+    "OAMR2-LDR-04"
+   ]
+  },
+  "inside_printed": {
+   "label": "Inside printed parts (every 3D printed part under the cover)",
+   "colour": "brand_orange",
+   "finish": "matt",
+   "class": "printed_petg",
+   "parts": [
+    "camera_mount",
+    "tof_mount_front",
+    "tof_mount_rear",
+    "ultrasonic_mount_front_left",
+    "ultrasonic_mount_front_right",
+    "ultrasonic_mount_rear_left",
+    "ultrasonic_mount_rear_right",
+    "ch_central_power",
+    "ch_central_signal",
+    "ch_branch_power",
+    "ch_branch_signal",
+    "wheel_guard_left",
+    "wheel_guard_right"
+   ],
+   "parts_label": "Cartridges ELP-L and ELP-R, sensor holders (front and rear panel inserts SNS-F01 and SNS-R01), battery trays, cable lane yokes LS-01, riser duct RD-01, lower panel LWP-01 and Thor clamps LWP-02 of option B, cable channels and guides, over-wheel cable guards and every other printed part under the cover",
+   "part_numbers": [
+    "ELP-L",
+    "ELP-R",
+    "SNS-F01-A",
+    "SNS-F01-B",
+    "SNS-R01-A",
+    "SNS-R01-B",
+    "BT-L",
+    "BT-R",
+    "LS-01",
+    "RD-01",
+    "LWP-01-L",
+    "LWP-01-R",
+    "LWP-02"
+   ]
+  },
+  "outside_printed": {
+   "label": "Outside printed parts",
+   "colour": "black",
+   "finish": "matt",
+   "class": "printed_petg",
+   "parts": [
+    "lift_box",
+    "junction_box",
+    "post_duct",
+    "screen_pockets",
+    "chain_brackets",
+    "head_camera_bracket",
+    "camera_light_housing"
+   ],
+   "parts_label": "Lift foot cover LFS-01 and LFS-03, lift electronics boxes, junction box, cable chain brackets and ducts, chest cover UPR-F01, tablet screen pockets and camera parts; black as today",
+   "part_numbers": [
+    "LFS-01-A",
+    "LFS-01-B",
+    "LFS-03",
+    "MEC-024-A",
+    "MEC-024-B",
+    "MEC-013",
+    "UPR-J01",
+    "UPR-J01-LID",
+    "UPR-J02",
+    "UPR-J03-2",
+    "UPR-J04-1",
+    "UPR-J04-2",
+    "UPR-J04-3",
+    "UPR-F01",
+    "UI-003-L",
+    "UI-003-R",
+    "ARM-011-1",
+    "ARM-011-2",
+    "ARM-011-3",
+    "ARM-012-1"
+   ],
+   "variants": {
+    "accents": {
+     "label": "Existing orange latches and accents (portrait jaws, camera gate, lift foot cover seam caps)",
+     "colour": "brand_orange",
+     "finish": "matt",
+     "class": "printed_petg",
+     "parts": [],
+     "part_numbers": [
+      "UI-004-L",
+      "UI-004-R",
+      "ARM-012-2",
+      "LFS-02"
+     ]
+    }
+   }
+  }
+ },
+ "keeps": {
+  "label": "Base plate (keeps its finish)",
+  "part_numbers": [
+   "OAMR2-BASE-01"
+  ],
+  "parts": [
+   "base_plate"
+  ]
+ },
+ "part_numbers_note": "part_numbers: the sheet metal and printed parts of the rev23 package (mechanical BOM rev 3.0, sheet and printed part lists of the rev23 roadmap data pack, issue 2 of 14 Dec 2026), each in one rule, so that a model built from rev23 is coloured by the same four rules. parts: the part ids of the current roadmap model (full-robot CAD of 6 Dec 2026). The accents variant has no part id: in the current model the portrait jaws and the camera gate are merged into the screen pocket and camera light housing meshes, and the lift foot cover is not drawn.",
  "parts": {
-  "side_panel_left": {"ral": "RAL 7035", "finish": "matte"},
-  "side_panel_right": {"ral": "RAL 7035", "finish": "matte"},
-  "front_panel": {"ral": "RAL 7035", "finish": "matte"},
-  "rear_panel": {"ral": "RAL 7035", "finish": "matte"},
-  "cover": {"ral": "RAL 7016", "finish": "matte"},
-  "cover_flange_front": {"ral": "RAL 7016", "finish": "matte"},
-  "cover_flange_rear": {"ral": "RAL 7016", "finish": "matte"},
-  "support_front_left": {"ral": "RAL 7016", "finish": "matte"},
-  "support_front_right": {"ral": "RAL 7016", "finish": "matte"},
-  "support_rear_left": {"ral": "RAL 7016", "finish": "matte"},
-  "support_rear_right": {"ral": "RAL 7016", "finish": "matte"},
-  "centre_bracket": {"ral": "RAL 7016", "finish": "matte"},
-  "lidar_support": {"ral": "RAL 7016", "finish": "matte"},
-  "electronics_bracket": {"ral": "RAL 7016", "finish": "matte"},
-  "camera_mount": {"ral": "RAL 9005", "finish": "matte"},
-  "tof_mount_front": {"ral": "RAL 9005", "finish": "matte"},
-  "tof_mount_rear": {"ral": "RAL 9005", "finish": "matte"},
-  "ultrasonic_mount_front_left": {"ral": "RAL 9005", "finish": "matte"},
-  "ultrasonic_mount_front_right": {"ral": "RAL 9005", "finish": "matte"},
-  "ultrasonic_mount_rear_left": {"ral": "RAL 9005", "finish": "matte"},
-  "ultrasonic_mount_rear_right": {"ral": "RAL 9005", "finish": "matte"},
-  "arm_profile": {"ral": "RAL 7016", "finish": "satin"},
-  "adapter_plate": {"ral": "RAL 9005", "finish": "satin"},
-  "lift_base_plate": {"ral": "RAL 9005", "finish": "satin"},
-  "slot_cover_strips": {"ral": "RAL 5018", "finish": "matte"}
+  "arm_profile": {
+   "colour": "graphite",
+   "finish": "satin"
+  },
+  "adapter_plate": {
+   "colour": "jet_black",
+   "finish": "satin"
+  },
+  "lift_base_plate": {
+   "colour": "jet_black",
+   "finish": "satin"
+  },
+  "slot_cover_strips": {
+   "colour": "cyan",
+   "finish": "matt"
+  }
  },
- "unchanged": ["lift_column", "openarm_left", "openarm_right", "lidar", "base_camera", "ultrasonic_front_left", "ultrasonic_front_right", "ultrasonic_rear_left", "ultrasonic_rear_right", "tof_front", "tof_rear", "imu", "compute", "base_controller", "motor_driver", "head_camera", "head_camera_bracket", "battery", "base_plate", "controller_plate", "driver_mount", "lidar_spacer", "estop", "reset_button"],
- "unchanged_note": "Parts whose colour is not set here (colour of the GLB or of model.js). The hub motor wheels and the castor wheels take the colour of the rubber class. The base E-stop and the RESET button keep the colours of the GLB (safety colours keep their meaning).",
+ "parts_note": "Parts outside the four rules that keep the colour they had before the decision of 14 Dec 2026 (arm post and its slot cover strips, adapter plate, lift base plate).",
+ "unchanged": [
+  "lift_column",
+  "openarm_left",
+  "openarm_right",
+  "lidar",
+  "base_camera",
+  "ultrasonic_front_left",
+  "ultrasonic_front_right",
+  "ultrasonic_rear_left",
+  "ultrasonic_rear_right",
+  "tof_front",
+  "tof_rear",
+  "imu",
+  "compute",
+  "base_controller",
+  "motor_driver",
+  "head_camera",
+  "head_camera_bracket",
+  "battery",
+  "base_plate",
+  "estop",
+  "reset_button"
+ ],
+ "unchanged_note": "Parts whose colour is not set here (colour of the GLB, of model.js or of placement.json): purchased components, the lift column, the arms, the base plate and the buttons. The hub motor wheels and the castor wheels take the colour of the rubber class. The base E-stop and the RESET button keep the colours of the GLB (safety colours keep their meaning).",
  "classes": {
-  "powder_coated_steel": {"about": "Powder-coated steel sheet: dielectric coat, subtle orange-peel relief. specular 0.3 (three.js specularIntensity) damps the grazing-angle reflection of the textured coat, so the RAL 7016 cover shows a soft sheen, not a mirror; roughness 0.62 with no roughness map.", "roughness": 0.62, "metalness": 0.0, "specular": 0.3, "normal_map": "orange_peel", "normal_scale": 0.06, "tile_m": 0.03},
-  "anodised_aluminium": {"about": "Anodised aluminium: metallic, brushed roughness variation along the length of the part.", "roughness": 0.35, "metalness": 0.9, "roughness_map": "brushed", "tile_m": 0.05},
-  "satin_aluminium": {"about": "Satin aluminium of the lift column and the head camera bracket (colours of model.js): roughness 0.4, metalness 0.8, environment at env_scale 0.38 of the page value for metals, so the key light and the environment model its faces (lit face about its own colour, faces turned away about 20 % darker) instead of reflecting the room flat white.", "roughness": 0.4, "metalness": 0.8, "env_scale": 0.38},
-  "printed_petg": {"about": "Printed PETG: dielectric, faint layer lines (0.3 mm pitch).", "roughness": 0.6, "metalness": 0.0, "normal_map": "layer_lines", "normal_scale": 0.25, "tile_m": 0.0048},
-  "rubber": {"about": "Rubber tyre or castor wheel tread.", "srgb": "#161616", "roughness": 0.9, "metalness": 0.0},
-  "sensor_glass": {"about": "Sensor window or lens: dark, glossy coat, no transmission.", "roughness": 0.05, "metalness": 0.0, "clearcoat": 1.0, "clearcoat_roughness": 0.03},
-  "pcb": {"about": "Printed circuit board, green solder mask (colour of the GLB).", "roughness": 0.4, "metalness": 0.0},
-  "heatsink": {"about": "Aluminium heatsink.", "roughness": 0.45, "metalness": 0.85},
-  "openarm_as_delivered": {"about": "OpenArm 2.0 meshes: as-delivered vertex colours; the upstream description gives no per-part roughness or metalness, so the values are unchanged.", "roughness": 0.42, "metalness": 0.15, "clearcoat": 0.3},
-  "battery_provisional": {"about": "Battery cell-group envelope: keeps its translucent provisional look (cells and shell alpha of the GLB).", "keep": true}
+  "powder_coated_steel": {
+   "about": "Powder-coated steel sheet, matt: dielectric coat, subtle orange-peel relief. specular 0.3 (three.js specularIntensity) damps the grazing-angle reflection of the textured coat, so a matt coat shows a soft sheen, not a mirror; roughness 0.62 with no roughness map.",
+   "roughness": 0.62,
+   "metalness": 0.0,
+   "specular": 0.3,
+   "normal_map": "orange_peel",
+   "normal_scale": 0.06,
+   "tile_m": 0.03
+  },
+  "satin_coated_steel": {
+   "about": "Satin coat on steel sheet in the colour of anodised aluminium: a fine metallic-effect coat, smoother than the matt coat, faint orange-peel relief.",
+   "roughness": 0.42,
+   "metalness": 0.35,
+   "specular": 0.5,
+   "normal_map": "orange_peel",
+   "normal_scale": 0.03,
+   "tile_m": 0.03
+  },
+  "anodised_aluminium": {
+   "about": "Anodised aluminium: metallic, brushed roughness variation along the length of the part.",
+   "roughness": 0.35,
+   "metalness": 0.9,
+   "roughness_map": "brushed",
+   "tile_m": 0.05
+  },
+  "satin_aluminium": {
+   "about": "Satin aluminium of the lift column and the head camera bracket (colours of model.js): roughness 0.4, metalness 0.8, environment at env_scale 0.38 of the page value for metals, so the key light and the environment model its faces (lit face about its own colour, faces turned away about 20 % darker) instead of reflecting the room flat white.",
+   "roughness": 0.4,
+   "metalness": 0.8,
+   "env_scale": 0.38
+  },
+  "printed_petg": {
+   "about": "Printed PETG: dielectric, faint layer lines (0.3 mm pitch).",
+   "roughness": 0.6,
+   "metalness": 0.0,
+   "normal_map": "layer_lines",
+   "normal_scale": 0.25,
+   "tile_m": 0.0048
+  },
+  "rubber": {
+   "about": "Rubber tyre or castor wheel tread.",
+   "srgb": "#161616",
+   "roughness": 0.9,
+   "metalness": 0.0
+  },
+  "sensor_glass": {
+   "about": "Sensor window or lens: dark, glossy coat, no transmission.",
+   "roughness": 0.05,
+   "metalness": 0.0,
+   "clearcoat": 1.0,
+   "clearcoat_roughness": 0.03
+  },
+  "pcb": {
+   "about": "Printed circuit board, green solder mask (colour of the GLB).",
+   "roughness": 0.4,
+   "metalness": 0.0
+  },
+  "heatsink": {
+   "about": "Aluminium heatsink.",
+   "roughness": 0.45,
+   "metalness": 0.85
+  },
+  "openarm_as_delivered": {
+   "about": "OpenArm 2.0 meshes: as-delivered vertex colours; the upstream description gives no per-part roughness or metalness, so the values are unchanged.",
+   "roughness": 0.42,
+   "metalness": 0.15,
+   "clearcoat": 0.3
+  },
+  "battery_provisional": {
+   "about": "Battery cell-group envelope: keeps its translucent provisional look (cells and shell alpha of the GLB).",
+   "keep": true
+  }
  },
  "class_of": {
-  "side_panel_left": "powder_coated_steel",
-  "side_panel_right": "powder_coated_steel",
-  "front_panel": "powder_coated_steel",
-  "rear_panel": "powder_coated_steel",
-  "cover": "powder_coated_steel",
-  "cover_flange_front": "powder_coated_steel",
-  "cover_flange_rear": "powder_coated_steel",
-  "support_front_left": "powder_coated_steel",
-  "support_front_right": "powder_coated_steel",
-  "support_rear_left": "powder_coated_steel",
-  "support_rear_right": "powder_coated_steel",
-  "centre_bracket": "powder_coated_steel",
-  "lidar_support": "powder_coated_steel",
-  "electronics_bracket": "powder_coated_steel",
   "base_plate": "powder_coated_steel",
-  "camera_mount": "printed_petg",
-  "tof_mount_front": "printed_petg",
-  "tof_mount_rear": "printed_petg",
-  "ultrasonic_mount_front_left": "printed_petg",
-  "ultrasonic_mount_front_right": "printed_petg",
-  "ultrasonic_mount_rear_left": "printed_petg",
-  "ultrasonic_mount_rear_right": "printed_petg",
   "arm_profile": "anodised_aluminium",
   "adapter_plate": "anodised_aluminium",
   "lift_base_plate": "anodised_aluminium",
   "lift_column": "satin_aluminium",
-  "head_camera_bracket": "satin_aluminium",
   "hub_motor_wheel_left": "rubber",
   "hub_motor_wheel_right": "rubber",
-  "castor_front_left": {"1": "rubber"},
-  "castor_front_right": {"1": "rubber"},
-  "castor_rear_left": {"1": "rubber"},
-  "castor_rear_right": {"1": "rubber"},
-  "lidar": {"2": "sensor_glass"},
-  "base_camera": {"1": "sensor_glass", "2": "sensor_glass"},
-  "head_camera": {"lens": "sensor_glass"},
-  "compute": {"0": "pcb", "2": "pcb", "3": "heatsink"},
-  "base_controller": {"0": "pcb"},
-  "imu": {"1": "pcb"},
+  "castor_front_left": {
+   "1": "rubber"
+  },
+  "castor_front_right": {
+   "1": "rubber"
+  },
+  "castor_rear_left": {
+   "1": "rubber"
+  },
+  "castor_rear_right": {
+   "1": "rubber"
+  },
+  "lidar": {
+   "2": "sensor_glass"
+  },
+  "base_camera": {
+   "1": "sensor_glass",
+   "2": "sensor_glass"
+  },
+  "head_camera": {
+   "lens": "sensor_glass"
+  },
+  "compute": {
+   "0": "pcb",
+   "2": "pcb",
+   "3": "heatsink"
+  },
+  "base_controller": {
+   "0": "pcb"
+  },
+  "imu": {
+   "1": "pcb"
+  },
   "battery": "battery_provisional",
   "openarm_left": "openarm_as_delivered",
   "openarm_right": "openarm_as_delivered"
  },
  "class_notes": {
   "base_plate": "steel deck (component list: steel deck); colour of the GLB",
-  "lift_column, head_camera_bracket": "aluminium primitives of option B, satin; colours of model.js (also the lift stage and the tote rails of the robot page, which share these materials)",
+  "lift_column, head_camera_bracket": "lift_column: aluminium primitives of option B, satin; colours of model.js (also the lift stage and the tote rails of the robot page, which share these materials). head_camera_bracket: the printed camera yoke, cradle and rear frame of the CAD of 6 Dec 2026, classed by the outside_printed rule",
   "castor_*": "primitive 1 is the wheel; primitive 0 (fork and plate) unchanged",
   "lidar": "primitive 2 is the window band of the LiDAR envelope",
   "base_camera": "primitive 1 is the front glass, primitive 2 the lenses",
   "head_camera": "the two lens discs of the ZED Mini primitive (material lens of model.js)",
   "compute": "primitives 0 and 2 are the carrier and module boards, primitive 3 the heatsink",
   "base_controller, imu": "the green board primitive",
-  "not classed": "controller_plate, driver_mount, lidar_spacer, motor_driver, tof_*, ultrasonic_*, slot_cover_strips and the robot page fittings keep their values"
+  "not classed": "driver_mount, controller_plate and lidar_spacer are classed by the inside_sheet rule; motor_driver, slot_cover_strips and the robot page fittings keep their values"
  }
 }
