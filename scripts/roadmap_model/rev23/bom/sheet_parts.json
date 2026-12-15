@@ -1,0 +1,419 @@
+[
+{
+"pn": "OAMR2-COV-01",
+"rev": "R5",
+"title": "Cover",
+"file": "OAMR2-COV-01_rev_R5",
+"qty": 1,
+"t": 0.8,
+"col": "RAL 9007 grey aluminium, satin",
+"mass": 2.326,
+"blank": [
+642.1,
+661.3
+],
+"bends": 9,
+"ratio": 0.9996,
+"holes": 14,
+"rivets": 0,
+"rivet_types": {},
+"flat_area": 370230.0,
+"outer": 1,
+"inner": 16,
+"nameModel": "OAMR2-COV-01 R5 cover"
+},
+{
+"pn": "MMP.01.00.00.002",
+"rev": "B",
+"title": "Cover flange",
+"file": "MMP.01.00.00.002_rev_B",
+"qty": 2,
+"t": 0.8,
+"col": "RAL 9007 grey aluminium, satin",
+"mass": 0.399,
+"blank": [
+602.6,
+118.9
+],
+"bends": 8,
+"ratio": 1.0019,
+"holes": 5,
+"rivets": 0,
+"rivet_types": {},
+"flat_area": 63585.0,
+"outer": 1,
+"inner": 5,
+"nameModel": "MMP.01.00.00.002 Cover flange rev B"
+},
+{
+"pn": "OAMR2-BASE-01",
+"rev": "R8",
+"title": "Base",
+"file": "OAMR2-BASE-01_rev_R8",
+"qty": 1,
+"t": 2.0,
+"col": "RAL 9016 white, gloss",
+"mass": 6.954,
+"blank": [
+808.9,
+612.9
+],
+"bends": 10,
+"ratio": 0.9987,
+"holes": 117,
+"rivets": 42,
+"rivet_types": {
+"Rivet nut M4": 26,
+"Rivet nut M6": 16
+},
+"flat_area": 442385.0,
+"outer": 1,
+"inner": 121,
+"nameModel": "OAMR2-BASE-01 R8 base (6 holes dia 4.5 for the lower panel LWP-01, 2 holes dia 5.5 for the bridge legs)"
+},
+{
+"pn": "MMP.05.00.00.001",
+"rev": "A",
+"title": "Support",
+"file": "MMP.05.00.00.001_rev_A",
+"qty": 2,
+"t": 1.2,
+"col": "RAL 9016 white, gloss",
+"mass": 0.159,
+"blank": [
+104.4,
+275.7
+],
+"bends": 4,
+"ratio": 0.9985,
+"holes": 11,
+"rivets": 5,
+"rivet_types": {
+"Rivet nut M4": 5
+},
+"flat_area": 16893.0,
+"outer": 1,
+"inner": 12,
+"nameModel": "MMP.05.00.00.001 Support rev A"
+},
+{
+"pn": "MMP.05.00.00.002",
+"rev": "A",
+"title": "Support, mirrored",
+"file": "MMP.05.00.00.002_rev_A",
+"qty": 2,
+"t": 1.2,
+"col": "RAL 9016 white, gloss",
+"mass": 0.159,
+"blank": [
+275.7,
+104.4
+],
+"bends": 4,
+"ratio": 0.9985,
+"holes": 11,
+"rivets": 5,
+"rivet_types": {
+"Rivet nut M4": 5
+},
+"flat_area": 16893.0,
+"outer": 1,
+"inner": 12,
+"nameModel": "MMP.05.00.00.002 Support rev A, mirrored"
+},
+{
+"pn": "MMP.00.00.00.003",
+"rev": "B",
+"title": "Side panel",
+"file": "MMP.00.00.00.003_rev_B",
+"qty": 2,
+"t": 0.8,
+"col": "RAL 9016 white, gloss",
+"mass": 1.13,
+"blank": [
+925.7,
+200.0
+],
+"bends": 8,
+"ratio": 0.9996,
+"holes": 0,
+"rivets": 0,
+"rivet_types": {},
+"flat_area": 179785.0,
+"outer": 1,
+"inner": 16,
+"nameModel": "MMP.00.00.00.003 Side panel rev B (top slots at x +-109)"
+},
+{
+"pn": "OAMR2-WHB-03",
+"rev": "R8",
+"title": "Tyre guard",
+"file": "OAMR2-WHB-03_rev_R8",
+"qty": 2,
+"t": 1.2,
+"col": "RAL 9016 white, gloss",
+"mass": 0.371,
+"blank": [
+499.6,
+138.2
+],
+"bends": 6,
+"ratio": 0.9995,
+"holes": 5,
+"rivets": 5,
+"rivet_types": {
+"Rivet nut M4": 5
+},
+"flat_area": 39387.0,
+"outer": 1,
+"inner": 5,
+"nameModel": "OAMR2-WHB-03 tyre guard R8, steel 1.2, inside radius 1.5"
+},
+{
+"pn": "OAMR2-WHB-01",
+"rev": "R9",
+"title": "Outboard wheel bracket",
+"file": "OAMR2-WHB-01_rev_R9",
+"qty": 2,
+"t": 1.2,
+"col": "RAL 9016 white, gloss",
+"mass": 0.53,
+"blank": [
+235.9,
+240.0
+],
+"bends": 2,
+"ratio": 0.9995,
+"holes": 10,
+"rivets": 7,
+"rivet_types": {
+"Rivet nut M5": 3,
+"Rivet nut M4": 4
+},
+"flat_area": 56194.0,
+"outer": 1,
+"inner": 11,
+"nameModel": "OAMR2-WHB-01 B1 outboard wheel bracket R9, 1.2 mm, inside radius 1.5"
+},
+{
+"pn": "OAMR2-WHB-02",
+"rev": "R3",
+"title": "Inboard wheel bracket",
+"file": "OAMR2-WHB-02_rev_R3",
+"qty": 2,
+"t": 2.0,
+"col": "RAL 9016 white, gloss",
+"mass": 0.382,
+"blank": [
+121.0,
+283.5
+],
+"bends": 3,
+"ratio": 0.9953,
+"holes": 11,
+"rivets": 8,
+"rivet_types": {
+"Rivet nut M5": 8
+},
+"flat_area": 24229.0,
+"outer": 1,
+"inner": 14,
+"nameModel": "OAMR2-WHB-02 B2 inboard wheel bracket R3"
+},
+{
+"pn": "OAMR2-ARCH-01",
+"rev": "R5",
+"title": "Centre bracket (arch)",
+"file": "OAMR2-ARCH-01_rev_R5",
+"qty": 1,
+"t": 2.0,
+"col": "RAL 9016 white, gloss",
+"mass": 3.1,
+"blank": [
+604.9,
+741.3
+],
+"bends": 12,
+"ratio": 0.9988,
+"holes": 128,
+"rivets": 28,
+"rivet_types": {
+"Blind rivet 4 x 8": 16,
+"Rivet nut M5": 8,
+"Rivet nut M8": 4
+},
+"flat_area": 197226.0,
+"outer": 1,
+"inner": 132,
+"nameModel": "OAMR2-ARCH-01 R5 center bracket (arch)"
+},
+{
+"pn": "OAMR2-LDR-04",
+"rev": "R1",
+"title": "LiDAR adapter plate",
+"file": "OAMR2-LDR-04_rev_R1",
+"qty": 1,
+"t": 2.0,
+"col": "RAL 9016 white, gloss",
+"mass": 0.087,
+"blank": [
+79.9,
+70.0
+],
+"bends": 0,
+"ratio": 1.0,
+"holes": 8,
+"rivets": 0,
+"rivet_types": {},
+"flat_area": 5529.0,
+"outer": 1,
+"inner": 8,
+"nameModel": "OAMR2-LDR-04 LiDAR adapter plate R1 (steel 2.0, screwed to the LiDAR base)"
+},
+{
+"pn": "TW-02",
+"rev": "D",
+"title": "Rear wall with deck",
+"file": "TW-02_rev_D",
+"qty": 1,
+"t": 1.2,
+"col": "RAL 9016 white, gloss",
+"mass": 0.553,
+"blank": [
+368.1,
+196.0
+],
+"bends": 6,
+"ratio": 0.9971,
+"holes": 11,
+"rivets": 0,
+"rivet_types": {},
+"flat_area": 58489.0,
+"outer": 1,
+"inner": 13,
+"nameModel": "TW-02 rev D rear wall with deck"
+},
+{
+"pn": "TW-01",
+"rev": "E",
+"title": "Tower frame",
+"file": "TW-01_rev_E",
+"qty": 1,
+"t": 1.2,
+"col": "RAL 9016 white, gloss",
+"mass": 0.431,
+"blank": [
+515.8,
+196.7
+],
+"bends": 6,
+"ratio": 0.9986,
+"holes": 19,
+"rivets": 9,
+"rivet_types": {
+"Rivet nut M4": 3,
+"Rivet nut M5": 6
+},
+"flat_area": 45655.0,
+"outer": 1,
+"inner": 22,
+"nameModel": "TW-01 rev E tower frame"
+},
+{
+"pn": "MMP-FRONT-PANEL",
+"rev": "H",
+"title": "Front panel",
+"file": "MMP-FRONT-PANEL_rev_H",
+"qty": 1,
+"t": 2.0,
+"col": "RAL 9007 grey aluminium, satin",
+"mass": 1.145,
+"blank": [
+197.9,
+417.7
+],
+"bends": 4,
+"ratio": 0.9977,
+"holes": 10,
+"rivets": 0,
+"rivet_types": {},
+"flat_area": 72781.0,
+"outer": 1,
+"inner": 21,
+"nameModel": "MMP-FRONT-PANEL rev H front panel"
+},
+{
+"pn": "MMP-REAR-PANEL",
+"rev": "J",
+"title": "Rear panel",
+"file": "MMP-REAR-PANEL_rev_J",
+"qty": 1,
+"t": 2.0,
+"col": "RAL 9007 grey aluminium, satin",
+"mass": 1.163,
+"blank": [
+197.9,
+417.7
+],
+"bends": 4,
+"ratio": 0.9978,
+"holes": 11,
+"rivets": 0,
+"rivet_types": {},
+"flat_area": 73923.0,
+"outer": 1,
+"inner": 20,
+"nameModel": "MMP-REAR-PANEL rev J rear panel"
+},
+{
+"pn": "ELB-01",
+"rev": "L",
+"title": "Electronics bridge",
+"file": "ELB-01_rev_L",
+"qty": 1,
+"t": 1.2,
+"col": "RAL 9016 white, gloss",
+"mass": 1.421,
+"blank": [
+827.8,
+340.9
+],
+"bends": 7,
+"ratio": 0.9982,
+"holes": 22,
+"rivets": 10,
+"rivet_types": {
+"Rivet nut M5": 6,
+"Rivet nut M4": 4
+},
+"flat_area": 150621.0,
+"outer": 1,
+"inner": 45,
+"nameModel": "ELB-01 front bracket rev L (steel 1.2, inside radius 1.5, clear height 135, two front legs with feet, flat LiDAR tongue)"
+},
+{
+"pn": "ZB-01",
+"rev": "E",
+"title": "Drive bridge",
+"file": "ZB-01_rev_E",
+"qty": 1,
+"t": 1.2,
+"col": "RAL 9016 white, gloss",
+"mass": 0.381,
+"blank": [
+201.2,
+261.8
+],
+"bends": 7,
+"ratio": 0.9992,
+"holes": 6,
+"rivets": 4,
+"rivet_types": {
+"Rivet nut M5": 4
+},
+"flat_area": 40457.0,
+"outer": 1,
+"inner": 6,
+"nameModel": "ZB-01 rev E drive bridge"
+}
+]

@@ -7,13 +7,7 @@ ids:
   "fit|K1/K2 option A GX11CAC fit": GI-037
   "harness|Lift energy chain over the stroke": GI-039
   "interference|Left tote wall / sensors S1, S2": GI-040
-  "interference|camera_mount / lidar_support": GI-056
-  "interference|electronics_bracket / motor_brackets_1": GI-057
-  "interference|electronics_bracket / motor_brackets_3": GI-058
   "interference|estop / ultrasonic_mount_front_left": GI-059
-  "interference|lift_flag / lift_stop_sensor_1": GI-064
-  "interference|lift_flag / lift_stop_sensor_2": GI-065
-  "interference|lift_flag / lift_stop_sensor_3": GI-066
   "mass|Drive wheel load": GI-070
   "mass|Drive wheel load|L1350": GI-071
   "mass|Total mass": GI-072
@@ -28,11 +22,8 @@ ids:
   "services|Front bay plates removal with the cover off": GI-091
   "services|Lift base plate removal and cover opening": GI-092
   "arm reach|Second E-stop on the adapter plate (A5)": GI-104
-  "interference|battery_tray_left / castor_rear_left": GI-107
-  "interference|battery_tray_right / castor_rear_right": GI-109
   "layout|Jetson Orin NX on Robotics 104 position (A2)": GI-119
   "services|Disconnect handle and SB50 access": GI-124
-  "interference|battery_tray_right / rz_bms": GI-135
   "verify|Rear power module layout (rear_power.py) / catalogue outlines": GI-165
   "harness|No compliant harness route: CBL-P41": GI-167
   "harness|No compliant harness route: CBL-P42": GI-168
@@ -41,15 +32,16 @@ ids:
   "interference|camera_mount / tof_mount_front": GI-171
   "interference|camera_mount / ultrasonic_mount_front_left": GI-172
   "interference|camera_mount / ultrasonic_mount_front_right": GI-173
-  "interference|rz_sb50 / tof_mount_rear": GI-174
-  "interference|rz_sb50 / ultrasonic_mount_rear_left": GI-175
-  "interference|bay_can1 / bay_can3": GI-176
-  "interference|bay_pwr032 / bay_usbpd": GI-177
-  "interference|rz_disc / tof_mount_rear": GI-178
   "interference|tof_mount_front / ultrasonic_mount_front_left": GI-179
   "interference|tof_mount_front / ultrasonic_mount_front_right": GI-180
   "interference|tof_mount_rear / ultrasonic_mount_rear_left": GI-181
   "interference|tof_mount_rear / ultrasonic_mount_rear_right": GI-182
+  "arm reach|OpenArm left / getac_tablet": GI-183
+  "arm reach|OpenArm left / getac_tablet|L1350, valid single-joint motion from the upstream home pose (all joints 0), 10 deg steps, stops at the first contact": GI-184
+  "arm reach|OpenArm right / getac_tablet": GI-185
+  "arm reach|OpenArm right / getac_tablet|L1350, valid single-joint motion from the upstream home pose (all joints 0), 10 deg steps, stops at the first contact": GI-186
+  "interference|Getac ZX80 portrait / arm_left_base": GI-187
+  "interference|Getac ZX80 portrait / arm_right_base": GI-188
 closed:
   GI-001: {key: "layout|Front bay and rear zone layout", reason: "closed: one front bay layout (A2, owner 2 Nov 2026) places all 22 parts, two tiers because one plate does not take every part, with fuse and connector access"}
   GI-003: {key: "arm reach|OpenArm left / getac_pocket", reason: "closed: Getac portrait, 40 mm lower (A3); the single-joint arm sweep no longer hits the pocket"}
@@ -100,10 +92,16 @@ closed:
   GI-053: {key: "interference|bay_plate / electronics_bracket", reason: "closed: one front bay layout on the base sheet (A2)"}
   GI-054: {key: "interference|bay_tpl7407 / bay_usbhub", reason: "closed: one front bay layout on the base sheet (A2)"}
   GI-055: {key: "interference|bay_usbcan_2 / rz_f0", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
+  GI-056: {key: "interference|camera_mount / lidar_support", reason: "no longer reported by the analysis"}
+  GI-057: {key: "interference|electronics_bracket / motor_brackets_1", reason: "no longer reported by the analysis"}
+  GI-058: {key: "interference|electronics_bracket / motor_brackets_3", reason: "no longer reported by the analysis"}
   GI-060: {key: "interference|lift_column / lift_flag", reason: "no longer reported by the analysis"}
   GI-061: {key: "interference|lift_flag / lift_sensor_bracket_1", reason: "no longer reported by the analysis"}
   GI-062: {key: "interference|lift_flag / lift_sensor_bracket_2", reason: "no longer reported by the analysis"}
   GI-063: {key: "interference|lift_flag / lift_sensor_bracket_3", reason: "no longer reported by the analysis"}
+  GI-064: {key: "interference|lift_flag / lift_stop_sensor_1", reason: "no longer reported by the analysis"}
+  GI-065: {key: "interference|lift_flag / lift_stop_sensor_2", reason: "no longer reported by the analysis"}
+  GI-066: {key: "interference|lift_flag / lift_stop_sensor_3", reason: "no longer reported by the analysis"}
   GI-067: {key: "interference|rz_f0 / rz_k1k2_1", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
   GI-068: {key: "interference|rz_f0 / rz_k1k2_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
   GI-069: {key: "interference|rz_f0 / rz_pre", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
@@ -120,7 +118,9 @@ closed:
   GI-093: {key: "tzbot|TZBOT 2.4 GHz data link / J401 Wi-Fi (CMP-007) coexistence", reason: "closed: receiver at the rear (owner, 2 Nov 2026)"}
   GI-105: {key: "interference|battery_cells_left / rear_plate", reason: "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"}
   GI-106: {key: "interference|battery_cells_right / rear_plate", reason: "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"}
+  GI-107: {key: "interference|battery_tray_left / castor_rear_left", reason: "no longer reported by the analysis"}
   GI-108: {key: "interference|battery_tray_left / rear_plate", reason: "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"}
+  GI-109: {key: "interference|battery_tray_right / castor_rear_right", reason: "no longer reported by the analysis"}
   GI-110: {key: "interference|battery_tray_right / rear_plate", reason: "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"}
   GI-111: {key: "interference|bay_can1 / bay_usbhub", reason: "closed 3 Nov 2026: front bay side zones (front_bay.py) moved the USB hub, USB-CAN-FD, USB-PD and 3.3 V parts"}
   GI-112: {key: "interference|bay_can3 / bay_usbhub", reason: "closed 3 Nov 2026: front bay side zones (front_bay.py) moved the USB hub, USB-CAN-FD, USB-PD and 3.3 V parts"}
@@ -140,8 +140,14 @@ closed:
   GI-129: {key: "harness|No compliant harness route: CBL-P02", reason: "closed 3 Nov 2026: CBL-P02 F0 load stud straight back along x to QS1 S1 (150 mm, no bend)"}
   GI-130: {key: "harness|No compliant harness route: CBL-P05", reason: "closed 3 Nov 2026: CBL-P05 replaced by busbar BB-03 between the facing K1 and K2 studs (41 mm)"}
   GI-134: {key: "interference|battery_tray_left / rz_kchg", reason: "no longer reported by the analysis"}
+  GI-135: {key: "interference|battery_tray_right / rz_bms", reason: "no longer reported by the analysis"}
   GI-139: {key: "interference|bay_tpl7407 / compute", reason: "no longer reported by the analysis"}
   GI-140: {key: "interference|bay_usbcan_1 / bay_usbcan_2", reason: "no longer reported by the analysis"}
   GI-163: {key: "interference|rz_pre / rz_pwr017_2", reason: "no longer reported by the analysis"}
   GI-164: {key: "verify|Flag rod guide / band between the flag and the corner bracket", reason: "no longer reported by the analysis"}
   GI-166: {key: "verify with supplier|TZBOT receiver / parts within 20 mm (non-metal)", reason: "closed: no metal within 20 mm of the receiver sides, held by a 3D-printed plastic frame (mechanical owner), and 15 mm above the receiver top (D-02, D-03, P-03 rev20.5 item 29); no part needs a supplier check"}
+  GI-174: {key: "interference|rz_sb50 / tof_mount_rear", reason: "no longer reported by the analysis"}
+  GI-175: {key: "interference|rz_sb50 / ultrasonic_mount_rear_left", reason: "no longer reported by the analysis"}
+  GI-176: {key: "interference|bay_can1 / bay_can3", reason: "no longer reported by the analysis"}
+  GI-177: {key: "interference|bay_pwr032 / bay_usbpd", reason: "no longer reported by the analysis"}
+  GI-178: {key: "interference|rz_disc / tof_mount_rear", reason: "no longer reported by the analysis"}

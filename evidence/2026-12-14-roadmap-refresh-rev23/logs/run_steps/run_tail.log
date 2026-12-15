@@ -1,0 +1,61 @@
+self-check vs page: 168 parts, max deviation 0.737 mm [('r23_harness_a', 0.0007368483543396254), ('r23_harness_b', 0.0007368483543396254), ('r23_chest_cover_1838', 0.0005999999999999894)]
+{"blocker": 0, "major": 14, "minor": 27} {"L1000": [88.3, [0.0284, -0.0018, 0.3165]], "L1350": [88.3, [0.0284, -0.0018, 0.3917]]} {"L1000": {"margin_fore_m": 0.2467, "margin_aft_m": 0.3034, "margin_lat_m": 0.2132, "a_max_fore": 7.64, "a_max_lat": 6.61, "com_z": 0.3165}, "L1350": {"margin_fore_m": 0.2467, "margin_aft_m": 0.3034, "margin_lat_m": 0.2132, "a_max_fore": 6.18, "a_max_lat": 5.34, "com_z": 0.3917}}
+{
+ "totals": {
+  "L1000": {
+   "mass_kg": 88.29,
+   "com_m": [
+    0.0278,
+    -0.0026,
+    0.317
+   ],
+   "frame": "base_footprint, bp000"
+  },
+  "L1350": {
+   "mass_kg": 88.29,
+   "com_m": [
+    0.0278,
+    -0.0026,
+    0.3922
+   ],
+   "frame": "base_footprint, bp000"
+  }
+ },
+ "comparison": {
+  "combined_model_urdf_kg": {
+   "base": 58.163,
+   "equipment": 0.7,
+   "lift": 9.132,
+   "lift_carriage": 6.721,
+   "openarm": 12.26,
+   "sensors": 0.133
+  },
+  "combined_model_total_kg": 87.11,
+  "roadmap_kg": {
+   "openarm": 12.26,
+   "sensors": 0.13,
+   "base": 60.21,
+   "equipment": 0.7,
+   "lift": 8.98,
+   "lift_carriage": 6.01
+  },
+  "roadmap_total_kg": 88.29,
+  "base_urdf_kg": 58.16,
+  "note": "Each part is counted once, on the URDF link where it sits (mass_ledger.yaml). The platform-sw and upper-body URDFs read every listed link from this file and test the expanded URDF against it. The combined model at the PLATFORM-PIN still carries 58.2 kg on the base links; this export gives 60.2 kg."
+ }
+}
+rev23 mass: A 90.39 kg, B 91.14 kg (B without the Thor)
+{"mapped_items": 50, "matched": 12, "out_of_tolerance": 29, "pending": 6, "not_compared": 4, "unmapped_urdf": 3, "roadmap_only": 133, "unmapped_roadmap": 0}
+hardware.html sections written
+rev23 page sections written: hardware, architecture, index, robot, exploded
+/tmp/claude-0/s/996170693497/scratchpad/venv/lib/python3.13/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+solids 208 -> /home/user/openamrobot-docs/docs/assets/roadmap/model/export/openamrobot2_layout.step 6062233
+{"parts":180,"mismatches":0,"robot_state":{"lift":0.99,"bp":"bp000","hp":30},"exploded_home_offset_m":0,"errors":0}
+Roadmap check failed:
+  ERROR: exploded.json: tour keyframe at 58.5 s names unknown component harness_fittings
+  ERROR: exploded.json: tour keyframe at 63 s names unknown component harness_fittings
+  ERROR: STATE.md: STATE.md snapshot figure 8 Dec 2026, the generated files give 14 Dec 2026
+  ERROR: STATE.md: STATE.md sync_audit figure 126, 0, the generated files give 180, 0
+  ERROR: STATE.md: STATE.md issues figure 0, 10, 39, the generated files give 0, 14, 27
+  ERROR: STATE.md: STATE.md parity figure 50, 24, 3, 8, the generated files give 50, 12, 29, 6

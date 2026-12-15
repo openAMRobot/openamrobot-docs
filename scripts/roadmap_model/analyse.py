@@ -79,6 +79,8 @@ def tube_mesh(pts, r):
         vs.append(v)
         fs.append(f + off)
         off += len(v)
+    if not vs:   # a tube of zero length (rev23 segment box with no extent along its axis) draws nothing
+        return np.zeros((0, 3)), np.zeros((0, 3), dtype=int)
     return np.vstack(vs), np.vstack(fs)
 
 
@@ -145,6 +147,10 @@ def build_scene(G, P, chest, lift, head_pitch=30, option=None):
             continue   # replaced GLB nodes (A1: the single-row battery envelope), hidden on both pages
         env = n["extras"].get("class") == "envelope"  # envelopes are boxes by definition: exact tests on their bounds
         v = relocated(n["v"], k, P, opt)
+        gp = (P.get("glb_place") or {}).get(k)
+        if gp:   # hardware rev23 (model.js setFrontBay glb_place): box centre x, y and the bottom z of the node moved to the rev23 box
+            lo_, hi_ = v.min(0), v.max(0)
+            v = v + [gp["centre"][0] - (lo_[0] + hi_[0]) / 2, gp["centre"][1] - (lo_[1] + hi_[1]) / 2, gp["min_z"] - lo_[2]]
         parts.append(Part(k, v, n["f"], "base", boxes=[(v.min(0), v.max(0))] if env else None))
     t, L, Wc, RET = .304, .24, .06, .53
     COLF = FACTS["column"]   # DOLD STEP (owner, 8 Nov 2026): foot, static profile to 503 + 2 mm cover, inner stage 209.5 x 53.3 x 470
@@ -157,45 +163,25 @@ def build_scene(G, P, chest, lift, head_pitch=30, option=None):
     add("lift_column", box_mesh([L, Wc, COLF["static_top"] - COLF["static_bottom"]], [0, 0, t + (COLF["static_top"] + COLF["static_bottom"]) / 2]), "col")
     add("lift_column_stage", box_mesh(COLF["inner"], [0, 0, c - COLF["inner"][2] / 2]), "mov")
     d, p = lift["plate_rear_x"], MOUNT_X + PX / 2   # A6: one-piece plate with the rear extension
-    add("adapter_plate", box_mesh([p - d, .1, .01], [(d + p) / 2, 0, c + .005]), "mov")
-    f = c + .01
+    # adapter plate, head camera and its bracket at the positions of the full-robot CAD of 6 Dec 2026 as model.js draws them
+    # (page scene, lift retracted, x from the column axis; the analyse values of 2 and 8 Nov 2026 are superseded)
+    def box_lohi(lo, hi):
+        lo, hi = np.array(lo), np.array(hi)
+        return box_mesh((hi - lo).tolist(), ((hi + lo) / 2).tolist())
+    add("adapter_plate", box_lohi([-.185, -.05, c - .01], [.24, .05, c]), "mov")
+    f = c
     add("arm_profile", box_mesh([PX, PY, PL], [MOUNT_X, 0, f + PL / 2]), "mov")
-    m = c + .166 + .223
-    y = f + PL
-    ZED_X = .18 + FACTS["zed_ahead_of_j1a"]  # owner decision 8 Nov 2026: lens 60 mm ahead of J1_A
-    add("head_camera_bracket", box_mesh([.03, .03, m - y], [ZED_X - .03, 0, (y + m) / 2]), "mov")
-    Rz = rpy_matrix([0, math.radians(head_pitch), 0])
-    v, ff = box_mesh([.0265, .1245, .0305], np.array([0, 0, 0]))
-    v = (v + [-.013, 0, 0]) @ Rz.T + [ZED_X, 0, m]
-    add("head_camera", (v, ff), "mov", exact=False)
-    # chest: second E-stop (copy of the GLB estop node), Getac, head light
+    add("head_camera_bracket", box_lohi([.176, -.086, 1.174], [.29052, .086, 1.25162]), "mov")
+    add("head_camera", box_lohi([.23524, -.06225, 1.20007], [.27344, .06225, 1.23973]), "mov", exact=False)
+    # chest (model.js M.CHEST since the CAD of 6 Dec 2026): second E-stop in the junction box lid (cylinders, x from the
+    # column axis, z from the floor with the lift retracted), Getac in the screen pockets; the head light is not drawn and
+    # the lift stop sensor set (sensors, brackets, flag rod) is removed (owner decision of 7 Dec 2026)
     e = chest["second_estop"]
-    ev = G["estop"]["v"] - [0, 0, FACTS["base_link_z"]]
-    ax = e["glb_axis"]
-    ev = ev - [ax[0], ax[1], ax[2]]   # panel face at the origin, button axis +x
-    # A5 (2 Nov 2026): on the adapter plate top behind the post, above the column axis, button up (pitch -pi/2), moving group
-    ev = ev @ rpy_matrix([0, -math.pi / 2, 0]).T + [0, 0, c + .01 + e["panel_above_plate"]]
-    add("second_estop", (ev, G["estop"]["f"]), "mov", exact=False)
+    add("second_estop", cyl_mesh(e["head_d"] / 2 + .003, e["top_z"] - e["bottom_z"], [e["x"], 0, (e["top_z"] + e["bottom_z"]) / 2], "z"), "mov", exact=False)
     C = chest["drawn"]
-    fr = MOUNT_X + PX / 2
-    ts = C["getac_tablet"]["size"]
-    add("getac_tablet", box_mesh(ts, [fr + ts[0] / 2, 0, c + C["getac_tablet"]["z"]]), "mov")
-    hs = C["head_light"]["size"]
-    add("head_light", box_mesh(hs, [fr + hs[0] / 2, 0, c + C["head_light"]["z"]]), "mov")
-    # lift sensors (A6: rear face of the static column, axes along y; the same values as model.js liftSensors)
-    s = lift["sensor"]
-    b = lift["bracket"]
-    for k, dz in enumerate(lift["z"]):
-        add("lift_stop_sensor_%d" % (k + 1), cyl_mesh(s["d"] / 2, s["len"], [lift["axis_x"], lift["face_y"] - s["len"] / 2, t + dz], "y"), "col")
-        add("lift_sensor_bracket_%d" % (k + 1), box_mesh([b["t"], b["leg"], lift["bracket_h"]], [lift["rear_x"] - b["t"] / 2, -b["leg"] / 2, t + dz]), "col")
-        add("lift_sensor_bracket_leg_%d" % (k + 1), box_mesh([b["leg"], b["t"], lift["bracket_h"]], [lift["rear_x"] - b["leg"] / 2, -b["t"] / 2, t + dz]), "col")
-    r = lift["rod"]
-    rx, ry = sum(lift["rod_x"]) / 2, sum(lift["rod_y"]) / 2
-    add("flag_rod", box_mesh([r["w"], r["w"], r["len"]], [rx, ry, c - r["len"] / 2]), "mov")
-    cl = lift["corner_x"][1] - lift["corner_x"][0]
-    add("rod_corner_bracket", box_mesh([cl, r["w"], cl], [sum(lift["corner_x"]) / 2, ry, c - cl / 2]), "mov")
-    fl = lift["flag"]
-    add("lift_flag", box_mesh(fl, [sum(lift["flag_x"]) / 2, sum(lift["flag_y"]) / 2, c - lift["flag_below_plate"]]), "mov")
+    tg = C["getac_tablet"]
+    ts = tg["size"]
+    add("getac_tablet", box_mesh(ts, [tg["x"], 0, tg["z0"] + ts[2] / 2]), "mov")
     # placement parts
     info = {}
     for cc in P["components"]:
@@ -441,6 +427,9 @@ def main():
     up = P["upper_body"]
     frames = {}
     for k, nid in [("imu_link", "imu"), ("lidar_link", "lidar"), ("base_camera_link", "base_camera")]:
+        if nid not in names:   # hardware rev23: the GLB node is hidden and the part is a rev23 box (rev23_summary.json)
+            frames[k] = {"frame": [round(x, 4) for x in SF[k]["xyz"]], "node_box": None, "note": "GLB node %s replaced in rev23" % nid}
+            continue
         lo, hi = names[nid].v0.min(0), names[nid].v0.max(0)
         frames[k] = {"frame": [round(x, 4) for x in SF[k]["xyz"]], "node_box": [lo.round(4).tolist(), hi.round(4).tolist()]}
     heights = {"us_z_mm": round(SF["us_front_left"]["xyz"][2] * 1000, 2), "imu_z_mm": round(SF["imu_link"]["xyz"][2] * 1000, 2),
@@ -449,7 +438,9 @@ def main():
                "head_lens_L1000_mm": round(up["head_lens"][2] * 1000, 1)}
 
     # ---- interference: all pairs at the base configuration
-    declared = [("base_plate", "*"), ("support_", "*"), ("side_panel", "*"), ("front_panel", "*"), ("rear_panel", "*"), ("cover", "*"),
+    # hardware rev23: its parts are axis-aligned boxes of CAD bodies (data pack of 14 Dec 2026), so their box overlaps say nothing
+    # about the bodies; the CAD is the interference source and the model does not check the rev23 geometry for interference
+    declared = [("r23_", "*"), ("base_plate", "*"), ("support_", "*"), ("side_panel", "*"), ("front_panel", "*"), ("rear_panel", "*"), ("cover", "*"),
                 ("centre_bracket", "*"), ("bay_plate", "bay_"), ("bay_plate", "fasteners"), ("rear_plate", "rz_"), ("lift_base_plate", "lift_column"),
                 ("lift_base_plate", "fasteners"), ("lift_column", "lift_column"), ("lift_column", "second_estop"), ("lift_column", "lift_sensor"),
                 ("lift_column", "rear_estop"), ("lift_column_stage", "adapter_plate"), ("adapter_plate", "arm_profile"), ("adapter_plate", "flag_rod"), ("rod_corner_bracket", "adapter_plate"), ("rod_corner_bracket", "flag_rod"), ("rod_corner_bracket", "fasteners"), ("battery_series_link", "rz_batcon"),
@@ -565,7 +556,10 @@ def main():
         if gid not in geos:
             continue
         for other in ["head_light", "head_camera", "head_camera_bracket", "arm_profile"] + [p_.id for p_ in armp]:
-            go = geos.get(other) or Geo([p_ for p_ in armp if p_.id == other][0], {"bp": "bp000", "travel": 0}, .003)
+            cand = [p_ for p_ in armp if p_.id == other]
+            if other not in geos and not cand:
+                continue   # not drawn since the model of 7 Dec 2026 (head light)
+            go = geos.get(other) or Geo(cand[0], {"bp": "bp000", "travel": 0}, .003)
             if (gid, other) in (("getac_pocket", "arm_profile"), ("getac_pocket", "head_light"), ("getac_tablet", "arm_profile")):
                 continue   # declared mounting contacts (pocket back plate on the post, light plate under the pocket)
             r = pair(geos[gid], go)
@@ -910,12 +904,16 @@ def main():
     # ---- TZBOT WCM-500-24 receiver (B4): position, lowest point, floor gap, cut-out, metal-free zone, EMC distances
     TZ = FACTS["tzbot_receiver"]
     tzout = {}
-    if "tz_receiver" in geos:
+    if True:
         # owner decision of 2 Nov 2026: wireless charging prepared in 2.0, receiver at the rear panel on the centre line, installed later
         import rear_layout
         RLa = rear_layout.layout()
-        g = geos["tz_receiver"]
-        lo, hi = g.lo, g.hi
+        if "tz_receiver" in geos:
+            g = geos["tz_receiver"]
+            lo, hi = g.lo, g.hi
+        else:   # hardware rev23: the build.py receiver envelope is superseded (rev23.py); the reserved space is the frames.py layout box
+            TZL = tzbot_layout()
+            lo, hi = np.array(TZL["lo"]), np.array(TZL["hi"])
         tx_h = FACTS["tzbot_transmitter"]["size"][2]
         g0, g1 = TZ["air_gap"]
         gap = lo[2] - tx_h
@@ -1042,51 +1040,54 @@ def main():
     # A6: flag rod on the one-piece adapter plate (GI-010 closes when the rod is inside the plate footprint); stroke check of the
     # rod and the flag against the column, the lift cable chain (service loop), the second E-stop housing, the rear power
     # electronics and the top cover, at L1000, L1175 and L1350
-    rodv = names["flag_rod"].world(base_cfg)
-    plv = names["adapter_plate"].world(base_cfg)
-    inside = rodv[:, 1].max() <= plv[:, 1].max() + 1e-6 and rodv[:, 1].min() >= plv[:, 1].min() - 1e-6 and rodv[:, 0].min() >= plv[:, 0].min() - 1e-6
-    if not inside:
-        issue("major", "Flag rod LFT-004 / adapter plate MEC-004 footprint", "all lift positions", "rod x %.0f to %.0f, y %.0f to %.0f mm vs plate x %.0f to %.0f, y +-%.0f mm" % (
-            rodv[:, 0].min() * 1000, rodv[:, 0].max() * 1000, rodv[:, 1].min() * 1000, rodv[:, 1].max() * 1000, plv[:, 0].min() * 1000, plv[:, 0].max() * 1000, plv[:, 1].max() * 1000),
-            "inside the plate footprint", "A6 (owner correction, 2 Nov 2026)", "extend the plate (frames.lift_rear_layout)", OWN["mech"], "interference")
-    LRt = lift_rear_layout()
-    stroke = {}
-    for tr, nm in ((0.0, "L1000"), (.175, "L1175"), (.35, "L1350")):
-        cfg = {"bp": "bp000", "travel": tr}
-        gr = {k: Geo(names[k], cfg, .003) for k in ("flag_rod", "lift_flag", "rod_corner_bracket") if k in names}
-        res_ = {}
-        for other in ("lift_column", "rear_estop_housing", "second_estop", "lift_energy_chain", "cover", "lift_stop_sensors", "lift_sensor_bracket_1", "lift_sensor_bracket_2",
-                      "lift_sensor_bracket_3", "lift_stop_sensor_1", "lift_stop_sensor_2", "lift_stop_sensor_3", "lift_node", "rear_plate", "harness_r24_col", "harness_sig_col"):
-            if other not in names:
-                continue
-            go = Geo(names[other], cfg, .003)
-            best = None
-            for k, g in gr.items():
-                r = pair(g, go, .05)
-                if r:
-                    d_ = -r[1] if r[1] > 0 else r[0]
-                    best = d_ if best is None else min(best, d_)
-            res_[other] = None if best is None else round(best * 1000, 1)
-        stroke[nm] = res_
-    cover_top = max(float(v[:, 2].max()) for k, v in ((k, names[k].world(base_cfg)) for k in ("cover",) if k in names))
-    rod_bottom = float(rodv[:, 2].min())
-    lift_rear_out = {"layout": LRt, "rod_inside_plate": bool(inside), "rod_bottom_L1000_mm": round(rod_bottom * 1000, 1),
-                     "rod_bottom_above_cover_L1000_mm": round((rod_bottom - cover_top) * 1000, 1), "clearances_mm": stroke}
-    # the E-stop housing and its fasteners stay out of the rod mount area (rod + corner bracket footprint on the plate underside)
-    if "rear_estop_housing" in names and "rod_corner_bracket" in names:
-        hv = names["rear_estop_housing"].world(base_cfg)
-        mv = np.vstack([rodv, names["rod_corner_bracket"].world(base_cfg)])
-        gx = max(float(hv[:, 0].min() - mv[:, 0].max()), float(mv[:, 0].min() - hv[:, 0].max()))
-        gy = max(float(hv[:, 1].min() - mv[:, 1].max()), float(mv[:, 1].min() - hv[:, 1].max()))
-        lift_rear_out["estop_to_rod_mount_mm"] = round(max(gx, gy) * 1000, 1)
-        if max(gx, gy) < 0.005:
-            issue("major", "Second E-stop housing / flag rod mount (A6)", "adapter plate", "%.1f mm between the housing footprint and the rod mount" % (max(gx, gy) * 1000),
-                  ">= 5 mm: the housing fasteners do not share the rod mount area", "A6 (owner correction, 2 Nov 2026)", "move the housing forward on the plate", OWN["mech"], "interference")
-    contacts = sorted({(nm, k, v) for nm, d_ in stroke.items() for k, v in d_.items() if v is not None and v < 1.95})
-    if contacts:
-        issue("major", "Flag rod and flag (A6) / %s" % ", ".join(sorted({k for _, k, _ in contacts})), "L1000 / L1175 / L1350, bp000",
-              "; ".join("%s %s %.1f mm" % (nm, k, v) for nm, k, v in contacts), "clearance >= 2 mm (the 2 mm flag gap is the design value)",
-              "A6 (owner correction, 2 Nov 2026); frames.lift_rear_layout", "move the part out of the rod and flag path", OWN["mech"], "interference")
+    if "flag_rod" not in names:   # owner decision of 7 Dec 2026: no lift stop sensors and no flag rod (not drawn since then)
+        lift_rear_out = {"removed": "lift stop sensor set and flag rod removed (owner decision of 7 Dec 2026)"}
+    else:
+        rodv = names["flag_rod"].world(base_cfg)
+        plv = names["adapter_plate"].world(base_cfg)
+        inside = rodv[:, 1].max() <= plv[:, 1].max() + 1e-6 and rodv[:, 1].min() >= plv[:, 1].min() - 1e-6 and rodv[:, 0].min() >= plv[:, 0].min() - 1e-6
+        if not inside:
+            issue("major", "Flag rod LFT-004 / adapter plate MEC-004 footprint", "all lift positions", "rod x %.0f to %.0f, y %.0f to %.0f mm vs plate x %.0f to %.0f, y +-%.0f mm" % (
+                rodv[:, 0].min() * 1000, rodv[:, 0].max() * 1000, rodv[:, 1].min() * 1000, rodv[:, 1].max() * 1000, plv[:, 0].min() * 1000, plv[:, 0].max() * 1000, plv[:, 1].max() * 1000),
+                "inside the plate footprint", "A6 (owner correction, 2 Nov 2026)", "extend the plate (frames.lift_rear_layout)", OWN["mech"], "interference")
+        LRt = lift_rear_layout()
+        stroke = {}
+        for tr, nm in ((0.0, "L1000"), (.175, "L1175"), (.35, "L1350")):
+            cfg = {"bp": "bp000", "travel": tr}
+            gr = {k: Geo(names[k], cfg, .003) for k in ("flag_rod", "lift_flag", "rod_corner_bracket") if k in names}
+            res_ = {}
+            for other in ("lift_column", "rear_estop_housing", "second_estop", "lift_energy_chain", "cover", "lift_stop_sensors", "lift_sensor_bracket_1", "lift_sensor_bracket_2",
+                          "lift_sensor_bracket_3", "lift_stop_sensor_1", "lift_stop_sensor_2", "lift_stop_sensor_3", "lift_node", "rear_plate", "harness_r24_col", "harness_sig_col"):
+                if other not in names:
+                    continue
+                go = Geo(names[other], cfg, .003)
+                best = None
+                for k, g in gr.items():
+                    r = pair(g, go, .05)
+                    if r:
+                        d_ = -r[1] if r[1] > 0 else r[0]
+                        best = d_ if best is None else min(best, d_)
+                res_[other] = None if best is None else round(best * 1000, 1)
+            stroke[nm] = res_
+        cover_top = max(float(v[:, 2].max()) for k, v in ((k, names[k].world(base_cfg)) for k in ("cover",) if k in names))
+        rod_bottom = float(rodv[:, 2].min())
+        lift_rear_out = {"layout": LRt, "rod_inside_plate": bool(inside), "rod_bottom_L1000_mm": round(rod_bottom * 1000, 1),
+                         "rod_bottom_above_cover_L1000_mm": round((rod_bottom - cover_top) * 1000, 1), "clearances_mm": stroke}
+        # the E-stop housing and its fasteners stay out of the rod mount area (rod + corner bracket footprint on the plate underside)
+        if "rear_estop_housing" in names and "rod_corner_bracket" in names:
+            hv = names["rear_estop_housing"].world(base_cfg)
+            mv = np.vstack([rodv, names["rod_corner_bracket"].world(base_cfg)])
+            gx = max(float(hv[:, 0].min() - mv[:, 0].max()), float(mv[:, 0].min() - hv[:, 0].max()))
+            gy = max(float(hv[:, 1].min() - mv[:, 1].max()), float(mv[:, 1].min() - hv[:, 1].max()))
+            lift_rear_out["estop_to_rod_mount_mm"] = round(max(gx, gy) * 1000, 1)
+            if max(gx, gy) < 0.005:
+                issue("major", "Second E-stop housing / flag rod mount (A6)", "adapter plate", "%.1f mm between the housing footprint and the rod mount" % (max(gx, gy) * 1000),
+                      ">= 5 mm: the housing fasteners do not share the rod mount area", "A6 (owner correction, 2 Nov 2026)", "move the housing forward on the plate", OWN["mech"], "interference")
+        contacts = sorted({(nm, k, v) for nm, d_ in stroke.items() for k, v in d_.items() if v is not None and v < 1.95})
+        if contacts:
+            issue("major", "Flag rod and flag (A6) / %s" % ", ".join(sorted({k for _, k, _ in contacts})), "L1000 / L1175 / L1350, bp000",
+                  "; ".join("%s %s %.1f mm" % (nm, k, v) for nm, k, v in contacts), "clearance >= 2 mm (the 2 mm flag gap is the design value)",
+                  "A6 (owner correction, 2 Nov 2026); frames.lift_rear_layout", "move the part out of the rod and flag path", OWN["mech"], "interference")
     eact = up.get("estop2_actuator_z_stops") or {}
     ep = {"position": "adapter plate top behind the post, centred in y, above the column axis, button up (A5)", "actuator_centre_m": eact,
           "reach_band_m": [0.90, 1.50], "cable": "through the adapter plate into the lift cable chain with the arm cables"}

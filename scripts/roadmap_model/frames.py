@@ -18,7 +18,11 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 SRC = os.environ.get("OAMR_SRC", os.path.abspath(os.path.join(REPO, "..", "src")))
 MODEL = os.path.join(REPO, "docs", "assets", "roadmap", "model")
 DATUMS = os.path.join(SRC, "openamr-upperbody-sw", "ros2", "src", "openamrobot_upperbody_description", "config", "datums.yaml")
-SENSOR_FRAMES = os.path.join(SRC, "openamr-platform-sw", "ros2", "src", "openamrobot_description", "config", "sensor_frames.yaml")
+# OAMR_SENSOR_FRAMES_TREE: a checkout of openamr-platform-sw at the revision the base GLB was drawn from (facts.yaml documents
+# sensor_frames). 14 Dec 2026: platform main (19c62eb) pitches the ToF sensors 10 deg down, the GLB still draws 20 deg, so the
+# build reads the recorded revision until the GLB is redrawn.
+SENSOR_FRAMES = os.path.join(os.environ.get("OAMR_SENSOR_FRAMES_TREE", os.path.join(SRC, "openamr-platform-sw")),
+                             "ros2", "src", "openamrobot_description", "config", "sensor_frames.yaml")
 
 
 def load_yaml(p):
