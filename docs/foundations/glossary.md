@@ -48,7 +48,7 @@ Source: [System requirements](../reference/openamrobot-2/digital-twin/rc1/requir
 
 ## DART
 
-One of the physics engines that Gazebo can use, and the default in rc.1. With it neither gripper moves and an arm joint resting on its limit can stay there, because DART does not apply a motor command to a joint that is on its limit; the grasp demonstration uses the Bullet Featherstone engine instead.
+One of the physics engines that Gazebo can use, and the default in rc.1. With it neither gripper moves and an arm joint resting on its limit can stay there, because at the default position gain a joint on its limit does not leave it; the grasp demonstration uses the Bullet Featherstone engine instead.
 Source: [Known issues and limitations](../reference/openamrobot-2/digital-twin/rc1/limitations.md).
 
 ## MuJoCo

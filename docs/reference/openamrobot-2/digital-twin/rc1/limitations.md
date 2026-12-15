@@ -70,11 +70,11 @@ Placeholders in the model, without an issue number: castors are fixed joints; th
 | 0.4012 m | the track read from the STEP file of the 2.0 design ([#96](https://github.com/openAMRobot/openamr-upperbody-sw/issues/96)) |
 | 0.46 m | measured on the existing lab robot, not on 2.0 |
 
-On 12 December 2026 the project lead set the nominal wheel radius to 0.100 m and left the track as it is. Source: the model owner's note of 14 December 2026.
+On 12 December 2026 the project lead set the nominal wheel radius to 0.100 m and left the track as it is. 0.100 m is the nominal wheel radius; 0.098 m is the design value used in the models. Source: the model owner's note of 14 December 2026.
 
 ### Grippers on the default physics engine
 
-With the default engine (DART) neither gripper moves: the fingers rest on their joint limit (closed is 0), and DART does not apply a motor command to a joint that is on its limit ([openamr-upperbody-sw #101](https://github.com/openAMRobot/openamr-upperbody-sw/issues/101), open). The grasp demonstration therefore uses the Bullet Featherstone engine (see [Demonstrations](demonstrations.md#4-grasp)). The quick start launch prints a `KNOWN LIMIT:` line about it. Source: the measurements of 13 and 14 December 2026 in #101.
+With the default engine (DART) neither gripper moves: the fingers rest on their joint limit (closed is 0), and at the default position gain they do not leave it ([openamr-upperbody-sw #101](https://github.com/openAMRobot/openamr-upperbody-sw/issues/101), open). The grasp demonstration therefore uses the Bullet Featherstone engine (see [Demonstrations](demonstrations.md#4-grasp)). The quick start launch prints a `KNOWN LIMIT:` line about it. Source: the measurements of 13 and 14 December 2026 in #101; with a raised position gain (5.0) the grippers did move on DART, so the stall depends on the default gain.
 
 ## Resolved before rc.1
 
