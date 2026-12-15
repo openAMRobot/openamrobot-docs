@@ -15,6 +15,10 @@ OpenAMRobot is an open-source robot platform with a mobile base, a lift and two 
 
 Before you start, read what does not work yet: [Known issues and limitations](reference/openamrobot-2/digital-twin/rc1/limitations.md).
 
+![Rendering of the OpenAMRobot 2.0 design: mobile base with lift column and two arms, seen from the front](assets/robot/openamrobot-2-front-three-quarter.png){ width="360" }
+
+*Rendering of the OpenAMRobot 2.0 design (14 December 2026): a mobile base, a lift column and two OpenArm 2.0 arms. It is a rendering of the design, not a photograph; the robot is not built yet.*
+
 !!! tip "Want to understand rc.1 before you install it?"
     Read the [rc.1 overview](reference/openamrobot-2/digital-twin/rc1/index.md): what it contains, what it needs and what it does not do yet.
 

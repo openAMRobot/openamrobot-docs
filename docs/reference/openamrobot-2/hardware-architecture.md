@@ -7,6 +7,12 @@ description: The OpenAMRobot 2.0 electronics, compute, base controller, drives, 
 
 # Hardware architecture (BOM Issue 7.14 reference snapshot)
 
+![Rendering of the OpenAMRobot 2.0 design from the front](../../assets/robot/openamrobot-2-front-three-quarter.png){ width="300" }
+
+![Rendering of the OpenAMRobot 2.0 design from the rear, showing the lift column and its cable chain](../../assets/robot/openamrobot-2-rear-three-quarter.png){ width="300" }
+
+*Renderings of the OpenAMRobot 2.0 design (14 December 2026), front and rear: mobile base, lift column with its cable chain, and two OpenArm 2.0 arms. They are renderings of the design, not photographs; the robot is not built yet. For the parts in 3D, with numbered components and build stages, open the [exploded view](/assets/roadmap/exploded.html).*
+
 **Canonical source:** the OpenAMRobot 2.0 development BOM and evidence register maintained by the platform lead. It is an internal working document that is not yet committed to a repository; it will be published in [openamr-platform-hw](https://github.com/openAMRobot/openamr-platform-hw) with the electrical release. This page follows BOM Issue 7.7 of 12 October 2026 and P-03 revision 19.0 items 13 to 19; the rows for the safety chain, power, IMU and operator panel are updated to the plan set of 1 November 2026 (P-03 revision 20.2, E-01 revision 1.6, M-01 revision 19.7, BOM Issue 7.14). E-01 revision 1.8 of 8 November 2026 is now the baseline in force: since revision 1.6 it moves the second E-stop to the top of the moving adapter plate, keeps K1/K2 to the GX11CAC only and changes design text (fuse blocks, compute, receiver frame, cable slot, CTL-017); precharge, the regen clamp, the ZLAC8015D boot configuration, brake gating, fuse blocks FB-A and F-CHG and the W09 cable stay pending with the electrical and firmware owner (P-03 rev20.6 D-22 to D-25, D-28, D-33). BOM Issue 7.15 of 9 November 2026 adds the lift foot screws LFT-008 and the arch backing plate MEC-022 and changes 21 rows; this table was not re-checked against it. A revision number is not evidence: the safety chain is not built or physically accepted. Components follow the availability rule: in stock at two or more suppliers.
 
 **Applies to:** OpenAMRobot 2.0, development cycle 2. For the robot that has been built and driven, see the [current hardware architecture](../openamr-platform-hw/concepts.md).
