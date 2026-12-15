@@ -15,8 +15,8 @@ description: Generate the MuJoCo model of OpenAMRobot 2.0 from the robot descrip
 
 About 15 minutes, no GPU needed.
 
-**Written by** Manas Reddy Arumalla, who ran every step on a fresh clone of `main` at commit `21a82d9` on 12 December 2026.
-**Run on WSL (Windows 11, Ubuntu 24.04) by** Tushar Goel at the same commit `21a82d9`; his five fixes are in. Run evidence of the author: [PR 131, comment of 13 December 2026](https://github.com/openAMRobot/openamrobot-docs/pull/131#issuecomment-7675761632).
+**Written by** Manas Reddy Arumalla, who ran every step on a fresh clone of `main` at commit `3e773f8` on 14 December 2026, after the platform pin moved to `19c62eb`. The first version was run at `21a82d9` on 12 December ([run evidence](https://github.com/openAMRobot/openamrobot-docs/pull/131#issuecomment-7675761632)).
+**Run on WSL (Windows 11, Ubuntu 24.04) by** Tushar Goel at `21a82d9`; his five fixes are in.
 This page does not belong to the rc.1 release: it describes the rc.2 work on the `main` branch of
 [openamr-upperbody-sw](https://github.com/openAMRobot/openamr-upperbody-sw), and `main` moves on.
 
@@ -45,17 +45,17 @@ This page does not belong to the rc.1 release: it describes the rc.2 work on the
 
 Every input is pinned by its full commit hash, and a test fails if a checkout is at another commit.
 
-`21a82d9` is the main commit this page was checked on (12 Dec 2026). A plain clone has no commits of open pull requests; to try one first, run `git -C openamr-upperbody-sw fetch origin pull/<number>/head` and check out the commit it names.
+`3e773f8` is the main commit this page was checked on (14 Dec 2026). A plain clone has no commits of open pull requests; to try one first, run `git -C openamr-upperbody-sw fetch origin pull/<number>/head` and check out the commit it names.
 
 **Terminal:** any. **Directory:** your home directory; the commands create `~/twin`.
 
 ```bash
 mkdir -p ~/twin && cd ~/twin
 git clone https://github.com/openAMRobot/openamr-upperbody-sw.git
-git -C openamr-upperbody-sw checkout 21a82d9d6756f125d9d64ef0c06c084168460d12
+git -C openamr-upperbody-sw checkout 3e773f8b67beae0e3baf89e959fc546c232f4d48
 
 git clone https://github.com/openAMRobot/openamr-platform-sw.git platform-sw-pin
-git -C platform-sw-pin checkout 2ac40702deaf3533f9612a1e05d1ea9bb41b996c
+git -C platform-sw-pin checkout 19c62eb7dc374c442bcc93a541002bb460cce206
 git clone https://github.com/openAMRobot/openamr-platform-sw.git platform-sw-135
 git -C platform-sw-135 checkout 07417783bb602c233f7011599dc12e4d81e38a04
 
@@ -70,7 +70,7 @@ git -C upstream/openarm_mujoco checkout 1daab06716b779376dbe7f01fb0548f8b539bb35
 
 What each one is for:
 
-- `platform-sw-pin` is the base description the model reads: the platform commit of the rc.1 release.
+- `platform-sw-pin` is the base description the model reads: the platform-sw `main` commit for rc.2 (the merge of platform-sw #243).
 - `platform-sw-135` is the commit the MuJoCo wheel friction comes from.
 - `openarm_ros2` supplies the gripper gains.
 - `openarm_mujoco` supplies the fingers' collision shapes (four convex pieces per finger, each file checked by its SHA-256), and the model is compared with it.
@@ -138,13 +138,13 @@ OPENARM_MUJOCO=~/twin/upstream/openarm_mujoco \
 .venv/bin/python simulation/tools/parity_report.py --evidence evidence --out parity.md
 ```
 
-Expected: `174 passed, 2 xfailed`, in about a minute and a half. `parity.md` appears in `~/twin/openamr-upperbody-sw`.
+Expected: `175 passed, 2 xfailed`, in about a minute and a half. `parity.md` appears in `~/twin/openamr-upperbody-sw`.
 
 The two xfails are known results, recorded with their measurement; step 6 explains them. A missing or wrong checkout fails with `BLOCKED` in the message. It is never skipped and never passes.
 
 ## 6. Read the parity table
 
-`parity.md` has one table per configuration. Each cell gives the number of checks, `pass` or the number of failures, and the largest error in the unit of the parameter. Measured on 12 Dec 2026 on main `21a82d9` (bp000; bp050 is the same):
+`parity.md` has one table per configuration. Each cell gives the number of checks, `pass` or the number of failures, and the largest error in the unit of the parameter. Measured on 14 Dec 2026 on main `3e773f8` (bp000; bp050 is the same):
 
 | Parameters | Gazebo | MuJoCo | Isaac |
 |---|---|---|---|
@@ -165,7 +165,7 @@ How to read it:
 - **The 2 Gazebo friction failures are a known finding.** The wheels and castors get the friction the description states. The chassis (`base_link`, stated 0.2) still states its friction in a form the conversion drops, so Gazebo uses its default of 1 there. The fix is platform-sw #218 (proposed in platform-sw #229); until the platform pin includes it, the test is an expected failure (xfail) that names that issue.
 - **Gripper convention.** Closed is 0 on both hands; open is +0.7854 rad on the left hand and −0.7854 rad on the right. Gazebo and MuJoCo agree with the description on the ranges and on where the fingertips are: 0.08 mm apart closed, 133.1 mm open. Send each hand its own open value, never one number for both: in MuJoCo the right hand silently stays closed.
 - **Collision policy.** The table lists whether robot links collide with each other in each simulator. MuJoCo: on, with the pairs the MoveIt configuration disables left out. Gazebo and Isaac Sim: off. This is printed as a declared difference, not hidden.
-- **Base camera field of view.** MuJoCo's `base_camera` uses the Gemini 336L datasheet (68 deg vertical); the Gazebo camera sensor is still provisional (46.82 deg). The report prints this as a declared difference.
+- **Base camera field of view.** MuJoCo's `base_camera` uses the Gemini 336L datasheet (68 deg vertical). Gazebo's base camera sensor, the Gemini 336L RGB-D sensor of platform-sw #53, is set to 46.82 deg vertical at 640 x 480. The report prints this as a declared difference.
 - **Isaac is BLOCKED, not passed.** The Isaac Sim model is built on a GPU machine. Until one is available, the import job is generated and checked here, but the Isaac model itself is not.
 
 ## Known limits
