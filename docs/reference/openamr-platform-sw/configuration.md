@@ -1,5 +1,5 @@
 ---
-title: Configuration
+title: "Configuration (platform software)"
 tags: [builder, developer]
 description: Launch arguments, environment variables and parameter locations for the OpenAMRobot ROS 2 stack.
 ---

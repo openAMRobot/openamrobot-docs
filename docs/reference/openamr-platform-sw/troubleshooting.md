@@ -1,5 +1,5 @@
 ---
-title: Troubleshooting
+title: "Troubleshooting (platform software)"
 tags: [builder, developer]
 description: The failures that actually happen in the OpenAMRobot ROS 2 stack, and how to fix them.
 ---

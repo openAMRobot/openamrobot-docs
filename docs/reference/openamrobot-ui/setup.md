@@ -1,5 +1,5 @@
 ---
-title: Set up
+title: "Set up (operator UI)"
 tags: [builder, developer]
 description: Run the OpenAMRobot dashboard in Demo Mode or against a real robot.
 ---

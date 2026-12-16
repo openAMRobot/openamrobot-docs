@@ -1,5 +1,5 @@
 ---
-title: Concepts
+title: "Concepts (platform software)"
 tags: [builder, developer]
 description: How navigation, docking and the command chain actually work in the OpenAMRobot stack.
 ---

@@ -1,5 +1,5 @@
 ---
-title: Tutorials
+title: "Tutorials (operator UI)"
 tags: [beginner, builder, developer]
 description: Three worked tasks in the OpenAMRobot dashboard, starting with no robot at all.
 ---
