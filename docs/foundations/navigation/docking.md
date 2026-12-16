@@ -108,8 +108,8 @@ where people walk are a hazard, and a shorting risk from dropped metal objects.
 
 - [AprilTag](https://april.eecs.umich.edu/software/apriltag)
 - [apriltag_ros](https://github.com/christianrauch/apriltag_ros)
-- [Nav2 docking server](https://docs.nav2.org/configuration/packages/configuring-docking-server.html)
-- [Camera calibration in ROS](https://docs.nav2.org/tutorials/docs/camera_calibration.html)
+- [Nav2 docking server](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/configuring_docking_server/)
+- [Camera calibration in ROS](https://docs.nav2.org/jazzy/tutorials/general_tutorials/camera_calibration/camera_calibration/)
 
 ## Related
 
