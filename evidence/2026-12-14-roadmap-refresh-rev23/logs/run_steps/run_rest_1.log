@@ -1,0 +1,11 @@
+rev23: 121 parts, 23 components, 70 superseded parts, A only 2, B only 9
+parts 188 errors 0
+self-check vs page: 168 parts, max deviation 71.000 mm [('head_camera_bracket', 0.0710000029206276), ('head_camera', 0.02560000004981855), ('adapter_plate', 0.010000008583068931)]
+Traceback (most recent call last):
+  File "/home/user/openamrobot-docs/scripts/roadmap_model/analyse.py", line 1145, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/openamrobot-docs/scripts/roadmap_model/analyse.py", line 428, in main
+    lo, hi = names[nid].v0.min(0), names[nid].v0.max(0)
+             ~~~~~^^^^^
+KeyError: 'imu'

@@ -1,0 +1,11 @@
+hardware.html sections written
+rev23 page sections written: hardware, architecture, index, robot, exploded
+/tmp/claude-0/s/996170693497/scratchpad/venv/lib/python3.13/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+solids 208 -> /home/user/openamrobot-docs/docs/assets/roadmap/model/export/openamrobot2_layout.step 6062233
+{"parts":180,"mismatches":0,"robot_state":{"lift":0.99,"bp":"bp000","hp":30},"exploded_home_offset_m":0,"errors":0}
+Roadmap check failed:
+  ERROR: STATE.md: STATE.md snapshot figure 8 Dec 2026, the generated files give 14 Dec 2026
+  ERROR: STATE.md: STATE.md sync_audit figure 126, 0, the generated files give 180, 0
+  ERROR: STATE.md: STATE.md issues figure 0, 10, 39, the generated files give 0, 14, 27
+  ERROR: STATE.md: STATE.md parity figure 50, 24, 3, 8, the generated files give 50, 12, 29, 6

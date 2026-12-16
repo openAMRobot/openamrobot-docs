@@ -1,0 +1,5 @@
+rev23: 121 parts, 23 components, 70 superseded parts, A only 2, B only 9
+parts 188 errors 0
+self-check vs page: 168 parts, max deviation 9.000 mm [('lidar', 0.008999953508377068), ('second_estop', 0.0029999997287988647), ('r23_harness_a', 0.0007368483543396254)]
+{"blocker": 0, "major": 190, "minor": 244} {"L1000": [88.3, [0.0284, -0.0018, 0.3165]], "L1350": [88.3, [0.0284, -0.0018, 0.3917]]} {"L1000": {"margin_fore_m": 0.2467, "margin_aft_m": 0.3034, "margin_lat_m": 0.2132, "a_max_fore": 7.64, "a_max_lat": 6.61, "com_z": 0.3165}, "L1350": {"margin_fore_m": 0.2467, "margin_aft_m": 0.3034, "margin_lat_m": 0.2132, "a_max_fore": 6.18, "a_max_lat": 5.34, "com_z": 0.3917}}
+mass count-once check failed at L1000: listed twice []; link sum differs {'PWR-003': (0.304, 0.3), 'PWR-017': (0.397, 0.4), 'PWR-022': (0.047, 0.05), 'PWR-027': (0.288, 0.29)}; extra []

@@ -1,0 +1,20 @@
+combined_robot.urdf 103464 bytes
+combined_robot_bp050.urdf 103464 bytes
+tof_mount_hole22                 solids 2 valid True mass 0.021 kg  stl 82 kB
+tof_mount_window30x23            solids 2 valid True mass 0.020 kg  stl 77 kB
+ultrasonic_mount                 solids 2 valid True mass 0.009 kg  stl 27 kB
+ultrasonic_mount_tilt3           solids 2 valid True mass 0.011 kg  stl 28 kB
+ultrasonic_mount_tilt6           solids 2 valid True mass 0.014 kg  stl 28 kB
+gemini_mount                     solids 2 valid True mass 0.079 kg  stl 104 kB
+zed_bracket                      solids 2 valid True mass 0.437 kg  stl 70 kB
+getac_pocket                     solids 5 valid True mass 0.461 kg  stl 69 kB
+lift_base_plate                  solids 1 valid True mass 1.291 kg  stl 85 kB
+adapter_post                     solids 7 valid True mass 1.546 kg  stl 106 kB
+rear_estop_housing               solids 2 valid True mass 0.080 kg  stl 53 kB
+motor_bracket                    solids 1 valid True mass 0.279 kg  stl 22 kB
+lift_sensor_set                  solids 9 valid True mass 0.652 kg  stl 42 kB
+battery_tray                     solids 4 valid True mass 1.479 kg  stl 55 kB
+index.json: 11 items
+GI-080 (manual layout): no fit [] clashes ['rear_plate / ultrasonic_mount_rear_left 0.0 mm', 'rz_fchg / ultrasonic_mount_rear_left 0.0 mm', 'rear_plate / ultrasonic_mount_rear_right 0.0 mm', 'rear_plate / tof_mount_rear 0.0 mm', 'rz_disc / tof_mount_rear 0.0 mm']
+front bay: {'single': (11, [])}
+sensor body tof_front: drawn mesh is 2.28 mm off the source STL tof.stl in its frame

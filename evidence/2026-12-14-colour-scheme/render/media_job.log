@@ -1,0 +1,35 @@
+2026-12-14T01:34:58Z still 01
+wrote 01_robot_front_three_quarter_L1000
+errors 0 []
+2026-12-14T01:35:01Z still 02
+wrote 02_robot_rear_three_quarter_L1350
+errors 0 []
+2026-12-14T01:35:04Z still 03
+wrote 03_robot_side
+errors 0 []
+2026-12-14T01:35:07Z still 04
+wrote 04_base_cover_off_harness
+errors 0 []
+2026-12-14T01:35:11Z still 05
+wrote 05_rear_power_module
+errors 0 []
+2026-12-14T01:35:14Z still 06
+wrote 06_front_bay_side_zones
+errors 0 []
+2026-12-14T01:35:18Z still 07
+wrote 07_lift_column_rear
+errors 0 []
+2026-12-14T01:35:21Z still 08
+wrote 08_exploded_view
+errors 0 []
+2026-12-14T01:35:24Z static and poster frames
+2026-12-14T01:35:31Z caption and jpeg
+01_robot_front_three_quarter_L1000.jpg 2560 1440 q 90 106877
+02_robot_rear_three_quarter_L1350.jpg 2560 1440 q 90 86965
+03_robot_side.jpg 2560 1440 q 90 95601
+04_base_cover_off_harness.jpg 2560 1440 q 90 223822
+05_rear_power_module.jpg 2560 1440 q 90 222849
+06_front_bay_side_zones.jpg 2560 1440 q 90 226510
+07_lift_column_rear.jpg 2560 1440 q 90 105374
+08_exploded_view.jpg 2560 1440 q 90 135207
+2026-12-14T01:35:32Z ALL_DONE

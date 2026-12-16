@@ -10,10 +10,12 @@
  *    openarm_description URDF (upstream licence);
  *  - the upper-body primitives below (lift base plate, lift column, adapter plate, arm profile,
  *    head camera), dimensions from openamr-upperbody-hw docs/mechanical/upper_body_option_B.md;
- *  - model/finish.json: finish colours (RAL reference, sRGB approximation) keyed by part id, and the
- *    material class of each part (physically based roughness and metalness, small procedural
- *    textures generated below at load). Without it the model keeps its previous colours and values.
- *    No geometry depends on it.
+ *  - model/finish.json: the colour scheme (Product Owner decision of 14 Dec 2026) as one rule per part
+ *    class (outside sheet, inside sheet, inside printed, outside printed: colour, finish and material
+ *    class of every part the rule lists), the parts that keep their earlier colour, and the material
+ *    classes (physically based roughness and metalness, small procedural textures generated below at
+ *    load). Every part colour of the pages comes from it; no page sets one by hand. Without it the
+ *    model keeps its previous colours and values. No geometry depends on it.
  *
  * M.build is the one entry point of both pages (robot.html and exploded.html): it returns the robot
  * as one object (root group, part groups, lift and head pivots, arm rigs, materials). The pages only
@@ -61,13 +63,25 @@
       return x.status === 200 || (x.status === 0 && x.responseText) ? JSON.parse(x.responseText) : null;
     } catch (e) { return null; }
   })();
-  // {color, roughness, metalness} of a part id, or null when finish.json does not name it.
+  // Rule of part id in finish.json rules (a rule or a variant of a rule: colour, finish, class, rule name), or null.
+  M.RULE_OF = (function () {
+    var out = {}, R = (M.FINISH && M.FINISH.rules) || {};
+    Object.keys(R).forEach(function (name) {
+      var r = R[name], add = function (v, key) { (v.parts || []).forEach(function (id) { out[id] = {colour: v.colour, finish: v.finish, cls: v['class'], rule: key}; }); };
+      add(r, name);
+      Object.keys(r.variants || {}).forEach(function (k) { add(r.variants[k], name + '.' + k); });
+    });
+    return out;
+  })();
+  M.ruleOf = function (id) { return M.RULE_OF[id] || null; };
+  // {color, roughness, metalness} of a part id (its rule, else its entry in parts), or null when finish.json does not name it.
   M.finishOf = function (id) {
-    var f = M.FINISH, p = f && f.parts && f.parts[id], c = p && f.colours[p.ral], k = p && f.finishes[p.finish];
+    var f = M.FINISH, p = M.RULE_OF[id] || (f && f.parts && f.parts[id]), c = p && f.colours[p.colour], k = p && f.finishes[p.finish];
     return c && k ? {color: parseInt(c.srgb.slice(1), 16), roughness: k.roughness, metalness: k.metalness} : null;
   };
-  // Material class of part id (primitive prim of a GLB node, or a named sub-part), or null.
+  // Material class of part id (primitive prim of a GLB node, or a named sub-part), or null. A rule classes the whole part.
   M.classOf = function (id, prim) {
+    if (M.RULE_OF[id]) return M.RULE_OF[id].cls || null;
     var c = M.FINISH && M.FINISH.class_of && M.FINISH.class_of[id];
     if (!c || typeof c === 'string') return c || null;
     return c[String(prim)] || c['*'] || null;
@@ -299,7 +313,7 @@
 {"id": "adapter_plate", "name": "Adapter plate (rev G)", "qty": 1, "geometry": "cad", "bom": "MEC-004", "purpose": "10 mm plate on the lift top that carries the arm post and the junction box, 425 x 100 mm, top face 834 mm above the floor with the lift retracted. Rev G keeps the rear extension; the flag rod it carried is removed (BOM 7.17-F: lift stop sensor set not fitted).", "source": "Part MEC-004 adapter plate rev G of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["adapter_plate"]},
 {"id": "junction_box", "name": "Junction box on the adapter plate", "qty": 1, "geometry": "cad", "bom": "no BOM line (CAD parts UPR-J01 tray rev D and lid rev F)", "purpose": "Printed junction box on the adapter plate behind the arm post, 265 x 100 x 60 mm: lengthened by 60 mm to the post (owner decision of 8 Dec 2026); the CAD of 6 Dec 2026 shows the shorter box. Everything ahead of x 100 mm is moved 60 mm forward, so the front end meets the 60 x 60 post as it meets the 60 x 120 post in the CAD: the front wall is at x 238 mm, 2 mm behind the rear face of the post, the two side lugs run along the post sides to x 260 mm, and the cable duct stands on the lid over its cable opening. Not hidden: the lowest fixing mark of the duct on the post, a mark of the earlier model, overlaps the top of the front wall by 3 mm. Its lid carries the seat of the second E-stop.", "source": "Parts UPR-J01 junction box tray rev D and UPR-J01 junction box lid rev F of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173); lengthened by 60 mm in model/upper_cad.json (owner decision of 8 Dec 2026)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["junction_box"]},
 {"id": "arm_profile", "name": "Arm post 60 x 60", "qty": 1, "geometry": "primitive", "bom": "MEC-003", "purpose": "Arm post, 60 x 60 x 340 mm, on the adapter plate (owner decision of 7 Dec 2026). The CAD of 6 Dec 2026 still shows a 60 x 120 post; a changed CAD is requested and none was issued when read on 8 Dec 2026; the 60 x 60 post is drawn as the front half of that post, x 240 to 300 mm. BOM 7.17-F MEC-003 still names the 60 x 120 profile HFS6-60120. The arm bases, the end threads and the camera parts sit on this half.", "source": "Owner decision of 7 Dec 2026 (60 x 60 mm); position and length from the post of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["arm_profile"]},
-{"id": "slot_cover_strips", "name": "Slot cover strips", "qty": 2, "geometry": "primitive", "bom": "no BOM line (proposed profile accessory)", "purpose": "Two thin cosmetic strips in the front-most slot of each side face of the arm profile, above the arm mounts, about 85 mm long; colour from model/finish.json. Not in the CAD of 6 Dec 2026; the earlier proposal is kept.", "source": "Primitive drawn on the arm profile of option B; colour RAL 5018 (cyan reference) from model/finish.json", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["slot_cover_strips"]},
+{"id": "slot_cover_strips", "name": "Slot cover strips", "qty": 2, "geometry": "primitive", "bom": "no BOM line (proposed profile accessory)", "purpose": "Two thin cosmetic strips in the front-most slot of each side face of the arm profile, above the arm mounts, about 85 mm long; colour from model/finish.json. Not in the CAD of 6 Dec 2026; the earlier proposal is kept.", "source": "Primitive drawn on the arm profile of option B; cyan, colour from model/finish.json", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["slot_cover_strips"]},
 {"id": "post_duct", "name": "Post cable duct", "qty": 1, "geometry": "cad", "bom": "no BOM line (CAD parts UPR-J04-1, UPR-J04-2, UPR-J04-3)", "purpose": "Printed cable duct on the rear face of the arm post, from 894 mm above the floor (the height of the junction box lid) to the post top. The duct is fixed to the rear face of the post (owner decision of 7 Dec 2026). With the 60 x 60 post that face is at x 240 mm, so the duct is drawn at x 221 to 240 mm: 60 mm ahead of its place in the CAD of 6 Dec 2026, which has it on the 60 x 120 post at x 161 to 180 mm. The junction box is lengthened by 60 mm to the post (owner decision of 8 Dec 2026), so the lower end of the duct stands on its lid again, over the cable opening of the lid, as in the CAD.", "source": "Parts UPR-J04-1 post duct upper rev A, UPR-J04-2 post duct lower rev A and UPR-J04-3 post duct cover rev A of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["post_duct"]},
 {"id": "screen_pockets", "name": "Tablet mount: screen pockets and jaws", "qty": 1, "geometry": "cad", "bom": "UI-002, MEC-012", "purpose": "Two printed screen pockets and two jaws behind the arm post that hold the operator tablet. BOM 7.17-F names the tablet mount UI-002 and its adapter MEC-012. The CAD labels these parts UI-003-L, UI-003-R, UI-004-L and UI-004-R, and UI-003 is the audio output in the BOM: the CAD part numbers are to be aligned with the BOM. The pockets are fixed to the post duct and move with it: x 193 to 225 mm, 60 mm ahead of their place in the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026).", "source": "Parts UI-003-L and UI-003-R screen pocket rev E and UI-004-L and UI-004-R portrait jaw rev C (CAD part names) of the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["screen_pockets"]},
 {"id": "openarm", "name": "OpenArm 2.0 arm", "qty": 2, "geometry": "cad", "bom": "ARM-001", "purpose": "Two 7-axis arms with grippers on the two side faces of the arm post. Joint 1 axis at x 270 mm and 990 mm above the floor with the lift retracted: 156 mm above the post bottom and 30 mm behind the post front face, as in the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026). The two arms keep the mutual arrangement of the bimanual model of the arm maker; the arm base frames are 30 mm either side of the centre plane with no rotation, as in the upstream openarm_description (v2.0 body reference points and example URDF) and in the CAD. The arms are drawn in a display pose.", "source": "OpenArm 2.0 meshes and kinematics from the upstream openarm_description URDF; mount point from the full-robot CAD of 6 Dec 2026 (assembly MMP.00.00.00.000 rev2, v173)", "link": "https://github.com/openAMRobot/openamr-upperbody-hw/blob/main/docs/mechanical/upper_body_option_B.md", "parts": ["openarm_left", "openarm_right"]},
@@ -313,7 +327,40 @@
     var m = M.PLACE.meta[c.id];
     if (m) for (var k in m) if (c[k] === undefined) c[k] = m[k];
   });
-  if (M.PLACE && M.PLACE.components) M.COMPONENTS = M.COMPONENTS.concat(M.PLACE.components);
+  if (M.PLACE && M.PLACE.components) {
+    // hardware rev23 (scripts/roadmap_model/rev23.py): registry components whose geometry rev23 removed are dropped;
+    // a rev23 component with the id of a registry component replaces it
+    var RP = M.PLACE.registry_patch || {}, drop = {};
+    (RP.drop || []).forEach(function (id) { drop[id] = true; });
+    M.PLACE.components.forEach(function (c) { if (c.rev23) drop[c.id] = true; });
+    M.COMPONENTS = M.COMPONENTS.filter(function (c) { return !drop[c.id]; }).concat(M.PLACE.components);
+  }
+  M.BASE_URL = (function () { var s = document.currentScript; return s && s.src ? s.src.replace(/[^/]*$/, '') : 'model/'; })();
+  // Compute variant of hardware rev23 (placement.json variants): 'A' (default, Orin on the J401 carrier) or 'B' (option,
+  // Thor with its converter on the lower panel LWP-01). Never both: the parts of the other variant are hidden.
+  M.VARIANT = (M.PLACE && M.PLACE.variants && M.PLACE.variants['default']) || 'A';
+  (function () { var m = /[?&]variant=([AB])\b/.exec(location.search || ''); if (m) M.VARIANT = m[1]; })();  // ?variant=B
+  M.variantOf = function (pid) { var V = M.PLACE && M.PLACE.variants; return (V && V.parts[pid]) || 'AB'; };
+  M.setVariant = function (R, v) {
+    var V = M.PLACE && M.PLACE.variants;
+    M.VARIANT = R.variant = v;
+    if (!V) return;
+    for (var pid in V.parts) (R.parts[pid] || []).forEach(function (g) {
+      // a part of the other variant moves into a hidden holder in its own parent (same frame), so that page code that
+      // shows or hides parts cannot show it
+      var on = V.parts[pid] === 'AB' || V.parts[pid] === v, home = g.userData.vParent || g.parent;
+      g.userData.vParent = home;
+      if (!home.userData.vOff) {
+        home.userData.vOff = new R.THREE.Group();
+        home.userData.vOff.name = 'other_variant';
+        home.userData.vOff.visible = false;
+        home.add(home.userData.vOff);
+      }
+      if (on && g.parent !== home) home.add(g);
+      if (!on && g.parent === home) home.userData.vOff.add(g);
+    });
+    if (R.root) R.root.updateMatrixWorld(true);
+  };
 
   // The robot materials that are not per part (the GLB nodes get theirs in M.base). alu, aluDark and anod:
   // aluminium of the lift column, lift stage and head bracket (class of lift_column, satin); lens: ZED Mini lenses (sensor glass class);
@@ -748,6 +795,24 @@
     return [];
   }
 
+  // The logo of the Product Owner on the front face of the chest cover UPR-F01 (placement.json logo, files in model/logo/,
+  // copied from botshare_logo_for_roadmap.zip, not redrawn): word above the two lower screws, emblem below; orange.
+  function chestLogo(THREE, g, L) {
+    var B = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
+    ['word', 'emblem'].forEach(function (k) {
+      var e = L[k], tex = new THREE.TextureLoader().load(M.BASE_URL + e.file, function () { if (M.onTexture) M.onTexture(); });
+      if ('colorSpace' in tex) tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(e.w, e.h), new THREE.MeshStandardMaterial({map: tex, transparent: true,
+        alphaTest: 0.35, roughness: 0.55, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2}));
+      m.quaternion.setFromRotationMatrix(B);
+      m.position.set(e.x, e.y, e.z);
+      m.name = 'logo_' + k;
+      m.userData.logo = true;
+      g.add(m);
+    });
+  }
+
   // ---------------------------------------------------------------- placement parts (model/placement.json)
   // Each geometry entry becomes a part group in its parent (base: robot root, floor frame; col: lift assembly;
   // mov: lift stage). Primitives: box (s size, p centre, r rotation), cyl (r, h, p, ax axis), tube (pts polyline, r),
@@ -766,6 +831,13 @@
         if (o !== undefined && o < 1) { mats[k].transparent = true; mats[k].opacity = o; mats[k].depthWrite = false; }
       }
       return mats[k];
+    };
+    var faded = {};
+    var finishedFaded = function (fm, pid, o) {  // the finish material of the part, at the opacity of the primitive if under 1
+      if (o === undefined || o >= 1) return fm;
+      var k = pid + '|' + o;
+      if (!faded[k]) { faded[k] = fm.clone(); faded[k].transparent = true; faded[k].opacity = o; faded[k].depthWrite = false; }
+      return faded[k];
     };
     var geo = function (q) {
       var k = q.t + JSON.stringify(q.t === 'box' ? q.s : [q.r, q.h]);
@@ -794,12 +866,14 @@
       var e = P.geometry[pid], c = info[pid] || {}, g = new THREE.Group();
       g.name = pid;
       g.userData = {id: pid, part: true, cid: c.id, provisional: c['class'] === 'provisional', placeholder: !!c.placeholder, proposed: !!c.proposed};
+      var fm = M.finishOf(pid) ? finishMat(THREE, pid, null) : null;  // a finish.json rule colours every primitive of the part
+      if (fm) g.userData.finish = (M.ruleOf(pid) || {}).rule || 'parts';
       e.prims.forEach(function (q) {
         if (q.t === 'tube') {
           tubeMeshes(q, mat(q.c, q.o)).forEach(function (k) { k.castShadow = true; k.receiveShadow = true; if (c.hq) k.userData.hq = true; g.add(k); });
           return;
         }
-        var m = new THREE.Mesh(geo(q), mat(q.c, q.o));
+        var m = new THREE.Mesh(geo(q), fm ? finishedFaded(fm, pid, q.o) : mat(q.c, q.o));
         if (q.t === 'box' && q.r) m.rotation.set(q.r[0], q.r[1], q.r[2]);
         if (q.t === 'cyl') { if (q.ax === 'x') m.rotation.z = Math.PI / 2; else if (q.ax === 'z') m.rotation.x = Math.PI / 2; }
         if (q.t !== 'tube' && q.t !== 'mesh') m.position.set(q.p[0], q.p[1], q.p[2]);
@@ -809,6 +883,7 @@
         if (q.n) m.name = q.n;
         g.add(m);
       });
+      if (P.logo && P.logo.part === pid) chestLogo(THREE, g, P.logo);
       (parents[e.group] || R.root).add(g);
       out.push(g);
     }
@@ -818,11 +893,20 @@
   // the layout of placement.json (rotation about their own centre, then translation; base_link frame) and hides the GLB nodes that
   // placement.json replaces (hide_glb: the single-row battery envelope, replaced by the cells in the two side pockets, A1).
   M.setFrontBay = function (R) {
-    var F = M.PLACE && M.PLACE.front_bay;
+    var F = M.PLACE && M.PLACE.front_bay, THREE_ = R.THREE;
     if (!F) return;
     var opt = F['default'];
     R.frontBay = opt;
     (M.PLACE.hide_glb || []).forEach(function (id) { (R.parts[id] || []).forEach(function (g) { g.visible = false; g.userData.hidden = true; }); });
+    // rev23: GLB nodes kept as meshes but moved to their rev23 box (glb_place: centre x, y and the bottom z of the box)
+    var GP = M.PLACE.glb_place || {};
+    R.root.updateMatrixWorld(true);
+    for (var gid in GP) (R.parts[gid] || []).forEach(function (g) {
+      g.position.set(0, 0, 0);
+      g.updateMatrixWorld(true);
+      var b = new THREE_.Box3().setFromObject(g), c = b.getCenter(new THREE_.Vector3());
+      g.position.set(GP[gid].centre[0] - c.x, GP[gid].centre[1] - c.y, GP[gid].min_z - b.min.z);
+    });
     var rel = (F.relocate || {})[opt] || {};
     (F.relocatable || []).forEach(function (id) {
       (R.parts[id] || []).forEach(function (g) {
@@ -850,7 +934,7 @@
   // scene items that are not registry parts) differs.
   M.build = function (THREE, o) {
     o = o || {};
-    var D = M.DIMS, mats = M.materials(THREE), R = {mats: mats, parts: {}, baseIds: {}, arms: {}};
+    var D = M.DIMS, mats = M.materials(THREE), R = {mats: mats, parts: {}, baseIds: {}, arms: {}, THREE: THREE};
     var add = function (id, g) { (R.parts[id] = R.parts[id] || []).push(g); };
     var root = R.root = new THREE.Group();
     root.name = 'OpenAMRobot';
@@ -886,6 +970,7 @@
     if (o.fittings) R.fit.wrist = wristCameras(THREE, root, mats);
     M.setFrontBay(R);
     M.prepare(THREE, root);
+    M.setVariant(R, o.variant || M.VARIANT);
     return R;
   };
 })();

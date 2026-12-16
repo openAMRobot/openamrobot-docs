@@ -14,6 +14,8 @@ description: One table for every capability of OpenAMRobot 2.0 at rc.1, with its
 [openamr-platform-sw](https://github.com/openAMRobot/openamr-platform-sw) at the candidate commits. This page is a
 summary as of 28 November 2026; the repositories are the record.
 
+**Where it is on the robot:** the [Progress page](/assets/roadmap/progress.html) of the interactive roadmap shows, per capability, its delivery status and verification level with the evidence behind each.
+
 !!! warning "Qualified means qualified in simulation"
     "Supported and qualified" on this page means: part of the supported profile and passed by the qualification runs
     of the candidate, in simulation. It never means physical, electrical or safety acceptance. Nothing in rc.1 has

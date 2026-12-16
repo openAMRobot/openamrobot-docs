@@ -1,0 +1,379 @@
+2026-12-14T02:11:07Z	gh api orgs/openAMRobot/repos?per_page=100&page=1	ERROR rc=1 gh: This GitHub API path is not available: sessions are bound to their configured repositories. Use repository-scoped endpoints (repos/{owner}/{repo}/...). (HTTP 403) {"message":"This GitHub API path is not available: sessions are bound to their configured repositories. Use repository-scoped endpoints (repos/{owner}/{repo}/...).","documentation_url":"https://docs.a
+2026-12-14T02:11:22Z	gh api repos/openAMRobot/openamrobot-embodied-ai	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:22Z	gh api repos/openAMRobot/openamrobot-manifest	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:22Z	gh api repos/openAMRobot/openamrobot-interfaces	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:22Z	gh api repos/openAMRobot/openamrobot-release	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:22Z	gh api repos/openAMRobot/openamr-upperbody-hw	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:22Z	gh api repos/openAMRobot/openamrobot-ui	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:22Z	gh api repos/openAMRobot/openamr-platform-hw	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:22Z	gh api repos/openAMRobot/openamrobot-docs	default_branch=main
+2026-12-14T02:11:22Z	gh api repos/openAMRobot/openamr-platform-fw	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:23Z	gh api repos/openAMRobot/openamrobot-manipulation	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:23Z	gh api repos/openAMRobot/openamr-upperbody-fw	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:23Z	gh api repos/openAMRobot/openamr	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:23Z	gh api repos/openAMRobot/openamrobot-comm	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:23Z	gh api repos/openAMRobot/openamrobot-docs/commits/main	sha=30b70778b65fd5c4d1946dada4d43928ad150438
+2026-12-14T02:11:23Z	gh api repos/openAMRobot/audits	ERROR rc=1 gh: GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repo {"message":"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to 
+2026-12-14T02:11:23Z	gh api repos/openAMRobot/openamrobot-docs/commits?sha=main&since=2026-12-08T03:52:00Z&per_page=100&page=1	count=19 first_sha=30b70778b65fd5c4d1946dada4d43928ad150438
+2026-12-14T02:11:24Z	gh api repos/openAMRobot/openamrobot-docs/pulls?state=all&sort=updated&direction=desc&per_page=100&page=1	count=100
+2026-12-14T02:11:25Z	gh api repos/openAMRobot/openamrobot-docs/branches?per_page=100&page=1	count=53
+2026-12-14T02:11:25Z	gh api repos/openAMRobot/openamrobot-docs/actions/runs?head_sha=30b70778b65fd5c4d1946dada4d43928ad150438&per_page=100&page=1	total_count=2 workflow_runs=2
+2026-12-14T02:11:26Z	gh api repos/openAMRobot/openamrobot-docs/actions/workflows?per_page=100&page=1	total_count=6
+2026-12-14T02:11:26Z	gh api repos/openAMRobot/openamrobot-docs/tags?per_page=100&page=1	count=1
+2026-12-14T02:11:26Z	gh api repos/openAMRobot/openamrobot-docs/releases?per_page=100&page=1	count=1
+2026-12-14T02:11:26Z	gh api repos/openAMRobot/openamr-platform-sw	default_branch=main
+2026-12-14T02:11:27Z	gh api repos/openAMRobot/openamr-platform-sw/commits/main	sha=19c62eb7dc374c442bcc93a541002bb460cce206
+2026-12-14T02:11:27Z	gh api repos/openAMRobot/openamr-platform-sw/commits?sha=main&since=2026-12-08T03:52:00Z&per_page=100&page=1	count=7 first_sha=19c62eb7dc374c442bcc93a541002bb460cce206
+2026-12-14T02:11:28Z	gh api repos/openAMRobot/openamr-platform-sw/pulls?state=all&sort=updated&direction=desc&per_page=100&page=1	count=100
+2026-12-14T02:11:28Z	gh api repos/openAMRobot/openamr-platform-sw/branches?per_page=100&page=1	count=81
+2026-12-14T02:11:29Z	gh api repos/openAMRobot/openamr-platform-sw/actions/runs?head_sha=19c62eb7dc374c442bcc93a541002bb460cce206&per_page=100&page=1	total_count=3 workflow_runs=3
+2026-12-14T02:11:29Z	gh api repos/openAMRobot/openamr-platform-sw/actions/workflows?per_page=100&page=1	total_count=16
+2026-12-14T02:11:30Z	gh api repos/openAMRobot/openamr-platform-sw/tags?per_page=100&page=1	count=2
+2026-12-14T02:11:30Z	gh api repos/openAMRobot/openamr-platform-sw/releases?per_page=100&page=1	count=1
+2026-12-14T02:11:30Z	gh api repos/openAMRobot/openamr-upperbody-sw	default_branch=main
+2026-12-14T02:11:31Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/main	sha=ea2005923d28b5c8f98ebd5c4deacb77b2c3cfd8
+2026-12-14T02:11:31Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits?sha=main&since=2026-12-08T03:52:00Z&per_page=100&page=1	count=10 first_sha=ea2005923d28b5c8f98ebd5c4deacb77b2c3cfd8
+2026-12-14T02:11:32Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls?state=all&sort=updated&direction=desc&per_page=100&page=1	count=100
+2026-12-14T02:11:33Z	gh api repos/openAMRobot/openamr-upperbody-sw/branches?per_page=100&page=1	count=100
+2026-12-14T02:11:33Z	gh api repos/openAMRobot/openamr-upperbody-sw/branches?per_page=100&page=2	count=50
+2026-12-14T02:11:33Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs?head_sha=ea2005923d28b5c8f98ebd5c4deacb77b2c3cfd8&per_page=100&page=1	total_count=6 workflow_runs=6
+2026-12-14T02:11:34Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/workflows?per_page=100&page=1	total_count=40
+2026-12-14T02:11:34Z	gh api repos/openAMRobot/openamr-upperbody-sw/tags?per_page=100&page=1	count=5
+2026-12-14T02:11:35Z	gh api repos/openAMRobot/openamr-upperbody-sw/releases?per_page=100&page=1	count=4
+2026-12-14T02:11:35Z	gh api repos/openAMRobot/.github	default_branch=main
+2026-12-14T02:11:35Z	gh api repos/openAMRobot/.github/commits/main	sha=5af19f0b91deb67c3b2f7f82f49aaef9e42697d3
+2026-12-14T02:11:36Z	gh api repos/openAMRobot/.github/commits?sha=main&since=2026-12-08T03:52:00Z&per_page=100&page=1	count=4 first_sha=5af19f0b91deb67c3b2f7f82f49aaef9e42697d3
+2026-12-14T02:11:36Z	gh api repos/openAMRobot/.github/pulls?state=all&sort=updated&direction=desc&per_page=100&page=1	count=95
+2026-12-14T02:11:37Z	gh api repos/openAMRobot/.github/branches?per_page=100&page=1	count=43
+2026-12-14T02:11:37Z	gh api repos/openAMRobot/.github/actions/runs?head_sha=5af19f0b91deb67c3b2f7f82f49aaef9e42697d3&per_page=100&page=1	total_count=1 workflow_runs=1
+2026-12-14T02:11:38Z	gh api repos/openAMRobot/.github/actions/workflows?per_page=100&page=1	total_count=7
+2026-12-14T02:11:38Z	gh api repos/openAMRobot/.github/tags?per_page=100&page=1	count=1
+2026-12-14T02:11:38Z	gh api repos/openAMRobot/.github/releases?per_page=100&page=1	count=1
+2026-12-14T02:12:05Z	gh api repos/openAMRobot/openamrobot-docs/actions/runs?branch=main&per_page=100&page=1	total_count=211 workflow_runs=100
+2026-12-14T02:12:07Z	gh api repos/openAMRobot/openamr-platform-sw/actions/runs?branch=main&per_page=100&page=1	total_count=110 workflow_runs=100
+2026-12-14T02:12:09Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs?branch=main&per_page=100&page=1	total_count=116 workflow_runs=100
+2026-12-14T02:12:11Z	gh api repos/openAMRobot/.github/actions/runs?branch=main&per_page=100&page=1	total_count=303 workflow_runs=100
+2026-12-14T02:12:21Z	gh api repos/openAMRobot/openamr-platform-sw/contents/ros2/src/openamrobot_description/urdf/gazebo_control.xacro?ref=19c62eb7dc374c442bcc93a541002bb460cce206	sha=f271e20ba4edeff2d6740657422803fb0fbcaf47
+2026-12-14T02:12:22Z	gh api repos/openAMRobot/openamr-platform-sw/contents/ros2/src/openamrobot_description/urdf/robot.sdf?ref=19c62eb7dc374c442bcc93a541002bb460cce206	sha=9fd974e9b39347707ef01de8f090e58397ed7c67
+2026-12-14T02:12:23Z	gh api repos/openAMRobot/openamr-platform-sw/contents/ros2/src/openamrobot_sil/config/sil.yaml?ref=19c62eb7dc374c442bcc93a541002bb460cce206	sha=e4aa4d2f2af0c59e62adf298b2a8dfd39089f54e
+2026-12-14T02:12:27Z	gh api repos/openAMRobot/openamr-platform-sw/issues/240	state=open
+2026-12-14T02:12:27Z	gh api repos/openAMRobot/openamr-platform-sw/issues/240/comments?per_page=100&page=1	count=7
+2026-12-14T02:12:34Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/243	state=closed merged_at=2026-12-13T21:30:28Z head.sha=fe70594508633a1d80c26833e07da265f7bef049
+2026-12-14T02:12:34Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/243/reviews?per_page=100&page=1	count=1
+2026-12-14T02:12:35Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/243/files?per_page=100&page=1	count=6 first_sha=f02218d20c3384148de6cd3237e3baf1fe380802
+2026-12-14T02:12:35Z	gh api repos/openAMRobot/openamr-platform-sw/commits/fe70594508633a1d80c26833e07da265f7bef049/check-runs?per_page=100&page=1	total_count=6 check_runs=6
+2026-12-14T02:12:36Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/170	state=open merged_at=None head.sha=388b1eba798c3a7c9f603fdc1681406c42d4b348
+2026-12-14T02:12:36Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/170/reviews?per_page=100&page=1	count=2
+2026-12-14T02:12:37Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/170/files?per_page=100&page=1	count=3 first_sha=f50834f1e7b27be0ad08bb44f87dda026c906206
+2026-12-14T02:12:37Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/388b1eba798c3a7c9f603fdc1681406c42d4b348/check-runs?per_page=100&page=1	total_count=22 check_runs=22
+2026-12-14T02:12:43Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs?head_sha=388b1eba798c3a7c9f603fdc1681406c42d4b348&per_page=100&page=1	total_count=7 workflow_runs=7
+2026-12-14T02:12:44Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49166646978/jobs?per_page=100&page=1	total_count=2 jobs=2
+2026-12-14T02:12:44Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49166646867/jobs?per_page=100&page=1	total_count=2 jobs=2
+2026-12-14T02:12:45Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49166646931/jobs?per_page=100&page=1	total_count=1 jobs=1
+2026-12-14T02:12:45Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49166647098/jobs?per_page=100&page=1	total_count=2 jobs=2
+2026-12-14T02:12:46Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49166646940/jobs?per_page=100&page=1	total_count=6 jobs=6
+2026-12-14T02:12:46Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49166646939/jobs?per_page=100&page=1	total_count=6 jobs=6
+2026-12-14T02:12:48Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49166646852/jobs?per_page=100&page=1	total_count=2 jobs=2
+2026-12-14T02:12:52Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151247607353/logs	10472 lines
+2026-12-14T02:12:53Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151247608049/logs	14983 lines
+2026-12-14T02:13:09Z	gh api repos/openAMRobot/openamr-platform-sw/actions/runs/49166456104	ok
+2026-12-14T02:13:09Z	gh api repos/openAMRobot/openamr-platform-sw/actions/runs/49166456104/jobs?per_page=100&page=1	total_count=1 jobs=1
+2026-12-14T02:13:10Z	gh api repos/openAMRobot/openamr-platform-sw/actions/jobs/151247025053/logs	4916 lines rc=0
+2026-12-14T02:13:11Z	gh api repos/openAMRobot/openamr-platform-sw/actions/runs/49166456099	ok
+2026-12-14T02:13:11Z	gh api repos/openAMRobot/openamr-platform-sw/actions/runs/49166456099/jobs?per_page=100&page=1	total_count=2 jobs=2
+2026-12-14T02:13:11Z	gh api repos/openAMRobot/openamr-platform-sw/actions/jobs/151247024992/logs	299 lines rc=0
+2026-12-14T02:13:12Z	gh api repos/openAMRobot/openamr-platform-sw/actions/jobs/151247025200/logs	712 lines rc=0
+2026-12-14T02:13:12Z	gh api repos/openAMRobot/openamr-platform-sw/actions/runs/48979922013	ok
+2026-12-14T02:13:13Z	gh api repos/openAMRobot/openamr-platform-sw/actions/runs/48979922013/jobs?per_page=100&page=1	total_count=3 jobs=3
+2026-12-14T02:13:13Z	gh api repos/openAMRobot/openamr-platform-sw/actions/jobs/150650131929/logs	274 lines rc=0
+2026-12-14T02:13:14Z	gh api repos/openAMRobot/openamr-platform-sw/actions/jobs/150650132122/logs	880 lines rc=0
+2026-12-14T02:13:15Z	gh api repos/openAMRobot/openamr-platform-sw/actions/jobs/150650132304/logs	272 lines rc=0
+2026-12-14T02:13:15Z	gh api repos/openAMRobot/openamr-platform-sw/actions/runs/48928265159	ok
+2026-12-14T02:13:15Z	gh api repos/openAMRobot/openamr-platform-sw/actions/runs/48928265159/jobs?per_page=100&page=1	total_count=1 jobs=1
+2026-12-14T02:13:16Z	gh api repos/openAMRobot/openamr-platform-sw/actions/jobs/150486690715/logs	2469 lines rc=0
+2026-12-14T02:13:22Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49107986002	ok
+2026-12-14T02:13:23Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49107986002/jobs?per_page=100&page=1	total_count=6 jobs=6
+2026-12-14T02:13:23Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937264/logs	14963 lines rc=0
+2026-12-14T02:13:24Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937433/logs	16094 lines rc=0
+2026-12-14T02:13:25Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937434/logs	18437 lines rc=0
+2026-12-14T02:13:26Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937438/logs	17566 lines rc=0
+2026-12-14T02:13:27Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937509/logs	16418 lines rc=0
+2026-12-14T02:13:28Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937518/logs	21322 lines rc=0
+2026-12-14T02:13:29Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49107986031	ok
+2026-12-14T02:13:29Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49107986031/jobs?per_page=100&page=1	total_count=2 jobs=2
+2026-12-14T02:13:30Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937100/logs	8367 lines rc=0
+2026-12-14T02:13:31Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49107985998	ok
+2026-12-14T02:13:31Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49107985998/jobs?per_page=100&page=1	total_count=1 jobs=1
+2026-12-14T02:13:31Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937204/logs	12076 lines rc=0
+2026-12-14T02:13:32Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49107986030	ok
+2026-12-14T02:13:33Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49107986030/jobs?per_page=100&page=1	total_count=2 jobs=2
+2026-12-14T02:13:33Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937256/logs	13183 lines rc=0
+2026-12-14T02:13:34Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49010562627	ok
+2026-12-14T02:13:34Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49010562627/jobs?per_page=100&page=1	total_count=3 jobs=3
+2026-12-14T02:13:35Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/150748442676/logs	23413 lines rc=0
+2026-12-14T02:13:36Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/150757078110/logs	23930 lines rc=0
+2026-12-14T02:13:37Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/150766588441/logs	875 lines rc=0
+2026-12-14T02:13:41Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49107986002	ok
+2026-12-14T02:13:41Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49107986002/jobs?per_page=100&page=1	total_count=6 jobs=6
+2026-12-14T02:13:42Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937264/logs	14963 lines rc=0
+2026-12-14T02:13:42Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937433/logs	16094 lines rc=0
+2026-12-14T02:13:43Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937434/logs	18437 lines rc=0
+2026-12-14T02:13:44Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937438/logs	17566 lines rc=0
+2026-12-14T02:13:45Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151060937509/logs	16418 lines rc=0
+2026-12-14T02:13:52Z	gh api repos/openAMRobot/.github/contents/.github/workflows/repository-quality-reusable.yml?ref=5af19f0b91deb67c3b2f7f82f49aaef9e42697d3	sha=419abd3c45ebd0069de8b6a6f6cf695ca81ab6c1
+2026-12-14T02:13:57Z	gh api repos/openAMRobot/openamrobot-docs/contents/.github/workflows/repository-quality.yml?ref=30b70778b65fd5c4d1946dada4d43928ad150438	sha=d2fe2e5928331d209ee2090f23c196e69fd9900c
+2026-12-14T02:13:57Z	gh api repos/openAMRobot/openamr-platform-sw/contents/.github/workflows/repository-quality.yml?ref=19c62eb7dc374c442bcc93a541002bb460cce206	sha=d2fe2e5928331d209ee2090f23c196e69fd9900c
+2026-12-14T02:13:57Z	gh api repos/openAMRobot/openamr-upperbody-sw/contents/.github/workflows/repository-quality.yml?ref=ea2005923d28b5c8f98ebd5c4deacb77b2c3cfd8	sha=d2fe2e5928331d209ee2090f23c196e69fd9900c
+2026-12-14T02:13:57Z	gh api repos/openAMRobot/.github/contents/.github/workflows/repository-quality.yml?ref=5af19f0b91deb67c3b2f7f82f49aaef9e42697d3	sha=91f7da1d9208a257851eeb20369faf5ae9f0c71d
+2026-12-14T02:14:01Z	gh api repos/openAMRobot/.github/actions/runs/49172028314	ok
+2026-12-14T02:14:01Z	gh api repos/openAMRobot/.github/actions/runs/49172028314/jobs?per_page=100&page=1	total_count=4 jobs=4
+2026-12-14T02:14:02Z	gh api repos/openAMRobot/.github/actions/jobs/151264803646/logs	3490 lines rc=0
+2026-12-14T02:14:03Z	gh api repos/openAMRobot/.github/actions/jobs/151264803924/logs	826 lines rc=0
+2026-12-14T02:14:03Z	gh api repos/openAMRobot/.github/actions/jobs/151264804083/logs	533 lines rc=0
+2026-12-14T02:14:14Z	gh api repos/openAMRobot/openamrobot-docs/pulls/139/reviews?per_page=100&page=1	count=0
+2026-12-14T02:14:15Z	gh api repos/openAMRobot/openamrobot-docs/commits/12aac3f8b1b99389d6077221023339727eb9fbde/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:15Z	gh api repos/openAMRobot/openamrobot-docs/pulls/135/reviews?per_page=100&page=1	count=3
+2026-12-14T02:14:16Z	gh api repos/openAMRobot/openamrobot-docs/commits/fed0a5fdb957d860ada8c544bdbbd5e6bc3a9a0c/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:16Z	gh api repos/openAMRobot/openamrobot-docs/pulls/131/reviews?per_page=100&page=1	count=3
+2026-12-14T02:14:17Z	gh api repos/openAMRobot/openamrobot-docs/commits/467f8ab65d50af01834dac69f7ea4f0e3704aecb/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:17Z	gh api repos/openAMRobot/openamrobot-docs/pulls/133/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:18Z	gh api repos/openAMRobot/openamrobot-docs/commits/34ecfd0d79ae8c7dade2fe0691cfab3958cfabac/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:18Z	gh api repos/openAMRobot/openamrobot-docs/pulls/134/reviews?per_page=100&page=1	count=3
+2026-12-14T02:14:19Z	gh api repos/openAMRobot/openamrobot-docs/commits/c1b9cb41301d22fbab692109935d53e14e18b5db/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:19Z	gh api repos/openAMRobot/openamrobot-docs/pulls/138/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:20Z	gh api repos/openAMRobot/openamrobot-docs/commits/bdb1c79e94c34aed44981cb2d8e76f0a5b8da3e3/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:20Z	gh api repos/openAMRobot/openamrobot-docs/pulls/136/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:21Z	gh api repos/openAMRobot/openamrobot-docs/commits/65467971cca1bb7ff76859b581e5fcfbd0e28cbc/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:21Z	gh api repos/openAMRobot/openamrobot-docs/pulls/132/reviews?per_page=100&page=1	count=3
+2026-12-14T02:14:22Z	gh api repos/openAMRobot/openamrobot-docs/commits/a5a11b87b78c736d4e9d2df02f8f6f53a11b0f66/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:22Z	gh api repos/openAMRobot/openamrobot-docs/pulls/137/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:22Z	gh api repos/openAMRobot/openamrobot-docs/commits/ac6b23f10bb8b464d2fc2b762e5bb52460e1b504/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:23Z	gh api repos/openAMRobot/openamrobot-docs/pulls/124/reviews?per_page=100&page=1	count=6
+2026-12-14T02:14:23Z	gh api repos/openAMRobot/openamrobot-docs/commits/4e0ae9d8dcd0fb945d6f59ae58c0e865815237c0/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:24Z	gh api repos/openAMRobot/openamrobot-docs/pulls/130/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:24Z	gh api repos/openAMRobot/openamrobot-docs/commits/f2d286ca0523d672fac36206d4bdc7a5c7b185c0/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:25Z	gh api repos/openAMRobot/openamrobot-docs/pulls/128/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:26Z	gh api repos/openAMRobot/openamrobot-docs/commits/e243bf9478ee541180bc1aba516359e8829a13cb/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:26Z	gh api repos/openAMRobot/openamrobot-docs/pulls/126/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:27Z	gh api repos/openAMRobot/openamrobot-docs/commits/0addd1e1bb0c20aa8a2024bbeecca9b385f39159/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:27Z	gh api repos/openAMRobot/openamrobot-docs/pulls/129/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:28Z	gh api repos/openAMRobot/openamrobot-docs/commits/1ff9c106d6dfe8bf13e5b7e3ea04e7ea4073e9c9/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:28Z	gh api repos/openAMRobot/openamrobot-docs/pulls/127/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:29Z	gh api repos/openAMRobot/openamrobot-docs/commits/f5e1b190233894b77c493dc219c3f535bcd02174/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:29Z	gh api repos/openAMRobot/openamrobot-docs/pulls/125/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:30Z	gh api repos/openAMRobot/openamrobot-docs/commits/24539f1448c88c449381e39258799a88684f53af/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:30Z	gh api repos/openAMRobot/openamrobot-docs/pulls/123/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:31Z	gh api repos/openAMRobot/openamrobot-docs/commits/10d7c46b193c0b35213a8bc5d736f59d2ea35906/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:31Z	gh api repos/openAMRobot/openamrobot-docs/pulls/88/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:32Z	gh api repos/openAMRobot/openamrobot-docs/commits/a47c7fc2c2a15d0e7a2607e1b32e698a88a7800e/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:32Z	gh api repos/openAMRobot/openamrobot-docs/pulls/89/reviews?per_page=100&page=1	count=0
+2026-12-14T02:14:33Z	gh api repos/openAMRobot/openamrobot-docs/commits/9bff2fb17b86d233863351487cde41906638227f/check-runs?per_page=100&page=1	total_count=1 check_runs=1
+2026-12-14T02:14:33Z	gh api repos/openAMRobot/openamrobot-docs/pulls/87/reviews?per_page=100&page=1	count=0
+2026-12-14T02:14:33Z	gh api repos/openAMRobot/openamrobot-docs/commits/012494401554d1a0d5577bc03db53d38098e715b/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:34Z	gh api repos/openAMRobot/openamrobot-docs/pulls/90/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:34Z	gh api repos/openAMRobot/openamrobot-docs/commits/1ced0948a5c2209cbe8d5c0edee487fe8883ce1a/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:35Z	gh api repos/openAMRobot/openamrobot-docs/pulls/121/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:35Z	gh api repos/openAMRobot/openamrobot-docs/commits/0e93aa10aed5f4658bc0b13d7c7892b55a0073ed/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:36Z	gh api repos/openAMRobot/openamrobot-docs/pulls/118/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:36Z	gh api repos/openAMRobot/openamrobot-docs/commits/e62bf634ef5b5635b18dfc3c89f6a6a18362dedd/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:37Z	gh api repos/openAMRobot/openamrobot-docs/pulls/119/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:37Z	gh api repos/openAMRobot/openamrobot-docs/commits/e6c163e0a0f3f879c24af35d59d3af7fb202993d/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:38Z	gh api repos/openAMRobot/openamrobot-docs/pulls/117/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:38Z	gh api repos/openAMRobot/openamrobot-docs/commits/aeddaaebcb630e5585fd95763edf507a72327e39/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:39Z	gh api repos/openAMRobot/openamrobot-docs/pulls/114/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:39Z	gh api repos/openAMRobot/openamrobot-docs/commits/892e238a1e69a9e8b300f01371fc99f4cb640f78/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:39Z	gh api repos/openAMRobot/openamrobot-docs/pulls/113/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:40Z	gh api repos/openAMRobot/openamrobot-docs/commits/79aa1d18d010a7219ac8425af7e333cd2ab23a3a/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:40Z	gh api repos/openAMRobot/openamrobot-docs/pulls/116/reviews?per_page=100&page=1	count=0
+2026-12-14T02:14:41Z	gh api repos/openAMRobot/openamrobot-docs/commits/601cd734701addf6b28cb8ba209672ba148046c9/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:41Z	gh api repos/openAMRobot/openamrobot-docs/pulls/115/reviews?per_page=100&page=1	count=0
+2026-12-14T02:14:42Z	gh api repos/openAMRobot/openamrobot-docs/commits/cf70de80f2d296a9bcf5364bc92ff706f4ecf569/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:42Z	gh api repos/openAMRobot/openamrobot-docs/pulls/102/reviews?per_page=100&page=1	count=8
+2026-12-14T02:14:43Z	gh api repos/openAMRobot/openamrobot-docs/commits/367054d04f5b38326bbf9538f27f4865b8738e73/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:43Z	gh api repos/openAMRobot/openamrobot-docs/pulls/112/reviews?per_page=100&page=1	count=0
+2026-12-14T02:14:43Z	gh api repos/openAMRobot/openamrobot-docs/commits/4767e6dbfee96c657625ca23151ba33cdf03e295/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:14:44Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/246/reviews?per_page=100&page=1	count=0
+2026-12-14T02:14:44Z	gh api repos/openAMRobot/openamr-platform-sw/commits/279de0b0904f3a45a7d61a002632006e687c4160/check-runs?per_page=100&page=1	total_count=8 check_runs=8
+2026-12-14T02:14:45Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/241/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:45Z	gh api repos/openAMRobot/openamr-platform-sw/commits/685085bae10c7e3da64bc365b402f961bb19446a/check-runs?per_page=100&page=1	total_count=4 check_runs=4
+2026-12-14T02:14:46Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/243/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:46Z	gh api repos/openAMRobot/openamr-platform-sw/commits/fe70594508633a1d80c26833e07da265f7bef049/check-runs?per_page=100&page=1	total_count=6 check_runs=6
+2026-12-14T02:14:46Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/113/reviews?per_page=100&page=1	count=6
+2026-12-14T02:14:47Z	gh api repos/openAMRobot/openamr-platform-sw/commits/7c13c2c517270fc78d526c77b01f380cdc4569cc/check-runs?per_page=100&page=1	total_count=11 check_runs=11
+2026-12-14T02:14:47Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/242/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:48Z	gh api repos/openAMRobot/openamr-platform-sw/commits/b456ea8ae41794be92b817db876358c7948d3fe7/check-runs?per_page=100&page=1	total_count=6 check_runs=6
+2026-12-14T02:14:48Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/239/reviews?per_page=100&page=1	count=0
+2026-12-14T02:14:49Z	gh api repos/openAMRobot/openamr-platform-sw/commits/5f6de789bb106619647de28bd8a859a2958d0e20/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:14:49Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/177/reviews?per_page=100&page=1	count=4
+2026-12-14T02:14:50Z	gh api repos/openAMRobot/openamr-platform-sw/commits/0f190d94a92053c1866effd5a88005b76a1994b8/check-runs?per_page=100&page=1	total_count=4 check_runs=4
+2026-12-14T02:14:50Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/125/reviews?per_page=100&page=1	count=36
+2026-12-14T02:14:51Z	gh api repos/openAMRobot/openamr-platform-sw/commits/60ab65397a6370f11ed45589b0576efaeb096563/check-runs?per_page=100&page=1	total_count=8 check_runs=8
+2026-12-14T02:14:51Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/235/reviews?per_page=100&page=1	count=0
+2026-12-14T02:14:51Z	gh api repos/openAMRobot/openamr-platform-sw/commits/2b98bc9c1e11f465d0656c237672d39379e6a702/check-runs?per_page=100&page=1	total_count=6 check_runs=6
+2026-12-14T02:14:52Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/232/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:52Z	gh api repos/openAMRobot/openamr-platform-sw/commits/e3abe3255206e6e762d1923c0242582ca1d3017d/check-runs?per_page=100&page=1	total_count=3 check_runs=3
+2026-12-14T02:14:53Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/208/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:53Z	gh api repos/openAMRobot/openamr-platform-sw/commits/c3a9b4357a098b91a81a23fe5c1d8818766d48db/check-runs?per_page=100&page=1	total_count=4 check_runs=4
+2026-12-14T02:14:54Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/228/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:54Z	gh api repos/openAMRobot/openamr-platform-sw/commits/2f502d3403a0baa85f31ea300cb50e746499802d/check-runs?per_page=100&page=1	total_count=4 check_runs=4
+2026-12-14T02:14:55Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/142/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:55Z	gh api repos/openAMRobot/openamr-platform-sw/commits/44763a5132763792de48b7bec30a4cf747ea18e8/check-runs?per_page=100&page=1	total_count=3 check_runs=3
+2026-12-14T02:14:56Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/223/reviews?per_page=100&page=1	count=2
+2026-12-14T02:14:56Z	gh api repos/openAMRobot/openamr-platform-sw/commits/a61c02ff82322b6a8ba0a2959e6f5138f356886d/check-runs?per_page=100&page=1	total_count=11 check_runs=11
+2026-12-14T02:14:57Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/169/reviews?per_page=100&page=1	count=1
+2026-12-14T02:14:57Z	gh api repos/openAMRobot/openamr-platform-sw/commits/5c8515fc8fcd300cb21d1b0a790273fd9a020d1e/check-runs?per_page=100&page=1	total_count=4 check_runs=4
+2026-12-14T02:14:58Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/231/reviews?per_page=100&page=1	count=0
+2026-12-14T02:14:58Z	gh api repos/openAMRobot/openamr-platform-sw/commits/df785de41d579081a6ba9edb23f7525886874366/check-runs?per_page=100&page=1	total_count=6 check_runs=6
+2026-12-14T02:14:58Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/229/reviews?per_page=100&page=1	count=0
+2026-12-14T02:14:59Z	gh api repos/openAMRobot/openamr-platform-sw/commits/8ad9d92714fc8b535d8fe3b3b65f0f8acd5ee3e2/check-runs?per_page=100&page=1	total_count=6 check_runs=6
+2026-12-14T02:14:59Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/227/reviews?per_page=100&page=1	count=2
+2026-12-14T02:15:00Z	gh api repos/openAMRobot/openamr-platform-sw/commits/fc20b14a41c3a7c7035183e2d24106be1ce692c9/check-runs?per_page=100&page=1	total_count=4 check_runs=4
+2026-12-14T02:15:00Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/216/reviews?per_page=100&page=1	count=4
+2026-12-14T02:15:01Z	gh api repos/openAMRobot/openamr-platform-sw/commits/50f30a42af4e77ba75f56088ec1318eed1505281/check-runs?per_page=100&page=1	total_count=4 check_runs=4
+2026-12-14T02:15:01Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/215/reviews?per_page=100&page=1	count=2
+2026-12-14T02:15:02Z	gh api repos/openAMRobot/openamr-platform-sw/commits/be24a51353466740b33677b10c5687975e7bcf17/check-runs?per_page=100&page=1	total_count=11 check_runs=11
+2026-12-14T02:15:02Z	gh api repos/openAMRobot/openamr-platform-sw/pulls/131/reviews?per_page=100&page=1	count=2
+2026-12-14T02:15:02Z	gh api repos/openAMRobot/openamr-platform-sw/commits/1e8878e115c9a2116456b075f83e4640dbee9efb/check-runs?per_page=100&page=1	total_count=6 check_runs=6
+2026-12-14T02:15:03Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/169/reviews?per_page=100&page=1	count=0
+2026-12-14T02:15:03Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/a9d0451420ce46c589dd16d5f6fa40cc1362b059/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:15:04Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/170/reviews?per_page=100&page=1	count=2
+2026-12-14T02:15:04Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/388b1eba798c3a7c9f603fdc1681406c42d4b348/check-runs?per_page=100&page=1	total_count=22 check_runs=22
+2026-12-14T02:15:05Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/171/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:06Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/c37e7b9132bf8de0887bf05817dc6407807bdfb9/check-runs?per_page=100&page=1	total_count=25 check_runs=25
+2026-12-14T02:15:06Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/173/reviews?per_page=100&page=1	count=0
+2026-12-14T02:15:07Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/ed087a1a747aa879a4b9297ddb475362ee54d89f/check-runs?per_page=100&page=1	total_count=17 check_runs=17
+2026-12-14T02:15:07Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/172/reviews?per_page=100&page=1	count=0
+2026-12-14T02:15:08Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/2cec7cccee9a3896c8916623860da8979862592c/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:15:08Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/109/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:09Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/e8a5d29730ca629e38169f2570b7b84778ae06c9/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:15:09Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/103/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:10Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/bf75dc8f5b3e3f0972237e33c26c4f8086c690c8/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:15:10Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/167/reviews?per_page=100&page=1	count=2
+2026-12-14T02:15:10Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/1fce2434d650dea747f54b63915ec9e9f359410c/check-runs?per_page=100&page=1	total_count=22 check_runs=22
+2026-12-14T02:15:11Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/168/reviews?per_page=100&page=1	count=0
+2026-12-14T02:15:12Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/bd25945fbf6161a5189b8d68243c2a49e1eed07d/check-runs?per_page=100&page=1	total_count=22 check_runs=22
+2026-12-14T02:15:12Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/156/reviews?per_page=100&page=1	count=2
+2026-12-14T02:15:13Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/dd1bb81d0cbbe53b711c26f399d0e909c95b27b4/check-runs?per_page=100&page=1	total_count=18 check_runs=18
+2026-12-14T02:15:13Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/155/reviews?per_page=100&page=1	count=3
+2026-12-14T02:15:14Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/cc3aed7e3663b6efd5f6e27a1c8211bf41b8fa74/check-runs?per_page=100&page=1	total_count=22 check_runs=22
+2026-12-14T02:15:14Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/163/reviews?per_page=100&page=1	count=2
+2026-12-14T02:15:15Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/b1750bb614b411688b9a88b4a8da4ba0864d8ae3/check-runs?per_page=100&page=1	total_count=22 check_runs=22
+2026-12-14T02:15:15Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/74/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:16Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/b0b3194b01584bda12c2da7c5e57e1d2d3d3c089/check-runs?per_page=100&page=1	total_count=16 check_runs=16
+2026-12-14T02:15:16Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/53/reviews?per_page=100&page=1	count=15
+2026-12-14T02:15:17Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/82284174a863451c3be23c862a44f22903530c7f/check-runs?per_page=100&page=1	total_count=6 check_runs=6
+2026-12-14T02:15:17Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/152/reviews?per_page=100&page=1	count=5
+2026-12-14T02:15:18Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/1dbb57918f698c2dcf9c2a572ffb2982abd70737/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:15:18Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/102/reviews?per_page=100&page=1	count=3
+2026-12-14T02:15:19Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/63193cbebee9753bfbd567d0447387aae96d3b72/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:15:19Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/69/reviews?per_page=100&page=1	count=6
+2026-12-14T02:15:20Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/35a07ff9b4f266c59c348246dfd12d755f4823be/check-runs?per_page=100&page=1	total_count=16 check_runs=16
+2026-12-14T02:15:20Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/158/reviews?per_page=100&page=1	count=6
+2026-12-14T02:15:21Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/479ef7cafff95f761bfa98824875f508935b936b/check-runs?per_page=100&page=1	total_count=15 check_runs=15
+2026-12-14T02:15:21Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/159/reviews?per_page=100&page=1	count=4
+2026-12-14T02:15:22Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/771ecdad4f893241fcd4d9878ad32097f7f36649/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:15:22Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/64/reviews?per_page=100&page=1	count=5
+2026-12-14T02:15:23Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/dd195b54b1e11b9b8424b7f3e77b98c078b765e4/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:15:23Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/164/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:24Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/26da1e246bd07dc6dc7f7886d0c30c8eab3e0e06/check-runs?per_page=100&page=1	total_count=22 check_runs=22
+2026-12-14T02:15:24Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/106/reviews?per_page=100&page=1	count=0
+2026-12-14T02:15:24Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/4b0ada49c066c205605cec98202abd4dce785aac/check-runs?per_page=100&page=1	total_count=11 check_runs=11
+2026-12-14T02:15:25Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/97/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:25Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/a716d01d870c6b4e9d0284f80522c194a5a8f716/check-runs?per_page=100&page=1	total_count=8 check_runs=8
+2026-12-14T02:15:26Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/87/reviews?per_page=100&page=1	count=0
+2026-12-14T02:15:26Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/afd32f8a9a3bfcd29c8fb8130530d5350a4f7d70/check-runs?per_page=100&page=1	total_count=10 check_runs=10
+2026-12-14T02:15:27Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/80/reviews?per_page=100&page=1	count=0
+2026-12-14T02:15:27Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/ff5c9278e17a4bf70898b77b0f0b34c20ba246d8/check-runs?per_page=100&page=1	total_count=8 check_runs=8
+2026-12-14T02:15:28Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/110/reviews?per_page=100&page=1	count=0
+2026-12-14T02:15:28Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/3daf034edfe493f49dfc4fd6196b5f466dcf8b4c/check-runs?per_page=100&page=1	total_count=12 check_runs=12
+2026-12-14T02:15:29Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/160/reviews?per_page=100&page=1	count=2
+2026-12-14T02:15:29Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/33631260fc6ada987f7e1482becf243a38c45517/check-runs?per_page=100&page=1	total_count=20 check_runs=20
+2026-12-14T02:15:30Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/120/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:30Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/4d0389d4d088790cb5da87df91d452c89efdcfe7/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:15:31Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/119/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:31Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/8e1df8a76ffc3a8ee826183be5db885b8b7b4bec/check-runs?per_page=100&page=1	total_count=12 check_runs=12
+2026-12-14T02:15:32Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/111/reviews?per_page=100&page=1	count=5
+2026-12-14T02:15:32Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/8766ba3ad84fd570b391001ef1700cd0d95bb01e/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:15:33Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/112/reviews?per_page=100&page=1	count=4
+2026-12-14T02:15:33Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/84fb56973a195f4bae5eeb2f61005fff02ad7f95/check-runs?per_page=100&page=1	total_count=20 check_runs=20
+2026-12-14T02:15:34Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/100/reviews?per_page=100&page=1	count=4
+2026-12-14T02:15:34Z	gh api repos/openAMRobot/openamr-upperbody-sw/commits/075cc30720177714244efbb9a2da0f90ff300178/check-runs?per_page=100&page=1	total_count=14 check_runs=14
+2026-12-14T02:15:35Z	gh api repos/openAMRobot/.github/pulls/115/reviews?per_page=100&page=1	count=0
+2026-12-14T02:15:35Z	gh api repos/openAMRobot/.github/commits/74d4a0e2bc420efc111ea7bf1f7eadfc67752939/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:15:35Z	gh api repos/openAMRobot/.github/pulls/108/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:36Z	gh api repos/openAMRobot/.github/commits/293bd23f8adf220bc699e2269289d545eee75a93/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:15:36Z	gh api repos/openAMRobot/.github/pulls/114/reviews?per_page=100&page=1	count=0
+2026-12-14T02:15:37Z	gh api repos/openAMRobot/.github/commits/f93e9aab1108bf2b643a382d04a8f4e7962c1298/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:15:37Z	gh api repos/openAMRobot/.github/pulls/109/reviews?per_page=100&page=1	count=2
+2026-12-14T02:15:38Z	gh api repos/openAMRobot/.github/commits/db685d679b6b45f8a737b83c1d2eab78f3fd67ed/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:15:38Z	gh api repos/openAMRobot/.github/pulls/112/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:39Z	gh api repos/openAMRobot/.github/commits/c70f7d083f688302622a541fea5241b81c2a77e5/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:15:39Z	gh api repos/openAMRobot/.github/pulls/110/reviews?per_page=100&page=1	count=2
+2026-12-14T02:15:40Z	gh api repos/openAMRobot/.github/commits/9f075b45dca58700c55d8bf00a94af3e77ea7747/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:15:40Z	gh api repos/openAMRobot/.github/pulls/111/reviews?per_page=100&page=1	count=2
+2026-12-14T02:15:41Z	gh api repos/openAMRobot/.github/commits/fd3c849a14cd8879cb0425026a7ca7b47705b28a/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:15:41Z	gh api repos/openAMRobot/.github/pulls/113/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:42Z	gh api repos/openAMRobot/.github/commits/2e3cb1720927c5e3eab6d4cbe303edd6dfc93a75/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:15:42Z	gh api repos/openAMRobot/.github/pulls/106/reviews?per_page=100&page=1	count=3
+2026-12-14T02:15:42Z	gh api repos/openAMRobot/.github/commits/cff1c27e7afa55ee8773effdda03d6c42eea31c9/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:15:43Z	gh api repos/openAMRobot/.github/pulls/99/reviews?per_page=100&page=1	count=1
+2026-12-14T02:15:44Z	gh api repos/openAMRobot/.github/commits/618edebdf3cb3c78821b4724e776b26c64213676/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:15:44Z	gh api repos/openAMRobot/.github/pulls/41/reviews?per_page=100&page=1	count=6
+2026-12-14T02:15:45Z	gh api repos/openAMRobot/.github/commits/50b8851945efb48a492fdee0b752978cf85bb5a6/check-runs?per_page=100&page=1	total_count=7 check_runs=7
+2026-12-14T02:15:45Z	gh api repos/openAMRobot/.github/pulls/107/reviews?per_page=100&page=1	count=7
+2026-12-14T02:15:46Z	gh api repos/openAMRobot/.github/commits/6aa7ed9690639c714f77fe8a8af812820b03dc6e/check-runs?per_page=100&page=1	total_count=5 check_runs=5
+2026-12-14T02:15:53Z	gh api repos/openAMRobot/.github/pulls/105	state=open merged_at=None head.sha=19a356d98e3547705bed307ffe156cba0baff54f
+2026-12-14T02:15:53Z	gh api repos/openAMRobot/.github/commits?path=decisions.yaml&sha=main&per_page=5&page=1	count=5 first_sha=87c848617bd9a2135a5c75e1aaa54be8f8955556
+2026-12-14T02:15:54Z	gh api repos/openAMRobot/openamr-upperbody-sw/branches/integration/44-lift-guard	commit.sha=9b8322186154b00a0929a2629e4006374234ecf5
+2026-12-14T02:15:54Z	gh api repos/openAMRobot/openamr-upperbody-sw/branches/integration/baseline1	commit.sha=6c70f3c336d2a8bcb77b163ce5907b727003e20d
+2026-12-14T02:15:55Z	gh api repos/openAMRobot/openamr-platform-sw/branches/integration/baseline1	commit.sha=1eebde1c80a29bd8d235ad639455cc3ed60a25ff
+2026-12-14T02:15:55Z	gh api repos/openAMRobot/openamr-platform-sw/branches/rc2-effective-track-211	commit.sha=b456ea8ae41794be92b817db876358c7948d3fe7
+2026-12-14T02:15:56Z	gh api repos/openAMRobot/openamr-upperbody-sw/branches/rc2-platform-sw-pin-sync	commit.sha=388b1eba798c3a7c9f603fdc1681406c42d4b348
+2026-12-14T02:15:56Z	gh api repos/openAMRobot/openamr-upperbody-sw/branches/release/2.0.0-rc.1	commit.sha=6687f65b8bd03f83ef6c38a7ddaf47eb3bfd18ac
+2026-12-14T02:15:56Z	gh api repos/openAMRobot/openamr-platform-sw/branches/release/2.0.0-rc.1	commit.sha=2ac40702deaf3533f9612a1e05d1ea9bb41b996c
+2026-12-14T02:15:57Z	gh api repos/openAMRobot/openamr-platform-sw/issues/221	state=open
+2026-12-14T02:15:57Z	gh api repos/openAMRobot/openamr-platform-sw/issues/123	state=closed
+2026-12-14T02:15:57Z	gh api repos/openAMRobot/openamr-platform-sw/issues/211	state=closed
+2026-12-14T02:15:58Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/96	state=open
+2026-12-14T02:15:58Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/126	state=open
+2026-12-14T02:15:59Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/161	state=closed
+2026-12-14T02:16:38Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/90	state=open
+2026-12-14T02:16:38Z	gh api repos/openAMRobot/openamr-platform-sw/issues/105	state=open
+2026-12-14T02:16:39Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/150	state=open
+2026-12-14T02:16:39Z	gh api repos/openAMRobot/openamr-platform-sw/issues/57	state=open
+2026-12-14T02:16:40Z	gh api repos/openAMRobot/openamr-platform-sw/issues/73	state=open
+2026-12-14T02:16:40Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/107	state=open
+2026-12-14T02:16:41Z	gh api repos/openAMRobot/openamr-platform-sw/issues/124	state=closed
+2026-12-14T02:16:41Z	gh api repos/openAMRobot/openamr-platform-sw/issues/219	state=open
+2026-12-14T02:16:41Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/154	state=open
+2026-12-14T02:16:42Z	gh api repos/openAMRobot/openamr-platform-sw/issues/22	state=closed
+2026-12-14T02:16:42Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/101	state=open
+2026-12-14T02:16:42Z	gh api repos/openAMRobot/openamr-platform-sw/issues/83	state=open
+2026-12-14T02:16:43Z	gh api repos/openAMRobot/openamr-platform-sw/issues/238	state=open
+2026-12-14T02:16:43Z	gh api repos/openAMRobot/openamr-platform-sw/issues/230	state=open
+2026-12-14T02:16:43Z	gh api repos/openAMRobot/openamr-platform-sw/contents/.github/workflows/docking-tests.yml?ref=19c62eb7dc374c442bcc93a541002bb460cce206	sha=31363be286b50d42c1145f426d6271651ade9358
+2026-12-14T02:16:47Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49166646852	ok
+2026-12-14T02:16:47Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/runs/49166646852/jobs?per_page=100&page=1	total_count=2 jobs=2
+2026-12-14T02:16:48Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151247607515/logs	23420 lines rc=0
+2026-12-14T02:16:49Z	gh api repos/openAMRobot/openamr-upperbody-sw/actions/jobs/151262521167/logs	716 lines rc=0
+2026-12-14T02:17:27Z	gh api repos/openAMRobot/openamrobot-docs/pulls?state=open&per_page=100&page=1	count=10
+2026-12-14T02:17:28Z	gh api repos/openAMRobot/openamr-platform-sw/pulls?state=open&per_page=100&page=1	count=37
+2026-12-14T02:17:28Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls?state=open&per_page=100&page=1	count=39
+2026-12-14T02:17:29Z	gh api repos/openAMRobot/.github/pulls?state=open&per_page=100&page=1	count=11
+2026-12-14T02:17:40Z	gh api repos/openAMRobot/openamr-platform-sw/issues/201	state=open
+2026-12-14T02:17:40Z	gh api repos/openAMRobot/openamr-platform-sw/issues/203	state=open
+2026-12-14T02:17:40Z	gh api repos/openAMRobot/openamr-platform-sw/issues/172	state=open
+2026-12-14T02:17:41Z	gh api repos/openAMRobot/openamr-platform-sw/issues/74	state=closed
+2026-12-14T02:17:41Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/119	state=closed
+2026-12-14T02:17:41Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/147	state=open
+2026-12-14T02:17:42Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/87	state=open
+2026-12-14T02:17:42Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/44	state=open
+2026-12-14T02:17:43Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/162	state=open
+2026-12-14T02:17:55Z	gh api repos/openAMRobot/openamr-upperbody-sw/pulls/69	state=closed merged_at=2026-12-11T10:21:31Z head.sha=35a07ff9b4f266c59c348246dfd12d755f4823be
+2026-12-14T02:17:55Z	gh api repos/openAMRobot/openamr-upperbody-sw/issues/145	state=closed
+2026-12-14T02:17:55Z	gh api repos/openAMRobot/openamr-upperbody-sw/contents/ros2/src/openamrobot_build1_scene/config/pins.yaml?ref=ea2005923d28b5c8f98ebd5c4deacb77b2c3cfd8	sha=ba6c75bacca76aadefe186fcdd996420027448ca
+2026-12-14T02:17:56Z	gh api repos/openAMRobot/openamr-upperbody-sw/contents/.github/workflows/baseline1-acceptance.yml?ref=ea2005923d28b5c8f98ebd5c4deacb77b2c3cfd8	sha=42cfb42e426af23d1829337a8a34fc6a37a96073
+2026-12-14T02:17:56Z	gh api repos/openAMRobot/openamr-upperbody-sw/contents/ros2/src/openamrobot_upperbody_description/config/upstream_pins.yaml?ref=ea2005923d28b5c8f98ebd5c4deacb77b2c3cfd8	sha=227f9a575b33f825f640038ad1e379bbc9ce3fb7
+2026-12-14T02:21:20Z	gh api repos/openAMRobot/openamr-platform-sw/contents/ros2/src/openamrobot_drivers/test/test_copyright.py?ref=19c62eb7dc374c442bcc93a541002bb460cce206	sha=1088ba9306149f97567b57ebc84c81ad4f47ec95
+2026-12-14T02:21:20Z	gh api repos/openAMRobot/openamr-platform-sw/contents/ros2/src/openamrobot_bringup/test/test_copyright.py?ref=19c62eb7dc374c442bcc93a541002bb460cce206	sha=1088ba9306149f97567b57ebc84c81ad4f47ec95
+2026-12-14T02:24:55Z	gh api -i repos/openAMRobot/audits	status line check: HTTP/1.1 403 Forbidden

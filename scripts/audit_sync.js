@@ -59,6 +59,12 @@ const dump = (root, parts, comps) => {
   const comps = await rp.evaluate(() => window.OAMR_MODEL.COMPONENTS.map(c => ({id: c.id, pids: c.nodes || c.parts || [],
     hiddenOption: !!(c.option && c.option !== ((window.OAMR_MODEL.PLACE || {}).front_bay || {})['default']) ||
       (c.nodes || []).some(n => ((window.OAMR_MODEL.PLACE || {}).hide_glb || []).includes(n))})));
+  // hardware rev23: parts of a compute variant that is not the default (option B) are hidden by design on both pages
+  const offVariant = await rp.evaluate(() => {
+    const V = (window.OAMR_MODEL.PLACE || {}).variants || {}, out = [];
+    for (const pid in (V.parts || {})) if (V['default'] && !V.parts[pid].includes(V['default'])) out.push(pid);
+    return out;
+  });
   const xp = await open('exploded.html?render=1&frame=0&w=640&h=360');
   await xp.waitForFunction(() => window.__frameReady === true && window.__model);
   const expl = await xp.evaluate(`(${dump})(window.__model.root, window.__model.parts, window.OAMR_MODEL.COMPONENTS)`);
@@ -78,8 +84,8 @@ const dump = (root, parts, comps) => {
         offset: off || null, robot_meshes: r.meshes || 0, exploded_meshes: x.meshes || 0,
         same_transform: !!(r.groupT && x.groupT && same(r.groupT, x.groupT) && same(r.meshT, x.meshT))};
       const bad = [];
-      row.hidden_option = c.hiddenOption;
-      if (c.hiddenOption) {  // replaced GLB nodes (placement.json hide_glb): must be hidden on both pages
+      row.hidden_option = c.hiddenOption || offVariant.includes(pid);
+      if (row.hidden_option) {  // replaced GLB nodes (placement.json hide_glb): must be hidden on both pages
         if (row.robot_drawn || row.exploded_drawn) bad.push('replaced GLB node drawn');
       } else {
         if (!row.robot_drawn) bad.push('not drawn on robot.html');

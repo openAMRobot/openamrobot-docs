@@ -8,132 +8,156 @@
   "bp050 L1000"
  ],
  "mapped_items": 50,
- "matched": 24,
- "out_of_tolerance": 3,
- "pending": 8,
- "pending_mapped": 2,
- "pending_roadmap_only": 6,
+ "matched": 12,
+ "out_of_tolerance": 29,
+ "pending": 6,
+ "pending_mapped": 5,
+ "pending_roadmap_only": 1,
  "pending_list": [
-  "base_cutout: A1: base-sheet cut-out prepared for the receiver at the rear (ghost; base_chassis.stl has the CAD v0.2 sheet)",
-  "battery_series_link: A1: series link across the centre",
-  "head_light_link: A3 (owner, 2 Nov 2026): light bar top 10 mm below the Getac bottom (combined model 30 mm below the superseded landscape tablet)",
+  "adapter_plate_link: A6 (owner, 2 Nov 2026): one-piece adapter plate with a 65 mm rear extension behind the column rear face (425 x 100 x 10 mm) that carries the flag rod; the combined model keeps the plate flush with the column rear face (P-03 rev20.1 item 25 D2) until the P-03 and M-01 entry",
+  "base_link#2: C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position",
+  "getac_tablet_link: A3 (owner, 2 Nov 2026): Getac portrait, centre 40 mm lower, fixed mount (combined model has the superseded landscape tablet until the P-03 entry)",
+  "head_camera_link: owner 8 Nov 2026: lens 60 mm ahead of J1_A (P-03 rev20.4; combined model follows in openamr-upperbody-sw #48)",
   "lift_base_plate: B3 (2 Nov 2026, decided): one 10 mm 6082-T6 plate on the centre-frame arch; the combined model has no plate visual (base_plate_top_z only)",
-  "rear_estop_housing: A5 (owner, 2 Nov 2026): housing of the second E-stop on the adapter plate, button up",
-  "second_estop_link: A5 (owner, 2 Nov 2026): the roadmap draws the second E-stop on the adapter plate behind the post, button up; the combined model keeps the static-column datum until the P-03 and M-01 entry",
-  "tz_metal_free_zone: owner 8 Nov 2026: no metal within 20 mm of the receiver sides and 15 mm above it (keep-out ghost)",
-  "tz_receiver: A1 (owner, 2 Nov 2026): TZBOT WCM-500-24 receiver prepared at the rear panel on the centre line, installed later (wireless charging prepared in 2.0); not in the base URDF"
+  "second_estop_link: A5 (owner, 2 Nov 2026): the roadmap draws the second E-stop on the adapter plate behind the post, button up; the combined model keeps the static-column datum until the P-03 and M-01 entry"
  ],
  "out_list": [
   "arm_profile_link / arm_profile",
+  "base_link#0 / front_panel + rear_panel + side_panel_left + side_panel_right + base_plate + centre_bracket + electronics_bracket + support_front_left + support_front_right + support_rear_left + support_rear_right + lidar_support + lidar_spacer + camera_mount + ultrasonic_mount_front_left + ultrasonic_mount_front_right + ultrasonic_mount_rear_left + ultrasonic_mount_rear_right + tof_mount_front + tof_mount_rear + driver_mount + controller_plate",
+  "head_camera_bracket_link / head_camera_bracket",
+  "imu_link / r23_imu_2060",
+  "lidar_link / lidar",
   "lift_carriage_link / lift_column#1",
-  "lift_column_base_link / lift_column#0"
+  "lift_column_base_link / lift_column#0",
+  "openarm_left_base_link / openarm_left:base",
+  "openarm_left_ee_base_link / openarm_left:link7",
+  "openarm_left_ee_link1 / openarm_left:finger1",
+  "openarm_left_ee_link2 / openarm_left:finger2",
+  "openarm_left_link1 / openarm_left:link1",
+  "openarm_left_link2 / openarm_left:link2",
+  "openarm_left_link3 / openarm_left:link3",
+  "openarm_left_link4 / openarm_left:link4",
+  "openarm_left_link5 / openarm_left:link5",
+  "openarm_left_link6 / openarm_left:link6",
+  "openarm_right_base_link / openarm_right:base",
+  "openarm_right_ee_base_link / openarm_right:link7",
+  "openarm_right_ee_link1 / openarm_right:finger1",
+  "openarm_right_ee_link2 / openarm_right:finger2",
+  "openarm_right_link1 / openarm_right:link1",
+  "openarm_right_link2 / openarm_right:link2",
+  "openarm_right_link3 / openarm_right:link3",
+  "openarm_right_link4 / openarm_right:link4",
+  "openarm_right_link5 / openarm_right:link5",
+  "openarm_right_link6 / openarm_right:link6",
+  "tof_front / tof_front",
+  "tof_rear / tof_rear"
  ],
- "not_compared": 21,
+ "not_compared": 4,
  "unmapped_urdf": 3,
- "roadmap_only": 78,
+ "roadmap_only": 133,
  "unmapped_roadmap": 0,
  "comparisons": 200,
- "comparisons_out": 12,
+ "comparisons_out": 116,
  "worst": [
   {
-   "urdf": "lift_column_base_link",
-   "roadmap": "lift_column#0",
+   "urdf": "head_camera_bracket_link",
+   "roadmap": "head_camera_bracket",
    "configuration": "bp000 L1000",
-   "dpos_mm": 0.0,
-   "dsize_mm": 40.0
+   "dpos_mm": 25.05,
+   "dsize_mm": 142.0
   },
   {
-   "urdf": "lift_column_base_link",
-   "roadmap": "lift_column#0",
+   "urdf": "head_camera_bracket_link",
+   "roadmap": "head_camera_bracket",
    "configuration": "bp000 L1175",
-   "dpos_mm": 0.0,
-   "dsize_mm": 40.0
+   "dpos_mm": 25.05,
+   "dsize_mm": 142.0
   },
   {
-   "urdf": "lift_column_base_link",
-   "roadmap": "lift_column#0",
+   "urdf": "head_camera_bracket_link",
+   "roadmap": "head_camera_bracket",
    "configuration": "bp000 L1350",
-   "dpos_mm": 0.0,
-   "dsize_mm": 40.0
+   "dpos_mm": 25.05,
+   "dsize_mm": 142.0
   },
   {
-   "urdf": "lift_column_base_link",
-   "roadmap": "lift_column#0",
+   "urdf": "head_camera_bracket_link",
+   "roadmap": "head_camera_bracket",
    "configuration": "bp050 L1000",
-   "dpos_mm": 0.0,
-   "dsize_mm": 40.0
+   "dpos_mm": 25.05,
+   "dsize_mm": 142.0
+  },
+  {
+   "urdf": "imu_link",
+   "roadmap": "r23_imu_2060",
+   "configuration": "bp000 L1000",
+   "dpos_mm": 131.31,
+   "dsize_mm": 12.9
+  },
+  {
+   "urdf": "imu_link",
+   "roadmap": "r23_imu_2060",
+   "configuration": "bp000 L1175",
+   "dpos_mm": 131.31,
+   "dsize_mm": 12.9
+  },
+  {
+   "urdf": "imu_link",
+   "roadmap": "r23_imu_2060",
+   "configuration": "bp000 L1350",
+   "dpos_mm": 131.31,
+   "dsize_mm": 12.9
+  },
+  {
+   "urdf": "imu_link",
+   "roadmap": "r23_imu_2060",
+   "configuration": "bp050 L1000",
+   "dpos_mm": 131.31,
+   "dsize_mm": 12.9
   },
   {
    "urdf": "arm_profile_link",
    "roadmap": "arm_profile",
    "configuration": "bp000 L1000",
-   "dpos_mm": 0.0,
-   "dsize_mm": 3.6
+   "dpos_mm": 31.62,
+   "dsize_mm": 57.6
   },
   {
    "urdf": "arm_profile_link",
    "roadmap": "arm_profile",
    "configuration": "bp000 L1175",
-   "dpos_mm": 0.0,
-   "dsize_mm": 3.6
+   "dpos_mm": 31.62,
+   "dsize_mm": 57.6
   },
   {
    "urdf": "arm_profile_link",
    "roadmap": "arm_profile",
    "configuration": "bp000 L1350",
-   "dpos_mm": 0.0,
-   "dsize_mm": 3.6
+   "dpos_mm": 31.62,
+   "dsize_mm": 57.6
   },
   {
    "urdf": "arm_profile_link",
    "roadmap": "arm_profile",
    "configuration": "bp050 L1000",
-   "dpos_mm": 0.0,
-   "dsize_mm": 3.6
-  },
-  {
-   "urdf": "lift_carriage_link",
-   "roadmap": "lift_column#1",
-   "configuration": "bp000 L1000",
-   "dpos_mm": 0.0,
-   "dsize_mm": 2.4
-  },
-  {
-   "urdf": "lift_carriage_link",
-   "roadmap": "lift_column#1",
-   "configuration": "bp000 L1175",
-   "dpos_mm": 0.0,
-   "dsize_mm": 2.4
-  },
-  {
-   "urdf": "lift_carriage_link",
-   "roadmap": "lift_column#1",
-   "configuration": "bp000 L1350",
-   "dpos_mm": 0.0,
-   "dsize_mm": 2.4
-  },
-  {
-   "urdf": "lift_carriage_link",
-   "roadmap": "lift_column#1",
-   "configuration": "bp050 L1000",
-   "dpos_mm": 0.0,
-   "dsize_mm": 2.4
+   "dpos_mm": 31.62,
+   "dsize_mm": 57.6
   }
  ],
  "urdf_sha256": {
-  "combined_robot.urdf": "c803a85c0aa48855cf7e0f3dccab421e45523bdca6c75a87149c7ad55b686cde",
-  "combined_robot_bp050.urdf": "0709c879d560cbbe879e2418ce30f842542f12d7a3cb9eb98547bbf672006776"
+  "combined_robot.urdf": "7c1c911aac95089cfac6c6e002f89ccc595b69703d7725ee36ee1308794012de",
+  "combined_robot_bp050.urdf": "9ea4c4c84deadc7ed196bb1b1461db4eb05e3f03ec9cc28b5ad1a09911559318"
  },
  "sources": {
   "openamrobot_description": {
    "repository": "openAMRobot/openamr-platform-sw",
-   "commit": "131e500fc4e5afc9f648cbd7dbf5b416280761fb",
+   "commit": "fbfa613d47ad1085c787d45881e8e6771b54b41c",
    "role": "PLATFORM-PIN"
   },
   "openamrobot_upperbody_description": {
    "repository": "openAMRobot/openamr-upperbody-sw",
-   "commit": "d8c0940569dc18e5a92a3c540bb60e855fe9763c",
-   "role": "upperbody-sw #48 head (paired: the export frames are the #48 link frames)"
+   "commit": "adc627585b00abc6986573536dcd8b04f939fd1b",
+   "role": "upperbody-sw PR 174 head (hardware/rev23-frames)"
   },
   "openarm_description": {
    "repository": "enactic/openarm_description",

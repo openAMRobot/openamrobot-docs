@@ -62,7 +62,8 @@ NAV = [("index.html", "Overview"), ("robot.html", "Robot"), ("exploded.html", "E
 STAGES_NOTE = "Subsystem grouping for orientation. Not an assembly instruction; the 2.0 assembly guide is in preparation."
 GEOMETRY = {"cad", "envelope", "primitive", "none"}
 GLB_CLASSES = {"chassis", "component", "envelope"}
-PUBLIC_LINK = re.compile(r"^https://github\.com/openAMRobot/(?:openamr-platform-hw|openamr-platform-sw|openamr-upperbody-hw)/(?:blob|tree)/main/\S+$")
+PUBLIC_LINK = re.compile(r"^https://github\.com/openAMRobot/(?:(?:openamr-platform-hw|openamr-platform-sw|openamr-upperbody-hw)/(?:blob|tree)/main/\S+"
+                         r"|openamrobot-docs/(?:blob|tree)/main/scripts/roadmap_model/rev23/\S*)$")   # rev23: the data pack copy in this repository
 EXPLODED_MAX_BYTES = 350 * 1024
 EXPLODED_CONTROLS = ["b-asm", "b-explode", "b-open", "b-cut", "b-reset", "b-nums", "b-hq", "b-tour", "b-pause", "b-stop", "b-rec"]
 MEDIA = ["media/openamrobot-2-tour-1080p.mp4", "media/openamrobot-2-tour-1080x1350.mp4"]
@@ -247,8 +248,45 @@ def model_components(js):
         raise ValueError("model.js has no COMPONENTS-JSON block")
     comps = json.loads(m.group(1))
     if PLACEMENT and "M.PLACE.components" in js:
-        comps = comps + PLACEMENT.get("components", [])
+        comps = apply_registry_patch(comps, PLACEMENT)
     return comps
+
+
+def apply_registry_patch(registry, place):
+    """Registry of model.js after its load step: the components that placement.json registry_patch drops (hardware rev23:
+    their geometry is gone) or replaces (a rev23 component of the same id) leave the registry, then placement.json
+    components are appended. model.js does the same at load."""
+    rp = place.get("registry_patch") or {}
+    gone = set(rp.get("drop", [])) | {c.get("id") for c in place.get("components", []) if c.get("rev23")}
+    return [c for c in registry if c.get("id") not in gone] + place.get("components", [])
+
+
+def page_snapshot_dates(t):
+    """Snapshot dates a page states: its label, footer, section stamps, system map and data refresh heading. A partial
+    refresh (hardware rev23, 14 Dec 2026): a stamp of an earlier snapshot stays valid when the footer says that text not
+    marked with the new date is as of that earlier snapshot."""
+    found = re.findall(r'<span class="snap">Snapshot (%s)</span>' % DATE, t)
+    found += re.findall(r'<footer class="rm-foot"><p>Snapshot (%s)\.' % DATE, t)
+    found += re.findall(r'<p class="src small mute">(?:(?!</p>).)*? · (%s)</p>' % DATE, t, flags=re.S)
+    found += re.findall(r"system map, (%s)" % DATE, t)
+    found += re.findall(r"<h2>Data refresh, (%s)</h2>" % DATE, t)
+    kept = set(re.findall(r"is as of the snapshot of (%s)" % DATE, t))
+    primary = set(re.findall(r'<span class="snap">Snapshot (%s)</span>' % DATE, t))
+    if primary and kept and kept.isdisjoint(primary):
+        found = [d for d in found if d not in kept]
+    return found
+
+
+def rev23_superseded(root):
+    """Part ids of the build.py layout that hardware rev23 replaces (placement.json rev23.superseded.geometry). build.py
+    still writes them and rev23.py moves them out of the drawn model; the routed harness study (cable_list.csv), the finish
+    rules and the known contacts of that layout may name them."""
+    try:
+        P = json.load(open(os.path.join(root, "model", "placement.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    sup = (P.get("rev23") or {}).get("superseded") or {}
+    return set(sup.get("geometry") or {}) | {c.get("id") for c in sup.get("components") or []}
 
 
 def glb_nodes(payload, prims=False):
@@ -326,7 +364,8 @@ def check_model(root, html, err):
             err("model.js", "component %s is not drawn but names geometry" % cid)
         if c.get("geometry") != "none" and not (c.get("nodes") or c.get("parts")):
             err("model.js", "component %s is drawn but names no geometry" % cid)
-    for nid in sorted(set(glb) - used):
+    hidden = set((PLACEMENT or {}).get("hide_glb", []))   # rev23: nodes the model hides (their part was removed or replaced)
+    for nid in sorted(set(glb) - used - hidden):
         err("model.js", "GLB node %s belongs to no component" % nid)
     stages = ex.get("stages", [])
     if [s.get("n") for s in stages] != list(range(1, len(stages) + 1)) or not stages:
@@ -828,7 +867,10 @@ def check_known_contacts(root, err):
     except OSError as e:
         err("known contacts", "cannot read the model files: %s" % e)
         return
-    G = P.get("geometry", {})
+    # hardware rev23 supersedes the receiver envelope of the build.py layout; the reserved space and its issue row stay,
+    # so the check reads the envelope from placement.json rev23.superseded
+    G = dict(((P.get("rev23") or {}).get("superseded") or {}).get("geometry") or {})
+    G.update(P.get("geometry", {}))
     for kc in KNOWN_CONTACTS:
         if kc["a"] not in G:
             err("known contacts", "%s: part missing in placement.json" % kc["a"])
@@ -928,6 +970,82 @@ def state_errors(state_text, figures, snapshot):
     return out
 
 
+FINISH_RULES = ("outside_sheet", "inside_sheet", "inside_printed", "outside_printed")  # colour scheme of 14 Dec 2026, one rule per part class
+FINISH_ORANGE_RULES = ("inside_sheet", "inside_printed", "outside_printed.accents")
+
+
+def brand_orange(root):
+    """--botshare-orange of the site stylesheet (docs/stylesheets/brand.css), upper case, or None."""
+    try:
+        css = open(os.path.join(root, "..", "..", "stylesheets", "brand.css"), encoding="utf-8").read()
+    except OSError:
+        return None
+    m = re.search(r"--botshare-orange:\s*(#[0-9a-fA-F]{6})", css)
+    return m.group(1).upper() if m else None
+
+
+def finish_rule_entries(fin):
+    """(name, rule or variant) of every rule of finish.json and of its variants ("rule.variant")."""
+    out = []
+    for name, r in (fin.get("rules") or {}).items():
+        out.append((name, r))
+        for k, v in (r.get("variants") or {}).items():
+            out.append(("%s.%s" % (name, k), v))
+    return out
+
+
+def finish_scheme_errors(fin, known_parts, orange):
+    """The colour scheme of 14 Dec 2026 in model/finish.json: the four part-class rules, each part and part number in one rule
+    only, known colours, finishes and classes, one orange equal to the brand orange of the site stylesheet, no paint codes."""
+    out = []
+    if fin.get("schema") != "oamr-finish/3":
+        out.append("schema must be oamr-finish/3 (part-class rules)")
+    if tuple(fin.get("rules") or ()) != FINISH_RULES:
+        out.append("rules must be exactly %s, in that order" % ", ".join(FINISH_RULES))
+    if re.search(r"\bRAL\b", json.dumps(fin)):
+        out.append("names a RAL code; no paint code is chosen (decision of 14 Dec 2026)")
+    cols, fns, cls = fin.get("colours", {}), fin.get("finishes", {}), fin.get("classes", {})
+    for cid, c in cols.items():
+        if not re.match(r"^#[0-9A-F]{6}$", str(c.get("srgb"))):
+            out.append("colour %s: srgb must be #RRGGBB in upper case" % cid)
+    if orange is None:
+        out.append("the site stylesheet defines no --botshare-orange")
+    elif (cols.get("brand_orange") or {}).get("srgb") != orange:
+        out.append("brand_orange must be the site orange %s" % orange)
+    seen, pns = {}, {}
+    for name, r in finish_rule_entries(fin) + [("keeps", fin.get("keeps") or {})]:
+        if name != "keeps":
+            if r.get("colour") not in cols:
+                out.append("rule %s: unknown colour %s" % (name, r.get("colour")))
+            if r.get("finish") not in fns:
+                out.append("rule %s: unknown finish %s" % (name, r.get("finish")))
+            if r.get("class") not in cls:
+                out.append("rule %s: unknown class %s" % (name, r.get("class")))
+        for pid in r.get("parts", []):
+            if pid not in known_parts:
+                out.append("rule %s: part %s is neither a GLB node nor a part of model.js" % (name, pid))
+            if pid in seen:
+                out.append("part %s is in rule %s and in rule %s" % (pid, seen[pid], name))
+            seen[pid] = name
+            if pid in fin.get("parts", {}) or (name != "keeps" and pid in fin.get("class_of", {})):
+                out.append("part %s of rule %s is also set outside the rules" % (pid, name))
+        for pn in r.get("part_numbers", []):
+            if pn in pns:
+                out.append("part number %s is in rule %s and in rule %s" % (pn, pns[pn], name))
+            pns[pn] = name
+    for pid, e in (fin.get("parts") or {}).items():
+        if e.get("colour") not in cols or e.get("finish") not in fns:
+            out.append("part %s: unknown colour or finish" % pid)
+    rules = dict(finish_rule_entries(fin))
+    for name in FINISH_ORANGE_RULES:
+        if (rules.get(name) or {}).get("colour") != "brand_orange":
+            out.append("rule %s must be brand_orange (one orange everywhere)" % name)
+    for cid, c in cols.items():
+        if cid != "brand_orange" and "orange" in (cid + " " + str(c.get("name"))).lower():
+            out.append("colour %s: a second orange; use brand_orange" % cid)
+    return out
+
+
 def check_finish(root, err, comps, glb_prims):
     """model/finish.json: classes of known parts, primitives that exist, known texture names."""
     try:
@@ -937,12 +1055,14 @@ def check_finish(root, err, comps, glb_prims):
         err("finish.json", str(e))
         return
     classes = fin.get("classes", {})
-    parts = set(glb_prims)
+    parts = set(glb_prims) | rev23_superseded(root)
     for c in comps:
         parts.update(c.get("parts", []))
     for pid in list(fin.get("parts", {})) + list(fin.get("class_of", {})):
         if pid not in parts:
             err("finish.json", "part %s is neither a GLB node nor a part of model.js" % pid)
+    for msg in finish_scheme_errors(fin, parts, brand_orange(root)):
+        err("finish.json", msg)
     for pid, cl in fin.get("class_of", {}).items():
         for key, name in ({"*": cl} if isinstance(cl, str) else cl).items():
             if name not in classes:
@@ -1549,12 +1669,13 @@ def check_model_sources(root, html, err):
     for c in model_components(js):
         drawn.update(c.get("nodes", []) + c.get("parts", []) + [c["id"]])
     drawn.update(["openarm_left", "openarm_right"])
+    study = rev23_superseded(os.path.dirname(mdir))   # the routed harness study of the build.py layout (rev23 harness: harness.py)
     with open(os.path.join(mdir, "cable_list.csv"), encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if not r["route_length_m"]:
                 continue
             for end in ("from_part", "to_part"):
-                if r[end] not in drawn:
+                if r[end] not in drawn and r[end] not in study:
                     err("cable_list.csv", "%s %s %s is not a drawn part" % (r["id"], end, r[end]))
             for end, xyz in (("from_part", r["from_xyz"]), ("to_part", r["to_xyz"])):
                 b = boxes.get(r[end])
@@ -2093,6 +2214,35 @@ def check_capability_view(html, err):
         err("index.html", "the overview does not link to the capability coverage (progress.html#coverage)")
 
 
+# Hardware rev23 (14 Dec 2026): parts removed in rev23 that no page names, and the PRELIMINARY label of the rev23 harness.
+REV23_GONE = re.compile(r"\b(?:OAMR2-)?(?:LDR-0[123]|THB-0[12]|DDH-01)\b")
+REV23_STATUS = "Nothing is cut, printed, assembled, powered or measured."
+
+
+def rev23_page_errors(name, text):
+    """A page of the rev23 snapshot names no removed part and states the rev23 status."""
+    out = []
+    hit = REV23_GONE.search(text)
+    if hit:
+        out.append("names %s, a part removed in hardware rev23" % hit.group(0))
+    if REV23_STATUS not in text:
+        out.append("does not state the rev23 status (%s)" % REV23_STATUS)
+    return out
+
+
+def rev23_harness_errors(place, html_pages):
+    """Every view of the rev23 harness says PRELIMINARY: its component label, and every page block that shows it."""
+    out = []
+    for c in (place or {}).get("components", []):
+        if c.get("rev23") and c["id"].startswith("harness") and "PRELIMINARY" not in (c.get("label", "") + c.get("name", "")):
+            out.append("component %s is a rev23 harness view without PRELIMINARY" % c["id"])
+    for p, t in html_pages.items():
+        for blk in re.findall(r"<!--REV23:\w+-->.*?<!--/REV23:\w+-->", t, flags=re.S):
+            if re.search(r"harness", blk, flags=re.I) and "PRELIMINARY" not in blk:
+                out.append("%s: a rev23 section shows the harness without PRELIMINARY" % p)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=os.path.join(os.path.dirname(__file__), "..", "docs", "assets", "roadmap"))
@@ -2229,13 +2379,9 @@ def main():
     dates = {}
     for p in PAGES:
         t = html[p]
-        found = re.findall(r'<span class="snap">Snapshot (%s)</span>' % DATE, t)
-        found += re.findall(r'<footer class="rm-foot"><p>Snapshot (%s)\.' % DATE, t)
-        found += re.findall(r'<p class="src small mute">(?:(?!</p>).)*? · (%s)</p>' % DATE, t, flags=re.S)
-        found += re.findall(r"system map, (%s)" % DATE, t)
-        found += re.findall(r"<h2>Data refresh, (%s)</h2>" % DATE, t)
         if len(re.findall(r'<span class="snap">', t)) != 1 or len(re.findall(r'<footer class="rm-foot"><p>Snapshot ', t)) != 1:
             err(p, "expected one snapshot label and one footer")
+        found = page_snapshot_dates(t)
         dates[p] = set(found)
     alld = set().union(*dates.values())
     if len(alld) != 1:
@@ -2282,6 +2428,13 @@ def main():
     check_known_contacts(args.dir, err)
     check_reference_pages(args.dir, err)
     check_self_check(args.dir, err)
+    # 6b. hardware rev23: removed parts, status words, PRELIMINARY harness
+    if (PLACEMENT or {}).get("rev23"):
+        for p in PAGES:
+            for e in rev23_page_errors(p, html[p]):
+                err(p, e)
+        for e in rev23_harness_errors(PLACEMENT, html):
+            err("model", e)
 
     # 7. STATE.md figures (read from the generated files)
     try:

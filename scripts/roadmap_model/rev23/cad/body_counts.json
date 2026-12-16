@@ -1,0 +1,20 @@
+{
+ "A": {
+  "sheet": 24,
+  "fastener": 658,
+  "purchased": 2401,
+  "printed": 43,
+  "plate_or_profile": 5,
+  "harness": 72,
+  "total": 3203
+ },
+ "B": {
+  "sheet": 24,
+  "fastener": 678,
+  "purchased": 2329,
+  "printed": 47,
+  "plate_or_profile": 5,
+  "harness": 75,
+  "total": 3158
+ }
+}

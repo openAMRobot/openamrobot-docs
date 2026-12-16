@@ -15,6 +15,8 @@ description: Diagrams of the OpenAMRobot 2.0 rc.1 Digital Twin as it is implemen
 drawn from those files. They show what rc.1 starts, not the target architecture; the target is on the
 [Digital twin architecture](../architecture.md) page.
 
+**Where it is on the robot:** the interactive roadmap has an [Architecture page](/assets/roadmap/architecture.html) with the ROS 2 packages, the command path and the firmware and hardware layers of OpenAMRobot 2.0. It shows the target and the status of every connection; this page shows what rc.1 starts.
+
 !!! warning "Simulation only"
     The hardwired safety chain (E-stops, contactors, brakes, charge inhibit) is not modelled. No box in these
     diagrams is a safety function.

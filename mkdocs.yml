@@ -70,6 +70,7 @@ nav:
   - RViz guide: reference/openamrobot-2/digital-twin/rc1/rviz.md
   - Demonstrations: reference/openamrobot-2/digital-twin/rc1/demonstrations.md
   - The Digital Twin in motion (MuJoCo clips): reference/openamrobot-2/digital-twin/rc1/in-motion.md
+  - "Tutorial (rc.2): the MuJoCo model and the parity report": reference/openamrobot-2/digital-twin/rc1/tutorial-mujoco-parity.md
   - Scenario catalog: reference/openamrobot-2/digital-twin/rc1/scenarios.md
   - Architecture: reference/openamrobot-2/digital-twin/rc1/architecture.md
   - Architecture diagrams: reference/openamrobot-2/digital-twin/rc1/diagrams.md
@@ -274,6 +275,7 @@ plugins:
         "tracks/developer.md": "paths/developer.md"
 hooks:
   - hooks/page_context.py
+  - hooks/docs_index.py
 
 extra:
   social:

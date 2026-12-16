@@ -56,3 +56,26 @@ lines:
                     note: "under the 2 mm arch top sheet (z 0.294), centred on the arch bolt pattern, facts.yaml arch_fix backing_size; CAD pending (D-21)"}}
 # castor split between the URDF castor link (bracket, swivel head, plate) and its wheel link: wheel D35 x 27 mm, steel centre with PU tread
 castor_wheel_kg: 0.080
+# Hardware rev23 (data pack issue 2 of 14 Dec 2026), per compute variant. Method: the total of mass_summary.json (the lines
+# above, every part once, supplier masses kept) plus the changes below. A change line adds the BOM rev 3.0 mass of a rev23
+# part (sheet parts: bom/sheet_parts.json mass; printed parts: bom/printed_parts.json grams) or removes the ledger value of a
+# part that rev23 deletes. variant: AB (both), A (standard, Orin on J401) or B (option B, Thor Dev Kit). A mass without a
+# source is not counted and is listed as missing: never estimated here. rev23.py --mass writes model/rev23_mass.json.
+rev23:
+  - {pn: ELB-01, kg: 1.421, qty: 1, variant: AB, change: add, src: "BOM rev 3.0 sheet parts: electronics bridge rev L"}
+  - {pn: OAMR2-LDR-04, kg: 0.087, qty: 1, variant: AB, change: add, src: "BOM rev 3.0 sheet parts: LiDAR adapter plate"}
+  - {pn: MEC-008, kg: 0.600, qty: 1, variant: AB, change: remove, src: "ledger estimate of 8 Dec 2026 for the rev22 LiDAR support, spacer and shims, removed in rev23"}
+  - {pn: ELP-L, kg: 0.179, qty: 1, variant: AB, change: add, src: "printed parts list: compute cartridge rev 6, 179 g"}
+  - {pn: ELP-R, kg: 0.235, qty: 1, variant: AB, change: add, src: "printed parts list: control cartridge rev 5, 235 g"}
+  - {pn: LFS-01-A, kg: 0.134, qty: 2, variant: AB, change: add, src: "printed parts list: lift foot cover quarter shell A rev B, 134 g"}
+  - {pn: LFS-01-B, kg: 0.128, qty: 2, variant: AB, change: add, src: "printed parts list: quarter shell B, 128 g"}
+  - {pn: LFS-02, kg: 0.014, qty: 4, variant: AB, change: add, src: "printed parts list: seam cap, 14 g"}
+  - {pn: LFS-03, kg: 0.032, qty: 1, variant: AB, change: add, src: "printed parts list: front plug, 32 g"}
+  - {pn: UPR-F01, kg: 0.163, qty: 1, variant: AB, change: add, src: "printed parts list: chest cover rev G, 163 g"}
+  - {pn: CMP-001, kg: 0.250, qty: 1, variant: B, change: remove, src: "ledger estimate of 8 Dec 2026 (Orin NX module): not fitted in option B"}
+  - {pn: CMP-002, kg: 0.200, qty: 1, variant: B, change: remove, src: "ledger estimate of 8 Dec 2026 (J401 carrier): not fitted in option B"}
+  - {pn: LWP-01-R, kg: 0.200, qty: 1, variant: B, change: add, src: "printed parts list: lower panel right half rev A, 200 g"}
+  - {pn: LWP-01-L, kg: 0.201, qty: 1, variant: B, change: add, src: "printed parts list: lower panel left half rev A, 201 g"}
+  - {pn: LWP-02, kg: 0.003, qty: 2, variant: B, change: add, src: "printed parts list: Thor clamp rev A, 3 g"}
+  - {pn: PWR-030, kg: 0.800, qty: 1, variant: B, change: add, src: "MEAN WELL DDR-240B-24: 0.8 kg (line PWR-030 above); not fitted in variant A"}
+  - {pn: "NVIDIA 945-14070-0085-000", kg: null, qty: 1, variant: B, change: add, src: "Jetson AGX Thor Developer Kit: no mass in the pack or in BOM 7.17; not counted, the B total is low by its mass"}

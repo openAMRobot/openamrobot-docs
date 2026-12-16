@@ -1654,3 +1654,31 @@ def cad_changes(HR):
              {"item": "adapter plate", "part": "adapter plate (moving)", "change": "cable hole with grommet for the second E-stop loop beside the lift stage", "qty": 1, "where": str([round(v * 1000) for v in HR["grommets"][-1]["p"]])},
              {"item": "static column", "part": "DOLD column -y face", "change": "T-slot nuts for the sleeve P-clips and the chain fixed end (no machining)", "qty": len([t for t in HR["ties"] if t.get("group") == "col"]) + 2, "where": "-y and rear faces"}]
     return rows
+
+
+# ---------------------------------------------------------------- rev23 PRELIMINARY harness (data pack of 14 Dec 2026)
+PRELIMINARY = "PRELIMINARY"
+
+
+def preliminary_cables(pack_dir):
+    """Cable lists of the rev23 harness, one per variant (pack harness/cable_list_PRELIMINARY_A.csv and _B.csv).
+
+    Returns rows with a variant column: 'A and B' when the cable is the same in both lists, else 'A' or 'B'.
+    PRELIMINARY: rev22 cable numbers, not confirmed by the electrical lead; every view of these rows says so.
+    """
+    import csv
+    lists = {}
+    for v in ("A", "B"):
+        with open(os.path.join(pack_dir, "harness", "cable_list_%s_%s.csv" % (PRELIMINARY, v)), encoding="utf-8") as f:
+            lists[v] = {r["cable"].strip(): {k: (x or "").strip() for k, x in r.items()} for r in csv.DictReader(f)}
+    out = []
+    for cid in sorted(set(lists["A"]) | set(lists["B"]), key=lambda c: (int("".join(ch for ch in c[1:] if ch.isdigit()) or 0), c)):
+        a, b = lists["A"].get(cid), lists["B"].get(cid)
+        if a and b and a == b:
+            out.append(dict(a, variant="A and B", status=PRELIMINARY))
+        else:
+            if a:
+                out.append(dict(a, variant="A", status=PRELIMINARY))
+            if b:
+                out.append(dict(b, variant="B", status=PRELIMINARY))
+    return out
