@@ -51,7 +51,7 @@ Pilot metrics: picks per hour, SKU coverage, task success, interventions per 100
 
 ## Propose a use case
 
-Open a thread in [GitHub Discussions](https://github.com/openAMRobot/.github/discussions) with the workflow, the site, the objects handled, daily volumes and the metric that would make it worth automating. A use case is added here once it has a defined workflow and at least simulation evidence.
+Open a thread in [GitHub Discussions](https://github.com/orgs/openAMRobot/discussions) with the workflow, the site, the objects handled, daily volumes and the metric that would make it worth automating. A use case is added here once it has a defined workflow and at least simulation evidence.
 
 ## Related pages
 

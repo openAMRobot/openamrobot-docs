@@ -33,6 +33,14 @@ New to the terminology? Read the [plain-English glossary](../../../../foundation
 | What it needs | Ubuntu 24.04 on x86_64, `sudo`, network access. ROS 2 Jazzy and the pinned Gazebo packages are installed by the script. Minimum CPU, memory and disk are not measured: see [System requirements](requirements.md) |
 | What is not in rc.1 | Operator UI, camera-driven perception (object poses come from simulator ground truth), cancel and resume, docking, Isaac Sim, MuJoCo, LeRobot and AI policies, Jetson, firmware on 2.0 hardware, physical commissioning |
 
+## Which simulator
+
+- **Gazebo** is the supported simulator of rc.1: everything on these pages runs in it.
+- **MuJoCo** is experimental. A MuJoCo model is generated from the same robot description and is checked against the Gazebo model by a parity report; see the [tutorial](tutorial-mujoco-parity.md) and the [clips](in-motion.md). It is not part of the rc.1 qualification.
+- **Isaac Sim** is not supported: no Isaac Sim model has been produced and checked yet.
+
+Source: the model owner's note of 14 December 2026 and the rc.1 scope table below.
+
 ## Run it
 
 1. **Install and launch** with the [Quick start](quick-start.md): one clone, one checkout, one script, one launch

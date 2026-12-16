@@ -111,7 +111,7 @@ which is what the simulation launches. See
 ## Further reading
 
 - [slam_toolbox](https://github.com/SteveMacenski/slam_toolbox)
-- [Nav2 first-time robot setup](https://docs.nav2.org/setup_guides/index.html)
+- [Nav2 first-time robot setup](https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/)
 - [SLAM overview](https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping)
 - [Occupancy grid mapping](https://en.wikipedia.org/wiki/Occupancy_grid_mapping)
 
