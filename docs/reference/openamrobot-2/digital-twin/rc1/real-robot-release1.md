@@ -2,7 +2,7 @@
 title: "Bring up rc.1 on a real robot (Release 1)"
 tags: [developer, integrator]
 status: experimental
-description: What was needed to run the rc.1 navigation stack and the operator UI on the Release 1 robot (Raspberry Pi 5, Teensy base, RPLIDAR A1): dependencies, LiDAR, CycloneDDS, the UI, the startup sequence, localization and troubleshooting. One unit, wheels off the ground.
+description: What was needed to run the rc.1 navigation stack and the operator UI on the Release 1 robot (Raspberry Pi 5, Teensy base, RPLIDAR A1): dependencies, LiDAR, CycloneDDS, the UI, the startup sequence, localization and troubleshooting..
 ---
 
 # Bring up rc.1 on a real robot (Release 1)
@@ -11,7 +11,7 @@ description: What was needed to run the rc.1 navigation stack and the operator U
 
 !!! warning "Read this first"
     - **Not an rc.1 result.** rc.1 is a simulation-first release. Running it on a robot is outside what rc.1 was qualified for. This page records what one operator needed on one unit; it is not a procedure that the project has accepted.
-    - **Wheels off the ground.** Everything below was checked with the wheels off the ground, and click-to-goal on the floor was not tested. Any floor movement needs its own decision after the wheels-off results. Powered tests follow the safety approvals of the project.
+    - **Floor tests happened on 15 December 2026, with the software stop only.** The first bring-up (10 December) was checked with the wheels off the ground. On 15 December manual drive, Stop, Resume, cancel and click-to-goal were run on the floor; the robot has no battery switch and no independent hardware cut-off, so every floor test relied on the software Stop, which is not an emergency stop. The project's decision of 16 December 2026: no more floor navigation until an independent hardware cut-off is installed, verified and staffed; wheels-up tests only until then. Powered tests follow the safety approvals of the project.
     - **Review.** This page is a draft until the two people who did the bring-up work have checked it: the operator who ran it and the navigation owner. It was written from the operator's written report of 10 December 2026 and the project lead's answers of 12 December 2026, and no command on it was run by the author.
 
 ## The robot this page is about
@@ -111,6 +111,33 @@ After a reboot nothing starts by itself: the robot software is idle until you st
 - If Nav2 aborted because there were no scans, recover with the pose first, then a lifecycle reset and startup of `lifecycle_manager_navigation` (command 3, then command 0 of `/lifecycle_manager_navigation/manage_nodes`).
 - Maps: the operator built a new map with `slam_toolbox` under rc.1 (241 x 180 cells at 0.05 m). The UI's Maps page "Start mapping" and "Save" still use the old gmapping path (`mapping_launch.py`, `map_server map_saver`); that was read in the source and not exercised.
 - Navigation goals stay unavailable until sensor data, localization and TF are valid; that is the project's stated intention for the stack.
+
+## Bench result of 15 December 2026
+
+One session on one robot: rc.1 and the operator UI on the Release 1 robot (Raspberry Pi 5, Teensy base). The operator team's report lists every test with its verdict, time and evidence; this section is a summary of the operator's message of 16 December 2026 and the project's replies. **These are Release 1 bench findings and are kept separate from the rc.1 and rc.2 simulation qualification.** They are not safety evidence.
+
+**What worked on the floor:** manual drive, Stop (software), Resume, cancel and click-to-goal. Stop and cancel set `/cmd_vel` to zero within about 0.1 s, and the robot stopped in 0.12 to 0.16 m (at 0.20 m/s). In the stop-distance test with a box in the path, no run touched it; the planner or the controller stopped the robot every time.
+
+**What did not work, or needs a decision:**
+
+| Finding | State |
+|---|---|
+| The first Resume after a stack start is refused; press twice | known, cause open ([platform-sw #236](https://github.com/openAMRobot/openamr-platform-sw/issues/236)) |
+| A failed goal does not stop the controller. After "no valid path found" the robot kept driving along the old path for about 3 s and pulled a whiteboard (contact). With the wheels up it drove 6 s after the goal was reported failed (C4) | open ([platform-sw #251](https://github.com/openAMRobot/openamr-platform-sw/issues/251)). The cause found in the bags: the costmap is cleared 2 s after the failure and the planner then routes through the obstacle it just wiped. Project decision: the first navigation fix after rc.2; a cancel must stop the controller like Stop |
+| Stop during a direct `follow_path` goal | open ([platform-sw #253](https://github.com/openAMRobot/openamr-platform-sw/issues/253)) |
+| Link loss: the robot finishes the goal when the UI disconnects (C7). The bench saw rosbridge notice a lost client only after about 31 s | open ([UI #106 and #107](https://github.com/openAMRobot/openamrobot-ui/issues/106)). Decided for the first bench test only, wheels up: 2 s without the UI's own heartbeat latches the same Stop as the UI button and cancels all motion goals; reconnecting never restarts motion; a person must press Resume and send a new goal. The timeout for floor use is not approved |
+| The waypoint queue failed at the hand-over to waypoint 2 (twice). Cause: an action acknowledgement timeout, with the Pi at a load average up to 25 on 4 cores | open |
+| An unattended upgrade froze the stack for 7 minutes. apt and snap updates are now blocked on Tuesdays and Thursdays on this Pi | worked around |
+| No battery switch and no independent hardware cut-off | no more floor navigation until one is installed, verified and staffed |
+
+**New lidar (RPLIDAR S3) on this robot:**
+- It cannot run from the Pi's USB power: it draws 1200 mA at scan start against the Pi's 600 mA USB limit, which tripped every USB port including the Teensy. It now runs from the DC-DC converter shared with the Pi; the converter's rating is not known.
+- DenseBoost (32 kHz) overloads the Pi. The S3 runs in Standard mode (16 kHz), a local edit on the Pi. The navigation owner would keep this in the lab-robot profile ([platform-sw #237](https://github.com/openAMRobot/openamr-platform-sw/issues/237)), not in rc.1.
+- The S3's scan angle 0 points backwards, the same as the A1, so the A1 transform stays.
+- With the S3 the collision monitor switched APPROACH on and off with nothing ahead (82 times standing still). Cause found in the bags: the S3 sees the robot's own body at scan angles -73 to -45 degrees, between the rear and side masks ([platform-sw #252](https://github.com/openAMRobot/openamr-platform-sw/issues/252)). The mask change is to be validated in the lab profile; `min_points` stays unchanged.
+- The failures of test C2 on the S3 came from a disconnected PWM cable on a motor driver; after reconnecting it C2 passed.
+
+**Operator UI findings** (UI `main` `8b50f1a6`): the Map page's laser layer draws nothing while ticked; reverse is clamped to zero and the UI says nothing; Stop during a goal shows the goal as "Failed"; the goal marker stays after every goal; a second click on the Routes page replaces the first waypoint, a saved route vanishes after a tab switch and names with `_` are rejected; the Dock button is enabled although docking is off; after link loss the top bar stays "Connected". They are filed as UI issues #100 to #110.
 
 ## What differs from the tuning this robot had
 
