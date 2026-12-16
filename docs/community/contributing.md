@@ -1,5 +1,5 @@
 ---
-title: Contributing
+title: "Contribute to the documentation"
 description: How to propose, validate and review documentation changes for OpenAMRobot.
 ---
 

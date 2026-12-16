@@ -1,5 +1,5 @@
 ---
-title: Concepts
+title: "Concepts (operator UI)"
 tags: [builder, developer]
 description: How the browser talks to ROS 2, what relays do, and why topics are the contract.
 ---

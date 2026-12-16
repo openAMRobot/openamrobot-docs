@@ -1,5 +1,5 @@
 ---
-title: Troubleshooting
+title: "Troubleshooting (operator UI)"
 tags: [builder, developer]
 description: Symptom-based diagnosis for the OpenAMRobot dashboard.
 ---

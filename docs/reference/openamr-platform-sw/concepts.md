@@ -1,5 +1,5 @@
 ---
-title: Concepts
+title: "Concepts (platform software)"
 tags: [builder, developer]
 description: How navigation, docking and the command chain actually work in the OpenAMRobot stack.
 ---
@@ -61,7 +61,7 @@ Two consequences follow:
 - **Featureless environments are hard.** A long identical corridor gives the laser nothing to
   distinguish one position from another, and the particle cloud stretches along it.
 
-Background reading: [Nav2 AMCL](https://docs.nav2.org/configuration/packages/configuring-amcl.html) ·
+Background reading: [Nav2 AMCL](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/others/configuring_amcl/) ·
 [the original Monte Carlo localization idea](https://en.wikipedia.org/wiki/Monte_Carlo_localization)
 
 ## Navigation: Nav2
@@ -75,11 +75,11 @@ The pieces you will meet most often:
 
 | Piece | Job | Where to read more |
 |:--|:--|:--|
-| Global planner | Route from here to the goal across the whole map | [Nav2 planner](https://docs.nav2.org/configuration/packages/configuring-planner-server.html) |
-| Controller | Follow that route while avoiding what the lidar sees now | [Nav2 controller](https://docs.nav2.org/configuration/packages/configuring-controller-server.html) |
-| Costmaps | Two grids, global and local, marking what is occupied and what is too close to comfort | [Nav2 costmaps](https://docs.nav2.org/configuration/packages/configuring-costmaps.html) |
-| Behaviour tree | The logic that sequences plan, follow, recover | [Nav2 behaviour trees](https://docs.nav2.org/behavior_trees/index.html) |
-| Recoveries | Spin, back up, wait, clear the costmap | [Nav2 recoveries](https://docs.nav2.org/configuration/packages/configuring-behavior-server.html) |
+| Global planner | Route from here to the goal across the whole map | [Nav2 planner](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/configuring_planner_server/) |
+| Controller | Follow that route while avoiding what the lidar sees now | [Nav2 controller](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/controller_server/) |
+| Costmaps | Two grids, global and local, marking what is occupied and what is too close to comfort | [Nav2 costmaps](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/) |
+| Behaviour tree | The logic that sequences plan, follow, recover | [Nav2 behaviour trees](https://docs.nav2.org/jazzy/getting_started/nav2_behavior_trees/) |
+| Recoveries | Spin, back up, wait, clear the costmap | [Nav2 recoveries](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/configuring_behavior_server/) |
 
 ## Docking: AprilTag and a four-phase approach
 

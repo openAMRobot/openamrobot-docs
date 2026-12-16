@@ -62,4 +62,4 @@ When an input closes, the page that depends on it is updated and its verificatio
 
 ## How to comment
 
-Open a thread in [GitHub Discussions](https://github.com/openAMRobot/.github/discussions) or use the feedback link at the bottom of any page. Design decisions are taken by the project leads and recorded in the plan set; a merged documentation page is not itself a decision.
+Open a thread in [GitHub Discussions](https://github.com/orgs/openAMRobot/discussions) or use the feedback link at the bottom of any page. Design decisions are taken by the project leads and recorded in the plan set; a merged documentation page is not itself a decision.

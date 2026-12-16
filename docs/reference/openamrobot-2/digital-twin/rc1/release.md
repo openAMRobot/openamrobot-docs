@@ -159,4 +159,4 @@ The `NOTICE.md` and `LICENSING.md` files of each repository are the record.
   [Contribution Guide](https://github.com/openAMRobot/.github/blob/main/CONTRIBUTING.md). Commits need a DCO sign-off
   and contributors need an accepted contributor agreement. Interface and launch argument changes go through a contract
   change request.
-- **Discuss.** [GitHub Discussions](https://github.com/openAMRobot/.github/discussions).
+- **Discuss.** [GitHub Discussions](https://github.com/orgs/openAMRobot/discussions).
