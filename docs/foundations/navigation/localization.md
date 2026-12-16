@@ -85,7 +85,7 @@ Practically: if you move a robot by hand, re-seed the pose.
 | `odom_alpha1..4` | How much odometry is trusted | Filter ignores real motion | Cloud spreads too fast |
 | `update_min_d` / `update_min_a` | How far or how much rotation before an update | Wasted computation | Sluggish correction |
 
-Reference: [Nav2 AMCL configuration](https://docs.nav2.org/configuration/packages/configuring-amcl.html)
+Reference: [Nav2 AMCL configuration](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/others/configuring_amcl/)
 
 !!! tip "Tune the environment first"
     Before tuning the filter, ask whether the map is good and whether the space has features. A
@@ -102,7 +102,7 @@ smooth. See [Coordinate frames](coordinate-frames.md#why-both).
 
 ## Further reading
 
-- [Nav2 AMCL](https://docs.nav2.org/configuration/packages/configuring-amcl.html)
+- [Nav2 AMCL](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/others/configuring_amcl/)
 - [Monte Carlo localization](https://en.wikipedia.org/wiki/Monte_Carlo_localization)
 - [Particle filters](https://en.wikipedia.org/wiki/Particle_filter)
 - [Probabilistic Robotics](http://www.probabilistic-robotics.org/) — the standard text
