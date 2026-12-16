@@ -9,6 +9,10 @@ For someone new to robotics who wants to understand the platform and run its cur
 
 <div class="oamr-path"><span>Robot anatomy</span><b>→</b><span>ROS 2 basics</span><b>→</b><span>Simulation</span><b>→</b><span>Navigation</span><b>→</b><span>Further learning</span></div>
 
+!!! tip "Start with the rc.1 Digital Twin"
+    The first run that the project documents and tests is the [rc.1 Digital Twin quick start](../reference/openamrobot-2/digital-twin/rc1/quick-start.md): the whole robot (base, lift, two arms) in Gazebo on Ubuntu 24.04, with expected results and troubleshooting. The route below runs the older simulation of the mobile base only, from the platform software repository.
+
+
 ## What you will achieve
 
 By the end, you should be able to:
@@ -24,7 +28,7 @@ You do not need to know C++ or Python to begin.
 
 Start with these short introductions:
 
-1. [Robot anatomy](../foundations/robot-anatomy/index.md) — identify the main physical subsystems.
+1. Robot anatomy (page in preparation) — identify the main physical subsystems.
 2. [How navigation works](../foundations/navigation/index.md) — understand maps, localization, planning and obstacle handling.
 3. [ROS 2 in an afternoon](../foundations/ros2/index.md) — learn how software components exchange data.
 
