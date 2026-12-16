@@ -9,8 +9,16 @@ For people who understand the task, process or quality criteria and need to oper
 
 <div class="oamr-path"><span>Safety</span><b>→</b><span>Operate</span><b>→</b><span>Demonstrate</span><b>→</b><span>Review</span><b>→</b><span>Judge</span></div>
 
-1. Learn the [safe operating boundary](../foundations/safety/index.md).
-2. Use [driving](../use/driving/index.md), [missions](../use/missions/index.md) and [monitoring](../use/monitoring/index.md).
+!!! info "What you can do today"
+    The pages below for driving, missions and monitoring are in preparation. Today you can see what the robot does in simulation and what is not yet supported:
+
+    - Run the first demonstrations in simulation: [Quick start](../reference/openamrobot-2/digital-twin/rc1/quick-start.md) and [Demonstrations](../reference/openamrobot-2/digital-twin/rc1/demonstrations.md).
+    - Read what does not work yet: [Known issues and limitations](../reference/openamrobot-2/digital-twin/rc1/limitations.md).
+    - See the robot and its parts in 3D: [interactive roadmap](/assets/roadmap/index.html).
+
+
+1. Learn the safe operating boundary (page in preparation).
+2. Use driving (page in preparation), missions (page in preparation) and monitoring (page in preparation).
 3. Plan, capture and review a [demonstration](../use/demonstration/index.md).
 4. Record task-specific acceptance criteria and decide whether the result is usable.
 
