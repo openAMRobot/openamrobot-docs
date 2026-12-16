@@ -98,7 +98,7 @@ pose directly. It publishes the **`map` → `odom`** transform. Odometry publish
 `base_link`. Chain them and you have the robot on the map.
 
 This is why localization corrections appear as small jumps in `map` while `odom` stays perfectly
-smooth. See [Coordinate frames](coordinate-frames.md#why-both).
+smooth. See [Coordinate frames](coordinate-frames.md#why-both-map-and-odom).
 
 ## Further reading
 
