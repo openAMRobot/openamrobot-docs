@@ -1,5 +1,5 @@
 ---
-title: Set up
+title: "Set up (platform software)"
 tags: [builder, developer]
 description: Install and run the OpenAMRobot ROS 2 stack, via Docker or a native Ubuntu 24.04 install.
 ---

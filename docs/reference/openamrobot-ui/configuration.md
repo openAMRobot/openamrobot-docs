@@ -1,5 +1,5 @@
 ---
-title: Configuration
+title: "Configuration (operator UI)"
 tags: [builder, developer]
 description: Connections, limits, security, data locations and secrets for the OpenAMRobot dashboard.
 ---

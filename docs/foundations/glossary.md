@@ -41,6 +41,41 @@ The Developer Certificate of Origin: a statement, added to every commit with `gi
 to submit the change. It does not replace the Contributor Agreement.
 Source: [documentation standard](https://github.com/openAMRobot/openamrobot-docs/blob/main/docs/DOCUMENTATION_STANDARD.md).
 
+## Gazebo
+
+The robot simulator that the rc.1 Digital Twin runs in (Gazebo Harmonic). It provides the physics, the sensors and the 3D window.
+Source: [System requirements](../reference/openamrobot-2/digital-twin/rc1/requirements.md).
+
+## DART
+
+One of the physics engines that Gazebo can use, and the default in rc.1. With it neither gripper moves and an arm joint resting on its limit can stay there, because at the default position gain a joint on its limit does not leave it; the grasp demonstration uses the Bullet Featherstone engine instead.
+Source: [Known issues and limitations](../reference/openamrobot-2/digital-twin/rc1/limitations.md).
+
+## MuJoCo
+
+A physics simulator. In this project a MuJoCo model of the robot is generated from the same description as the Gazebo model and checked against it. It is experimental and not part of rc.1.
+Source: [Which simulator](../reference/openamrobot-2/digital-twin/rc1/index.md#which-simulator).
+
+## URDF and MJCF
+
+URDF is the ROS robot-description file format (links, joints, limits, masses). MJCF is the model file format of MuJoCo. Both are generated from one description and never edited by hand.
+Source: [MuJoCo tutorial](../reference/openamrobot-2/digital-twin/rc1/tutorial-mujoco-parity.md).
+
+## TF
+
+The ROS system that keeps track of the position of every coordinate frame of the robot (base, lift, arms, sensors) relative to the others over time. "The TF tree contains `base_link`" means that the robot's frames are being published.
+Source: [Quick start, check that it is ready](../reference/openamrobot-2/digital-twin/rc1/quick-start.md#4-check-that-it-is-ready) and [ROS 2 documentation](https://docs.ros.org/).
+
+## EKF
+
+Extended Kalman filter: a method that combines noisy measurements, here wheel odometry and the IMU, into one better estimate of where the robot is and how it moves.
+Source: [ROS documentation](https://docs.ros.org/) and the roadmap task list: the localization task is an EKF of wheel odometry and IMU.
+
+## CAN-FD
+
+CAN with flexible data rate: a version of the CAN bus that carries longer messages and can send the data part faster. The OpenAMRobot 2.0 hardware pages refer to CAN buses between the controllers and the drives, arms and lift.
+Source: [Hardware architecture](../reference/openamrobot-2/hardware-architecture.md).
+
 ## ACT
 
 **Action Chunking with Transformers:** a method that learns from demonstrations

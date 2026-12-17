@@ -61,6 +61,21 @@ These are not defects. They are what rc.1 does not contain.
 
 Placeholders in the model, without an issue number: castors are fixed joints; the geometric track of 0.400 m is a placeholder; floor and wheel friction are estimates; camera parameters are working values; the IMU has no noise model; hub motor holding brakes are not modelled; the device emulators follow documents and proposals that are not confirmed for the delivered units. Many acceptance limits are marked in the source as estimated guard values.
 
+### Wheel track: which number belongs to what
+
+| Number | What it is |
+|---|---|
+| 0.400 m | the geometric track of the simulation model, a placeholder |
+| 0.411 m | the effective track in the simulation's wheel feedback conversion: a calibration of the simulated robot, not a measurement of a real one ([platform-sw #211](https://github.com/openAMRobot/openamr-platform-sw/pull/211); the finding is [upperbody-sw #136](https://github.com/openAMRobot/openamr-upperbody-sw/issues/136)) |
+| 0.4012 m | the track read from the STEP file of the 2.0 design ([#96](https://github.com/openAMRobot/openamr-upperbody-sw/issues/96)) |
+| 0.46 m | measured on the existing lab robot, not on 2.0 |
+
+On 12 December 2026 the project lead set the nominal wheel radius to 0.100 m and left the track as it is. 0.100 m is the radius of the unloaded tyre (the design value); 0.098 m is the loaded radius used in the models, because the tyre compresses about 2 mm under the robot's weight. Source: the model owner's note of 14 December 2026.
+
+### Grippers on the default physics engine
+
+With the default engine (DART) neither gripper moves: the fingers rest on their joint limit (closed is 0), and at the default position gain they do not leave it ([openamr-upperbody-sw #101](https://github.com/openAMRobot/openamr-upperbody-sw/issues/101), open). The grasp demonstration therefore uses the Bullet Featherstone engine (see [Demonstrations](demonstrations.md#4-grasp)). The quick start launch prints a `KNOWN LIMIT:` line about it. Source: the measurements of 13 and 14 December 2026 in #101; with a raised position gain (5.0) the grippers did move on DART, so the stall depends on the default gain.
+
 ## Resolved before rc.1
 
 Kept for the record. They are not current defects.

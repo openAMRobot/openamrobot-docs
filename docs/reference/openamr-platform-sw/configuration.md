@@ -1,5 +1,5 @@
 ---
-title: Configuration
+title: "Configuration (platform software)"
 tags: [builder, developer]
 description: Launch arguments, environment variables and parameter locations for the OpenAMRobot ROS 2 stack.
 ---
@@ -68,9 +68,9 @@ for a different environment or a different robot footprint:
 | `yaw_goal_tolerance` | controller config | Final heading does not matter | Final heading matters |
 | `laser_max_range` | AMCL config | Your lidar sees further | Distant returns are noisy |
 
-Full references: [costmaps](https://docs.nav2.org/configuration/packages/configuring-costmaps.html) ·
-[controller server](https://docs.nav2.org/configuration/packages/configuring-controller-server.html) ·
-[AMCL](https://docs.nav2.org/configuration/packages/configuring-amcl.html)
+Full references: [costmaps](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/) ·
+[controller server](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/controller_server/) ·
+[AMCL](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/others/configuring_amcl/)
 
 !!! tip "Change one thing at a time"
     Nav2 parameters interact. Inflation radius affects whether a plan exists at all; velocity
