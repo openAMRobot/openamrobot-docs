@@ -319,3 +319,8 @@ build/link checks and Mohamed's re-review are required on the corrected head.
 ## README contributor box (7 December 2026)
 
 Adds a short "Join the team" box near the top of README.md (Documentation track, good first issues, links to botshare.ai/contribute and the contributing guide). No site content, build or dependency change.
+
+## Hardware test status evidence (19 December 2026)
+
+The status page links the frozen-candidate C7 and R1 simulation receipts.
+The hardware stop is reported as fitted, with the test result pending owner verification.
