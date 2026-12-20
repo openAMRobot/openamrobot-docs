@@ -36,6 +36,11 @@ the profile the clean-install check in CI starts.
 - `sudo` rights and network access for the installation.
 - Two terminals. They are called Terminal 1 and Terminal 2 on all pages of this section.
 
+!!! note "Before you start: machine, time and disk"
+    - **Not supported in rc.1:** Apple Silicon Macs and other arm64 machines. **Not tested:** Docker or a virtual machine on a Mac. A reader who tried Ubuntu in Docker on an Apple Silicon Mac spent 100 minutes, mostly in emulated package installs and slow downloads, on an install that did not finish.
+    - **Time:** the install took 5.5 to 9 minutes on a hosted runner, measured with the previous candidate and not with rc.1. A reader on a slow connection to GitHub needed much longer.
+    - **Disk:** not measured for the finished workspace ([System requirements](requirements.md)). One reader's partly finished install used about 3 GB.
+
 ### How fast it will run on your machine
 
 The supported and tested setup is a native Ubuntu 24.04 machine with an x86_64 processor. The project has not measured
@@ -72,9 +77,11 @@ four lines from the same directory.
 **Expected:** `git clone` prints `Cloning into 'openamrobot-manifest'...`. `git checkout` of a tag prints a note that
 you are in a detached HEAD state; that is expected, because a tag is not a branch. The script prints each of its steps
 and ends by printing the four environment lines of [Installation, step 6](installation.md#6-environment-of-every-new-terminal).
-It may print `rosdep init: already initialized`; that is harmless. The first run took between 5.5 and 9 minutes on a
+It may print `rosdep init: already initialized`; that is harmless (`rosdep` is the ROS tool that installs the system packages a ROS package needs). The first run took between 5.5 and 9 minutes on a
 hosted runner with the previous candidate, and 12 minutes in a 4-vCPU arm64 virtual machine. It asks for your `sudo`
 password.
+
+If the script stops with a download error from `vcs import` or `git clone` (for example `RPC failed ... HTTP/2 stream ... CANCEL` or `early EOF`), the downloads from GitHub failed: this is the network, not the page. Run the same command again: every step is safe to repeat. A reader on a connection that delivered about 12.5 KB/s from GitHub needed more than two attempts; see [Troubleshooting](troubleshooting.md).
 
 **Next:** step 4, in a new terminal.
 
@@ -100,6 +107,8 @@ export CYCLONEDDS_URI='<CycloneDDS><Domain Id="any"><Discovery><MaxAutoParticipa
 ros2 launch openamrobot_build1_scene build1.launch.py profile:=fast rviz:=true
 ```
 
+Without a display (a server or a container), use `headless:=true` instead of `rviz:=true`; that is the form CI uses. `CYCLONEDDS_URI` raises a CycloneDDS discovery limit, because the launch starts many ROS nodes ([Installation, step 6](installation.md#6-environment-of-every-new-terminal)).
+
 **Directory:** any. **Expected:** the window and the lines listed under "What you should see" below. In CI, headless,
 the twin was ready 24 and 43 seconds after the launch command; with windows, on a slow machine, it takes longer.
 **Next:** open Terminal 2 and check that the twin is ready.
@@ -121,7 +130,6 @@ Leave Terminal 1 running for the whole quick start: the demonstrations need it, 
   step, physics engine), and one line that starts with `KNOWN LIMIT:`. With the default DART engine it says that the
   grippers do not move in the `fast` and `fine` profiles. That is expected and does not affect the drive.
 
-Without a display, add `headless:=true` and leave out `rviz:=true`. That is the form CI uses.
 
 ### Check that it is ready { #4-check-that-it-is-ready }
 
@@ -218,13 +226,11 @@ The lift carriage travels to its stops (0.350 m, 0.0 m, 0.175 m, 0.350 m, 0.0 m)
 was reached within 0.003 m and the controller never reported success before arrival. The clean-install check in CI
 runs this scenario in the same launch, after the drive.
 
-**Directory:** the same as in step 5. **Expected:** exit code 0, and the lift carriage visibly travels the column in the
-Gazebo window. On a machine that runs close to real time, this scenario can also stop after about one second with
-"Gazebo did not start" (the same defect as in step 5), because every scenario starts its wait from zero and gives up once
-the simulator clock is past 120 s at its start; this can happen two minutes after the launch, without any pause of
-yours, and has not yet been reported from a desktop machine. If it happens, stop the launch (step 7), start it again and
-run the lift scenario first. On a very slow machine this scenario takes a long time (about 21 real minutes per lift move were reported
-at a real-time factor of 0.02). **Next:** step 7 to stop, or the next page.
+**Directory:** the same as in step 5. **Expected:** exit code 0, and the lift carriage visibly travels the column in the Gazebo window. On a very slow machine this scenario takes a long time (about 21 real minutes per lift move were reported at a real-time factor of 0.02). **Next:** step 7 to stop, or the next page.
+
+!!! note "The lift scenario can hit the same wait defect"
+    **What happens:** the scenario stops after about one second with "Gazebo did not start" although the twin is running. Every scenario starts its wait from zero, so this can happen on a machine that runs close to real time, even without a pause of yours. It has not yet been reported from a desktop machine.
+    **What to do:** stop the launch (step 7), start it again and run the lift scenario first.
 
 For arms and grippers, stop this launch first and follow [Grasp](demonstrations.md#4-grasp).
 
@@ -233,6 +239,8 @@ For arms and grippers, stop this launch first and follow [Grasp](demonstrations.
 - Terminal 2: `echo $?` printed `0` after both scenarios.
 - `build1_logs/scn01_drive.json` and `build1_logs/scn16_lift_stops.json` exist in the directory where you ran them.
 - Gazebo and RViz showed the robot driving, turning and raising the lift.
+
+With `headless:=true` there is no window: the two JSON logs and the exit codes are the result.
 
 That is the whole quick start. It proves that the software and the model agree with each other in simulation; it is not
 a hardware or safety result.
