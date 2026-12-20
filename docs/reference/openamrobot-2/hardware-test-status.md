@@ -7,7 +7,7 @@ description: A dated status table for the existing Release 1 bench robot and the
 
 # What was tested on hardware, what is simulated, what is planned
 
-**Status as of 18 December 2026.** This page changes as the bench sessions go on; the date above is the last time it was checked against the bench reports and the project's decisions.
+**Status as of 20 December 2026.** This page changes as the bench sessions go on; the date above is the last time it was checked against the bench reports and the project's decisions.
 
 **For:** anyone who needs to know what has actually run on a robot, as opposed to in simulation or on paper.
 
@@ -23,18 +23,18 @@ The sources are the operator's report of the 15 December 2026 bench session and 
 | rc.1 navigation stack and operator UI start on the robot | **Yes** (10 Dec, wheels off the ground; 15 Dec) | the same stack runs in the Gazebo twin | a stack that waits for scans and a start pose instead of aborting (project decision, not done) |
 | Manual drive, software Stop, Resume, cancel, click-to-goal | **Yes**, on the floor, 15 Dec, with the software stop only. Stop and cancel set `/cmd_vel` to zero within about 0.1 s; the robot stopped in 0.12 to 0.16 m at 0.20 m/s | scn01_drive and the Baseline 1 mission | Resume is refused the first time ([platform-sw #236](https://github.com/openAMRobot/openamr-platform-sw/issues/236)) |
 | Obstacle in the path (box, 0.20 m/s) | **Yes**: no contact in any of the test runs | scene tests | a failed goal does not stop the controller: a contact with a whiteboard happened (C4, [platform-sw #251](https://github.com/openAMRobot/openamr-platform-sw/issues/251)); first navigation fix after rc.2 |
-| Waypoint queue | **Failed** at the hand-over to waypoint 2, twice | not covered | The navigator used a 20 ms action acknowledgement timeout. CPU load is a possible contributor. Acknowledgement latency was not measured ([platform-sw #254](https://github.com/openAMRobot/openamr-platform-sw/issues/254)) |
+| Waypoint queue | **Failed** at the hand-over to waypoint 2, twice | not covered | The navigator used a 20 ms action acknowledgement timeout. CPU load (load average 22 to 30) is a possible contributor. Measured on 18 Dec, wheels up: 720 acknowledgements, all answered, 6 over 20 ms, the longest 42.5 ms; a goal failed with the 20 ms timeout and finished with 100 ms. The navigation owner chose 200 ms ([platform-sw #254](https://github.com/openAMRobot/openamr-platform-sw/issues/254)) |
 | Link loss while a goal runs (C7) | **Failed:** the robot finished the goal after disconnect | **Failed** on the frozen rc.2 candidate: autonomous navigation continued after disconnect ([simulation receipt](https://github.com/openAMRobot/openamrobot-manifest/pull/30#issuecomment-7819951821)) | [Interfaces #51](https://github.com/openAMRobot/openamrobot-interfaces/issues/51) proposes an explicit controlling-session claim and heartbeat. The initial bench target is 1.0 s at 5 Hz. The register value remains 2 s. Implementation and bench evidence are pending |
 | Hardware stop button | **Fitted on 18 Dec**, according to the project lead. Test result pending | not simulated | Bench and hardware owners still need to verify the test receipt and public operating guidance |
-| RPLIDAR A1 and S3 | **Yes**; the S3 needs its own power and a Standard scan mode on this Pi; its scan includes the robot's own body at some angles ([platform-sw #252](https://github.com/openAMRobot/openamr-platform-sw/issues/252)) | simulated lidar | the A1 is to be replaced by the S3 |
-| New Teensy base firmware (platform-fw #95) | not yet: the bench plan for wheels-up checks and a limited floor run exists; the project lead cleared it to proceed on 18 Dec after the agreed pre-motion checks. No result reported | Renode and host tests | firmware changes one small patch at a time with a known-good fallback |
+| RPLIDAR A1 and S3 | **Yes**; the S3 needs its own power and a Standard scan mode on this Pi; its scan includes the robot's own body at some angles ([platform-sw #252](https://github.com/openAMRobot/openamr-platform-sw/issues/252)) | simulated lidar | the A1 is to be replaced by the S3. On 17 to 19 Dec a close-mask change fixed the collision monitor holding at zero velocity; it is a file edit on the Pi and not in the repository yet |
+| New Teensy base firmware (platform-fw #95) | **Partly, 17 Dec (and 18 Dec at home)**, with the base and rc.1 navigation: 7 checks passed, 2 failed, 1 pending; not run: FW2, FW4 to FW11, NAV9, NAV10. Image `a7ef1600` hung after setup (no serial bytes); two fixes connect to the agent. With the second fix the encoder counts stayed 0 when the wheels were turned by hand with the motors unplugged from the drives. On the previous firmware (`f7e52cbc`) the left wheel turned in reverse with no command when its motor was connected, and the left COM wire came off twice. FW4 and later are held until the cause is found and the drives have their own DC cut-off. The Teensy was returned to `f7e52cbc` | Renode and host tests | firmware changes one small patch at a time with a known-good fallback |
 | Docking | not reported | simulated docking approach | docking server was only added after rc.1 |
 
 ## Lift
 
 | Function | Tested on hardware | Simulation or SIL only | Planned or open |
 |---|---|---|---|
-| Lift actuator (Hexalift V4) | **Received.** Plug pinout being identified with a multimeter; not yet powered with the project's own controller. No motion test reported | the three stops L1000, L1175 and L1350 are simulated (scn16_lift_stops) | control by an STM32 with an H-bridge and PWM; no external proprietary controller is planned; limits, load holding and feedback to be verified before power |
+| Lift actuator (Hexalift V4) | **Received and powered on the bench.** Powered motion, extending and retracting, was shown on video on 18 Dec. No measurements (current, stroke, limits, load holding) are reported yet | the three stops L1000, L1175 and L1350 are simulated (scn16_lift_stops) | control by an STM32 with an H-bridge and PWM; no external proprietary controller is planned; limits, load holding and feedback to be verified |
 | Lift permit and fault handling | no | simulated guard and fault cases | firmware and a safety proposal, human-written |
 
 ## Arms, grasp and the rest
