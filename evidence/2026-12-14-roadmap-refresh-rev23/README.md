@@ -5,9 +5,9 @@ approved by the electrical lead, so no powered work is allowed. Nothing in this 
 
 | File | What |
 |---|---|
-| `OpenAMRobot_2.0_rev23_roadmap_data_pack_issue2_2026-12-14.zip` | rev23 data pack, issue 2, as received from the Product Owner |
+| ~~`OpenAMRobot_2.0_rev23_roadmap_data_pack_issue2_2026-12-14.zip`~~ | rev23 data pack, issue 2, as received from the Product Owner. **Removed from the current tree on 21 Dec 2026** at the project lead's request; preserved in the project archive and still in the git history. sha256 `32b42ab432c6de33cd100604c8365e37f1a7160e817818f53a3f34dd87aea328` |
 | `botshare_logo_for_roadmap.zip` | chest logo files, as received from the Product Owner |
-| `SHA256SUMS` | sha256 of both archives (`sha256sum -c SHA256SUMS`) |
+| `SHA256SUMS` | sha256 of the logo archive (`sha256sum -c SHA256SUMS`); the checksum of the removed data pack is in the row above |
 | `audit/report.md` | repository status audit: read windows, heads, the four named verifications, release, changed rows |
 | `audit/read_log.txt`, `audit/read_log_release_api.txt` | API calls with their time (UTC) |
 | `audit/ro_heads.txt`, `audit/supplement_git_reread.md` | git read of the read-only repositories |
