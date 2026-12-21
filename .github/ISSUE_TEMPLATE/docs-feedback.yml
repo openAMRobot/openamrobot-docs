@@ -1,0 +1,56 @@
+name: Documentation feedback
+description: Something on docs.openamrobot.ai was unclear, wrong, missing or did not work for you (any background is welcome)
+title: "docs feedback: "
+labels: ["documentation", "feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. You do not need to be a roboticist. Tell us what you tried to do and where the page did not help.
+        Please do not paste passwords, keys, personal data or confidential material. Public text only.
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: The address (URL) of the page, or the menu path you followed
+      placeholder: https://docs.openamrobot.ai/...
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Which describes you best?
+      options:
+        - I am new to robotics
+        - I am a student or learner
+        - I am a robotics or software engineer
+        - I work on the hardware (electronics, mechanics)
+        - I want to use or sell robots (operator, integrator, business)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Words you did not understand, a command that failed (paste the message), a missing picture, a page that was empty
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Your computer, if you ran something
+      placeholder: "Ubuntu 24.04 x86_64, 8 cores, 16 GB; or macOS, Windows, a virtual machine"
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Before you send
+      options:
+        - label: My text contains no password, key, personal data or confidential material
+          required: true

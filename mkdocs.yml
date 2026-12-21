@@ -217,6 +217,7 @@ nav:
   - Community:
     - community/index.md
     - community/contributing.md
+    - Give feedback: community/feedback.md
     - Documentation standard: DOCUMENTATION_STANDARD.md
     - Documentation information architecture: DOCUMENTATION_INFORMATION_ARCHITECTURE.md
     - Engineering quality standard: community/engineering-quality-standard.md
