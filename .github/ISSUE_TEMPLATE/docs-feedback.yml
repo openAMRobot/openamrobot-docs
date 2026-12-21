@@ -1,7 +1,7 @@
 name: Documentation feedback
 description: Something on docs.openamrobot.ai was unclear, wrong, missing or did not work for you (any background is welcome)
 title: "docs feedback: "
-labels: ["documentation", "feedback"]
+labels: ["documentation"]
 body:
   - type: markdown
     attributes:
