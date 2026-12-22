@@ -37,7 +37,7 @@ Branch `claude/eloquent-archimedes-v1fmlf` (pull request 139), base `30b7077`. E
 (the data pack and logo archives with `SHA256SUMS`, the audit report and read logs under `audit/`, before and after screenshots of
 the six pages at 1440 x 900 and 390 x 844, the outputs of run_all, check_roadmap, the unit tests and parity).
 
-Hardware: rev23 issue 2 (`OpenAMRobot_2.0_rev23_roadmap_data_pack_issue2_2026-12-14.zip`, sha256 32b42ab4...a328; removed from the current tree on 21 Dec 2026, preserved in the project archive). Status words on
+Hardware: rev23 issue 2 (`OpenAMRobot_2.0_rev23_roadmap_data_pack_issue2_2026-12-14.zip`, sha256 32b42ab4...a328; removed from the current tree on 21 Dec 2026; a verified copy is held by the documentation owner, transfer to the project archive pending). Status words on
 every page: CAD and documents. Nothing is cut, printed, assembled, powered or measured. The stop circuit is not approved by the
 electrical lead, so no powered work is allowed.
 
