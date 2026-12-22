@@ -22,7 +22,7 @@ Before you start, read what does not work yet: [Known issues and limitations](re
 !!! tip "Want to understand rc.1 before you install it?"
     Read the [rc.1 overview](reference/openamrobot-2/digital-twin/rc1/index.md): what it contains, what it needs and what it does not do yet.
 
-New to the terminology? Read the [plain-English glossary](foundations/glossary.md).
+New to the terminology? Read the [plain-English glossary](foundations/glossary.md). Something unclear, wrong or missing? [Tell us](community/feedback.md).
 
 ## One platform, three doors
 
