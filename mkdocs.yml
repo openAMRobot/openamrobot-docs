@@ -106,6 +106,7 @@ nav:
   - Glossary: foundations/glossary.md
 - Build and operate:
   - Hardware and bill of materials: reference/openamrobot-2/hardware-architecture.md
+  - What was tested on hardware: reference/openamrobot-2/hardware-test-status.md
   - Build:
     - build/index.md
     - Bring-up:
