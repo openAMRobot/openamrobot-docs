@@ -238,6 +238,7 @@ Not yet done, and why: (1) `scripts/roadmap_model/build.py` was not rerun: the s
 - The Digital twin status page keeps its 16 to 17 Nov table as a dated snapshot with a pointer to the rc.1 matrix; "Get the model" no longer copies Build 1 commands (they pointed at the closed openamr-upperbody-sw pull request 70).
 - `hooks/page_context.py` maps `reference/openamrobot-2/digital-twin/rc1/` to openamr-upperbody-sw.
 - Published (29 Nov 2026): `v2.0.0-rc.1` is a pre-release (openamrobot-release release 461864697, tag on `22bc3dc`; openamrobot-manifest tag on `9c8dec5`). The quick start and installation pages check out the tag, and the pre-publication notes on the index, installation, quick start and release pages are removed. The "valid after publication" lines above are history.
+- Tested Gazebo builds gone (24 Dec 2026, #152): a ROS Jazzy sync removed the three pinned vendor builds from packages.ros.org. The installation and requirements pages say so and give the command for the current builds. Not run on a machine. The rc.2 pages follow openamrobot-manifest #41 once it is decided.
 
 ## Owner handles
 

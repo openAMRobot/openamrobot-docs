@@ -29,6 +29,8 @@ graphics requirements, so none are stated.
 
 The pinned Gazebo vendor packages are `ros-jazzy-gz-sim-vendor` 0.0.13-1noble.20261031.125555,
 `ros-jazzy-gz-tools-vendor` 0.0.8-1noble.20261025.230735 and `ros-jazzy-sdformat-vendor` 0.0.14-1noble.20261031.120928.
+Since 22 December 2026 these builds are no longer on packages.ros.org. rc.1 was not tested on the newer ones; see
+[Installation](installation.md#2-gazebo-harmonic-pinned-vendor-builds).
 
 ### Speed seen on the tested machine
 

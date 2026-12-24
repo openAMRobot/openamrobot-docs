@@ -72,6 +72,17 @@ sudo rosdep init
 Installs three Gazebo vendor packages at the exact builds the acceptance workflow uses, and holds them so that a
 later `apt upgrade` does not replace them.
 
+!!! warning "This command stops since 22 December 2026"
+
+    The three builds are no longer on packages.ros.org, so apt answers that the version was not found. If you follow
+    the manual steps, install the current builds instead and do not hold them:
+
+    ```bash
+    sudo apt-get install -y ros-jazzy-gz-sim-vendor ros-jazzy-gz-tools-vendor ros-jazzy-sdformat-vendor
+    ```
+
+    The script does the same and prints a warning. rc.1 was not tested on the newer builds.
+
 ```bash
 sudo apt-get install -y --allow-downgrades \
   "ros-jazzy-gz-sim-vendor=0.0.13-1noble.20261031.125555" "ros-jazzy-gz-tools-vendor=0.0.8-1noble.20261025.230735" "ros-jazzy-sdformat-vendor=0.0.14-1noble.20261031.120928"
