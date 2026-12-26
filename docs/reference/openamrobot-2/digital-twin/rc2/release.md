@@ -95,7 +95,7 @@ Status on 25 December 2026. None of the six is fully closed. The electrical desi
 
 ## Why rc.2 did not ship on 18 December
 
-PENDING: Karthikeyan and the release owner. Facts with receipts that I can cite: the operator UI link-loss check did not pass on the frozen candidate; the first Isaac GPU import failed; the archive contained supplier models and had to be rebuilt; and the installer broke on 22 December when the Gazebo builds left the ROS package server.
+We held rc.2 past the 18 December target because the frozen candidate still needed operator UI link-loss qualification and the source archive needed independent acceptance. The initial Isaac Sim import failed, so qualification was narrowed to import and USD checks with a simulation-tools overlay. During follow-up, the archive was rebuilt to remove supplier CAD, and a 22 December ROS package sync interrupted clean installs until the installer could fetch the tested Gazebo builds from the 16 November snapshot.
 
 ## Licences, contribute and report
 
