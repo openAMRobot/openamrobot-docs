@@ -949,6 +949,20 @@
       });
     });
   };
+  // staff handheld (scene C): a small device card, lower right
+  K.handheld = function (a, b, head, title, lines) {
+    TX.push({kind: 'staff handheld overlay', a: a, b: b, text: head + ': ' + title + '; ' + lines.join('; ')});
+    K.ov(a, b, function (k) {
+      var w = 470 * U, h = (150 + lines.length * 40) * U, x = W - w - 44 * (W / 1920) + (1 - k) * 24 * U, y = CAP_TOP + 26 * U - h - (PORTRAIT ? 150 * U : 0);
+      X.globalAlpha = k; rr(x - 10 * U, y - 10 * U, w + 20 * U, h + 20 * U, 26 * U); X.fillStyle = '#0b0e12'; X.fill();
+      rr(x, y, w, h, 18 * U); X.fillStyle = '#f4f5f6'; X.fill();
+      font(600, 22, 'c'); X.fillStyle = '#5b6672'; X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText(head.toUpperCase(), x + 26 * U, y + 34 * U);
+      X.fillStyle = ORANGE; X.beginPath(); X.arc(x + w - 36 * U, y + 34 * U, 9 * U, 0, 2 * PI); X.fill();
+      X.fillStyle = INK; font(700, 32, 'h'); X.fillText(title, x + 26 * U, y + 82 * U);
+      font(500, 26, 'c'); X.fillStyle = '#2b333c';
+      lines.forEach(function (l, i) { X.fillText(l, x + 26 * U, y + (128 + i * 40) * U); });
+    });
+  };
   // small note beside a world point (anchor(t) -> [x, y, z]), with a leader line
   K.note = function (a, dur, text, anchor, dx, dy) {
     TX.push({kind: 'note', a: a, b: a + dur, text: text.replace(/\n/g, ' ')});
