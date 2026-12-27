@@ -45,6 +45,16 @@ generator and the checks, before and after screenshots).
 - Open items carried on the pages: final input of the electrical lead (PRELIMINARY harness, XB-01, QB-01, contactor bay, link between the Jetson and the NUCLEO-H723ZG); physical validation of the MEC-003 arm post; held parts after measurement in early January 2027; the final rev 4.6 round.
 - For the final rev 4.6 round: rebuild the pack (`rev46_pack.py`, steps in `rev46/README.md`), update the block `rev46` of `facts.yaml`, run `run_all.sh`, render the stills and run `rev46_pages.py` again.
 
+## Grocery workflow videos of 27 December 2026
+
+Branch `media/grocery-workflow-videos`, base `roadmap/hw-rev4.6-issue6` at `e731965`. Evidence: `evidence/2026-12-27-grocery-workflow-videos/`. Media work only, made by an AI tool (see the evidence README). Nothing in the videos is tested, measured, certified or deployed.
+
+- `docs/assets/roadmap/media/grocery/`: three scene videos (`grocery-01-hub-replenish-and-pick.mp4`, `grocery-02-store-case-exchange.mp4`, `grocery-03-store-morning-readiness.mp4`), the combined video `grocery-00-three-workflows.mp4` and one poster PNG for each. 1920 x 1080, 24 fps, H.264, no audio. Every frame carries the caption "OpenAMRobot 2.0, simulation visualization" with the speed factor. No page of the site embeds the videos yet.
+- The scenes are code: `docs/assets/roadmap/model/grocery.js` (engine), `grocery_scenes.js` (site kit and two-arm skills), `grocery_scene_a.js`, `_b.js`, `_c.js` and the recorded arm solutions `grocery_ik_a.bin`, `_b.bin`, `_c.bin`. They load only with the URL parameter `grocery` of `robot.html` in render mode. Without it the page, its model, its controls and its defaults are unchanged. `scripts/render_store.js` has two new options, `--query` (URL parameters) and `--preset` (x264 preset). `scripts/sync_audit.json` was regenerated because `robot.html` changed.
+- Robot in the videos: `model/oamr2_rev46_issue6_A1.glb`, built from the issue 6 STEP file (openamr-platform-hw commit `da6e9a1`, configuration A1; scripts and report in `step_model/` of the evidence folder). Only the video scenes use it. The public page model is not replaced.
+- Drawn in the videos and not part of rev 4.6 issue 6: the 120 mm riser frames under the totes (scenes A and C) and the case carrier for two cases (scene B, plate top at 355 mm). Both are concepts for the pictures, with no drawing and no decision behind them.
+- Open: no person has reviewed the videos. The vertical 1080 x 1350 versions (stretch item) are not made. The commits are signed off with the git identity of the AI session; the human contributor has to confirm or replace that before the pull request leaves draft.
+
 ## Roadmap refresh of 14 December 2026: hardware rev23 and repository audit
 
 Branch `claude/eloquent-archimedes-v1fmlf` (pull request 139), base `30b7077`. Evidence: `evidence/2026-12-14-roadmap-refresh-rev23/`
