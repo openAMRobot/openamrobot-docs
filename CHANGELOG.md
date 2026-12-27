@@ -2,6 +2,16 @@
 
 All notable changes to the OpenAMRobot documentation site are recorded here. The format follows Keep a Changelog; the site has no version numbers, so entries are dated.
 
+## 2026-12-27
+
+### Added
+
+- rc.2 installation page (`rc2/installation.md`): the bootstrap command for the rc.2 profile at manifest `52ac8f3`, the tested Gazebo builds and how the script gets them from the dated ROS snapshot, the six pinned repositories, the independent install and `scn01_drive` result, and what was not tested.
+
+### Changed
+
+- Menu: the rc.2 release information and installation pages are listed under "Try the Digital Twin" (the section was named "(rc.1)").
+
 ## 2026-12-08
 
 ### Changed
