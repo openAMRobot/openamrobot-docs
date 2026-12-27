@@ -275,8 +275,9 @@
       cam: K.camMove([1.9, 7.3, 2.9, 3.7, 8.0, .8, 42], [2.05, 7.45, 2.75, 3.7, 8.0, .8, 42])});
     var s4b = fit({name: 'tracking: turn, drive to the product zone, turn to face the shelf; head and base cameras in view', dur: 4.5, t0: m.caseOn + .5, t1: m.atShelf, inset: true,
       cam: K.camTrack([.15, -3.1, 1.9, 0, 0, .75, 44], [-.35, -2.3, 1.45, .05, 0, .8, 44])});
-    var s5 = fit({name: '5 Prepare the shelf, seen from above: both arms pull the empty tray onto the right carrier position', dur: 6, t0: m.atShelf, t1: m.trayOn, inset: true,
-      cam: K.camMove([2.9, 4.8, 3.1, 4.05, 4.6, 1.0, 33], [3.0, 4.76, 3.1, 4.05, 4.6, 1.0, 33])});  // from above and behind: both arms and both grippers on the tray stay in view
+    var s5 = fit({name: '5 Prepare the shelf: both arms pull the empty tray onto the right carrier position; the camera moves from the side to above and behind the robot', dur: 6, t0: m.atShelf, t1: m.trayOn, inset: true,
+      cam: function (u) { var e = K.smooth(Math.min(1, Math.max(0, (u - .15) / .6))), l = function (a, b) { return a + (b - a) * e; }, az = l(62, 23) * PI / 180, el = l(44, 56) * PI / 180, r = l(2.3, 2.38), h = r * Math.cos(el);
+        return [4.05 - h * Math.cos(az), 4.6 - h * Math.sin(az), 1.0 + r * Math.sin(el), l(4.2, 4.09), 4.6, l(.9, .97), l(44, 36.5)]; }});  // slow quarter orbit from the side to above and behind: the reach is seen from the side, then both arms and both grippers on the tray
     var s6 = fit({name: '6 Place the case: one gripper through the centre channel, the lift raises the case and sets it into the position', dur: 7, t0: m.trayOn, t1: m.casePlaced + 1.5, inset: true,
       cam: K.camMove([3.0, 6.1, 1.95, 4.3, 4.65, .95, 44], [3.15, 5.85, 1.8, 4.3, 4.65, .95, 44])});
     var s7 = K.shot({name: '7 Verify: product, quantity and position', dur: 3.5, t0: m.handsOff - 1, speed: 2, inset: true, cam: K.camMove([3.05, 2.95, 1.75, 4.3, 4.6, .75, 44], [3.15, 3.1, 1.7, 4.3, 4.6, .75, 44])});
