@@ -22,7 +22,9 @@
     b.build(K.world);
     [R0, R3, R4, R5, R6].forEach(function (sh, si) { ZS.forEach(function (z, zi) { k.fillPeople(sh, z, si * 5 + zi * 3 + 1); }); });
     [R1, R2].forEach(function (sh, si) { [.16, 1.54].forEach(function (z, zi) { k.fillPeople(sh, z, 3 + si * 4 + zi * 5); }); });
-    // robot zone, middle shelves (0.5 to 1.4 m): single products in facings 17 mm apart, cartons narrow side out
+    // robot zone, middle shelves (0.5 to 1.4 m): single products in facings 17 mm apart, cartons narrow side out; the three
+    // facings in which the arms work (WG) are 35 mm apart, so that the fingers pass between the products
+    var WG = .035;
     function facing(sh, z, y0, y1, name, o) {
       var f = k.fill(sh, z, y0, y1, name, o || {});
       f.get = function (i, r) { return f.filter(function (e) { return e.i === i && e.r === (r || 0); })[0]; };
@@ -31,11 +33,11 @@
     function fillLine(sh, z, list) { list.forEach(function (l) { facing(sh, z, l[0], l[1], l[2]); }); }
     var front = function (i) { return function (li, r) { return r === 0 && i.indexOf(li) >= 0; }; };
     // row 2, level 0.86: the three priority facings
-    var mu = facing(R2, .86, -2.1, -1.5, 'muesli', {skip: front([3, 4])});                 // shelf 1: two carton facings show gaps
-    var wa = facing(R2, .86, -.6, 0, 'water', {skip: front([3, 4])});                      // shelf 2: two PET bottle facings show gaps
-    var pe = facing(R2, .86, 1.0, 1.5, 'peas', {skip: front([1])});                        // shelf 3: a misplaced can stands in the peas facing
+    var mu = facing(R2, .86, -2.1625, -1.5321, 'muesli', {gap: WG, skip: front([3, 4])});                 // shelf 1: two carton facings show gaps
+    var wa = facing(R2, .86, -.645, .0274, 'water', {gap: WG, skip: front([3, 4])});                      // shelf 2: two PET bottle facings show gaps
+    var pe = facing(R2, .86, 1.0155, 1.5209, 'peas', {gap: WG, skip: function (li, r) { return li === 1 && r < 2; }});                        // shelf 3: a misplaced can stands in the peas facing
     var co = facing(R2, .86, 1.56, 2.02, 'corn', {skip: function () { return true; }});    // shelf 3: a true stockout
-    fillLine(R2, .86, [[-2.95, -2.16, 'tea'], [-1.44, -.66, 'apple'], [.06, .94, 'beans'], [2.08, 2.95, 'soup']]);
+    fillLine(R2, .86, [[-2.95, -2.22, 'tea'], [-1.44, -.7, 'apple'], [.06, .94, 'beans'], [2.08, 2.95, 'soup']]);
     fillLine(R2, .52, [[-2.95, -1.9, 'rice'], [-1.84, -.9, 'pasta'], [-.84, .2, 'oats'], [.26, 1.3, 'cocoa'], [1.36, 2.95, 'tea']]);
     fillLine(R2, 1.2, [[-2.95, -1.7, 'cocoa'], [-1.64, -.5, 'corn'], [-.44, .8, 'pasta'], [.86, 2.0, 'muesli'], [2.06, 2.95, 'rice']]);
     fillLine(R1, .52, [[-2.95, -1.8, 'apple'], [-1.74, -.6, 'water'], [-.54, .7, 'muesli'], [.76, 1.9, 'rice'], [1.96, 2.95, 'oats']]);
@@ -72,7 +74,7 @@
       K.mark(name);
     }
     function leave(name) {  // back off, turn back, ready to drive on
-      K.stow('L'); K.stow('R');
+      K.stow('L'); k.stowLine('R');
       K.sync();
       K.mark(name);
       K.head(K.now(), 14, 1.2);
@@ -85,21 +87,18 @@
     K.wait(['B', 'Z', 'L', 'R'], 1.2);
     var r1 = k.restock(c1, m4.w), r2 = k.restock(c2, m3.w);
     leave('s1Done');
-    // shelf 2, PET bottles: the second one lands slightly crooked; recover once, then verify
+    // shelf 2, PET bottles: the second one lands crooked (turned and not fully in its facing); recover once, then verify
     toStop(y2, 's2');
     K.wait(['B', 'Z', 'L', 'R'], 1.0);
-    var r3 = k.restock(b1, w4.w), r4 = k.restock(b2, w3.w), tp = r4.place, RB = K.PT.bottle.w / 2;
-    // released a little off the vertical, the bottle tips against its neighbour (17 mm away): first with the opening jaw, then free
-    var lean = function (deg) { var a = deg * PI / 180; return {p: [w3.w[0], w3.w[1] - RB + RB * Math.cos(a), w3.w[2] + RB * Math.sin(a)], quat: new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), a)}; };
-    K.moveItem(b2, tp + .14, tp + .42, lean(3.2));
-    K.moveItem(b2, tp + .8, tp + 1.1, lean(6.4), {ease: function (u) { return u * u; }});
+    // the second bottle is set down turned and 30 mm short of its place, so it stands proud of the front line of the facing
+    var r3 = k.restock(b1, w4.w), r4 = k.restock(b2, w3.w, {place: {yaw: 32, dx: -.03}});
     K.stow('L');
     K.armRoute('R', r4.watch, {label: 'back to check'});  // the arms clear the view of the head camera
     K.sync(['L', 'R']);
     K.mark('watch');
     K.wait(['L', 'R'], 1.8);
     K.mark('crooked', m0() + .2);
-    var rc = k.recover('R', b2, w3.w, {at: [w3.w[0], w3.w[1] - .006, w3.w[2]], roll: r4.roll});
+    var rc = k.recover('R', b2, w3.w, {at: r4.at, roll: r4.roll, turn: -32});
     leave('s2Done');
     // shelf 3: a misplaced item goes to the right tote; the empty facing is a true stockout and is reported
     // the robot checks the shelf from the middle of the aisle; the right arm comes up before the robot closes in
@@ -142,7 +141,7 @@
     var s4 = fit({name: 'tracking: turn back, drive on, turn to the second shelf', dur: 3.5, t0: m.s1Done + .3, t1: m.s2, inset: true, cam: K.camTrack([-.3, -3.0, 2.1, .1, .1, .8, 44], [-.6, -2.0, 1.55, .35, 0, .9, 44])});
     var s5 = fit({name: 'PET bottles: handover between the arms, the first bottle goes into its facing', dur: 4.5, t0: r3.hand - 2, t1: r4.place - .7, inset: true,
       cam: K.camMove([3.25, y2 + 1.5, 1.8, 4.3, y2 - .05, .64, 42], [3.4, y2 + 1.35, 1.7, 4.3, y2 - .05, .64, 42])});
-    var s6 = fit({name: 'head camera, full screen: the second bottle is released and tips against its neighbour; the arm clears the view and the check finds it', dur: 2.8, t0: r4.place - .7, t1: m.crooked + 1.4, cam: K.camHead()});
+    var s6 = fit({name: 'head camera, full screen: the second bottle is set down turned and proud of the facing; the arm clears the view and the check finds it', dur: 2.8, t0: r4.place - .7, t1: m.crooked + 1.4, cam: K.camHead()});
     var s7 = fit({name: 'recover: regrip and correct once, then verify', dur: 5, t0: m.crooked + 1.4, t1: rc.place + 2.0, inset: true,
       cam: K.camMove([4.06, y2 + .86, 1.46, 4.38, y2 + .05, 1.16, 41], [4.1, y2 + .78, 1.42, 4.38, y2 + .05, 1.16, 40])});
     var s8 = fit({name: 'shelf 3: the camera view finds a misplaced item; the right arm moves it to the right tote', dur: 6, t0: m.s3_faced + .4, t1: pk.place + 1.8, inset: true,

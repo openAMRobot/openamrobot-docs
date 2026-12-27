@@ -89,7 +89,8 @@
     var c = Math.cos(o.yaw), s = Math.sin(o.yaw);
     return {x: o.x, y: o.y, yaw: o.yaw, D: D, L: L, zs: zs, name: o.name, W: function (lx, ly, lz) { return [o.x + c * lx - s * ly, o.y + s * lx + c * ly, lz]; }};
   }
-  // facings of one product between y0 and y1 (shelf frame) on the level z; robot zone: 17 mm between facings
+  // facings of one product between y0 and y1 (shelf frame) on the level z; 17 mm between facings, 35 mm (o.gap) where the
+  // arms work, so that the fingers pass between the products; o.free: the place behind a product that an arm takes stays empty
   function fill(sh, z, y0, y1, name, o) {
     o = o || {};
     var p = K.PT[K.VAR[name].type], gap = o.gap === undefined ? .017 : o.gap, pitch = p.w + gap, rows = o.rows || Math.max(1, Math.floor((sh.D - .03) / (p.d + .006))),
@@ -97,7 +98,7 @@
     var dynI = (o.dyn || []).map(function (ly) { return Math.max(0, Math.min(n - 1, Math.round((ly - y0 - off - p.w / 2) / pitch))); });  // lanes whose front product is a moving item
     for (var i = 0; i < n; i++) for (var r = 0; r < rows; r++) {
       var ly = y0 + off + p.w / 2 + i * pitch, lx = .012 + p.d / 2 + r * (p.d + .006), w = sh.W(lx, ly, z), e = {i: i, r: r, l: [lx, ly, z], w: w, yaw: sh.yaw, name: name};
-      if (r === 0 && dynI.indexOf(i) >= 0) e.dyn = true; else if (o.skip && o.skip(i, r)) e.empty = true; else K.stockAt(name, w[0], w[1], w[2], sh.yaw);
+      if (r === 0 && dynI.indexOf(i) >= 0) e.dyn = true; else if ((o.free && r === 1 && dynI.indexOf(i) >= 0) || (o.skip && o.skip(i, r))) e.empty = true; else K.stockAt(name, w[0], w[1], w[2], sh.yaw);
       out.push(e);
     }
     return out;
@@ -248,7 +249,7 @@
   var YAWS_SHELF = {L: [0, -45, 45, -90], R: [0, 45, -45, 90]}, YAWS_ANY = {L: [0, -45, 45, -90, 90, 180, -135, 135], R: [0, 45, -45, 90, -90, 180, 135, -135]};
   function cyl(it) { return it.meta.type !== 'carton'; }
   function yawR(it) { return it.rest.frame === 'world' ? it.rest.yaw - K.basePose().yaw : it.rest.yaw; }
-  function opened(side, w) { return function () { K.grip(side, Math.min(.088, w + .024), .3, K.tl.c[side] - .5); }; }
+  function opened(side, w) { return function () { K.grip(side, Math.min(.088, w + .018), .3, K.tl.c[side] - .5); }; }
   // Grasp rules found with the page kinematics (lift down, 0.99): the hand always points 45 degrees down. At a shelf it
   // points into the shelf (cartons) or up to 45 degrees inwards (cans, bottles); in a tote it comes over the outer long
   // wall (yaw -90 left, +90 right). Only the yaw changes on the way, so a carried product stays level.
@@ -261,7 +262,14 @@
     var ty = TY[side], ps = tcp(it, restR(it)), pt = tcp(it, slot), w = it.meta.w, y0 = yawR(it), nm = it.meta.name;
     var pl = K.plan(side, [{ps: [ps], pitch: PITCH, yaws: cyl(it) ? YAWS_SHELF[side] : [0]}, {ps: [pt, [pt[0], pt[1], pt[2] + DZ]], pitch: PITCH, yaws: [ty]}], 'pick ' + nm);
     var g = K.hand(ps, PITCH, pl.yaw[0], pl.roll), gt = K.hand(pt, PITCH, ty, pl.roll);
-    K.armInto(side, g, [[-.03, 0, .06], [0, 0, .06], [-.06, 0, .03], [-.05, sgn(side) * .02, .04], g.a.map(function (v) { return -v * .08; })], {q: pl.q[0][0], label: 'grasp ' + nm, pre: opened(side, w), waitUntil: o.waitUntil, min: .03});
+    var cands = [[-.03, 0, .06], [0, 0, .06], [-.06, 0, .03], [-.05, sgn(side) * .02, .04], g.a.map(function (v) { return -v * .08; })];
+    // the hand first comes to a point in front of the shelf, at the height of its approach, and goes in from the aisle;
+    // a direct joint move from the stowed pose or from the tote would swing it through the shelf front
+    K.armInto(side, g, cands, {q: pl.q[0][0], label: 'grasp ' + nm, min: .03, planOnly: true});
+    var sh = K.tl.lift.end(), qs = K.tl.last[side][0], Gs = K.fkGoal(side, qs, sh), gp = null, qp = null;
+    [.16, .12, .08].forEach(function (dx) { if (qp) return; gp = {p: [Gs.p[0] - dx, Gs.p[1], Gs.p[2]], a: Gs.a, c: Gs.c}; qp = K.ikNear(side, gp, sh, qs, 1.4); });
+    if (qp) { var F0 = K.fkPose(side, K.tl.q[side].end(), sh); K.armInto(side, gp, [F0.p[0] - gp.p[0], F0.p[1] - gp.p[1], F0.p[2] - gp.p[2]], {q: qp, label: 'to the shelf front ' + nm, min: 0, v: .3}); }
+    K.armInto(side, g, cands, {q: pl.q[0][0], label: 'grasp ' + nm, pre: opened(side, w), waitUntil: o.waitUntil, min: .03});
     var tg = K.tl.c[side];
     K.grip(side, w, .4);
     K.attach(it, side, K.tl.c[side] - .1);
@@ -273,6 +281,33 @@
     K.attach(it, 'base', t0 + .12, {p: slot, yaw: y0 + (ty - pl.yaw[0]) * D2R});
     K.armOut(side, {v: .26});
     return {grasp: tg, place: t0, plan: pl};
+  }
+  // A direct joint move near a shelf can swing the hand forward into the shelf front. viaBack splits the move into two
+  // groups of joints: of all splits of the seven joints the one is taken whose finger tips stay furthest back (their
+  // largest x on the way); guard(F) marks hand poses that are not wanted. It returns the pose between the two moves.
+  function viaBack(side, q0, q1, guard) {
+    var sh = K.tl.lift.end(), best = null;
+    var cost = function (pts) {
+      var mx = -1e9;
+      for (var i = 1; i < pts.length; i++) for (var j = 0; j <= 10; j++) {
+        var u = j / 10, F = K.fkPose(side, pts[i - 1].map(function (v, k) { return v + (pts[i][k] - v) * u; }), sh);
+        var cp = Math.cos(F.pitch * D2R), sp = Math.sin(F.pitch * D2R), cy = Math.cos(F.yaw * D2R), sy = Math.sin(F.yaw * D2R);  // reach of the finger tips in x
+        mx = Math.max(mx, F.p[0] + .02 * Math.abs(cp * cy) + .06 * Math.abs(sy) + .028 * Math.abs(sp * cy) + (guard && guard(F) ? 1 : 0));
+      }
+      return mx;
+    };
+    for (var m = 0; m < 127; m++) {
+      var via = q0.map(function (v, k) { return m >> k & 1 ? q1[k] : v; }), c = cost(m ? [q0, via, q1] : [q0, q1]) + (m ? .005 : 0);
+      if (!best || c < best.c - 1e-9) best = {c: c, via: m ? via : null};
+    }
+    return best.via;
+  }
+  // fold an arm after work in a shelf: not lower than the stowed hand and not towards the lift column on the way
+  function stowLine(side) {
+    var qS = K.STOW[side === 'L' ? 'left' : 'right'], zS = K.fkPose(side, qS, K.tl.lift.end()).p[2];
+    var via = viaBack(side, K.tl.q[side].end(), qS, function (F) { return F.p[2] < zS - .01 || Math.abs(F.p[1]) < .1; });
+    if (via) K.armQ(side, via, {});
+    return K.stow(side);
   }
   // where each arm holds a product in a handover: A takes it from the tote, B sets it into the facing
   function gspec(it, which) {
@@ -292,6 +327,9 @@
     var plA = K.plan(A, [{ps: [hA(pT, 1).p, off(hA(pT, 1), 0, 0, DZ).p], pitch: PITCH, yaws: [TY[A]]}, {ps: [hA(hp, 1).p], pitch: PITCH, yaws: [TY[A]]}], 'take ' + m.name);
     var plB = K.plan(B, [{ps: [hB(hp, iy, TY[B], 1).p], pitch: PITCH, yaws: [TY[B]]}, {ps: [hB([sr[0], sr[1], sr[2] + .006], py, py, 1).p], pitch: PITCH, yaws: [py]}], 'place ' + m.name);
     var gT = hA(pT, plA.roll), gH = hA(hp, plA.roll), bH = hB(hp, iy, TY[B], plB.roll), bS = hB(sr, py, py, plB.roll);
+    K.armInto(A, gT, [0, 0, DZ], {q: plA.q[0][0], label: 'stock grasp ' + m.name, planOnly: true});
+    var vA = viaBack(A, K.tl.q[A].end(), K.tl.last[A][0], function (F) { return F.p[2] < RIM + .02; });  // back to the tote without a swing into the shelf front
+    if (vA) K.armQ(A, vA, {});
     K.armInto(A, gT, [0, 0, DZ], {q: plA.q[0][0], label: 'stock grasp ' + m.name, pre: opened(A, sA.w), waitUntil: o.waitUntil});
     var tg = K.tl.c[A];
     K.grip(A, sA.w, .4);
@@ -307,14 +345,16 @@
     K.grip(A, Math.min(.088, sA.w + .022), .3);
     K.armLine(A, back(gH, .09), {label: 'leave handover', v: .2, soft: true});
     K.sync([B], K.tl.c[A] - .25);
-    K.armRoute(B, {p: [bS.p[0] - .03, bS.p[1], bS.p[2] + .066], pitch: PITCH, yaw: py, roll: plB.roll}, {label: 'to shelf ' + m.name});
+    // the product is turned and lifted in front of the shelf; from there it goes straight in along its lane
+    var IN = o.inx === undefined ? .15 : o.inx;
+    K.armRoute(B, {p: [bS.p[0] - IN, bS.p[1], bS.p[2] + .03], pitch: PITCH, yaw: py, roll: plB.roll}, {label: 'to shelf ' + m.name});
     K.armLine(B, off(bS, 0, 0, .006), {v: .14, label: 'into facing ' + m.name});
     K.armLine(B, bS, {v: .05, dur: .4, soft: true});
     var tp = K.tl.c[B];
     K.grip(B, Math.min(.088, sB.w + .014), .35);
     K.attach(it, 'world', tp + .12, {p: slotW, yaw: bp.yaw + py * D2R});
-    K.armLine(B, off(bS, -.03, 0, .066), {label: 'out of facing', v: .2, soft: true});
-    return {grasp: tg, hand: th, place: tp, B: B, roll: plB.roll, watch: {p: bH.p, pitch: PITCH, yaw: TY[B], roll: plB.roll}};
+    K.armLine(B, off(bS, -IN, 0, .03), {label: 'out of facing', v: .2, soft: true});
+    return {grasp: tg, hand: th, place: tp, B: B, roll: plB.roll, at: slotW, watch: {p: bH.p, pitch: PITCH, yaw: TY[B], roll: plB.roll}};
   }
   // one arm: bring a product from the back of its lane to the front (or correct its position)
   function front(side, it, slotW, o) {
@@ -336,26 +376,27 @@
     return {grasp: tg, place: tp};
   }
 
-  // one arm: regrip a product that leans in its lane and set it straight. o.at: where the product stands upright once the
-  // jaws have closed (world), o.roll: the roll of the hand as at the placement
+  // one arm: regrip a product that stands crooked in its lane and set it straight. o.at: where the product stands once the
+  // jaws have closed (world), o.roll: the roll of the hand as at the placement, o.turn: the hand turns by this angle
+  // (degrees) on the way to the facing, and the product with it
   function recover(side, it, slotW, o) {
     var w = gspec(it, 'B'), dzg = it.meta.gz - w.gz, s0 = K.toRobot(o.at), sr = K.toRobot(slotW), ps = tcp(it, s0), pe = tcp(it, sr), nm = it.meta.name, yw = K.basePose().yaw;
     ps = [ps[0], ps[1], ps[2] + dzg]; pe = [pe[0], pe[1], pe[2] + dzg];
-    var g = K.hand(ps, PITCH, 0, o.roll), ge = K.hand(pe, PITCH, 0, o.roll);
-    K.armRoute(side, {p: [ps[0] - .03, ps[1], ps[2] + .066], pitch: PITCH, yaw: 0, roll: o.roll}, {label: 'to shelf, regrip ' + nm});
+    var turn = o.turn || 0, g = K.hand(ps, PITCH, 0, o.roll), ge = K.hand(pe, PITCH, turn, o.roll);
+    K.armRoute(side, {p: [ps[0] - .15, ps[1], ps[2] + .03], pitch: PITCH, yaw: 0, roll: o.roll}, {label: 'to shelf, regrip ' + nm});  // in front of the shelf; from there straight in
     K.grip(side, .088, .3, K.tl.c[side] - .6);
     K.armLine(side, g, {v: .06, label: 'regrip ' + nm});
     var tg = K.tl.c[side];
     K.grip(side, w.w, .45);
-    K.moveItem(it, tg + .04, tg + .4, {p: o.at, yaw: yw});  // the closing jaws set the product upright
+    if (!turn) K.moveItem(it, tg + .04, tg + .4, {p: o.at, yaw: yw});  // the closing jaws set the product upright
     K.attach(it, side, tg + .42);
     K.armLine(side, off(g, 0, 0, .012), {v: .05, dur: .4});
-    K.armLine(side, off(ge, 0, 0, .012), {v: .05, dur: .5});
+    K.armLine(side, off(ge, 0, 0, .012), {v: .05, dur: turn ? 1.0 : .5});
     K.armLine(side, ge, {v: .05, dur: .4, soft: true});
     var tp = K.tl.c[side];
     K.grip(side, Math.min(.088, w.w + .014), .35);
     K.attach(it, 'world', tp + .12, {p: slotW, yaw: yw});
-    K.armLine(side, off(ge, -.03, 0, .066), {label: 'out of facing', v: .2, soft: true});
+    K.armLine(side, off(ge, -.15, 0, .03), {label: 'out of facing', v: .2, soft: true});
     return {grasp: tg, place: tp};
   }
 
@@ -382,6 +423,6 @@
 
   S._kit = {lights: lights, room: room, marks: marks, shelf: shelf, fill: fill, fillRow: fillRow, fillPeople: fillPeople, tote: tote, toteItem: toteItem, risers: risers, hidePageTotes: hidePageTotes,
     figure: figure, rollCage: rollCage, pallet: pallet, bench: bench, dock: dock, crateStack: crateStack, cartonBox: cartonBox, trolley: trolley, bag: bag, faceLabel: faceLabel, textTex: textTex,
-    gTop: gTop, gRear: gRear, off: off, back: back, restR: restR, tcp: tcp, pickPlace: pickPlace, restock: restock, recover: recover, hold: hold, gspec: gspec, front: front, TY: TY, RIM: RIM, DZ: DZ, HANDP: HANDP, PITCH: PITCH, cyl: cyl, yawR: yawR, opened: opened, YAWS_ANY: YAWS_ANY, YAWS_SHELF: YAWS_SHELF,
+    gTop: gTop, gRear: gRear, off: off, back: back, restR: restR, tcp: tcp, pickPlace: pickPlace, restock: restock, recover: recover, stowLine: stowLine, hold: hold, gspec: gspec, front: front, TY: TY, RIM: RIM, DZ: DZ, HANDP: HANDP, PITCH: PITCH, cyl: cyl, yawR: yawR, opened: opened, YAWS_ANY: YAWS_ANY, YAWS_SHELF: YAWS_SHELF,
     COVER: COVER, RISER: RISER, TOTE: TOTE, TOTE_FLOOR: TOTE_FLOOR, set: function (k) { K = k; T = k.T; }};
 })();

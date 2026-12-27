@@ -39,7 +39,9 @@
     // shelves outside the robot's tasks
     [R3, R4].forEach(function (sh, si) { ZS.forEach(function (z, zi) { k.fillPeople(sh, z, si * 5 + zi * 3); }); });
     [R1, R2].forEach(function (sh, si) { [.16, 1.54].forEach(function (z, zi) { k.fillPeople(sh, z, 2 + si * 4 + zi * 5); }); });
-    // robot zone, middle shelves (0.5 to 1.4 m): facings 17 mm apart, cartons narrow side out
+    // robot zone, middle shelves (0.5 to 1.4 m): facings 17 mm apart, cartons narrow side out; the facings in which the arms
+    // work (WG) are 35 mm apart, and the place behind a product that an arm takes is free
+    var WG = .035;
     function facing(sh, z, y0, y1, name, o) {
       var f = k.fill(sh, z, y0, y1, name, o || {});
       f.forEach(function (e) { if (e.dyn) e.item = K.product(name).at(e.w[0], e.w[1], e.w[2], sh.yaw); });
@@ -48,14 +50,14 @@
       return f;
     }
     // row 2 (the robot faces +x): the pick face of part 1 (oats, almost empty) and the PET bottles of stop 2
-    var pf = facing(R2, .86, .62, 1.065, 'oats', {skip: function (i, r) { return r > 0 || i < 4; }});
-    facing(R2, .86, 1.13, 2.05, 'tea'); facing(R2, .86, .12, .56, 'cocoa'); facing(R2, .86, -2.05, -1.2, 'pasta');
-    var wat = facing(R2, .86, -1.14, .06, 'water', {dyn: [-.4, -.8]});
+    var pf = facing(R2, .86, .593, 1.1284, 'oats', {gap: WG, skip: function (i, r) { return r > 0 || i < 4; }});
+    facing(R2, .86, 1.19, 2.05, 'tea'); facing(R2, .86, .12, .56, 'cocoa'); facing(R2, .86, -2.05, -1.2, 'pasta');
+    var wat = facing(R2, .86, -1.071, .0329, 'water', {gap: .03775, free: true, dyn: [-.4, -.8]});
     facing(R2, .52, -2.05, -.9, 'soup'); facing(R2, .52, -.84, .2, 'rice'); facing(R2, .52, .26, 1.1, 'peas'); facing(R2, .52, 1.16, 2.05, 'muesli');
     facing(R2, 1.2, -2.05, -.6, 'cocoa'); facing(R2, 1.2, -.54, .5, 'corn'); facing(R2, 1.2, .56, 2.05, 'pasta');
     // row 1 (the robot faces -x): stop 1 of part 2
-    var rice = facing(R1, .52, -1.14, -.3, 'rice', {dyn: [-1.0]}), pasta = facing(R1, .52, -2.05, -1.26, 'pasta', {dyn: [-1.4]});
-    var corn = facing(R1, .86, -1.14, -.3, 'corn', {dyn: [-1.0]}), beans = facing(R1, .86, -2.05, -1.26, 'beans', {dyn: [-1.4]});
+    var rice = facing(R1, .52, -1.153, -.3326, 'rice', {gap: WG, free: true, dyn: [-1.0]}), pasta = facing(R1, .52, -1.9855, -1.2601, 'pasta', {gap: WG, free: true, dyn: [-1.4]});
+    var corn = facing(R1, .86, -1.1345, -.3051, 'corn', {gap: WG, free: true, dyn: [-1.0]}), beans = facing(R1, .86, -2.0065, -1.2851, 'beans', {gap: WG, free: true, dyn: [-1.4]});
     facing(R1, .86, -.24, .8, 'tea'); facing(R1, .86, .86, 2.05, 'soup'); facing(R1, .52, -.24, .9, 'oats'); facing(R1, .52, .96, 2.05, 'apple');
     facing(R1, 1.2, -2.05, -.7, 'muesli'); facing(R1, 1.2, -.64, .6, 'peas'); facing(R1, 1.2, .66, 2.05, 'beans');
     K.buildStock(K.world);
@@ -113,7 +115,7 @@
       c.rest = {frame: 'base', p: [TT.X + c.lx, TT.Y - .04, FLOOR], yaw: PI / 2};
       rs.push(k.restock(c, lanes[i].w));
     });
-    K.stow('L'); K.stow('R');
+    K.stow('L'); k.stowLine(rs[3].B);  // the hand leaves the shelf front on a straight line before the arm folds
     K.sync();
     K.mark('faceFull', rs[3].place + .6);
     K.drive(-.25, .3);  // back off a little so the head camera sees the whole facing for the check
