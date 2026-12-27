@@ -20,5 +20,5 @@ echo "$n frames, $(( n / 24 )) s, two-pass at $KB kbit/s, preset $PRESET"
 enc() { ffmpeg -y -loglevel error -framerate 24 -i "$W/%05d.png" -c:v libx264 -preset "$PRESET" -b:v "${KB}k" -pix_fmt yuv420p -passlogfile "$W/p" -an "$@"; }
 enc -pass 1 -f null /dev/null
 enc -pass 2 -movflags +faststart "$OUT"
-rm -rf "$W"
+echo "link folder left in place: $W"
 ls -l "$OUT"
