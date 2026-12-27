@@ -18,6 +18,8 @@
 //   --recaption 1: lay the page's current corner caption (window.__captionOverlay, opaque box) over every frame
 //   while encoding, for frames rendered before a caption change.
 //   --still T --cam C --out FILE.png|jpg: one picture at sim time T instead of a video (cam rear: raised rear three-quarter).
+//   --query "k=v&k=v": extra page parameters, for the grocery workflow video scenes of model/grocery.js
+//   (--query "grocery=A"; then --speed and --cam are not used: the scene sets its own shots and speed factors).
 const { chromium } = require('playwright');
 const { spawnSync } = require('child_process');
 const crypto = require('crypto');
@@ -34,7 +36,7 @@ if (!w || !h || (!out && !opt.frames && !opt.still)) {
   process.exit(2);
 }
 const fps = +(opt.fps || 30), speed = +(opt.speed || 6.4), cam = opt.cam || 'auto', base = opt.base || 'http://localhost:8765/';
-const url = `${base}robot.html?render=1&w=${w}&h=${h}&fps=${fps}&speed=${speed}&cam=${cam}#nomtx`;
+const url = `${base}robot.html?render=1&w=${w}&h=${h}&fps=${fps}&speed=${speed}&cam=${cam}${opt.query ? '&' + opt.query : ''}#nomtx`;
 
 async function open(browser) {
   const page = await browser.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 1 });

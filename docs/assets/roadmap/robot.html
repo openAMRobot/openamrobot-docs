@@ -495,6 +495,7 @@ if(location.hash&&location.hash.indexOf('#s-')===0){var t=document.querySelector
     return compose(fmt, withSpeed);
   }
   function setup() {
+    if (Q.get('grocery')) return;  // grocery workflow video scenes (model/grocery.js) set up their own frames
     S = window.__sim;
     if (S.S.tiles) document.getElementById('b-tiles').click();
     ['b-frames', 'b-labels'].forEach(function (id) {
@@ -524,6 +525,13 @@ if(location.hash&&location.hash.indexOf('#s-')===0){var t=document.querySelector
   }
   wait();
 })();
+</script>
+<script>
+// Grocery workflow video scenes (robot.html?render=1&grocery=A|B|C, simulation visualization): loaded with that
+// parameter only. Without it the page, its model and its controls are unchanged.
+if (new URLSearchParams(location.search).get('grocery')) ['model/grocery.js', 'model/grocery_scenes.js', 'model/grocery_scene_a.js', 'model/grocery_scene_b.js', 'model/grocery_scene_c.js'].forEach(function (f) {
+  var s = document.createElement('script'); s.src = f; s.async = false; document.body.appendChild(s);
+});
 </script>
 </body>
 </html>
