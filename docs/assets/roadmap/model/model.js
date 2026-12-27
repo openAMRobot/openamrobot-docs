@@ -336,8 +336,8 @@
     M.COMPONENTS = M.COMPONENTS.filter(function (c) { return !drop[c.id]; }).concat(M.PLACE.components);
   }
   M.BASE_URL = (function () { var s = document.currentScript; return s && s.src ? s.src.replace(/[^/]*$/, '') : 'model/'; })();
-  // Compute variant of hardware rev23 (placement.json variants): 'A' (default, Orin on the J401 carrier) or 'B' (option,
-  // Thor with its converter on the lower panel LWP-01). Never both: the parts of the other variant are hidden.
+  // Configuration of the hardware layer (placement.json variants): 'A' (default, configuration A1) or 'B' (option,
+  // the Thor option kit, configuration B1). Never both: the parts of the other configuration are hidden.
   M.VARIANT = (M.PLACE && M.PLACE.variants && M.PLACE.variants['default']) || 'A';
   (function () { var m = /[?&]variant=([AB])\b/.exec(location.search || ''); if (m) M.VARIANT = m[1]; })();  // ?variant=B
   M.variantOf = function (pid) { var V = M.PLACE && M.PLACE.variants; return (V && V.parts[pid]) || 'AB'; };

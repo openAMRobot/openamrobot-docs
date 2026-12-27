@@ -1,0 +1,18 @@
+{
+ "method": "Figures of the mass budget of the hardware package (rev 4.6 issue 6), copied with their source. Design values, nothing weighed.",
+ "source": "",
+ "variants": {
+  "A": {
+   "configuration": "A1",
+   "total_kg": null,
+   "payload_limit_kg": 8.2,
+   "note": "payload limit for both arms together"
+  },
+  "B": {
+   "configuration": "B1",
+   "total_kg": null,
+   "payload_limit_kg": 6.3,
+   "note": "payload limit for both arms together"
+  }
+ }
+}

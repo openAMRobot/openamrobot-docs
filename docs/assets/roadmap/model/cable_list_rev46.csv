@@ -1,0 +1,97 @@
+cable,variant,status,description,cable_type,od_mm,class,from,to,route_mm,cut_mm
+C00,A1 and B1,PRELIMINARY,power series link,25 mm2,,P,left 4S tray,right 4S tray,355.1,355.1
+C01,A1 and B1,PRELIMINARY,power,25 mm2,,P,PWR-001 8S pack,-F0 class T fuse 110 A,59.9,59.9
+C02,A1 and B1,PRELIMINARY,power,25 mm2,,P,-F0 class T fuse 110 A,-QS1 disconnect,235.1,235.1
+C03,A1 and B1,PRELIMINARY,power,25 mm2,,P,-QS1 disconnect,feed block -X1 WPD 100,571.2,571.2
+C04a,A1 and B1,PRELIMINARY,negative,4 AWG,,P,PWR-001 8S pack,PWR-002 Daly BMS,124.8,124.8
+C04b,A1 and B1,PRELIMINARY,negative,4 AWG,,P,PWR-002 Daly BMS,PWR-017 P- bar,349.1,449.1
+C05,A1 and B1,PRELIMINARY,power zone 1,6 mm2,,P,-Q16,-K1,640.5,640.5
+C06,A1 and B1,PRELIMINARY,power traction feed pair,2 x 6 mm2,,P,-K2,-U1 ZLAC8015D,172.4,172.4
+C07,A1 and B1,PRELIMINARY,power arm L pair,BOM proposal v5.6 line WIR-CHAIN-A prints: 6 mm2; to confirm by the electrical lead,,P,-K2,J-ARM-L,2198.1,2198.1
+C09,A1 and B1,PRELIMINARY,power arm R pair,BOM proposal v5.6 line WIR-CHAIN-A prints: 6 mm2; to confirm by the electrical lead,,P,-Q19,J-ARM-R,2713.0,2713.0
+C11,A1 and B1,PRELIMINARY,power charge pair,2 x 6 mm2,,P,-Q17,PWR-019 charge inlet SB50,12.6,"62.6 without the stretch that is not in the model (open, electrical lead)"
+C13,A1 and B1,PRELIMINARY,power charge line (id printed on the line of sheet 1),6 mm2,,P,-Q17,PWR-019 charge inlet SB50,no body in the model,"open, electrical lead: no length without a body"
+C14,A1 and B1,PRELIMINARY,power compute feed pair,2 x 12 AWG,,P,-Q14,J-CMP-F,326.2,326.2
+C14a,A1,PRELIMINARY,power compute feed pair,2 x 12 AWG,,P,J-CMP-P,J-PWR-L,109.8,109.8
+C16,A1 and B1,PRELIMINARY,power lift pair,2 x 2.5 mm2,,P,-Q20,-A11 IFX007T shield,1084.2,"1084.2 without the stretch that is not in the model (open, electrical lead)"
+C18,A1,PRELIMINARY,emergency stop,4 x 0.5,,S,-S1 emergency stop front,J-STOP-F,855.6,855.6
+C18,B1,PRELIMINARY,emergency stop,4 x 0.5,,S,-S1 emergency stop front,J-STOP-F,884.8,884.8
+C19,A1 and B1,PRELIMINARY,emergency stop,BOM proposal v5.6 line WIR-CHAIN-STOP prints: 4 x 0.5 mm2; to confirm by the electrical lead,,S,-S2 emergency stop upper,J-STOP-R,2206.9,2256.9
+C20,A1 and B1,PRELIMINARY,safety RESET,6 x 0.5,,S,-S3 RESET,J-STOP-F,863.5,863.5
+C22,A1 and B1,PRELIMINARY,CAN 1,BOM proposal v5.6 line EB-011 prints: 2 x 2 x 0.34 mm2; to confirm by the electrical lead,,S,control cartridge,-U1 ZLAC8015D,761.0,761.0
+C24,A1 and B1,PRELIMINARY,CAN 3 and lift logic supply,2 x 0.5,,S,control cartridge,CTL-017-CAN and -A10 NUCLEO-G491RE,1072.2,1122.2
+C25,A1,PRELIMINARY,signal robot link,"open, electrical lead",,S,-A1 computer,-A3 controller NUCLEO-H723ZG,517.5,517.5
+C25,B1,PRELIMINARY,signal robot link,"open, electrical lead",,S,-A1 computer,-A3 controller NUCLEO-H723ZG,577.1,577.1
+C26,A1,PRELIMINARY,USB base camera,"open, electrical lead",,S,-A1 computer,CAM-001 base camera,406.8,406.8
+C26,B1,PRELIMINARY,USB base camera,"open, electrical lead",,S,-A1 computer,CAM-001 base camera,403.3,403.3
+C27,A1 and B1,PRELIMINARY,USB head camera,"open, electrical lead",,S,-A1 computer,ARM-003 head camera,no body in the model,"open, electrical lead: no length without a body"
+C29f,A1,PRELIMINARY,sensor front insert,14 x 0.25,,S,front sensor insert,control cartridge,393.7,393.7
+C29f,B1,PRELIMINARY,sensor front insert,14 x 0.25,,S,front sensor insert,control cartridge,394.1,394.1
+C29r,A1 and B1,PRELIMINARY,sensor rear insert,14 x 0.25,,S,rear sensor insert,control cartridge,744.5,744.5
+C31,A1 and B1,PRELIMINARY,power screen supply pair,2 x 1.5 mm2,,P,-Q13,UI-SW screen switch,2718.0,2718.0
+C32,A1 and B1,PRELIMINARY,power hub supply pair,2 x 1.5 mm2,,P,-Q12,CMP-009 USB hub,2602.4,2602.4
+C33,A1 and B1,PRELIMINARY,power fan supply pair,2 x 1.5 mm2,,P,-Q13,CMP-006 chassis fan,no body in the model,"open, electrical lead: no length without a body"
+C34,A1 and B1,PRELIMINARY,power 5 V supply input pair,2 x 1.5 mm2,,P,-Q12,PWR-007 RSD-60G-5,229.7,229.7
+C36a,A1 and B1,PRELIMINARY,24 V brake supply to the left brake lead,"open, electrical lead",,P,"replaced by C69, C92, C70","replaced by C69, C92, C70",no body in the model,"open, electrical lead: no length without a body"
+C36b,A1 and B1,PRELIMINARY,24 V brake supply to the right brake lead,"open, electrical lead",,P,"replaced by C69, C92, C70","replaced by C69, C92, C70",no body in the model,"open, electrical lead: no length without a body"
+C37,A1 and B1,PRELIMINARY,power 5 V rail,2 x 1.5 mm2,,P,PWR-007 RSD-60G-5,control cartridge,211.9,211.9
+C38,A1 and B1,PRELIMINARY,signal 5 V for the LiDAR adapter,2 x 0.75 mm2,,S,control cartridge,NAV-003 LiDAR adapter,186.8,186.8
+C39,A1 and B1,PRELIMINARY,RESET contact to the controller (J-IO),2 x 0.34,,S,RESET push button XB4BA31,control cartridge,no body in the model,"open, electrical lead: no length without a body"
+C40,A1,PRELIMINARY,USB hub uplink,"open, electrical lead",,S,-A1 computer,CMP-009 USB hub,2560.8,2560.8
+C40,B1,PRELIMINARY,USB hub uplink,"open, electrical lead",,S,-A1 computer,CMP-009 USB hub,2578.3,2578.3
+C41,A1 and B1,PRELIMINARY,signal LiDAR lead,"open, electrical lead",,S,NAV-001 LiDAR,J-LDR adapter socket,47.4,47.4
+C42,A1,PRELIMINARY,USB LiDAR adapter,"open, electrical lead",,S,NAV-003 LiDAR adapter,-A1 computer,293.6,293.6
+C42,B1,PRELIMINARY,USB LiDAR adapter,"open, electrical lead",,S,NAV-003 LiDAR adapter,-A1 computer,345.3,345.3
+C43,B1,PRELIMINARY,power computer supply input,2 x 2.5 mm2,,P,J-CMP,RSD-300B-24,125.2,125.2
+C44,B1,PRELIMINARY,power computer supply output,4 x 0.75 mm2,,P,RSD-300B-24,computer power input,214.8,214.8
+C45,A1,PRELIMINARY,CAN arm L,"open, electrical lead",,S,-A1 computer,arm L CAN FD,2521.8,"2571.8 without the stretch that is not in the model (open, electrical lead)"
+C45,B1,PRELIMINARY,CAN arm L,"open, electrical lead",,S,-A1 computer,arm L CAN FD,2665.0,"2715.0 without the stretch that is not in the model (open, electrical lead)"
+C46,A1,PRELIMINARY,CAN arm R,"open, electrical lead",,S,-A1 computer,arm R CAN FD,2530.4,"2580.4 without the stretch that is not in the model (open, electrical lead)"
+C46,B1,PRELIMINARY,CAN arm R,"open, electrical lead",,S,-A1 computer,arm R CAN FD,2651.1,"2701.1 without the stretch that is not in the model (open, electrical lead)"
+C49,A1 and B1,PRELIMINARY,USB chest camera,"open, electrical lead",,S,computer,chest camera,no body in the model,"open, electrical lead: no length without a body"
+C53,A1 and B1,PRELIMINARY,power head light,"open, electrical lead",,P,-A11 IFX007T shield,AUX-001 head light,1423.6,"1473.6 without the stretch that is not in the model (open, electrical lead)"
+C56,A1 and B1,PRELIMINARY,power screen lead,"open, electrical lead",,P,screen supply,tablet,no body in the model,"open, electrical lead: no length without a body"
+C61,A1 and B1,PRELIMINARY,power feed of the pin busbar of the breaker row (node P1),"open, electrical lead",,P,feed block -X1 WPD 100,"pin busbar of the breaker row, node P1",446.9,446.9
+C62,A1 and B1,PRELIMINARY,power zone 2,6 mm2,,P,-Q15,-K1,659.7,659.7
+C63,A1 and B1,PRELIMINARY,power zone 3,6 mm2,,P,-Q18,-K1,613.0,613.0
+C64,A1 and B1,PRELIMINARY,power zone 3 return,"open, electrical lead",,P,-K2,"pin busbar of -Q19 and -Q20, node P2",645.1,645.1
+C65,A1 and B1,PRELIMINARY,power link,"open, electrical lead",,P,K1 terminal 2,K2 terminal 1,no body in the model,"open, electrical lead: no length without a body"
+C66,A1 and B1,PRELIMINARY,power link,"open, electrical lead",,P,K1 terminal 4,K2 terminal 3,no body in the model,"open, electrical lead: no length without a body"
+C67,A1 and B1,PRELIMINARY,power link,"open, electrical lead",,P,K1 terminal 6,K2 terminal 5,no body in the model,"open, electrical lead: no length without a body"
+C68,A1 and B1,PRELIMINARY,power control supply,2 x 1.5 mm2,,P,-Q11,-T1 SD-50B-24 and -K10,680.4,680.4
+C69,A1 and B1,PRELIMINARY,power 24 V regulated,1.5 mm2,,P,-T1 SD-50B-24,-K2,152.8,152.8
+C70,A1 and B1,PRELIMINARY,power brake supply,"open, electrical lead",,P,wire 1: device -K1; wire 2: device -U1 ZLAC8015D,wire 1: device -U1 ZLAC8015D; wire 2: 0 V 24,133.6,133.6
+C71,A1 and B1,PRELIMINARY,"CAN 2 battery management system, lead of the BMS","open, electrical lead",,S,PWR-002 Daly BMS,joint to C105 in the rear tower,no body in the model,"open, electrical lead: no length without a body"
+C72,A1 and B1,PRELIMINARY,power screen supply,"open, electrical lead",,P,UI-SW screen switch,PWR-008 USB-C PD supply,no body in the model,"open, electrical lead: no length without a body"
+C73,A1 and B1,PRELIMINARY,power computer lead,"open, electrical lead",,P,J-PWR-L,-A1 computer,no body in the model,"open, electrical lead: no length without a body"
+C74,A1 and B1,PRELIMINARY,signal IMU,"open, electrical lead",,S,controller,IMU,no body in the model,"open, electrical lead: no length without a body"
+C75,A1 and B1,PRELIMINARY,power lift motor,"open, electrical lead",,P,lift driver,lift actuator,no body in the model,"open, electrical lead: no length without a body"
+C76,A1 and B1,PRELIMINARY,signal lift Hall,"open, electrical lead",,S,lift actuator,lift controller,no body in the model,"open, electrical lead: no length without a body"
+C77,A1 and B1,PRELIMINARY,power feed of breaker Q18,"open, electrical lead",,P,feed block -X1 WPD 100,-Q18,491.0,491.0
+C78,A1 and B1,PRELIMINARY,safety control loom,BOM proposal v5.6 line EB-007 prints: 0.75 mm2; to confirm by the electrical lead,,S,-K10 PNOZ s3,-K2,43.4,43.4
+C86,A1 and B1,PRELIMINARY,signal status of the stop relay,"open, electrical lead",,S,-K10 PNOZ s3,Finder 38.91.7.024.9024 on rail R2,49.8,49.8
+C87,A1 and B1,PRELIMINARY,0 V of the 24 V supply,"open, electrical lead",,P,-T1 SD-50B-24,0 V 24,no body in the model,"open, electrical lead: no length without a body"
+C88,A1 and B1,PRELIMINARY,"supply 24 V regulated, -T1 to -F13","open, electrical lead",,P,-T1 SD-50B-24,-F13 overvoltage cut-off (type TBD),no body in the model,"open, electrical lead: no length without a body"
+C89,A1 and B1,PRELIMINARY,"supply 24 V regulated, -F13 to -F12","open, electrical lead",,P,-F13 overvoltage cut-off,-F12 fuse 0.5 A F 5x20,no body in the model,"open, electrical lead: no length without a body"
+C90,A1 and B1,PRELIMINARY,PNOZ supply,"open, electrical lead",,P,-F12 fuse 0.5 A F 5x20,-K10 PNOZ s3,no body in the model,"open, electrical lead: no length without a body"
+C91,A1 and B1,PRELIMINARY,PNOZ 0 V,"open, electrical lead",,P,-K10 PNOZ s3,0 V 24,no body in the model,"open, electrical lead: no length without a body"
+C92,A1 and B1,PRELIMINARY,"brake gate, link from -K2 to -K1","open, electrical lead",,P,-K2,-K1,no body in the model,"open, electrical lead: no length without a body"
+C93,A1 and B1,PRELIMINARY,"reset loop, link from -K1 to -K2","open, electrical lead",,S,-K1,-K2,no body in the model,"open, electrical lead: no length without a body"
+C94,A1 and B1,PRELIMINARY,"coil lead of -K1 (label ""K1 after K2"")","open, electrical lead",,S,-K2,-K1,no body in the model,"open, electrical lead: no length without a body"
+C95,A1 and B1,PRELIMINARY,coil return of -K2,"open, electrical lead",,P,-K2,L-,no body in the model,"open, electrical lead: no length without a body"
+C96,A1 and B1,PRELIMINARY,coil return of -K1,"open, electrical lead",,P,-K1,L-,no body in the model,"open, electrical lead: no length without a body"
+C99,A1 and B1,PRELIMINARY,power charge tap for breaker Q17,"open, electrical lead",,P,"battery side of -QS1 between -F0 and -QS1, node P0",-Q17,no body in the model,"open, electrical lead: no length without a body"
+C100,A1 and B1,PRELIMINARY,"signal status of the stop relay, relay output to the controller","open, electrical lead",,S,Finder 38.91.7.024.9024 on rail R2,"wire 1: node N = terminal block PT 2,5-TG with the pull-up 2.2 kOhm to 3V3 and device -A3 NUCLEO-H723ZG; wire 2: device -A3 NUCLEO-H723ZG",no body in the model,"open, electrical lead: no length without a body"
+C101,A1 and B1,PRELIMINARY,return of the Y32 input of the relay,"open, electrical lead",,P,Finder 38.91.7.024.9024 on rail R2,0 V of the PNOZ supply (node of C91),no body in the model,"open, electrical lead: no length without a body"
+C102,A1 and B1,PRELIMINARY,power supply of the 3.3 V converter of the sonar rail,"open, electrical lead",,P,source and its protective device: to confirm by the electrical lead,Mean Well DDR-15G-3.3 on the breaker rail of the front bay,no body in the model,"open, electrical lead: no length without a body"
+C103,A1 and B1,PRELIMINARY,power 3.3 V rail of the ultrasonic sensors,"open, electrical lead",,P,Mean Well DDR-15G-3.3 on the breaker rail of the front bay,3.3 V rail of the ultrasonic sensors in the front and the rear sensor insert,no body in the model,"open, electrical lead: no length without a body"
+C104,A1 and B1,PRELIMINARY,"signal bus voltage sense for PA3, divider 47 kOhm / 3.9 kOhm","open, electrical lead",,S,source (node A of the bus) and its protective device: to confirm by the electrical lead,"two terminal blocks PT 2,5-TG with P-CO (47 kOhm and 3.9 kOhm) on the breaker rail of the front bay, then device -A3 NUCLEO-H723ZG",no body in the model,"open, electrical lead: no length without a body"
+C105,A1 and B1,PRELIMINARY,"CAN 2 battery management system, joint to the fourth CAN board",2 x 2 x 0.34 mm2,,S,joint to C71 in the rear tower,fourth CAN board SN65HVD230 (CAN 2) at device -A3 NUCLEO-H723ZG in the control cartridge,no body in the model,"open, electrical lead: no length without a body"
+C106,A1,PRELIMINARY,signal Ethernet host link,"open, electrical lead",,S,-A1 computer,-A3 controller NUCLEO-H723ZG,517.5,517.5
+C107,A1 and B1,PRELIMINARY,"power charger output lead, off the robot","open, electrical lead",,P,PWR-005 charger (off the robot),SB50 plug that mates the charge inlet PWR-019 (key and colour as the inlet: to confirm by the electrical lead),no body in the model,"open, electrical lead: no length without a body"
+C108,B1,PRELIMINARY,USB rear panel link U1,"open, electrical lead",,S,-A1 computer,"rear panel RIO-01 (proposal of the panel record, not in the model)",1266.3,1266.3
+C109,B1,PRELIMINARY,USB rear panel link U2 of the debug port,"open, electrical lead",,S,-A1 computer,"rear panel RIO-01 (proposal of the panel record, not in the model)",1329.8,1329.8
+C110,B1,PRELIMINARY,signal Ethernet rear panel link E1,"open, electrical lead",,S,-A1 computer,"rear panel RIO-01 (proposal of the panel record, not in the model)",1330.2,1330.2
+C111,B1,PRELIMINARY,signal DisplayPort rear panel link V1,"open, electrical lead",,S,-A1 computer,"rear panel RIO-01 (proposal of the panel record, not in the model)",1374.7,1374.7
+C112,B1,PRELIMINARY,signal antenna lead W1 of the Wi-Fi card,"open, electrical lead",,S,"RP-SMA bulkhead jack of the antenna cable Delock 88815 (BOM proposal line UC2-A1, 200 mm from the M.2 Key E card J505 of the computer; place of the jack open)","antenna bracket WAB-01 (proposal of the panel record, not in the model)",1612.5,1612.5
+C113,B1,PRELIMINARY,signal antenna lead W2 of the Wi-Fi card,"open, electrical lead",,S,"RP-SMA bulkhead jack of the antenna cable Delock 88815 (BOM proposal line UC2-A1, 200 mm from the M.2 Key E card J505 of the computer; place of the jack open)","antenna bracket WAB-01 (proposal of the panel record, not in the model)",1528.5,1528.5

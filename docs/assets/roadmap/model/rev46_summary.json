@@ -1,0 +1,360 @@
+{
+ "pack": "Hardware rev 4.6 issue 6 (26 Dec 2026)",
+ "components": {
+  "electronics_bridge": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "cartridges": {
+   "parts": 2,
+   "variants": [
+    "AB"
+   ]
+  },
+  "compute": {
+   "parts": 2,
+   "variants": [
+    "A",
+    "B"
+   ]
+  },
+  "compute_converter": {
+   "parts": 1,
+   "variants": [
+    "B"
+   ]
+  },
+  "thor_clamp": {
+   "parts": 2,
+   "variants": [
+    "B"
+   ]
+  },
+  "thor_option_kit": {
+   "parts": 12,
+   "variants": [
+    "B"
+   ]
+  },
+  "imu": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "deck_boards": {
+   "parts": 10,
+   "variants": [
+    "AB"
+   ]
+  },
+  "deck_connectors": {
+   "parts": 12,
+   "variants": [
+    "AB"
+   ]
+  },
+  "breaker_block": {
+   "parts": 21,
+   "variants": [
+    "AB"
+   ]
+  },
+  "lidar_plate": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "drive_bridge": {
+   "parts": 2,
+   "variants": [
+    "AB"
+   ]
+  },
+  "lane_parts": {
+   "parts": 6,
+   "variants": [
+    "AB"
+   ]
+  },
+  "wheel_brackets": {
+   "parts": 6,
+   "variants": [
+    "AB"
+   ]
+  },
+  "rear_tower": {
+   "parts": 3,
+   "variants": [
+    "AB"
+   ]
+  },
+  "contactors": {
+   "parts": 2,
+   "variants": [
+    "AB"
+   ]
+  },
+  "safety_relay": {
+   "parts": 2,
+   "variants": [
+    "AB"
+   ]
+  },
+  "distribution_rail": {
+   "parts": 18,
+   "variants": [
+    "AB"
+   ]
+  },
+  "regen_resistor": {
+   "parts": 2,
+   "variants": [
+    "AB"
+   ]
+  },
+  "rear_tower_parts": {
+   "parts": 9,
+   "variants": [
+    "AB"
+   ]
+  },
+  "bms": {
+   "parts": 3,
+   "variants": [
+    "AB"
+   ]
+  },
+  "battery_cells": {
+   "parts": 8,
+   "variants": [
+    "AB"
+   ]
+  },
+  "battery_tray": {
+   "parts": 2,
+   "variants": [
+    "AB"
+   ]
+  },
+  "panel_parts": {
+   "parts": 14,
+   "variants": [
+    "AB"
+   ]
+  },
+  "panel_inserts": {
+   "parts": 11,
+   "variants": [
+    "AB"
+   ]
+  },
+  "lift_backing_plate": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "lift_foot_cover": {
+   "parts": 9,
+   "variants": [
+    "AB"
+   ]
+  },
+  "lift_node": {
+   "parts": 10,
+   "variants": [
+    "AB"
+   ]
+  },
+  "chest_cover": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "base_controller": {
+   "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "harness_prelim": {
+   "parts": 2,
+   "variants": [
+    "A",
+    "B"
+   ]
+  }
+ },
+ "superseded_parts": [
+  "base_cutout",
+  "battery_cells_left",
+  "battery_cells_right",
+  "battery_series_link",
+  "battery_tray_left",
+  "battery_tray_right",
+  "bay_can1",
+  "bay_can3",
+  "bay_lidar_uart",
+  "bay_plate",
+  "bay_pwr032",
+  "bay_rsd60",
+  "bay_usbcan_1",
+  "bay_usbcan_2",
+  "bay_usbhub",
+  "bay_usbpd",
+  "can_term_1",
+  "can_term_2",
+  "ch_branch_power",
+  "ch_branch_signal",
+  "ch_central_power",
+  "ch_central_signal",
+  "dp_lift",
+  "fan",
+  "fasteners_base",
+  "feedthru_1",
+  "feedthru_2",
+  "harness_bat_base",
+  "harness_bat_col",
+  "harness_bat_mov",
+  "harness_fittings_base",
+  "harness_fittings_col",
+  "harness_fittings_mov",
+  "harness_lv_base",
+  "harness_lv_mov",
+  "harness_safe_base",
+  "harness_safe_mov",
+  "harness_sig_base",
+  "harness_sig_col",
+  "harness_sig_mov",
+  "harness_sleeve",
+  "harness_sleeve_left",
+  "lift_node",
+  "motor_brackets_1",
+  "motor_brackets_2",
+  "motor_brackets_3",
+  "motor_brackets_4",
+  "rear_plate",
+  "rp_bms_bracket",
+  "rp_bus_standoffs",
+  "rp_busn_bracket",
+  "rp_corner_plate_l",
+  "rp_fbb_shelf",
+  "rz_batcon",
+  "rz_bms",
+  "rz_disc",
+  "rz_f0",
+  "rz_fbb",
+  "rz_fchg",
+  "rz_pwr017_1",
+  "rz_pwr017_2",
+  "rz_sb50",
+  "shims_1",
+  "shims_2",
+  "shims_3",
+  "shims_4",
+  "side_plates",
+  "tz_metal_free_zone",
+  "tz_receiver",
+  "wheel_guard_left",
+  "wheel_guard_right"
+ ],
+ "superseded_components": [
+  "base_cutout",
+  "battery_cells",
+  "battery_series_link",
+  "battery_tray",
+  "bay_can1",
+  "bay_can3",
+  "bay_lidar_uart",
+  "bay_plate",
+  "bay_pwr032",
+  "bay_rsd60",
+  "bay_usbcan",
+  "bay_usbhub",
+  "bay_usbpd",
+  "can_terms",
+  "ch_central",
+  "dp_lift",
+  "fan",
+  "fasteners",
+  "feedthru",
+  "harness_bat",
+  "harness_fittings",
+  "harness_lv",
+  "harness_safe",
+  "harness_sig",
+  "harness_upper",
+  "lift_node",
+  "motor_brackets",
+  "rear_mounts",
+  "rear_plate",
+  "rz_batcon",
+  "rz_bms",
+  "rz_disc",
+  "rz_f0",
+  "rz_fbb",
+  "rz_fchg",
+  "rz_pwr017",
+  "rz_sb50",
+  "shims",
+  "side_plates",
+  "tz_metal_free_zone",
+  "tz_receiver",
+  "wheel_guards"
+ ],
+ "hidden_glb": [
+  "base_controller",
+  "battery",
+  "compute",
+  "controller_plate",
+  "driver_mount",
+  "electronics_bracket",
+  "imu",
+  "lidar_spacer",
+  "lidar_support"
+ ],
+ "dropped_registry": [
+  "lidar_support",
+  "lidar_spacer",
+  "controller_plate",
+  "electronics_bracket",
+  "driver_mount"
+ ],
+ "own_parts_without_finish_rule": [
+  "HSB-01 rev C resistor bracket (steel 2.0, inside radius 1.5, two bends; carries and spreads the heat of the regen resistor HS100; 3 holes 3.4 for screws M3 through the existing holes dia 4.0 of the front flange of the right rear support; 4 rivet nuts M4)",
+  "MEC-009 base camera bracket rev C (printed PETG, Orbbec Gemini 336L on its back pattern 2 x M4 on 95.0, between the lugs of SNS-F01-A and SNS-F01-B)",
+  "MEC-024-C shield retainer rev A (frame 106 x 53.6 x 3 on two posts of lift box B; two rails over the header rows of the IFX007T shield with stops 50 long, 0.3 above the assumed board face; 2 countersinks dia 6.6 x 90 deg for ISO 10642 M3; key hole dia 6 over the upper fixing screw of the box)",
+  "MEC-024-D terminal frame rev A (plate 80 x 34 x 3 over the row of five PTFIX blocks of lift box B; window 60 x 19 over the wire entries; label rail 9.5 wide; 2 countersinks dia 6.6 x 90 deg for ISO 10642 M3)",
+  "QB-01 rev B bracket for the breaker rail, PRELIMINARY with the breaker block, decision E-5 (steel 1.2, inside radius 1.5, one bend, blank 226.0 x 89.8; foot on the BASE-01 floor on three existing holes dia 4.5 at X 150 Z 122, X 142 Z 165.6 and X 150 Z 232, screws ISO 7380-1 M4 x 10 from below with nuts; flange X 158.3..159.5 with 2 holes dia 4.5 for the rail screws)",
+  "XB-01 rev D bracket for the DIN rail of the distribution block -X1 (steel 2.0, inside radius 1.5, two bends, blank 350.1 x 162.0; plate X 12.2..14.2 with 4 holes dia 6.15, the middle of the band 6.1 +0.1/0, countersunk 90 degrees to dia 7.5 on the front face, for 4 rivet nuts M4 set from the front: DIN rail at Y 148, Z -50 and Z 50, cable tie mounts at Y 208, Z -45 and Z 45; two cheeks on the outer faces of the ZB-01 legs, 4 holes dia 7.7 over the M4 rivet nut heads; fitted from the front before the front electronics module and before the rail is screwed on: in at fitted height, 44 up, 90 back, 44 down)"
+ ],
+ "bom_rows_repointed": 0,
+ "a_only": [
+  "r46_compute_1802",
+  "r46_harness_a"
+ ],
+ "b_only": [
+  "r46_compute_b1758",
+  "r46_compute_converter",
+  "r46_harness_b",
+  "r46_thor_clamp_b1808",
+  "r46_thor_clamp_b1809",
+  "r46_thor_option_kit_b90000",
+  "r46_thor_option_kit_b90001",
+  "r46_thor_option_kit_b90002",
+  "r46_thor_option_kit_b90003",
+  "r46_thor_option_kit_b90004",
+  "r46_thor_option_kit_b90005",
+  "r46_thor_option_kit_b90006",
+  "r46_thor_option_kit_b90007",
+  "r46_thor_option_kit_b90008",
+  "r46_thor_option_kit_b90009",
+  "r46_thor_option_kit_b90010",
+  "r46_thor_option_kit_b90011"
+ ]
+}

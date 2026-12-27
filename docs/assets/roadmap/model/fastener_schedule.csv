@@ -1,70 +1,134 @@
-fastener,qty_variant_A,qty_option_B
+fastener,qty_A1,qty_B1
 "Axle nut M14 x 1.5 with flange, 21 AF, supplied with hub motor ZLLG80ASM250-L-B2",4,4
 "Axle washer dia 23 x 4 with D-hole 14 / 10, supplied with hub motor ZLLG80ASM250-L-B2",4,4
 Blind rivet DIN 7337 4 x 8,16,16
-Heat-set insert M3 x 5.7,18,18
-Heat-set insert M4 x 8.1,4,16
+Heat-set insert M3 x 5.7,44,44
+Heat-set insert M4 x 8.1,16,16
 Heat-set insert M5 x 5.8,12,12
 Heat-set insert M5 x 9,3,3
+"Hex standoff M3 x 12, polyamide PA 6.6, female-female, 6 across flats",4,4
+"Hex standoff M4 x 25, aluminium, male-female, thread 8 mm",4,4
 "Nord-Lock NL8 wedge-locking washer pair, steel zinc flake",4,4
-Nut ISO 4032 M3,14,14
-Nut ISO 4032 M4,3,3
+Nut ISO 10511 M3 prevailing torque,11,11
+Nut ISO 10511 M4 prevailing torque,4,4
+Nut ISO 10511 M5 prevailing torque,2,2
+Nut ISO 10511 M6 prevailing torque,4,4
+Nut ISO 4032 M3,10,10
+Nut ISO 4032 M4,8,8
 Nut ISO 4032 M5,4,4
 Nut ISO 4032 M6,4,4
-"Rivet nut M4, flat head, steel",3,3
-"Rivet nut M4, reduced countersunk head, steel",64,64
-"Rivet nut M4, reduced head, steel",4,4
-"Rivet nut M5, reduced countersunk head, steel",46,46
-"Rivet nut M6, reduced countersunk head, steel",16,16
-"Rivet nut M8, reduced countersunk head, steel",4,4
+Nut ISO 4035 M5 thin,2,2
+Nut ISO 4035 M6 thin,4,4
+"Rivet nut M4, GESIPA 1433711",95,95
+"Rivet nut M5, GESIPA 1433712",46,46
+"Rivet nut M6, GESIPA 1433713",16,16
+"Rivet nut M8, GESIPA 1433714",4,4
 "Round spacer 6 x 3.2 x 10, aluminium",7,7
 Round spacer 8 x 4.3 x 8,6,6
 Screw DIN 7500 form M M8 x 30,4,4
 Screw DIN 7500 form M M8 x 35,4,4
 Screw DIN 967 M4 x 10,4,4
-Screw DIN 967 M4 x 12,56,56
+Screw DIN 967 M4 x 12,52,52
+Screw DIN 967 M4 x 14,4,4
 Screw DIN 967 M8 x 25,4,4
-Screw ISO 10642 M3 x 8,8,8
-Screw ISO 10642 M4 x 12,3,3
+Screw ISO 10642 M3 x 10,12,12
+Screw ISO 10642 M3 x 6,8,8
+Screw ISO 10642 M3 x 8,12,12
+Screw ISO 10642 M4 x 12,5,5
 Screw ISO 10642 M5 x 16,2,2
-Screw ISO 10642 M6 x 16,8,8
-Screw ISO 10642 M6 x 20,4,4
-Screw ISO 10642 M6 x 25,2,2
+Screw ISO 10642 M5 x 25,2,2
+Screw ISO 10642 M6 x 16,4,4
+Screw ISO 10642 M6 x 20,8,8
+Screw ISO 10642 M6 x 25,6,6
 Screw ISO 10642 M6 x 30,4,4
-Screw ISO 10642 M8 x 25,8,8
-Screw ISO 4762 M3 x 16,2,2
+Screw ISO 10642 M8 x 25,4,4
+Screw ISO 10642 M8 x 30,4,4
+Screw ISO 4762 M3 x 10,5,5
+Screw ISO 4762 M3 x 12,2,2
+Screw ISO 4762 M3 x 16,6,6
 Screw ISO 4762 M3 x 5,2,2
-Screw ISO 4762 M4 x 16,12,12
+Screw ISO 4762 M3 x 6,1,1
+Screw ISO 4762 M3 x 8,4,0
+Screw ISO 4762 M4 x 16,14,14
 Screw ISO 4762 M4 x 25,6,6
-Screw ISO 4762 M5 x 12,44,44
+Screw ISO 4762 M5 x 12,38,38
+Screw ISO 4762 M5 x 16,6,6
 Screw ISO 4762 M5 x 20,8,8
 Screw ISO 4762 M5 x 8,12,12
 Screw ISO 4762 M6 x 12,12,12
 Screw ISO 4762 M6 x 16,16,16
 Screw ISO 4762 M6 x 20,3,3
-"Screw ISO 4762 M8 x 25, 8.8 zinc",4,4
+Screw ISO 4762 M8 x 25,4,4
 Screw ISO 7045 M2 x 8,4,4
-Screw ISO 7045 M2.5 x 6,4,4
-Screw ISO 7045 M3 x 12,4,4
-Screw ISO 7045 M3 x 8,10,10
+Screw ISO 7045 M2.5 x 5,4,4
+Screw ISO 7045 M3 x 8,18,18
 Screw ISO 7046-1 M3 x 10,4,4
-Screw ISO 7380-1 M4 x 10,3,9
-Screw ISO 7380-1 M4 x 12,0,2
-Screw ISO 7380-1 M4 x 8,0,4
+Screw ISO 7380-1 M3 x 10,3,3
+Screw ISO 7380-1 M3 x 12,4,4
+Screw ISO 7380-1 M4 x 10,24,28
+Screw ISO 7380-1 M4 x 12,4,4
+Screw ISO 7380-1 M4 x 20,0,4
+Screw ISO 7380-1 M4 x 25,4,4
+Screw ISO 7380-1 M4 x 8,6,6
 Screw ISO 7380-2 M3 x 20,7,7
-Spring lock washer DIN 7980 - 3,14,14
+"Screw ISO 7380-2 M3 x 6 button head with collar, black",2,2
+"Screw ISO 7380-2 M3 x 8 button head with collar, black",4,4
+Spring lock washer DIN 7980 - 3,10,10
 Spring lock washer DIN 7980 - 4,8,8
 Spring lock washer DIN 7980 - 5,8,8
 Spring lock washer DIN 7980 - 6,16,16
 "Standoff M3 x 10, male-female, round 5.5",1,1
-Standoff M3 x 16,4,0
 "Star knob M5 x 20, dia 32",1,1
 "T-slot nut M6 for 8 mm slot, drop-in type, not verified",7,7
 "T-slot nut M6 for 8 mm slot, post-assembly type",22,22
-"Thumb screw M4, captive",4,4
-Washer ISO 7089 - 3,20,20
-Washer ISO 7089 - 4,3,3
-Washer ISO 7089 - 5,12,12
-Washer ISO 7089 - 6,16,16
-Washer ISO 7093-1 - 4,8,8
+"Thumb screw M4, captive",2,2
+Washer ISO 7089 - 3,37,37
+Washer ISO 7089 - 4,17,21
+Washer ISO 7089 - 5,14,14
+Washer ISO 7089 - 6,20,20
+Washer ISO 7093-1 - 4,34,34
+Washer ISO 7093-1 - 5,22,22
 "Wire thread insert M8 x 1.25, length 1 d",4,4
+Types in the model,90,
+Pieces per configuration (sum of the rows),931,939
+Fastener bodies in the model (second count of the dump),931,939
+"Difference, must be 0",0,0
+"Rivet nuts: M4 GESIPA 1433711, M5 GESIPA 1433712, M6 GESIPA 1433713, M8 GESIPA 1433714. Hole dia 6.1 / 7.1 / 9.1 / 11.1 (+0.1/0). Set by the sheet metal shop before coating, threads masked with plugs before coating. Head diameters 7.1 / 8.1 / 10.1 / 12.1 (maker pages); head height 0.70 to confirm on the delivered nuts. Body names in the model carry the part number.",,
+"Not counted: mounting screws of the purchased components in the rear tower; their hole patterns follow the real parts. The USB hub is held by the hub plate HSP-01 (4 screws into the threaded holes of its back, 4 standoffs and 8 more screws, all counted above); the screen supply is held by two cable ties on the tie bars of the front module UPR-J01-F.",,
+"Not counted: 425 bodies with a screw or nut name inside purchased assemblies (A1); they come with those units. 400 of them are in the arm assemblies: their names start with the fastener codes of the arm model (CBE, SCB, CBSTN, MSGS, DBSY, SWSPS, SETS; not checked against a catalogue). 25 are in the lift column, the brake of the hub motor, the LiDAR and the camera. Rule: the name before any bracket holds 'screw' or '6NUT' or starts with one of these codes, and the body is not a fastener of this list.",,
+"Fasteners decided in package rev 4.2 to rev 4.4, with their place. In the model = pieces counted in the list above; this is the quantity of the workbook. The second column is the count of the design note of that round, for reference only: where the model of this run differs, the row says so and the model governs. Not modelled = pieces that are needed and are not bodies of the model: they are added to the column To buy of their row above or have their own row at the end of the list (typed quantity).",,
+Fastener,Count of the design note (reference),In the model A1
+"Screw ISO 10642 M6 x 25, 8.8 zinc plated",4,4
+"Nut ISO 4035 M6 (thin), class 04, zinc plated",4,4
+"Washer ISO 7089 - 6, 200 HV, zinc plated (PT-01 studs)",4,4
+"Nut ISO 10511 M6, prevailing torque, zinc plated",4,4
+"Screw ISO 7380-1 M4 x 10, 10.9 zinc plated (DIN rails R1, R2)",4,6
+Screw ISO 7045 M2 x 6 with nut ISO 4032 M2 (LB-02),2,0
+"Screw ISO 4762 M3 x 6 (LB-07, NUCLEO-G491RE in MEC-024-B)",1,1
+"Heat-set insert M3 x 5.7 (LB-08, NUCLEO-G491RE in MEC-024-B)",1,1
+"Screw ISO 10642 M6 x 20, 8.8 zinc plated",4,4
+Heat-set insert M3 x 5.7 (lift-top enclosure),13,13
+"Hex standoff M3 x 12, polyamide PA 6.6, female-female (hub plate)",4,4
+Screw ISO 10642 M3 x 6 (hub plate to the standoffs),4,4
+Screw ISO 10642 M3 x 6 (hub plate to the hub),4,4
+"Screw ISO 7380-2 M3 x 8, button head with collar, black (hub plate to the enclosure)",4,4
+Screw ISO 10642 M3 x 10 (lids of the lift-top enclosure),8,8
+Screw ISO 4762 M3 x 10 (module joint and duct collar),5,5
+"Screw ISO 4762 M4 x 16 (existing screws, new use)",4,4
+"Screw ISO 4762 M5 x 12 (existing screw, new use)",1,1
+Screw ISO 10642 M5 x 25 (studs of the negative stud bar),2,2
+"Nut ISO 4035 M5 (thin), class 04, zinc plated",2,2
+Washer ISO 7089 - 5 (negative stud bar),2,2
+"Nut ISO 10511 M5, prevailing torque, zinc plated",2,2
+"Rivet nut M4, GESIPA 1433711 (HSB-01)",4,4
+Screw ISO 7380-1 M4 x 12 (HS100 to HSB-01),4,4
+Washer ISO 7089 - 4 (HS100 to HSB-01),4,4
+Screw ISO 7380-1 M3 x 10 (HSB-01 to the right rear support),3,3
+Washer ISO 7089 - 3 (HSB-01 fixing),3,3
+"Nut ISO 10511 M3, prevailing torque, zinc plated (HSB-01 fixing)",3,3
+"NAV-003 holder NAV-H01 to the two deck rivet nuts: 2 x ISO 10642 M4 x 12 countersunk (since rev 4.4; M4 x 10 before). The thread engaged in the set rivet nut is an estimate, 3.8 to 4.6 mm, which is 5.4 to 6.6 turns: to confirm on the first set nut by counting turns (open points register OP-46). 5 to 6 turns are expected; a count up to 6.6 turns lies inside the estimate and is no fault as long as the head seats; the screw must not bottom out. Not longer than 12.",,
+"Arm post MEC-003 (check of the fixing of package rev 4.6 issue 6, open points register OP-395). Lower end: 4 x ISO 10642 M8 x 30, property class 10.9, from below through the adapter plate into the lower end of the arm post. Upper end: 4 x ISO 10642 M8 x 25 through the camera yoke into the upper end of the arm post, as in issue 5: run down to the seat (rule of OP-79), no torque joint. Profile: both ends of the profile with the end tapping of the maker: M8, depth 24 mm, four holes per end (alteration code TPW; order code HFSB6-6060-340-TPW). Thread locker: LOXEAL 55-03 (medium strength thread locker), one row of the sheet Purchased mechanical for both ends. Tightening, sequence and the checks before and after: assembly guide. Status of the fixing: Awaiting physical validation.",,
+"Adapter plate MEC-004: Drawing MEC-004 rev K is carried over unchanged (the plate does not change; it is not a part named for a change in issue 6). Its note still names the four lower screws as M8 x 25. For the screws the drawing MEC-003 rev D, the fastener list and the assembly guide of issue 6 govern: ISO 10642 M8 x 30, property class 10.9. A drawing-only revision of MEC-004 that corrects the note is proposed for the next issue (decision of the owner).",,
+"Rows Screw ISO 10642 M8 x 30 and Screw ISO 10642 M8 x 25: the model names the screws of both ends of the arm post MEC-003 with one text. The end of each row is read from the facts of the check of the fixing and is checked in the model of the run by the place of the bodies: the M8 x 30 stand in the plate MEC-004 and in the lower end of the post, the M8 x 25 in the camera yoke ARM-011-1 and in the upper end of the post.",,
+"Adapter plate MEC-004, two screws M8 x 30: the Screw ISO 10642 M8 x 30 of property class 10.9 of the arm post MEC-003 (from below through the adapter plate into the lower end of the arm post) and the Screw DIN 7500 form M M8 x 30 of the lift top (MEC-004 to the lift top, from above) are different screws and are not swapped.",,
+"Washers under screw heads at relief holes (ISO 7089 where the outer dia reaches hole + 3, else ISO 7093-1): in the model and counted above: 8 x Washer ISO 7093-1 - 4; 6 x Washer ISO 7093-1 - 5 (TW-01 foot screw under BASE-01, hole 8.7); 4 x Washer ISO 7093-1 - 5 (ZB-01 foot screw under BASE-01, hole 8.7); 6 x Washer ISO 7093-1 - 5 (WHB-01 foot screw under BASE-01, hole 8.7); 4 x Screw DIN 967 M4 x 14 (support MMP.05 foot to BASE-01, from below, with washer ISO 7093-1 - 4); 4 x Washer ISO 7093-1 - 4 (support MMP.05 foot screw under the panel flange and BASE-01, hole 7.7); 6 x Washer ISO 7093-1 - 4 (WHB-03 guard screw on WHB-01, hole 7.7); 4 x Washer ISO 7093-1 - 4 (WHB-03 guard screw inside ARCH-01, hole 7.7); 8 x Washer ISO 7093-1 - 4 (WHB-01 top flange screw on the side panel, hole 7.7); 4 x Washer ISO 7093-1 - 4 (bracket XB-01 to the ZB-01 leg, over the hole 7.7 of the cheek); 6 x Washer ISO 7093-1 - 5 (ELB-01 foot screw under BASE-01, hole 8.7)",,
