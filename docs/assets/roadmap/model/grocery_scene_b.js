@@ -275,8 +275,8 @@
       cam: K.camMove([1.9, 7.3, 2.9, 3.7, 8.0, .8, 42], [2.05, 7.45, 2.75, 3.7, 8.0, .8, 42])});
     var s4b = fit({name: 'tracking: turn, drive to the product zone, turn to face the shelf; head and base cameras in view', dur: 4.5, t0: m.caseOn + .5, t1: m.atShelf, inset: true,
       cam: K.camTrack([.15, -3.1, 1.9, 0, 0, .75, 44], [-.35, -2.3, 1.45, .05, 0, .8, 44])});
-    var s5 = fit({name: '5 Prepare the shelf: both arms pull the empty tray onto the right carrier position', dur: 6, t0: m.atShelf, t1: m.trayOn, inset: true,
-      cam: K.camMove([3.5, 3.05, 2.6, 4.2, 4.6, .9, 44], [3.6, 3.25, 2.45, 4.2, 4.6, .9, 44])});
+    var s5 = fit({name: '5 Prepare the shelf, seen from above: both arms pull the empty tray onto the right carrier position', dur: 6, t0: m.atShelf, t1: m.trayOn, inset: true,
+      cam: K.camMove([2.9, 4.8, 3.1, 4.05, 4.6, 1.0, 33], [3.0, 4.76, 3.1, 4.05, 4.6, 1.0, 33])});  // from above and behind: both arms and both grippers on the tray stay in view
     var s6 = fit({name: '6 Place the case: one gripper through the centre channel, the lift raises the case and sets it into the position', dur: 7, t0: m.trayOn, t1: m.casePlaced + 1.5, inset: true,
       cam: K.camMove([3.0, 6.1, 1.95, 4.3, 4.65, .95, 44], [3.15, 5.85, 1.8, 4.3, 4.65, .95, 44])});
     var s7 = K.shot({name: '7 Verify: product, quantity and position', dur: 3.5, t0: m.handsOff - 1, speed: 2, inset: true, cam: K.camMove([3.05, 2.95, 1.75, 4.3, 4.6, .75, 44], [3.15, 3.1, 1.7, 4.3, 4.6, .75, 44])});
@@ -313,7 +313,7 @@
     K.event(s8b.v0 + 2.2, 3.5, '1 open exception: damaged case, handed to the team');
     // head camera view: phase chip, detection frames, ticks
     K.phase(s1.v0, K.vt(s3, m.facedCage), 'Perceive'); K.phase(K.vt(s3, m.facedCage), s4.v0, 'Decide'); K.phase(s4.v0, K.vt(s4b, m.atShelf0), 'Act');
-    K.phase(K.vt(s4b, m.atShelf0), s5.v0 + 1.2, 'Perceive'); K.phase(s5.v0 + 1.2, s7.v0, 'Act'); K.phase(s7.v0, s8.v0, 'Verify'); K.phase(s8.v0, K.vt(s8c, m.dropped + 1.5), 'Act'); K.phase(K.vt(s8c, m.dropped + 1.5), s9.v0 + s9.dur, 'Verify');
+    K.phase(K.vt(s4b, m.atShelf0), s5.v0, 'Perceive'); K.phase(s5.v0, s7.v0, 'Act'); K.phase(s7.v0, s8.v0, 'Verify'); K.phase(s8.v0, K.vt(s8c, m.dropped + 1.5), 'Act'); K.phase(K.vt(s8c, m.dropped + 1.5), s9.v0 + s9.dur, 'Verify');
     K.detect(K.vt(s3, m.facedCage - 1), K.vt(s4, m.caseGrip), nc, 'case: oats');
     K.detect(K.vt(s3, m.facedCage - .5), K.vt(s4, m.caseGrip), bad, 'damaged', '#ff5b5b');
     K.detect(K.vt(s4b, m.facedShelf), Math.max(K.vt(s5, m.trayGrip), K.vt(s4b, m.facedShelf) + 3.1), tray, 'empty tray');
