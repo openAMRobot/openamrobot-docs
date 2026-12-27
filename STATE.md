@@ -323,3 +323,5 @@ Adds a short "Join the team" box near the top of README.md (Documentation track,
 26 December: documented why the RC.2 publication missed the 18 December target.
 
 27 December: recorded independent acceptance of the rebuilt RC.2 archive and clarified simulation and install evidence on the draft release page.
+
+27 December: added the rc.2 installation page and put the rc.2 release information and installation pages in the menu.
