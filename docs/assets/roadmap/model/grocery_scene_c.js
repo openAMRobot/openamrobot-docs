@@ -126,10 +126,8 @@
     K.mark('end');
     K.wait(['B'], 16);
 
-    // the member of staff leaves the aisle while the robot works and comes back with the handheld at the end
-    var ts = staff.go(K.marks.s1_0 - 3.5, 6.1, 8.5, null, .9);
-    ts = staff.go(K.marks.reported - 1, 4.05, 8.7, null, .9);
-    staff.turn(ts, -PI / 2, .6);
+    // the member of staff leaves the aisle while the robot works and stays out of it (the exception reaches the handheld as an overlay)
+    staff.go(K.marks.s1_0 - 3.5, 6.1, 8.5, null, .9);
 
     // ------------------------------------------------------------- shots
     var m = K.marks, rb = function (t) { var p = K.baseAt(t); return [p.x, p.y, .28]; }, p1 = [XS, y1], p2 = [XS, y2], p3 = [XS, y3];
@@ -157,7 +155,7 @@
     // ------------------------------------------------------------- on-screen texts
     K.clock(s1.v0, s10.v0, '06:15', 'Before opening'); K.clock(s10.v0, s10.v0 + s10.dur, '06:55', 'Before opening');
     K.event(s1.v0 + .4, 3.4, 'Priority shelves to restore: 3');
-    K.note(s2.v0 + .3, 3, 'Differential drive today.\nFour-wheel steering is in development.', function (t) { var p = K.baseAt(t); return [p.x, p.y + .27, .2]; }, 150, -60);  // the side of the base that faces the camera
+    K.note(s2.v0 + .3, 3, 'Differential drive today.\nFour-wheel steering is in development.', function (t) { var p = K.baseAt(t); return [p.x, p.y + .27, .2]; }, 330, -60);  // the side of the base that faces the camera; the box stands beside the robot
     K.lower(s3.v0 + .5, 4.5, 'Cartons, cans and PET bottles first.');
     K.lower(s5.v0 + .3, 4.0, 'Today: robot products on the middle shelves, 0.5 to 1.4 m.');
     K.lower(s8.v0 + .6, 4.5, 'Fragile, loose, chilled and fresh goods stay with people.');
