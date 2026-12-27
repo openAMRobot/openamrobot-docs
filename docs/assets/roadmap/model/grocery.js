@@ -950,10 +950,11 @@
     });
   };
   // staff handheld (scene C): a small device card, lower right
-  K.handheld = function (a, b, head, title, lines) {
+  K.handheld = function (a, b, head, title, lines, o) {
+    o = o || {};
     TX.push({kind: 'staff handheld overlay', a: a, b: b, text: head + ': ' + title + '; ' + lines.join('; ')});
     K.ov(a, b, function (k) {
-      var w = 470 * U, h = (150 + lines.length * 40) * U, x = W - w - 44 * (W / 1920) + (1 - k) * 24 * U, y = CAP_TOP + 26 * U - h - (PORTRAIT ? 150 * U : 0);
+      var w = 470 * U, h = (150 + lines.length * 40) * U, x = o.left ? 44 * (W / 1920) - (1 - k) * 24 * U : W - w - 44 * (W / 1920) + (1 - k) * 24 * U, y = (o.left ? CAP_TOP - 24 * U : CAP_TOP + 26 * U) - h - (PORTRAIT ? 150 * U : 0);
       X.globalAlpha = k; rr(x - 10 * U, y - 10 * U, w + 20 * U, h + 20 * U, 26 * U); X.fillStyle = '#0b0e12'; X.fill();
       rr(x, y, w, h, 18 * U); X.fillStyle = '#f4f5f6'; X.fill();
       font(600, 22, 'c'); X.fillStyle = '#5b6672'; X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText(head.toUpperCase(), x + 26 * U, y + 34 * U);
@@ -971,7 +972,9 @@
       if (!p) return;
       font(500, 26, 'c');
       var lines = text.split('\n'), tw = Math.max.apply(null, lines.map(function (l) { return X.measureText(l).width; })), lh = 34 * U, bw = tw + 36 * U, bh = lines.length * lh + 18 * U;
-      var bx = clamp(p[0] + (dx || 120) * U, 10 * U, W - bw - 10 * U), by = clamp(p[1] + (dy || -150) * U, 10 * U, H - bh - 10 * U);
+      var bx = clamp(p[0] + (dx || 120) * U, 10 * U, W - bw - 10 * U), by = clamp(p[1] + (dy || -150) * U, 84 * U, H - bh - 10 * U);  // below the row of the clock
+      var il = W - (INSET.m + INSET.w + 16) * (W / 1920);  // and beside the head camera inset
+      if (!PORTRAIT && by < (INSET.m + INSET.h + 84) * (W / 1920) && bx + bw > il) bx = il - bw;
       X.globalAlpha = k; X.strokeStyle = ORANGE; X.lineWidth = 2.5 * U; X.beginPath(); X.moveTo(p[0], p[1]); X.lineTo(bx < p[0] ? bx + bw : bx, by + bh / 2); X.stroke();
       X.beginPath(); X.arc(p[0], p[1], 5 * U, 0, 2 * PI); X.fillStyle = ORANGE; X.fill();
       X.globalAlpha = k * .95; rr(bx, by, bw, bh, 8 * U); X.fillStyle = INK; X.fill();
@@ -1082,8 +1085,8 @@
       return function (u) {
         cardBase();
         var k = smooth(clamp(u / .15, 0, 1)), x = (PORTRAIT ? 80 : 190) * U, maxW = W - x - 120 * U, y = H * .42;
-        font(700, PORTRAIT ? 62 : 80, 'h');
-        var a = wrap('Shelves ready. Orders picked. Existing stores.', maxW), lh = 96 * U;
+        var a = null, lh = 96 * U;
+        (PORTRAIT ? [62] : [80, 74, 68, 62]).some(function (px) { font(700, px, 'h'); a = wrap('Shelves ready. Orders picked. Existing stores.', maxW); return a.length === 1; });  // one line where it fits
         X.globalAlpha = k; X.fillStyle = ORANGE; X.fillRect(x - 44 * U, y - lh * .42, 12 * U, a.length * lh + 60 * U);
         X.fillStyle = '#fff'; X.textAlign = 'left'; X.textBaseline = 'middle';
         a.forEach(function (l, i) { X.fillText(l, x, y + i * lh); });
@@ -1259,7 +1262,7 @@
       '700 20px "Barlow Semi Condensed"', '500 20px "IBM Plex Mono"'].map(function (f) { return document.fonts.load(f); });
     var model = MODEL === 'step46' ? fetch('model/oamr2_rev46_issue6_A1.glb').then(function (r) { if (!r.ok) throw new Error('GLB ' + r.status); return r.arrayBuffer(); })
       .then(function (b) { buildStep(parseGLB(b)); return step.logoReady; }) : Promise.resolve();
-    var iklog = fetch('model/grocery_ik_' + SCENE.toLowerCase() + '.bin').then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (b) { if (b && b.byteLength % 40 === 0) K.ikLog.rec = new Float32Array(b); }).catch(function () {});
+    var iklog = (SCENE === 'X' || SCENE === 'M' ? Promise.resolve(null) : fetch('model/grocery_ik_' + SCENE.toLowerCase() + '.bin')).then(function (r) { return r && r.ok ? r.arrayBuffer() : null; }).then(function (b) { if (b && b.byteLength % 40 === 0) K.ikLog.rec = new Float32Array(b); }).catch(function () {});
     Promise.all(fonts.concat([model, iklog])).then(start).catch(function (e) { err(String(e && e.stack || e)); });
   }
   (function wait() {

@@ -1,0 +1,150 @@
+{
+ "scene": "A",
+ "sample_s": 0.05,
+ "turns": [
+  {
+   "t0": 20.05,
+   "t1": 24.25,
+   "at": [
+    3.75,
+    7.5
+   ],
+   "yaw_deg": [
+    0,
+    90
+   ],
+   "swept_radius_m": 0.621,
+   "widest_part": "openarm_right",
+   "widest_at_height_m": 0.72,
+   "free_radius_m": 0.9,
+   "nearest": "reserve rack shelf at 0.42",
+   "margin_m": 0.279
+  },
+  {
+   "t0": 42.85,
+   "t1": 50.15,
+   "at": [
+    3.75,
+    7.5
+   ],
+   "yaw_deg": [
+    90,
+    -90
+   ],
+   "swept_radius_m": 0.621,
+   "widest_part": "openarm_left",
+   "widest_at_height_m": 0.72,
+   "free_radius_m": 0.9,
+   "nearest": "reserve rack shelf at 0.42",
+   "margin_m": 0.279
+  },
+  {
+   "t0": 55.85,
+   "t1": 60,
+   "at": [
+    3.75,
+    5.401
+   ],
+   "yaw_deg": [
+    -90,
+    0
+   ],
+   "swept_radius_m": 0.621,
+   "widest_part": "openarm_left",
+   "widest_at_height_m": 0.72,
+   "free_radius_m": 0.75,
+   "nearest": "shelf row 1 shelf at 0.16",
+   "margin_m": 0.129
+  },
+  {
+   "t0": 176.05,
+   "t1": 180.2,
+   "at": [
+    3.75,
+    5.7
+   ],
+   "yaw_deg": [
+    -90,
+    -180
+   ],
+   "swept_radius_m": 0.621,
+   "widest_part": "openarm_left",
+   "widest_at_height_m": 0.72,
+   "free_radius_m": 0.75,
+   "nearest": "shelf row 1 shelf at 0.16",
+   "margin_m": 0.129
+  },
+  {
+   "t0": 211.75,
+   "t1": 215.95,
+   "at": [
+    3.75,
+    5.7
+   ],
+   "yaw_deg": [
+    -180,
+    -90
+   ],
+   "swept_radius_m": 0.621,
+   "widest_part": "openarm_right",
+   "widest_at_height_m": 0.72,
+   "free_radius_m": 0.75,
+   "nearest": "shelf row 1 shelf at 0.16",
+   "margin_m": 0.129
+  },
+  {
+   "t0": 221.65,
+   "t1": 225.85,
+   "at": [
+    3.75,
+    3.877
+   ],
+   "yaw_deg": [
+    -90,
+    0
+   ],
+   "swept_radius_m": 0.621,
+   "widest_part": "openarm_right",
+   "widest_at_height_m": 0.72,
+   "free_radius_m": 0.75,
+   "nearest": "shelf row 1 shelf at 0.16",
+   "margin_m": 0.129
+  },
+  {
+   "t0": 248.85,
+   "t1": 253.05,
+   "at": [
+    3.75,
+    3.877
+   ],
+   "yaw_deg": [
+    0,
+    -90
+   ],
+   "swept_radius_m": 0.621,
+   "widest_part": "openarm_left",
+   "widest_at_height_m": 0.73,
+   "free_radius_m": 0.75,
+   "nearest": "shelf row 2 shelf at 0.16",
+   "margin_m": 0.129
+  },
+  {
+   "t0": 268,
+   "t1": 272.15,
+   "at": [
+    8.2,
+    1.65
+   ],
+   "yaw_deg": [
+    0,
+    -90
+   ],
+   "swept_radius_m": 0.621,
+   "widest_part": "openarm_left",
+   "widest_at_height_m": 0.73,
+   "free_radius_m": 0.75,
+   "nearest": "packing bench",
+   "margin_m": 0.129
+  }
+ ]
+}
