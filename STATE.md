@@ -319,3 +319,7 @@ build/link checks and Mohamed's re-review are required on the corrected head.
 ## README contributor box (7 December 2026)
 
 Adds a short "Join the team" box near the top of README.md (Documentation track, good first issues, links to botshare.ai/contribute and the contributing guide). No site content, build or dependency change.
+
+26 December: documented why the RC.2 publication missed the 18 December target.
+
+27 December: recorded independent acceptance of the rebuilt RC.2 archive and clarified simulation and install evidence on the draft release page.
