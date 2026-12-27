@@ -2,6 +2,13 @@
 
 All notable changes to the OpenAMRobot documentation site are recorded here. The format follows Keep a Changelog; the site has no version numbers, so entries are dated.
 
+## 2026-12-27
+
+### Changed
+
+- Roadmap pages: hardware rev 4.6 issue 6 of 26 December 2026, an interim issue. The hardware sections of the six pages, the 3D model and the static picture of the exploded view follow the public extract of the package in openamr-platform-hw (branch `hw/rev4.6-issue6`). Hardware page: release status table (released, preliminary, hold), payload limits (8.2 kg for A1 and 6.3 kg for B1, both arms together), the Thor option kit as an option on hold, the BOM summary without prices, six pictures of the CAD model and links to the files. Progress page: the hardware row names rev 4.6 issue 6 and its open items. Architecture page: lift controller NUCLEO-G491RE, contactors K1 and K2 with their pole map, safety relay with its contact fuse, BMS settings, ready-made battery pack. Nothing is cut, printed, assembled, powered or measured. The software text is as of 14 December 2026.
+- `scripts/roadmap_model/`: `rev46.py`, `rev46_pages.py` and `rev46_pack.py` replace `rev23.py` and `rev23_pages.py`; the data pack is `rev46/`, built from the public package files (`rev46/SOURCE.txt`).
+
 ## 2026-12-08
 
 ### Changed
