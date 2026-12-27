@@ -32,8 +32,8 @@
     90
    ],
    "swept_radius_m": 0.621,
-   "widest_part": "openarm_left",
-   "widest_at_height_m": 0.72,
+   "widest_part": "openarm_right",
+   "widest_at_height_m": 0.73,
    "free_radius_m": 0.75,
    "nearest": "shelf row 2 shelf at 0.16",
    "margin_m": 0.129
@@ -50,8 +50,8 @@
     0
    ],
    "swept_radius_m": 0.621,
-   "widest_part": "openarm_left",
-   "widest_at_height_m": 0.72,
+   "widest_part": "openarm_right",
+   "widest_at_height_m": 0.73,
    "free_radius_m": 0.75,
    "nearest": "shelf row 1 shelf at 0.16",
    "margin_m": 0.129
@@ -67,12 +67,12 @@
     0,
     90
    ],
-   "swept_radius_m": 0.621,
-   "widest_part": "openarm_right",
+   "swept_radius_m": 0.622,
+   "widest_part": "openarm_left",
    "widest_at_height_m": 0.72,
    "free_radius_m": 0.75,
    "nearest": "shelf row 1 shelf at 0.16",
-   "margin_m": 0.129
+   "margin_m": 0.128
   },
   {
    "t0": 140.15,
@@ -85,12 +85,12 @@
     90,
     0
    ],
-   "swept_radius_m": 0.621,
-   "widest_part": "openarm_right",
+   "swept_radius_m": 0.622,
+   "widest_part": "openarm_left",
    "widest_at_height_m": 0.72,
    "free_radius_m": 0.75,
    "nearest": "shelf row 1 shelf at 0.16",
-   "margin_m": 0.129
+   "margin_m": 0.128
   }
  ]
 }

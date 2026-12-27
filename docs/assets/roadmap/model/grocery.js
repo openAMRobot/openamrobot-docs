@@ -558,8 +558,9 @@
     return pushArm(side, path, o.dur || Math.max(.45, 1.875 * d / (o.v || .32), 1.875 * ang / 1.4), o.ease);
   };
   function linearEase(u) { return smoother(u); }
+  var TIP_OPEN = .144;
   K.grip = function (side, width, dur, at) {  // jaw opening in metres (at: start time, without moving the arm's cursor)
-    var g = clamp(width / .088, 0, 1), tr = tl.g[side];
+    var g = clamp(width / TIP_OPEN, 0, 1), tr = tl.g[side];  // finger tips of the arm model: 144 mm apart at the open limit, linear in the joint angle
     if (width > .0881) err('gripper ' + side + ' asked for ' + (width * 1000).toFixed(0) + ' mm, over 88 mm');
     if (at !== undefined) return tr.to(Math.max(at, tr.endT()), dur || .4, g, smooth);
     return (tl.c[side] = tr.to(Math.max(tl.c[side], tr.endT()), dur || .4, g, smooth));
@@ -822,7 +823,7 @@
     headM.copy(f.matrixWorld).multiply(headBasis);
     headM.decompose(camera.position, camera.quaternion, camera.scale);
     camera.scale.set(1, 1, 1);
-    camera.fov = HEAD_VFOV; camera.aspect = aspect; camera.near = .04; camera.far = 60;
+    camera.fov = HEAD_VFOV; camera.aspect = aspect; camera.near = +(Q.get('hnear') || .012); camera.far = 60;
     camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
   }
   function setCamera(v) {
@@ -852,7 +853,9 @@
     }
     if (ok < 8) return null;
     pad = pad || 0;
+    var raw = (a[2] - a[0] + 2 * pad) * (a[3] - a[1] + 2 * pad);
     a = [Math.max(x0, a[0] - pad), Math.max(y0, a[1] - pad), Math.min(x0 + w, a[2] + pad), Math.min(y0 + h, a[3] + pad)];
+    a.raw = raw;
     return a[2] - a[0] > 4 && a[3] - a[1] > 4 ? a : null;
   }
 
@@ -987,13 +990,28 @@
   // frame in a head camera shot
   var phases = [], detects = [], ticks = [];
   K.phase = function (a, b, name) { phases.push({a: a, b: b, name: name}); TX.push({kind: 'status chip', a: a, b: b, text: name}); };
-  K.detect = function (a, b, item, text, color) { detects.push({a: a, b: b, it: item, text: text, color: color}); TX.push({kind: 'detection frame', a: a, b: b, text: text}); };
-  K.tick = function (a, b, text) { ticks.push({a: a, b: b, text: text}); TX.push({kind: 'tick', a: a, b: b, text: text}); };
-  function drawDetect(tv, x0, y0, w, h, scale) {
+  K.detect = function (a, b, item, text, color) { detects.push({a: a, b: b, it: item, text: text, color: color}); TX.push({kind: 'detection frame (drawn only while the object is in the head camera view)', a: a, b: b, text: text}); };
+  // a tick line stays for at least 3 s; lines that were given the same end leave together
+  K.tick = function (a, b, text) {
+    var c = {a: a, b0: b, b: Math.max(b, a + 3), text: text, tx: {kind: 'tick', a: a, b: 0, text: text}}, end = c.b;
+    ticks.push(c); TX.push(c.tx);
+    ticks.forEach(function (o) { if (o.b0 === b) end = Math.max(end, o.b); });
+    ticks.forEach(function (o) { if (o.b0 === b) { o.b = end; o.tx.b = end; } });
+  };
+  // vis: the part of the view that is free for frames [x0, y0, x1, y1]; lab: [x0, y0, x1, y1] of the label bar of the
+  // inset; avoid: rectangle of the status panel in a full-screen head camera shot. A frame is drawn only while at least
+  // 35 % of it is inside vis; equal labels that would touch are drawn once.
+  function drawDetect(tv, x0, y0, w, h, scale, vis, lab, avoid) {
+    var done = [];
+    vis = vis || [x0, y0, x0 + w, y0 + h];
+    function hit(a, b, m) { return a[0] < b[2] + m && a[2] > b[0] - m && a[1] < b[3] + m && a[3] > b[1] - m; }
     detects.forEach(function (d) {
       if (tv < d.a || tv >= d.b) return;
       var r = d.it.fn ? d.it.fn(x0, y0, w, h) : itemBoxPx(d.it, x0, y0, w, h, 5 * scale);
       if (!r) return;
+      var raw = r.raw || (r[2] - r[0]) * (r[3] - r[1]), bot = lab && r[0] < lab[2] ? lab[1] - 3 * scale : vis[3];
+      r = [Math.max(r[0], vis[0]), Math.max(r[1], vis[1]), Math.min(r[2], vis[2]), Math.min(r[3], bot)];
+      if (r[2] - r[0] < 8 * scale || r[3] - r[1] < 8 * scale || (r[2] - r[0]) * (r[3] - r[1]) < .35 * raw) return;
       var k = clamp((tv - d.a) / .2, 0, 1), col = d.color || ORANGE, L = Math.min(18 * scale, (r[2] - r[0]) / 3, (r[3] - r[1]) / 3);
       X.globalAlpha = k; X.strokeStyle = col; X.lineWidth = 2.5 * scale; X.strokeRect(r[0], r[1], r[2] - r[0], r[3] - r[1]);
       X.lineWidth = 5 * scale; X.beginPath();
@@ -1001,19 +1019,32 @@
       X.stroke();
       if (d.text) {
         X.font = '600 ' + 17 * scale + 'px ' + F.c;
-        var tw = X.measureText(d.text).width, ty = r[1] - 24 * scale < y0 ? r[3] + 2 * scale : r[1] - 24 * scale, tx = Math.min(r[0], x0 + w - tw - 14 * scale);
-        X.fillStyle = col; X.fillRect(tx, ty, tw + 12 * scale, 22 * scale);
-        X.fillStyle = INK; X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText(d.text, tx + 6 * scale, ty + 11.5 * scale);
+        var tw = X.measureText(d.text).width, lh = 22 * scale, tx = Math.min(r[0], x0 + w - tw - 14 * scale), ty = r[1] - 24 * scale, b = function (y) { return [tx, y, tx + tw + 12 * scale, y + lh]; };
+        var free = function (y) { return y >= vis[1] && y + lh <= vis[3] && !(avoid && hit(b(y), avoid, 6 * scale)) && !(lab && hit(b(y), lab, 0)); };
+        if (!free(ty)) ty = free(r[3] + 2 * scale) ? r[3] + 2 * scale : r[1] + 2 * scale;  // under the frame, or inside its top edge
+        var box = b(ty);
+        if (!done.some(function (q) { return q.text === d.text && hit(q.box, box, 4 * scale); })) {
+          X.fillStyle = col; X.fillRect(tx, ty, tw + 12 * scale, lh);
+          X.fillStyle = INK; X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText(d.text, tx + 6 * scale, ty + 11.5 * scale);
+          done.push({text: d.text, box: box});
+        }
       }
       X.globalAlpha = 1;
     });
+  }
+  function phasesBottom(tv, y) {  // lower edge of the status panel that drawPhases draws from y
+    var h = 40 * U, yy = y + h + 10 * U, cur = null;
+    phases.forEach(function (p) { if (tv >= p.a && tv < p.b) cur = p.name; });
+    if (cur === 'Recover') yy += h + 10 * U;
+    ticks.forEach(function (c) { if (tv >= c.a && tv < c.b) yy += h + 8 * U; });
+    return yy;
   }
   function drawPhases(tv, x, y, w) {
     var names = ['Perceive', 'Decide', 'Act', 'Verify'], cur = null, gap = 8 * U, cw = (w - 3 * gap) / 4, h = 40 * U;
     phases.forEach(function (p) { if (tv >= p.a && tv < p.b) cur = p.name; });
     names.forEach(function (n, i) {
       var on = n === cur, cx = x + i * (cw + gap);
-      X.globalAlpha = on ? 1 : .8; rr(cx, y, cw, h, h / 2); X.fillStyle = on ? ORANGE : INK; X.fill();
+      X.globalAlpha = on ? 1 : .96; rr(cx, y, cw, h, h / 2); X.fillStyle = on ? ORANGE : INK; X.fill();
       X.globalAlpha = 1; X.font = (on ? '700 ' : '500 ') + 21 * U + 'px ' + F.c; X.fillStyle = on ? INK : '#aab7c4'; X.textAlign = 'center'; X.textBaseline = 'middle';
       X.fillText(n, cx + cw / 2, y + h / 2 + 1 * U);
     });
@@ -1025,7 +1056,7 @@
     }
     ticks.forEach(function (c) {
       if (tv < c.a || tv >= c.b) return;
-      var k = clamp((tv - c.a) / .25, 0, 1);
+      var k = Math.min(clamp((tv - c.a) / .25, 0, 1), clamp((c.b - tv) / .25, 0, 1));
       X.globalAlpha = k * .95; rr(x, yy, w, h, 8 * U); X.fillStyle = '#12351f'; X.fill();
       X.globalAlpha = k; X.strokeStyle = '#49d17d'; X.lineWidth = 2 * U; X.stroke();
       X.lineWidth = 4.5 * U; X.lineCap = 'round'; X.lineJoin = 'round'; tickPath(x + 26 * U, yy + h / 2, 13 * U); X.stroke(); X.lineCap = 'butt'; X.lineJoin = 'miter';
@@ -1145,7 +1176,7 @@
           X.save(); e.draw(smooth(k), tv, st); X.restore(); X.globalAlpha = 1;
         });
         if (head) {  // full-screen head camera shot: label, detection frames, phases
-          drawDetect(tv, 0, 0, W, H, 2.2 * U);
+          drawDetect(tv, 0, 0, W, H, 2.2 * U, [12 * U, 12 * U, W - 12 * U, H - 12 * U], null, [W - 50 * U - INSET.w * U, 30 * U, W, phasesBottom(tv, 110 * U)]);
           X.strokeStyle = ORANGE; X.lineWidth = 6 * U; X.strokeRect(3 * U, 3 * U, W - 6 * U, H - 6 * U);
           font(600, 30, 'c');
           var lt = 'Head camera view, simulated', lw = X.measureText(lt).width;
@@ -1156,7 +1187,9 @@
           X.drawImage(insetC, ix, iy);
           setHeadCamera(16 / 9);
           X.save(); X.beginPath(); X.rect(ix, iy, iw, ih); X.clip();
-          drawDetect(tv, ix, iy, iw, ih, U);
+          font(600, 19, 'c');
+          var labW = X.measureText('Head camera view, simulated').width + 22 * U;
+          drawDetect(tv, ix, iy, iw, ih, U, [ix + 5 * U, iy + 5 * U, ix + iw - 5 * U, iy + ih - 5 * U], [ix, iy + ih - 30 * U, ix + labW, iy + ih]);
           X.restore();
           X.strokeStyle = ORANGE; X.lineWidth = 3 * U; X.strokeRect(ix, iy, iw, ih);
           font(600, 19, 'c');

@@ -136,13 +136,15 @@
   }
   function toteItem(color, text) { var it = new K.Item(tote(color, text), {kind: 'tote', name: text || 'tote'}); it.size = [TOTE.L, TOTE.W, TOTE.H]; return it; }
   function risers(sides) {  // 120 mm tote risers on the cover, beside the lift
-    var alu = K.M.classMaterial(T, 'satin_aluminium', 0xC9CDD2), L = TOTE.L, Wd = TOTE.W;
+    // The top frame carries the whole tote. The four legs stand on the flat part of the cover (up to 0.22 m from the
+    // centre line and 0.32 m ahead of the base origin, measured on the STEP mesh); the outer and the front part of the
+    // frame reach over the bevelled edge of the cover.
+    var alu = K.M.classMaterial(T, 'satin_aluminium', 0xC9CDD2), L = TOTE.L, Wd = TOTE.W, LX = [-L / 2 + .01, .30 - TOTE.X], LY = [-(Wd / 2 - .01), .205 - TOTE.Y];
     (sides || [1, -1]).forEach(function (s) {
       var g = new T.Group(), b = new K.Batch();
-      [-1, 1].forEach(function (c) {
-        b.box(alu, 0, c * (Wd / 2 - .01), RISER - .01, L, .02, .02).box(alu, c * (L / 2 - .01), 0, RISER - .01, .02, Wd - .04, .02);
-        [-1, 1].forEach(function (h) { b.box(alu, c * (L / 2 - .01), h * (Wd / 2 - .01), (RISER - .02) / 2, .02, .02, RISER - .02); });
-      });
+      [-1, 1].forEach(function (c) { b.box(alu, 0, c * (Wd / 2 - .01), RISER - .01, L, .02, .02).box(alu, c * (L / 2 - .01), 0, RISER - .01, .02, Wd - .04, .02); });
+      b.box(alu, 0, s * LY[1], RISER - .01, L - .04, .02, .02);
+      LX.forEach(function (x) { b.box(alu, x, s * (LY[0] + LY[1]) / 2, RISER - .01, .02, LY[1] - LY[0] - .02, .02); LY.forEach(function (y) { b.box(alu, x, s * y, (RISER - .02) / 2, .02, .02, RISER - .02); }); });
       b.build(g);
       g.position.set(TOTE.X, s * TOTE.Y, COVER);
       K.robot.g.add(g);

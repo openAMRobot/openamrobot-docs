@@ -127,13 +127,13 @@
 
     // the member of staff leaves the aisle while the robot works and comes back with the handheld at the end
     var ts = staff.go(K.marks.s1_0 - 3.5, 6.1, 8.5, null, .9);
-    ts = staff.go(K.marks.reported - 1, 3.42, 8.3, null, .9);
+    ts = staff.go(K.marks.reported - 1, 3.42, 8.95, null, .9);
     staff.turn(ts, -PI / 2, .6);
 
     // ------------------------------------------------------------- shots
-    var m = K.marks, rb = function (t) { var p = K.baseAt(t); return [p.x, p.y, 1.45]; }, p1 = [XS, y1], p2 = [XS, y2], p3 = [XS, y3];
+    var m = K.marks, rb = function (t) { var p = K.baseAt(t); return [p.x, p.y, .28]; }, p1 = [XS, y1], p2 = [XS, y2], p3 = [XS, y3];
     function fit(o) { o.speed = Math.max(1, Math.round((o.t1 - o.t0) / o.dur * 10) / 10); o.dur = Math.round((o.t1 - o.t0) / o.speed * 24) / 24; return K.shot(o); }
-    K.shot({name: 'title card', dur: 2, card: K.cards.title('Supermarket.', 'Morning readiness, item by item.'), capSpeed: 1.5});
+    K.shot({name: 'title card', dur: 2, card: K.cards.title('Supermarket.', 'Morning readiness, item by item.'), capSpeed: 1});
     var s1 = fit({name: 'establishing: the aisle before opening; the robot arrives with the stock tote left and an empty tote right', dur: 3.5, t0: 0, t1: m.s1_0 - 1.2, inset: true,
       cam: K.camMove([4.75, -1.5, 2.85, 3.85, 3.3, .6, 54], [4.6, -1.2, 2.75, 3.85, 3.5, .6, 52])});
     var s2 = fit({name: 'close, head camera and base front camera in view: the robot stops and turns on the spot to face the first gap', dur: 4, t0: m.s1_0 - 1.2, t1: m.s1 + .8, inset: true,
@@ -145,23 +145,23 @@
       cam: K.camMove([3.5, y2 - 1.45, 1.45, 4.35, y2 - .1, .95, 40], [3.62, y2 - 1.25, 1.35, 4.4, y2 - .12, .95, 38])});
     var s6 = fit({name: 'head camera, full screen: the second bottle is released and tips against its neighbour; the arm clears the view and the check finds it', dur: 2.8, t0: r4.place - .7, t1: m.crooked + 1.4, cam: K.camHead()});
     var s7 = fit({name: 'recover: regrip and correct once, then verify', dur: 5, t0: m.crooked + 1.4, t1: rc.place + 2.0, inset: true,
-      cam: K.camMove([4.06, y2 + .86, 1.46, 4.42, y2 - .04, 1.06, 40], [4.1, y2 + .78, 1.42, 4.42, y2 - .04, 1.06, 39])});
+      cam: K.camMove([4.06, y2 + .86, 1.46, 4.47, y2 - .04, 1.04, 41], [4.1, y2 + .78, 1.42, 4.47, y2 - .04, 1.04, 40])});
     var s8 = fit({name: 'shelf 3: the camera view finds a misplaced item; the right arm moves it to the right tote', dur: 6, t0: m.s3_faced + .4, t1: pk.place + 1.8, inset: true,
-      cam: K.camMove([3.0, y3 - 1.95, 1.8, 4.15, y3 - .2, .8, 44], [3.12, y3 - 1.75, 1.7, 4.15, y3 - .2, .8, 44])});
+      cam: K.camMove([3.2, y3 - 2.0, 1.85, 4.15, y3 - .2, .68, 47], [3.3, y3 - 1.8, 1.75, 4.15, y3 - .2, .68, 47])});
     var s9 = K.shot({name: 'the empty facing is a true stockout: reported as an exception, the item appears on the staff handheld', dur: 4, t0: m.s3Done + .6, speed: 1, inset: true,
-      cam: K.camMove([3.05, y3 + .66, 1.38, 4.55, y3 + .4, 1.08, 42], [3.15, y3 + .62, 1.36, 4.55, y3 + .4, 1.08, 42])});
+      cam: K.camMove([3.05, y3 + .66, 1.38, 4.55, y3 + .4, 1.14, 42], [3.15, y3 + .62, 1.36, 4.55, y3 + .4, 1.14, 42])});
     var s10 = K.shot({name: 'final slow pan along the aisle', dur: 5, t0: m.end + 4, speed: 1, inset: true, cam: K.camMove([3.3, 1.9, 1.7, 4.6, 4.4, .95, 50], [3.3, 3.1, 1.7, 4.6, 5.9, .95, 50], K.smooth)});
-    if (K.CARDS !== 'noroadmap') K.shot({name: 'roadmap card', dur: 4, card: K.cards.roadmap(), capSpeed: 4});
+    if (K.CARDS !== 'noroadmap') K.shot({name: 'roadmap card', dur: 4, card: K.cards.roadmap(), capSpeed: 1});
 
     // ------------------------------------------------------------- on-screen texts
     K.clock(s1.v0, s10.v0, '06:15', 'Before opening'); K.clock(s10.v0, s10.v0 + s10.dur, '06:55', 'Before opening');
     K.event(s1.v0 + .4, 3.4, 'Priority shelves to restore: 3');
-    K.note(s2.v0 + .3, 3, 'Differential drive today.\nFour-wheel steering is in development.', rb, -600, 80);
+    K.note(s2.v0 + .3, 3, 'Differential drive today.\nFour-wheel steering is in development.', rb, 150, -60);
     K.lower(s3.v0 + .5, 4.5, 'Cartons, cans and PET bottles first.');
     K.lower(s5.v0 + .3, 4.0, 'Today: robot products on the middle shelves, 0.5 to 1.4 m.');
     K.lower(s8.v0 + .6, 4.5, 'Fragile, loose, chilled and fresh goods stay with people.');
     K.event(s9.v0 + .3, 3.6, 'Exception reported: true stockout', true);
-    K.handheld(s9.v0 + 1.0, s9.v0 + s9.dur, 'Staff handheld', '1 open exception', ['True stockout: sweetcorn, can', 'Aisle 1, bay 5, middle shelf', 'Reported by the robot, 06:52'], {left: true});
+    K.handheld(s9.v0 + 1.0, s9.v0 + s9.dur, 'Staff handheld', '1 open exception', ['True stockout: lentils, can', 'Aisle 1, bay 5, middle shelf', 'Reported by the robot just now'], {left: true});
     K.event(s10.v0 + .5, 4.2, 'Shelves ready at opening. 1 open exception reported.');
     // head camera view: phase chip in the deck's words, detection frames, a verification tick per facing
     var g4 = gap(m4, 'muesli'), g3 = gap(m3, 'muesli'), h4 = gap(w4, 'water'), h3 = gap(w3, 'water'), ce = co.get(2, 0), so = new K.Item(new T.Object3D(), {kind: 'slot', name: 'empty facing'});
@@ -170,14 +170,13 @@
     K.phase(s4.v0, K.vt(s4, m.s2_faced), 'Perceive'); K.phase(K.vt(s4, m.s2_faced), s5.v0, 'Decide'); K.phase(s5.v0, K.vt(s6, r4.place + .5), 'Act');
     K.phase(K.vt(s6, r4.place + .5), K.vt(s6, m.crooked), 'Verify'); K.phase(K.vt(s6, m.crooked), K.vt(s7, rc.place + .3), 'Recover'); K.phase(K.vt(s7, rc.place + .3), s8.v0, 'Verify');
     K.phase(s8.v0, s8.v0 + .9, 'Perceive'); K.phase(s8.v0 + .9, K.vt(s8, m.s3_arm), 'Decide'); K.phase(K.vt(s8, m.s3_arm), s9.v0, 'Act'); K.phase(s9.v0, s9.v0 + 1.2, 'Verify'); K.phase(s9.v0 + 1.2, s10.v0 + s10.dur, 'Verify');
-    K.detect(K.vt(s2, m.s1_faced), K.vt(s3, r1.place), g4, 'gap'); K.detect(K.vt(s2, m.s1_faced), K.vt(s3, r2.place), g3, 'gap');
-    [[c1, r1], [c2, r2]].forEach(function (q) { var a = K.vt(s3, q[1].grasp - 3), e = K.vt(s3, q[1].grasp + .2); if (e > a + .1) K.detect(a, e, q[0], 'carton'); });
+    K.detect(K.vt(s2, m.s1_faced), K.vt(s3, r1.place - .8), g4, 'gap'); K.detect(K.vt(s2, m.s1_faced), K.vt(s3, r2.place - .8), g3, 'gap');
     K.tick(K.vt(s3, r1.place + .5), s4.v0, 'Muesli, facing 1: restored'); K.tick(K.vt(s3, r2.place + .5), s4.v0, 'Muesli, facing 2: restored');
-    K.detect(K.vt(s4, m.s2_faced), K.vt(s5, r3.place), h4, 'gap'); K.detect(K.vt(s4, m.s2_faced), K.vt(s5, r4.place - 1), h3, 'gap');
+    K.detect(K.vt(s4, m.s2_faced) - 1.7, K.vt(s5, r3.place - .8), h4, 'gap'); K.detect(K.vt(s4, m.s2_faced) - 1.7, K.vt(s5, r4.place - 1), h3, 'gap');
     K.tick(K.vt(s5, r3.place + .5), s8.v0, 'Water, facing 1: restored');
     K.detect(K.vt(s6, m.crooked), K.vt(s7, rc.grasp), b2, 'crooked: recover', '#ff5b5b');
     K.tick(K.vt(s7, rc.place + .6), s8.v0, 'Water, facing 2: restored');
-    K.detect(s8.v0 + .4, K.vt(s8, pk.grasp), soup, 'misplaced item', '#ff5b5b');
+    K.detect(s8.v0 + .4, Math.max(K.vt(s8, pk.grasp), s8.v0 + 3.45), soup, 'misplaced item', '#ff5b5b');
     K.detect(s8.v0 + .7, s9.v0 + s9.dur, so, 'true stockout', '#ff5b5b');
     K.tick(K.vt(s8, pk.place + .4), s9.v0 + 1.2, 'Misplaced item: in the right tote');
     K.tick(s9.v0 + 1.2, s10.v0 + s10.dur, 'Exception reported');

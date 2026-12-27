@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><canvas id=c></canvas><script src="three-r160.min.js"></script><script>
+(async()=>{
+const T=THREE, N=1400;
+const [pos,idx,col,mov,meta]=await Promise.all([fetch('pos.bin').then(r=>r.arrayBuffer()),fetch('idx.bin').then(r=>r.arrayBuffer()),fetch('col.bin').then(r=>r.arrayBuffer()),fetch('mov.bin').then(r=>r.arrayBuffer()),fetch('meta.json').then(r=>r.json())]);
+const g=new T.BufferGeometry();
+g.setAttribute('position',new T.BufferAttribute(new Float32Array(pos),3));
+g.setAttribute('idc',new T.BufferAttribute(new Uint8Array(col),4,true));
+g.setAttribute('mov',new T.BufferAttribute(new Uint8Array(mov),1,false));
+g.setIndex(new T.BufferAttribute(new Uint32Array(idx),1));
+const mat=new T.ShaderMaterial({uniforms:{lift:{value:0}},side:T.DoubleSide,
+ vertexShader:'attribute vec4 idc;attribute float mov;uniform float lift;varying vec4 v;void main(){v=idc;vec3 p=position;p.z+=mov*lift;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+ fragmentShader:'varying vec4 v;void main(){gl_FragColor=vec4(v.rgb,1.);}'});
+const scene=new T.Scene();const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);
+const r=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:false});r.setSize(64,64);
+const rt=new T.WebGLRenderTarget(N,N,{minFilter:T.NearestFilter,magFilter:T.NearestFilter,colorSpace:T.NoColorSpace});
+const cam=new T.OrthographicCamera(-.85,.85,.85,-.85,.1,20);cam.up.set(0,0,1);
+const buf=new Uint8Array(N*N*4), nb=meta.length+1, best=new Uint32Array(nb), tot=new Uint32Array(nb), cnt=new Uint32Array(nb);
+const dirs=[];
+for(const el of [-12,0,8,18,30,45,62,78,90]){const n=el===90?1:24;for(let k=0;k<n;k++)dirs.push([el*Math.PI/180,(k+((el/10)%2?0.5:0))*2*Math.PI/n]);}
+for(const lift of [0,.35]){mat.uniforms.lift.value=lift;
+ for(const [el,az] of dirs){
+  const c=[.0,0,.62+lift/2];cam.position.set(c[0]+6*Math.cos(el)*Math.cos(az),c[1]+6*Math.cos(el)*Math.sin(az),c[2]+6*Math.sin(el));
+  if(el>1.5)cam.up.set(1,0,0);else cam.up.set(0,0,1);cam.lookAt(c[0],c[1],c[2]);cam.updateMatrixWorld();
+  r.setRenderTarget(rt);r.setClearColor(0,1);r.clear();r.render(scene,cam);r.readRenderTargetPixels(rt,0,0,N,N,buf);
+  cnt.fill(0);for(let i=0;i<buf.length;i+=4){const id=buf[i]|buf[i+1]<<8|buf[i+2]<<16;if(id<nb)cnt[id]++;}
+  for(let i=1;i<nb;i++){if(cnt[i]>best[i])best[i]=cnt[i];tot[i]+=cnt[i];}
+ }}
+window.__res={best:Array.from(best),tot:Array.from(tot),views:dirs.length*2,px:1.7/N};
+})();
+</script>

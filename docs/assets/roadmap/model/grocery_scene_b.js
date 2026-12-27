@@ -126,10 +126,10 @@
     var LC = .99 + ZC - PZ, LS = .99 + TZ - PZ, LO = .99 + CH + .03, LB = .99 + .47 - PZ;  // lift: cage level, shelf level, over a case on the carrier, over the container front
 
     // ------------------------------------------------------------- timeline
-    K.init({x: 4.6, y: 7.45, yaw: PI, hp: 14});
+    K.init({x: 5.35, y: 7.45, yaw: PI, hp: 14});  // waits 1.7 m from where the team stages the last case
     K.wait(['B'], 8.0);
     // step 3: find the case
-    K.path([['l', .85]], .6);
+    K.path([['l', 1.6]], .6);
     K.mark('atCage0');
     K.turn(-PI / 2, .7);
     K.mark('facedCage');
@@ -213,8 +213,10 @@
     K.attach(tray, 'world', td);
     K.moveItem(tray, td, td + .3, {p: [BINX + .02, BINF + .008 + .02 + CL / 2 + .03, .2], yaw: PI / 2 + .1}, {ease: function (u) { return u * u; }});
     K.mark('dropped', td + .3);
-    both(XF - .04, 0, .07, {v: .14, label: 'back from the container'}); ready();
+    K.wait(['L', 'R'], .7);
+    both(XF - .04, 0, .07, {v: .1, label: 'back from the container'}); ready();
     liftTo(.99);
+    K.stow('L'); K.stow('R'); K.sync(['L', 'R']);
     K.mark('end');
     K.wait(['B'], 14);
 
@@ -231,26 +233,30 @@
     ts = staff.turn(ts, -.4, .6);
     K.mark('staged', ts);
     // step 8: the damaged case goes to the team
-    var tx = m.atBin + 10;
+    var tx = m.atBin + 2;
     ts = staff.go(tx, 3.49, 7.74, null, .9);
     ts = staff.turn(ts, PI / 2, .5);
     staff.key('carry', ts, .6, 1); staff.key('hx', ts, .8, .64); staff.key('hz', ts, .8, ZC + .15);
     K.attach(bad, staff.hand, ts + 1.0, {p: [.1, 0, -.13], yaw: 0}, {quiet: true, settle: .3});
     staff.key('hx', ts + 1.2, .7, .36); staff.key('hz', ts + 1.2, .7, 1.0);
     K.mark('handedOver', ts + 1.2);
-    ts = staff.turn(ts + 2.0, PI, .6);
+    ts = staff.turn(ts + 1.8, -PI / 4, .6);  // turns away from the roll cage with the case, then takes it to the back room door
+    ts = staff.turn(Math.max(ts + 4, m.overBin - 1.5), PI, .6);  // after the cut to the head camera
     staff.go(ts, 1.7, 8.6, null, .8);
 
     // ------------------------------------------------------------- shots
-    var rb = function (t) { var p = K.baseAt(t); return [p.x, p.y, 1.45]; }, cr = function (t) { return K.toWorld([.3, 0, PZ + .02], K.baseAt(t)); };
+    var rb = function (t) { var p = K.baseAt(t); return [p.x, p.y, .28]; }, cr = function (t) { return K.toWorld([.3, 0, PZ + .02], K.baseAt(t)); };
     // a shot from t0 to t1 in about o.dur seconds: the speed factor is rounded to one decimal (the caption shows it), the duration follows
     function fit(o) { o.speed = Math.max(1, Math.round((o.t1 - o.t0) / o.dur * 10) / 10); o.dur = Math.round((o.t1 - o.t0) / o.speed * 24) / 24; return K.shot(o); }
-    K.shot({name: 'title card', dur: 2, card: K.cards.title('Your store, ready before opening.', 'Shelf-ready case exchange.'), capSpeed: 2.5});
-    var s1 = K.shot({name: '1 Receive and prepare: the team finishes staging and steps away (establishing)', dur: 3, t0: .3, speed: 2.5, inset: true, cam: K.camMove([3.75, 4.3, 2.9, 3.7, 8.3, .7, 50], [3.75, 4.7, 2.8, 3.7, 8.3, .7, 50])});
-    var s2 = K.shot({name: '2 Create the task list: your systems; the position with the empty tray', dur: 3, t0: 7.8, speed: 1.5, inset: true, cam: K.camMove([3.3, 3.9, 1.3, 4.6, 4.7, .65, 40], [3.4, 4.05, 1.25, 4.6, 4.68, .65, 40])});
-    var s3 = fit({name: '3 Find the case: the robot turns to face the roll cage', dur: 4.5, t0: m.atCage0 - 1.2, t1: m.docked + 1.2, inset: true, cam: K.camMove([5.35, 8.95, 2.2, 3.85, 7.8, .75, 46], [5.2, 8.95, 2.05, 3.85, 7.85, .75, 46])});
+    K.shot({name: 'title card', dur: 2, card: K.cards.title('Your store, ready before opening.', 'Shelf-ready case exchange.'), capSpeed: 1});
+    function fitN(o, frames) { o.dur = frames / 24; o.speed = (o.t1 - o.t0) / o.dur; return K.shot(o); }  // a given number of frames (review fixes: a cut moves, later frames keep their place)
+    // steps 1 and 2 are one establishing move without a cut (two entries because the speed factor changes; the caption follows)
+    var est = K.camMove([3.5, 5.1, 3.0, 4.1, 8.2, .7, 56], [3.4, 5.7, 2.85, 3.85, 8.2, .7, 56]);
+    var s1 = K.shot({name: '1 Receive and prepare: the team finishes staging and steps away (establishing)', dur: 3, t0: .3, speed: 2.5, inset: true, cam: function (u) { return est(u / 2); }});
+    var s2 = K.shot({name: '2 Create the task list: your systems; the establishing move continues without a cut, the robot drives to the roll cage', dur: 3, t0: 7.8, speed: 1, inset: true, cam: function (u) { return est(.5 + u / 2); }});
+    var s3 = fitN({name: '3 Find the case: the robot turns to face the roll cage', t0: 10.8, t1: m.docked + 1.2, inset: true, cam: K.camMove([5.75, 6.25, 2.6, 3.75, 8.0, .95, 50], [5.55, 6.35, 2.45, 3.75, 8.0, .9, 50])}, 110);
     var s4 = fit({name: '4 Bring it to the shelf: both arms set the case on the left carrier position (close)', dur: 6, t0: m.docked + 1.2, t1: m.caseOn + .5, inset: true,
-      cam: K.camMove([2.45, 6.9, 1.85, 3.75, 7.95, .75, 44], [2.7, 7.05, 1.65, 3.75, 7.98, .72, 44])});
+      cam: K.camMove([2.4, 6.6, 2.5, 3.75, 7.95, .8, 42], [2.55, 6.75, 2.35, 3.75, 7.95, .8, 42])});
     var s4b = fit({name: 'tracking: turn, drive to the product zone, turn to face the shelf; head and base cameras in view', dur: 4.5, t0: m.caseOn + .5, t1: m.atShelf, inset: true,
       cam: K.camTrack([.15, -3.1, 1.9, 0, 0, .75, 44], [-.35, -2.3, 1.45, .05, 0, .8, 44])});
     var s5 = fit({name: '5 Prepare the shelf: both arms pull the empty tray onto the right carrier position', dur: 6, t0: m.atShelf, t1: m.trayOn, inset: true,
@@ -258,13 +264,14 @@
     var s6 = fit({name: '6 Place the case: one gripper through the centre channel, the lift raises the case and sets it into the position', dur: 7, t0: m.trayOn, t1: m.casePlaced + 1.5, inset: true,
       cam: K.camMove([3.0, 6.1, 1.95, 4.3, 4.65, .95, 44], [3.15, 5.85, 1.8, 4.3, 4.65, .95, 44])});
     var s7 = K.shot({name: '7 Verify: product, quantity and position', dur: 3.5, t0: m.handsOff - 1, speed: 2, inset: true, cam: K.camMove([3.05, 2.95, 1.75, 4.3, 4.6, .75, 44], [3.15, 3.1, 1.7, 4.3, 4.6, .75, 44])});
-    var s8 = fit({name: '8 Clear and hand over: the empty tray goes to the collection container (tracking)', dur: 3.5, t0: m.verified, t1: m.atBin, inset: true,
-      cam: function (u, t) { var p = K.baseAt(t), e = K.smooth(u); return [3.6, 2.2 + 1.3 * e, 2.35, p.x + .1, p.y + .25, .8, 46 - 12 * e]; }});
-    var s8b = fit({name: 'both arms lift the tray over the container; the damaged case is handed to the team', dur: 5, t0: m.atBin, t1: m.overBin - 2.5, inset: true,
-      cam: K.camMove([7.6, 6.85, 2.25, 4.4, 8.0, .85, 44], [7.3, 6.9, 2.15, 4.4, 8.0, .85, 44])});
+    // step 8 starts in the same camera move, without a cut: the camera of the verify shot rises and follows the robot as it turns back and drives on
+    var s8 = fitN({name: '8 Clear and hand over: the robot turns back and drives on with the empty tray; the verify camera follows without a cut', t0: m.handsOff + 6, t1: m.atBin - 4.6, inset: true,
+      cam: function (u, t) { var p = K.baseAt(t), e = K.smooth(u), l = function (a, b) { return a + (b - a) * e; }; return [l(3.15, 3.6), l(3.1, 3.5), l(1.7, 2.35), l(4.3, p.x + .1), l(4.6, p.y + .25), l(.75, .8), l(44, 34)]; }}, 69);
+    var s8b = fitN({name: 'the robot stops at the collection container; both arms lift the tray over it; the damaged case is handed to the team', t0: m.atBin - 4.6, t1: m.overBin - 2.5, inset: true,
+      cam: K.camMove([6.6, 6.0, 2.8, 4.3, 8.0, 1.1, 45], [6.45, 6.1, 2.7, 4.3, 8.0, 1.1, 45])}, 137);
     var s8c = fit({name: 'head camera: both arms drop the tray into the collection container', dur: 2.5, t0: m.overBin - 2.5, t1: m.dropped + 2.4, cam: K.camHead()});
-    var s9 = K.shot({name: 'final wide: the shelf is complete', dur: 3.5, t0: m.end + 2, speed: 1, inset: true, cam: K.camMove([3.3, 3.0, 1.65, 4.7, 4.7, .8, 46], [3.3, 3.5, 1.6, 4.7, 4.7, .8, 46], K.smooth)});
-    if (K.CARDS !== 'noroadmap') K.shot({name: 'roadmap card', dur: 4, card: K.cards.roadmap(), capSpeed: 4});
+    var s9 = K.shot({name: 'final wide: the shelf is complete', dur: 3.5, t0: m.end + 2, speed: 1, inset: true, cam: K.camMove([3.2, 2.2, 1.7, 4.6, 6.0, .8, 46], [3.2, 2.7, 1.65, 4.6, 6.0, .8, 46], K.smooth)});
+    if (K.CARDS !== 'noroadmap') K.shot({name: 'roadmap card', dur: 4, card: K.cards.roadmap(), capSpeed: 1});
 
     // ------------------------------------------------------------- on-screen texts
     var e8 = s8c.v0 + s8c.dur;
@@ -277,28 +284,28 @@
     K.step(s6.v0, s7.v0, 6, 'Place the case');
     K.step(s7.v0, s8.v0, 7, 'Verify');
     K.step(s8.v0, e8, 8, 'Clear and hand over');
-    K.panel(s2.v0 + .15, s3.v0 - .1, 'Task list', [
+    K.panel(s2.v0 - .15, s3.v0 - .05, 'Task list', [
       {text: 'Aisle 1, bay 2: replace case, oats', hi: true, tag: 'next'},
       {text: 'Aisle 1, bay 3: replace case, tea', dim: true},
       {text: 'Aisle 2, bay 1: replace case, rice', dim: true},
-      {text: 'Aisle 2, bay 4: replace case, cocoa', dim: true}], {w: 640});
+      {text: 'Aisle 2, bay 4: replace case, cocoa', dim: true}], {w: 640, y: 540});
     K.note(s4.v0 + .4, 3, 'Case carrier for two cases: concept.', cr, -560, 40);
     K.note(s4b.v0 + s4b.dur - 3.05, 3, 'Differential drive today.\nFour-wheel steering is in development.', rb, -640, -120);
     K.lower(s4.v0 + 2.4, 3.4, 'Replace the case, not every single product.');
     K.lower(s6.v0 + .4, 4.2, 'Prepared light cases first. Two-arm handling towards 10 to 12 kg is an engineering target.');
     K.lower(s8b.v0 + 1.3, 3.5, 'We measure the complete process, not just the robot\'s speed.');
-    K.event(s8b.v0 + .3, 4.5, '1 open exception: damaged case, handed to the team');
+    K.event(s8b.v0 + 2.2, 3.5, '1 open exception: damaged case, handed to the team');
     // head camera view: phase chip, detection frames, ticks
     K.phase(s1.v0, K.vt(s3, m.facedCage), 'Perceive'); K.phase(K.vt(s3, m.facedCage), s4.v0, 'Decide'); K.phase(s4.v0, K.vt(s4b, m.atShelf0), 'Act');
-    K.phase(K.vt(s4b, m.atShelf0), s5.v0 + 1.2, 'Perceive'); K.phase(s5.v0 + 1.2, s7.v0, 'Act'); K.phase(s7.v0, s8.v0, 'Verify'); K.phase(s8.v0, K.vt(s8c, m.dropped), 'Act'); K.phase(K.vt(s8c, m.dropped), s9.v0 + s9.dur, 'Verify');
+    K.phase(K.vt(s4b, m.atShelf0), s5.v0 + 1.2, 'Perceive'); K.phase(s5.v0 + 1.2, s7.v0, 'Act'); K.phase(s7.v0, s8.v0, 'Verify'); K.phase(s8.v0, K.vt(s8c, m.dropped + 1.5), 'Act'); K.phase(K.vt(s8c, m.dropped + 1.5), s9.v0 + s9.dur, 'Verify');
     K.detect(K.vt(s3, m.facedCage - 1), K.vt(s4, m.caseGrip), nc, 'case: oats');
     K.detect(K.vt(s3, m.facedCage - .5), K.vt(s4, m.caseGrip), bad, 'damaged', '#ff5b5b');
-    K.detect(K.vt(s4b, m.facedShelf), K.vt(s5, m.trayGrip), tray, 'empty tray');
+    K.detect(K.vt(s4b, m.facedShelf), Math.max(K.vt(s5, m.trayGrip), K.vt(s4b, m.facedShelf) + 3.1), tray, 'empty tray');
     K.detect(K.vt(s5, m.trayGrip + 14), s6.v0 + 1.5, slot, 'free space');
     K.tick(K.vt(s5, m.trayGrip + 16), s6.v0 + 1.5, 'Free space: checked');
     K.detect(s7.v0 + .5, s7.v0 + s7.dur, nc, 'case: oats');
     K.tick(s7.v0 + .9, s7.v0 + s7.dur, 'Product: oats'); K.tick(s7.v0 + 1.5, s7.v0 + s7.dur, 'Quantity: 6'); K.tick(s7.v0 + 2.1, s7.v0 + s7.dur, 'Position: correct');
-    K.tick(K.vt(s8c, m.dropped + .5), s9.v0 + s9.dur, 'Empty tray: cleared');
+    K.tick(K.vt(s8c, m.dropped + 1.5), s9.v0 + s9.dur, 'Empty tray: cleared');
     K.B = {s: [s1, s2, s3, s4, s4b, s5, s6, s7, s8, s8b, s8c, s9], nc: nc, tray: tray, bad: bad, staff: staff, dims: {PZ: PZ, CL: CL, CW: CW, CH: CH, XC: XC, XF: XF, pitch: PB, channel: 2 * (CYL - CW / 2)}};
     void R1; void R3; void R4; void R5; void R0;
   };

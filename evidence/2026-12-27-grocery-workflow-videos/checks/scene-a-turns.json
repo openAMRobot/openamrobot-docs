@@ -32,7 +32,7 @@
     -90
    ],
    "swept_radius_m": 0.621,
-   "widest_part": "openarm_left",
+   "widest_part": "openarm_right",
    "widest_at_height_m": 0.72,
    "free_radius_m": 0.9,
    "nearest": "reserve rack shelf at 0.42",
@@ -50,15 +50,15 @@
     0
    ],
    "swept_radius_m": 0.621,
-   "widest_part": "openarm_left",
+   "widest_part": "openarm_right",
    "widest_at_height_m": 0.72,
    "free_radius_m": 0.75,
    "nearest": "shelf row 1 shelf at 0.16",
    "margin_m": 0.129
   },
   {
-   "t0": 176.05,
-   "t1": 180.2,
+   "t0": 177.6,
+   "t1": 181.75,
    "at": [
     3.75,
     5.7
@@ -68,15 +68,15 @@
     -180
    ],
    "swept_radius_m": 0.621,
-   "widest_part": "openarm_left",
-   "widest_at_height_m": 0.72,
+   "widest_part": "openarm_right",
+   "widest_at_height_m": 0.73,
    "free_radius_m": 0.75,
    "nearest": "shelf row 1 shelf at 0.16",
    "margin_m": 0.129
   },
   {
-   "t0": 211.75,
-   "t1": 215.95,
+   "t0": 213.35,
+   "t1": 217.5,
    "at": [
     3.75,
     5.7
@@ -87,14 +87,14 @@
    ],
    "swept_radius_m": 0.621,
    "widest_part": "openarm_right",
-   "widest_at_height_m": 0.72,
+   "widest_at_height_m": 0.73,
    "free_radius_m": 0.75,
    "nearest": "shelf row 1 shelf at 0.16",
    "margin_m": 0.129
   },
   {
-   "t0": 221.65,
-   "t1": 225.85,
+   "t0": 223.25,
+   "t1": 227.4,
    "at": [
     3.75,
     3.877
@@ -105,14 +105,14 @@
    ],
    "swept_radius_m": 0.621,
    "widest_part": "openarm_right",
-   "widest_at_height_m": 0.72,
+   "widest_at_height_m": 0.73,
    "free_radius_m": 0.75,
    "nearest": "shelf row 1 shelf at 0.16",
    "margin_m": 0.129
   },
   {
-   "t0": 248.85,
-   "t1": 253.05,
+   "t0": 250.45,
+   "t1": 254.6,
    "at": [
     3.75,
     3.877
@@ -122,17 +122,17 @@
     -90
    ],
    "swept_radius_m": 0.621,
-   "widest_part": "openarm_left",
+   "widest_part": "openarm_right",
    "widest_at_height_m": 0.73,
    "free_radius_m": 0.75,
-   "nearest": "shelf row 2 shelf at 0.16",
+   "nearest": "shelf row 1 shelf at 0.16",
    "margin_m": 0.129
   },
   {
-   "t0": 268,
-   "t1": 272.15,
+   "t0": 267.9,
+   "t1": 272.1,
    "at": [
-    8.2,
+    7.5,
     1.65
    ],
    "yaw_deg": [

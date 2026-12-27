@@ -20,6 +20,7 @@
 //   --still T --cam C --out FILE.png|jpg: one picture at sim time T instead of a video (cam rear: raised rear three-quarter).
 //   --query "k=v&k=v": extra page parameters, for the grocery workflow video scenes of model/grocery.js
 //   (--query "grocery=A"; then --speed and --cam are not used: the scene sets its own shots and speed factors).
+//   --preset P: x264 preset of the encode (default veryfast, as before; slower presets keep more detail at the same size).
 const { chromium } = require('playwright');
 const { spawnSync } = require('child_process');
 const crypto = require('crypto');
@@ -105,7 +106,7 @@ const png = u => Buffer.from(u.slice(u.indexOf(',') + 1), 'base64');
   if (opt['target-bytes']) {  // two-pass at the bitrate for the target size (frames b - a at fps)
     const target = +opt['target-bytes'], log = path.join(dir, 'x264-2pass');
     let kbps = Math.floor(target * 0.98 * 8 / ((b - a) / fps) / 1000);
-    const common = k => ['-c:v', 'libx264', '-preset', 'veryfast', '-b:v', k + 'k', '-pix_fmt', 'yuv420p', '-passlogfile', log];
+    const common = k => ['-c:v', 'libx264', '-preset', opt.preset || 'veryfast', '-b:v', k + 'k', '-pix_fmt', 'yuv420p', '-passlogfile', log];
     console.error(`two-pass encode at ${kbps} kbit/s for ${target} bytes`);
     r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...input, ...common(kbps), '-pass', '1', '-an', '-f', 'mp4', os.devNull], { stdio: 'inherit' });
     for (let i = 0; i < 3 && r.status === 0; i++) {
@@ -117,7 +118,7 @@ const png = u => Buffer.from(u.slice(u.indexOf(',') + 1), 'base64');
     }
     if (r.status === 0 && fs.statSync(out).size > target) { console.error('still over the target size'); r = { status: 1 }; }
   } else r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...input,
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(opt.crf || 23), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', out], { stdio: 'inherit' });
+    '-c:v', 'libx264', '-preset', opt.preset || 'veryfast', '-crf', String(opt.crf || 23), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', out], { stdio: 'inherit' });
   if (!opt['frames-dir']) fs.rmSync(dir, { recursive: true, force: true });
   process.exit(r.status);
 })();
