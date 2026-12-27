@@ -165,7 +165,8 @@
     K.path([['l', K.basePose().y - 2.4], ['a', .75, PI / 2], ['l', 3.0]], .8);
     K.mark('atBench0');
     K.turn(-PI / 2, .7);
-    K.drive(1.65 - (.9 + .06 + .4235), .2);
+    var DB = 1.65 - (.9 + .21 + .4235);  // the front of the base stops 0.21 m from the bench edge: the grippers stay clear of the bench legs
+    K.drive(DB, .2 * DB / .2665);        // same duration as before, so the picker's timeline does not move
     K.sync();
     K.mark('atBench');
     K.head(K.marks.atBench0, 38, 2);
@@ -234,7 +235,7 @@
     var s8 = K.shot({name: 'from above and behind: both arms pick into Order A and Order B', dur: 7, t0: m.atStop1 - .5, speed: 3, inset: true,
       cam: K.camMove([4.95, 5.72, 2.8, 3.4, 5.72, .8, 44], [4.8, 5.72, 2.68, 3.4, 5.72, .8, 44])});
     var s9 = K.shot({name: 'tracking: drive on, turn to the next shelf stop, PET bottles, turn back', dur: 5, t0: m.atStop2_0 - 4, speed: 7.4, inset: true, cam: K.camTrack([-.3, -3.0, 2.1, .1, .1, .8, 44], [-.6, -2.0, 1.55, .35, 0, .9, 44])});
-    var s10 = K.shot({name: 'final wide: totes to consolidation, the picker\'s items join at the bench', dur: 6.5, t0: m.atBench0 - 5, speed: 2.5, inset: true, cam: K.camMove([5.2, 2.9, 3.1, 8.05, 1.5, .5, 56], [5.2, 2.9, 3.1, 8.55, 1.3, .6, 47], K.smooth)});
+    var s10 = K.shot({name: 'final wide: totes to consolidation, the picker\'s items join at the bench', dur: 6.5, t0: m.atBench0 - 5, speed: 2.5, inset: true, cam: K.camMove([5.2, 2.9, 3.1, 8.05, 1.5, .35, 56], [5.2, 2.9, 3.1, 8.45, 1.42, .95, 53], function (u) { return K.smooth(Math.min(1, 2 * u)); })});
     if (K.CARDS !== 'noroadmap') K.shot({name: 'roadmap card', dur: 4, card: K.cards.roadmap(), capSpeed: 1});
 
     // ------------------------------------------------------------- on-screen texts
