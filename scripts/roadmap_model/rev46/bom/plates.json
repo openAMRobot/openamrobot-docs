@@ -1,0 +1,52 @@
+[
+{
+"pn": "MEC-004",
+"rev": "K",
+"title": "adapter plate",
+"qty": "1",
+"mass_each": "",
+"mass_unit": "",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "MEC-019",
+"rev": "G",
+"title": "lift base plate (two positions of the lift column: BP000 on the holes H3 to H6, BP050 on the holes H9 to H12)",
+"qty": "1",
+"mass_each": "",
+"mass_unit": "",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "MEC-022",
+"rev": "E",
+"title": "arch backing plate",
+"qty": "1",
+"mass_each": "",
+"mass_unit": "",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "MEC-003",
+"rev": "D",
+"title": "arm post",
+"qty": "1",
+"mass_each": "",
+"mass_unit": "",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "PT-01",
+"rev": "E",
+"title": "insulating plate",
+"qty": "1",
+"mass_each": "",
+"mass_unit": "",
+"state": "released",
+"configuration": "all"
+}
+]

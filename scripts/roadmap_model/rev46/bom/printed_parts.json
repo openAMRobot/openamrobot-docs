@@ -1,0 +1,542 @@
+[
+{
+"pn": "BT-L",
+"rev": "C",
+"title": "",
+"qty": "1",
+"mass_each": "244",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "BT-R",
+"rev": "G",
+"title": "",
+"qty": "1",
+"mass_each": "328",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "BMS-C01",
+"rev": "C",
+"title": "",
+"qty": "1",
+"mass_each": "14",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "BMS-C02",
+"rev": "B",
+"title": "",
+"qty": "2",
+"mass_each": "4",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "ARM-012-1",
+"rev": "D",
+"title": "",
+"qty": "1",
+"mass_each": "231",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "MEC-024-A",
+"rev": "S",
+"title": "",
+"qty": "1",
+"mass_each": "169",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UPR-J04-1",
+"rev": "B",
+"title": "",
+"qty": "1",
+"mass_each": "90",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UPR-J04-2",
+"rev": "B",
+"title": "",
+"qty": "1",
+"mass_each": "81",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UPR-J04-3",
+"rev": "B",
+"title": "",
+"qty": "1",
+"mass_each": "47",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "MEC-024-A",
+"rev": "L",
+"title": "",
+"qty": "1",
+"mass_each": "64",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "MEC-024-B",
+"rev": "S",
+"title": "",
+"qty": "1",
+"mass_each": "199",
+"mass_unit": "g",
+"state": "preliminary",
+"configuration": "all"
+},
+{
+"pn": "MEC-024-B",
+"rev": "N",
+"title": "",
+"qty": "1",
+"mass_each": "85",
+"mass_unit": "g",
+"state": "preliminary",
+"configuration": "all"
+},
+{
+"pn": "UI-003-L",
+"rev": "H",
+"title": "",
+"qty": "1",
+"mass_each": "145",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UI-003-R",
+"rev": "H",
+"title": "",
+"qty": "1",
+"mass_each": "145",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UI-004-L",
+"rev": "C",
+"title": "",
+"qty": "1",
+"mass_each": "31",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UI-004-R",
+"rev": "C",
+"title": "",
+"qty": "1",
+"mass_each": "31",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "ARM-011-1",
+"rev": "H",
+"title": "",
+"qty": "1",
+"mass_each": "286",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "ARM-012-2",
+"rev": "B",
+"title": "",
+"qty": "1",
+"mass_each": "16",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "ARM-011-2",
+"rev": "F",
+"title": "",
+"qty": "1",
+"mass_each": "85",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "ARM-011-3",
+"rev": "E",
+"title": "",
+"qty": "1",
+"mass_each": "21",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "LFS-01-A",
+"rev": "C",
+"title": "",
+"qty": "2",
+"mass_each": "110",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "LFS-01-B",
+"rev": "B",
+"title": "",
+"qty": "2",
+"mass_each": "105",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "LFS-02",
+"rev": "A",
+"title": "",
+"qty": "4",
+"mass_each": "18",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "LFS-03",
+"rev": "A",
+"title": "",
+"qty": "1",
+"mass_each": "31",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UPR-J02",
+"rev": "N",
+"title": "",
+"qty": "1",
+"mass_each": "122",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UPR-J03-2",
+"rev": "F",
+"title": "",
+"qty": "1",
+"mass_each": "59",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "MEC-013",
+"rev": "K",
+"title": "",
+"qty": "1",
+"mass_each": "369",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UPR-F01",
+"rev": "H",
+"title": "",
+"qty": "1",
+"mass_each": "265",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UPR-J01-R",
+"rev": "A",
+"title": "",
+"qty": "1",
+"mass_each": "268",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UPR-J01-F",
+"rev": "A",
+"title": "",
+"qty": "1",
+"mass_each": "230",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UPR-J01-LID-R",
+"rev": "A",
+"title": "",
+"qty": "1",
+"mass_each": "109",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "UPR-J01-LID-F",
+"rev": "A",
+"title": "",
+"qty": "1",
+"mass_each": "139",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "MEC-024-D",
+"rev": "A",
+"title": "",
+"qty": "1",
+"mass_each": "6",
+"mass_unit": "g",
+"state": "preliminary",
+"configuration": "all"
+},
+{
+"pn": "MEC-024-C",
+"rev": "A",
+"title": "",
+"qty": "1",
+"mass_each": "6",
+"mass_unit": "g",
+"state": "preliminary",
+"configuration": "all"
+},
+{
+"pn": "MEC-009",
+"rev": "C",
+"title": "",
+"qty": "1",
+"mass_each": "17",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "SNS-F01-A",
+"rev": "K",
+"title": "",
+"qty": "1",
+"mass_each": "332",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "SNS-F01-B",
+"rev": "K",
+"title": "",
+"qty": "1",
+"mass_each": "196",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "SNS-R01-A",
+"rev": "S",
+"title": "",
+"qty": "1",
+"mass_each": "381",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "SNS-R01-B",
+"rev": "S",
+"title": "",
+"qty": "1",
+"mass_each": "202",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "NAV-H01",
+"rev": "D",
+"title": "",
+"qty": "1",
+"mass_each": "9",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "CAR-01",
+"rev": "D",
+"title": "",
+"qty": "1",
+"mass_each": "246",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "STR-02",
+"rev": "C",
+"title": "",
+"qty": "2",
+"mass_each": "72",
+"mass_unit": "g",
+"state": "released",
+"configuration": "B1"
+},
+{
+"pn": "CS-01",
+"rev": "C",
+"title": "",
+"qty": "2",
+"mass_each": "3",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "ELP-R",
+"rev": "9",
+"title": "",
+"qty": "1",
+"mass_each": "311",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "LS-01",
+"rev": "D",
+"title": "",
+"qty": "3",
+"mass_each": "18",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "RD-01",
+"rev": "E",
+"title": "",
+"qty": "1",
+"mass_each": "78",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "Mass,",
+"rev": "",
+"title": "kg (solid volume x 1.27 g/cm3, infill not considered), both configurations together",
+"qty": "",
+"mass_each": "",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "Mass",
+"rev": "",
+"title": "per configuration, kg (solid volume x 1.27 g/cm3, infill not considered). Not a slicer result",
+"qty": "",
+"mass_each": "",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "Configuration",
+"rev": "PETG black matt",
+"title": "",
+"qty": "PETG orange",
+"mass_each": "",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "A1",
+"rev": "4.88",
+"title": "(standard)",
+"qty": "1.3",
+"mass_each": "",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "B1",
+"rev": "4.88",
+"title": "(reserved option)",
+"qty": "1.44",
+"mass_each": "",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "The",
+"rev": "",
+"title": "mass is an upper bound of the printed mass: solid volume of the parts x 1.27 g/cm3. Supports, brim, purge, failed prints and trial prints are not included. It is not a slicer figure: no slicer was run. No spool count is given: it follows from the slicer figure and from the spool size of the make that is chosen.",
+"qty": "",
+"mass_each": "",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "Filament",
+"rev": "",
+"title": "lines with the statements for the order: sheet Purchased mechanical, one line per filament group.",
+"qty": "",
+"mass_each": "",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+},
+{
+"pn": "BMS-C02",
+"rev": "B:",
+"title": "quantity 2 = 2 pieces, each printed from the file of its row (one piece per print). In the model the 2 pieces are 1 body with 2 solids.",
+"qty": "",
+"mass_each": "",
+"mass_unit": "g",
+"state": "released",
+"configuration": "all"
+}
+]

@@ -60,7 +60,8 @@ castor_wheel_kg: 0.080
 # above, every part once, supplier masses kept) plus the changes below. A change line adds the BOM rev 3.0 mass of a rev23
 # part (sheet parts: bom/sheet_parts.json mass; printed parts: bom/printed_parts.json grams) or removes the ledger value of a
 # part that rev23 deletes. variant: AB (both), A (standard, Orin on J401) or B (option B, Thor Dev Kit). A mass without a
-# source is not counted and is listed as missing: never estimated here. rev23.py --mass writes model/rev23_mass.json.
+# source is not counted and is listed as missing: never estimated here. rev46.py --mass writes model/rev46_mass.json.
+# Record of 14 Dec 2026. rev46.py does not read this block: the rev 4.6 totals are the package values in facts.yaml rev46.mass.
 rev23:
   - {pn: ELB-01, kg: 1.421, qty: 1, variant: AB, change: add, src: "BOM rev 3.0 sheet parts: electronics bridge rev L"}
   - {pn: OAMR2-LDR-04, kg: 0.087, qty: 1, variant: AB, change: add, src: "BOM rev 3.0 sheet parts: LiDAR adapter plate"}

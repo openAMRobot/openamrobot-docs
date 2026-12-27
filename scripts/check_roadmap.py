@@ -63,7 +63,7 @@ STAGES_NOTE = "Subsystem grouping for orientation. Not an assembly instruction; 
 GEOMETRY = {"cad", "envelope", "primitive", "none"}
 GLB_CLASSES = {"chassis", "component", "envelope"}
 PUBLIC_LINK = re.compile(r"^https://github\.com/openAMRobot/(?:(?:openamr-platform-hw|openamr-platform-sw|openamr-upperbody-hw)/(?:blob|tree)/main/\S+"
-                         r"|openamrobot-docs/(?:blob|tree)/main/scripts/roadmap_model/rev23/\S*)$")   # rev23: the data pack copy in this repository
+                         r"|openamrobot-docs/(?:blob|tree)/main/scripts/roadmap_model/rev46/\S*)$")   # hardware layer: the data pack in this repository
 EXPLODED_MAX_BYTES = 350 * 1024
 EXPLODED_CONTROLS = ["b-asm", "b-explode", "b-open", "b-cut", "b-reset", "b-nums", "b-hq", "b-tour", "b-pause", "b-stop", "b-rec"]
 MEDIA = ["media/openamrobot-2-tour-1080p.mp4", "media/openamrobot-2-tour-1080x1350.mp4"]

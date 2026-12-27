@@ -16,7 +16,8 @@ documents:
   decisions: .github decisions.yaml last changed at 87c8486 (openAMRobot/.github#90, merged 10 Nov 2026; P-03 rev20.4 to rev20.6; it lags the owner decisions of 26 Nov to 8 Dec 2026; its update is the open draft pull request openAMRobot/.github#105, head 19a356d, which holds the decisions to 7 Dec 2026)
   datums: openamr-upperbody-sw datums.yaml 2026-11-01.d (a8c304d; .c to .d adds the lift velocity and effort limits only, no geometry)
   sensor_frames: openamr-platform-sw sensor_frames.yaml (4926f40)
-# Hardware rev23 issue 2 (roadmap data pack of 14 Dec 2026, scripts/roadmap_model/rev23/SOURCE.txt). rev23.py builds the base
+# Earlier hardware issue of 14 Dec 2026 (its roadmap data pack and importer are no longer in the tree; git history keeps them).
+# This block is the record of the 14 Dec 2026 text; the block rev46 below is the current hardware. The importer built the base
 # from the pack; this block keeps the page texts on the same values. CAD and documents only: nothing is cut, printed, assembled,
 # powered or measured, and the stop circuit is not approved by the electrical lead, so no powered work is allowed.
 rev23:
@@ -36,6 +37,95 @@ rev23:
   assembly_guide: {rev: "3.0", steps: 31, option_b_only: [9]}
   traceability: {findings: 54, done: 23, partly: 13, waiting: 8, not_worked: 8, this_update: 2}
   colours: {orange: "#FF9500", black: "#2A2C2F", satin: "#C9CDD1"}
+# Hardware rev 4.6, interim issue (scripts/roadmap_model/rev46/SOURCE.txt). rev46.py builds the base from the pack; this block
+# keeps the page texts on the same values. For the next issue: update this block, rebuild the pack, run run_all.sh.
+rev46:
+  rev: "rev 4.6"
+  issue: "issue 6"
+  date: "26 Dec 2026"
+  model: "rev24"
+  interim: true
+  variants: {A: "Seeed reComputer Robotics J4011 (Jetson Orin NX) on the carrier CAR-01 under the bridge; the standard build", B: "Jetson AGX Thor Developer Kit on the same carrier under two clamp bars, supplied by the converter Mean Well RSD-300B-24; a reserved option"}
+  snapshot: "27 Dec 2026"   # date of this hardware update of the pages; the top-level snapshot is the date of all other text
+  status: "Interim issue: CAD and documents. Nothing is cut, printed, assembled, powered or measured. Nothing was built, measured or powered by the design team."
+  verdict: "released as an interim digital review package on the data that the design team holds on 26 Dec 2026. It is not an unconditional go: the acceptance review has open items (length of cable C40, hole tolerance of XB-01), the harness tool reports failed rows, and the interference check of the Thor option kit is not finished."
+  intro: "Hardware rev 4.6 issue 6 is the package of 26 Dec 2026 (model rev24). It is an interim issue: the electrical design is frozen at the state of issue 5 until the final input of the electrical lead arrives, and the final rev 4.6 round follows. This section is generated from the public extract of the package in openamr-platform-hw."
+  hw:
+    repo: "openAMRobot/openamr-platform-hw"
+    ref: "hw/rev4.6-issue6"            # branch of the draft pull request; main after the merge
+    folder: "mechanical/cad/OpenAMRobot_2.0_rev4.6"
+    note: "The links point to the branch of the draft pull request (hw/rev4.6-issue6) and move to main when it is merged."
+  harness: "cable numbers and routes of the cable route list of the package, per configuration, not confirmed by the electrical lead; no final cut length."
+  payload: {A1_kg: 8.2, B1_kg: 6.3, B1_kit_kg: 4.8, basis: "mass budget of the package; both arms together", note: "The payload limits are figures of the mass budget and are set again when the first complete robot of a configuration is weighed."}
+  thor_kit:
+    text: "The Thor option kit is an option on configuration B1. It is a proposal on HOLD and not part of the A1 and B1 models: its interference check is not finished, the right arm can touch the antennas. It adds the rear I/O panel RIO-01 on the T-slot of the lift column and the bracket WAB-01 for two antennas. With the kit the payload limit of B1 is 4.8 kg for both arms together. The B1 view of the 3D model draws the kit as envelopes."
+    items:
+      - "Rear USB: two USB-C feed-throughs"
+      - "Ethernet: one RJ45 feed-through"
+      - "DisplayPort: one feed-through"
+      - "External Wi-Fi antennas: two antennas on the bracket WAB-01"
+  mec003: "MEC-003 rev D is released by calculation and awaits physical validation. The joint uses 4 screws ISO 10642 M8 x 30, class 10.9, tightened to 17 Nm, in the M8 end threads of the profile. The strength margins of the calculation are above the required 1.5. The margin against opening of the joint rests on a friction coefficient of 0.08 to 0.12, an assumption that is still open. One check on the first build, before an arm is fitted, decides; if it fails, the hold on the arm post returns."
+  not_released:
+    - {item: "XB-01 rev D, bracket of the distribution rail", state: "preliminary", why: "Hole tolerance taken from the catalogue; termination of the 25 mm2 feed open."}
+    - {item: "QB-01 rev B, angle of the breaker rail", state: "preliminary", why: "Placement of the breaker block waits for the final input of the electrical lead."}
+    - {item: "Lift box B printed parts: MEC-024-B body rev S and lid rev N, MEC-024-C rev A, MEC-024-D rev A", state: "preliminary", why: "Wait for measurement of the delivered items."}
+    - {item: "Harness as a whole: cable list, cable route list, wire list", state: "preliminary", why: "PRELIMINARY: no final cut length, check rows of the harness still open."}
+    - {item: "Cable C106 and the UART link between the Jetson and the NUCLEO-H723ZG", state: "preliminary", why: "Waits for the final input of the electrical lead."}
+    - {item: "HSP-01 rev B, hub plate", state: "hold", why: "The hole pattern of the delivered USB hub is confirmed on the delivered unit first."}
+    - {item: "PT-01 rev E, insulating plate", state: "hold", why: "The mounting holes of the delivered fuse block and stud bar are confirmed first."}
+    - {item: "Thor option kit: RIO-01, WAB-01 and the shell LFS-01-C", state: "hold", why: "Proposal; the interference check is not finished."}
+    - {item: "Hub motor wheels and assembly guide step 35", state: "hold", why: "Maker drawings of the lift column and the hub motors are missing; the parts are measured after delivery."}
+  open_items:
+    - "Final input of the electrical lead, expected in the week of 28 Dec 2026: PRELIMINARY harness, XB-01, QB-01, contactor bay, link between the Jetson and the NUCLEO-H723ZG."
+    - "MEC-003 arm post: physical validation on the first build."
+    - "Held parts: decided after measurement in early January 2027."
+    - "The final rev 4.6 round is next."
+  changes:
+    - "The hardware moved from the rev23 release (package rev 3.0) to rev 4.6 issue 6 (model rev24), an interim issue."
+    - "The configurations are named A1 (reComputer Robotics J4011) and B1 (Jetson AGX Thor). The Thor option kit is a separate option on B1 and is on HOLD."
+    - "The lift controller is the NUCLEO-G491RE in lift box B (MEC-024-B)."
+    - "The contactors K1 and K2 are ABB AF26-30-00-11. The safety relay Pilz PNOZ s3 has a contact fuse ahead of its contacts."
+    - "The battery pack arrives ready-made; the BMS overvoltage setting is 3.50 V per cell."
+    - "Arm post MEC-003 rev D: the hold is lifted by calculation, the physical validation is open."
+    - "Payload limits for both arms together: 8.2 kg (A1) and 6.3 kg (B1)."
+    - "Assembly guide rev 4.6 with 52 steps."
+  map_line: "rev 4.6: J4011 (A1) or Thor (B1);"   # compute line of the system map drawing on index.html
+  architecture:
+    - {item: "Lift controller", now: "NUCLEO-G491RE in lift box B (MEC-024-B), with its shield and the CAN transceiver. The NUCLEO-G474RE named earlier is superseded.", source: "Input of the electrical lead of 24 Dec 2026, in package rev 4.6 issue 6"}
+    - {item: "Main contactors K1 and K2", now: "2 x ABB AF26-30-00-11 with the auxiliary contact blocks CA4-01 and CA4-10. Pole map as the electrical lead states it: pole 1 traction, pole 2 left arm, pole 3 right arm plus lift; the brakes are on the regulated 24 V feed.", source: "Protection schedule rev 4.6 (DRAFT); First power-on and commissioning DOC-030, section 5"}
+    - {item: "Safety relay", now: "Pilz PNOZ s3 (750103) with a contact fuse of 6 A gG (Mersen FR10GG50V6) ahead of the relay contacts. The DC-rated fuse holder is still to be named by the electrical lead. An overvoltage cut-off is not fitted; the documents record this as a development risk.", source: "Protection schedule rev 4.6 (DRAFT); DOC-030"}
+    - {item: "BMS settings", now: "Daly BMS: overvoltage 3.50 V per cell (28.0 V for the pack); charger 27.6 V. Open: with its tolerance of 2 % the charger can reach 28.15 V, above the 28.0 V setting.", source: "Battery pack, BMS and charger specification DOC-031 (DRAFT)"}
+    - {item: "Battery pack", now: "The pack arrives ready-made from a battery shop; nobody in the team welds or solders cells. It goes into the printed battery box with the BMS fitted, and it comes with a pack test record. The document states that a pack without its pack test record is not connected to the robot.", source: "DOC-031 (DRAFT)"}
+  bom_files:
+    - {label: "mechanical BOM rev 4.6 (xlsx)", path: "06_BOM/OpenAMRobot_2.0_mechanical_BOM_rev4.6_public.xlsx"}
+    - {label: "electrical BOM v5.6 (xlsx)", path: "06_BOM/OpenAMRobot_2.0_electrical_BOM_v5.6_public.xlsx"}
+    - {label: "fastener list (csv)", path: "06_BOM/OpenAMRobot_2.0_mechanical_BOM_rev4.6_public__Fasteners.csv"}
+    - {label: "cable list (csv, PRELIMINARY)", path: "06_BOM/OpenAMRobot_2.0_mechanical_BOM_rev4.6_public__Cables.csv"}
+  files:
+    - {label: "Release statement RELEASE.md", path: "RELEASE.md", kind: "blob", status: "interim", note: "What is released, preliminary or on hold; payload limits; open items"}
+    - {label: "File index INDEX.csv", path: "INDEX.csv", kind: "blob", status: "", note: "Revision, status and sha256 of every file"}
+    - {label: "01_Full_assembly", path: "01_Full_assembly", status: "release candidate", note: "STEP of the full robot, configurations A1 and B1"}
+    - {label: "02_Printed_parts", path: "02_Printed_parts", status: "released; lift box B parts preliminary", note: "STL, 3MF, STEP and drawings of the printed parts"}
+    - {label: "03_Sheet_metal_parts", path: "03_Sheet_metal_parts", status: "released; XB-01 and QB-01 preliminary, HSP-01 hold", note: "STEP per sheet metal part"}
+    - {label: "07_Drawings_and_DXF", path: "07_Drawings_and_DXF", status: "as the parts", note: "Drawings (PDF) and flat patterns (DXF)"}
+    - {label: "06_BOM", path: "06_BOM", status: "release candidate", note: "BOM without prices (xlsx, csv), fastener list, cable list"}
+    - {label: "08_Assembly_guide", path: "08_Assembly_guide", status: "release candidate; step 35 on hold", note: "Assembly guide rev 4.6 (52 steps), 3D printing guide"}
+    - {label: "11_QA", path: "11_QA", status: "release candidate", note: "Commissioning DOC-030, measurement sheets DOC-032, fit check DOC-033"}
+    - {label: "12_Electrical_drafts", path: "12_Electrical_drafts", status: "preliminary", note: "Drafts: battery specification DOC-031, protection schedule, wire list, PRELIMINARY harness"}
+    - {label: "13_Calculations", path: "13_Calculations", status: "release candidate", note: "Calculation notes, with the MEC-003 arm post check"}
+    - {label: "17_Release_documents", path: "17_Release_documents", status: "preliminary and hold", note: "Cable route list (PRELIMINARY harness), rear cable passage check, Thor option kit (HOLD)"}
+    - {label: "18_Plates_set", path: "18_Plates_set", status: "released", note: "Set of the aluminium plates for the CNC shop"}
+  pictures:
+    - {name: "01_front_three_quarter", caption: "Front three-quarter view, configuration A1"}
+    - {name: "02_rear_three_quarter", caption: "Rear three-quarter view of configuration B1 with the rear cable passage and the panel of the Thor option kit (proposal, on HOLD)"}
+    - {name: "03_side", caption: "Side view, configuration A1"}
+    - {name: "04_top", caption: "Top view, configuration A1"}
+    - {name: "05_electrical_bay", caption: "Electrical bay, cover and chassis hidden"}
+    - {name: "06_lift_box", caption: "Lift boxes on the lift column"}
+  mass:
+    source: ""
+    A1: {total_kg: null, payload_limit_kg: 8.2, note: "payload limit for both arms together"}
+    B1: {total_kg: null, payload_limit_kg: 6.3, note: "payload limit for both arms together"}
 # Facts of record of the roadmap audit of 8 Dec 2026 (cutoff 03:52 UTC). The model build does not read this block; it keeps the page
 # texts, conflicts.yaml and the next model build on one source. Nothing here is measured on a robot.
 audit_2026_12_08:

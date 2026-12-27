@@ -427,7 +427,7 @@ def main():
     up = P["upper_body"]
     frames = {}
     for k, nid in [("imu_link", "imu"), ("lidar_link", "lidar"), ("base_camera_link", "base_camera")]:
-        if nid not in names:   # hardware rev23: the GLB node is hidden and the part is a rev23 box (rev23_summary.json)
+        if nid not in names:   # hardware layer: the GLB node is hidden and the part is an imported box (rev46_summary.json)
             frames[k] = {"frame": [round(x, 4) for x in SF[k]["xyz"]], "node_box": None, "note": "GLB node %s replaced in rev23" % nid}
             continue
         lo, hi = names[nid].v0.min(0), names[nid].v0.max(0)
@@ -440,7 +440,7 @@ def main():
     # ---- interference: all pairs at the base configuration
     # hardware rev23: its parts are axis-aligned boxes of CAD bodies (data pack of 14 Dec 2026), so their box overlaps say nothing
     # about the bodies; the CAD is the interference source and the model does not check the rev23 geometry for interference
-    declared = [("r23_", "*"), ("base_plate", "*"), ("support_", "*"), ("side_panel", "*"), ("front_panel", "*"), ("rear_panel", "*"), ("cover", "*"),
+    declared = [("r46_", "*"), ("base_plate", "*"), ("support_", "*"), ("side_panel", "*"), ("front_panel", "*"), ("rear_panel", "*"), ("cover", "*"),
                 ("centre_bracket", "*"), ("bay_plate", "bay_"), ("bay_plate", "fasteners"), ("rear_plate", "rz_"), ("lift_base_plate", "lift_column"),
                 ("lift_base_plate", "fasteners"), ("lift_column", "lift_column"), ("lift_column", "second_estop"), ("lift_column", "lift_sensor"),
                 ("lift_column", "rear_estop"), ("lift_column_stage", "adapter_plate"), ("adapter_plate", "arm_profile"), ("adapter_plate", "flag_rod"), ("rod_corner_bracket", "adapter_plate"), ("rod_corner_bracket", "flag_rod"), ("rod_corner_bracket", "fasteners"), ("battery_series_link", "rz_batcon"),

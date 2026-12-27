@@ -1,0 +1,38 @@
+kind,part,revision,state,change
+Sheet metal parts,ELB-01 Electronics bridge (sheet metal),R,released,drawing only
+Sheet metal parts,HSB-01 Resistor bracket (sheet metal),C,released,drawing only
+Sheet metal parts,HSP-01 Hub plate (sheet metal),B,hold,unchanged
+Sheet metal parts,MMP-FRONT-PANEL Front panel (sheet metal),M,released,drawing only
+Sheet metal parts,MMP-REAR-PANEL Rear panel (sheet metal),N,released,drawing only
+Sheet metal parts,MMP.00.00.00.003 Side panel (sheet metal),F,released,drawing only
+Sheet metal parts,MMP.01.00.00.002 Cover flange (sheet metal),E,released,drawing only
+Sheet metal parts,MMP.05.00.00.001 Support (sheet metal),E,released,drawing only
+Sheet metal parts,"MMP.05.00.00.002 Support, mirrored (sheet metal)",E,released,drawing only
+Sheet metal parts,OAMR2-ARCH-01 Centre bracket (arch) (sheet metal),R9,released,drawing only
+Sheet metal parts,OAMR2-BASE-01 Base (sheet metal),R13,released,drawing only
+Sheet metal parts,OAMR2-COV-01 Cover (sheet metal),R9,released,flat pattern changed
+Sheet metal parts,OAMR2-LDR-04 LiDAR adapter plate (sheet metal),R4,released,drawing only
+Sheet metal parts,OAMR2-WHB-01 Outboard wheel bracket (sheet metal),R13,released,drawing only
+Sheet metal parts,OAMR2-WHB-02 Inboard wheel bracket (sheet metal),R8,released,drawing only
+Sheet metal parts,OAMR2-WHB-03 Tyre guard (sheet metal),R12,released,drawing only
+Sheet metal parts,QB-01 Breaker rail bracket (sheet metal),B,preliminary,drawing only
+Sheet metal parts,TW-01 Tower frame (sheet metal),J,released,drawing only
+Sheet metal parts,TW-02 Rear wall with deck (sheet metal),K,released,drawing only
+Sheet metal parts,XB-01 Distribution block bracket (sheet metal),D,preliminary,flat pattern changed
+Sheet metal parts,ZB-01 Drive bridge (sheet metal),K,released,drawing only
+Plates,MEC-019 Lift base plate (plate),G,released,cut or printed part changed
+Printed parts,ARM-011-2 camera cradle (printed),F,released,cut or printed part changed
+Printed parts,CS-01 Cable saddle (printed),C,released,cut or printed part changed
+Printed parts,ELP-R control cartridge (printed),9,released,cut or printed part changed
+Printed parts,MEC-009 base camera bracket (printed),C,released,cut or printed part changed
+Printed parts,MEC-024-A lift box body (printed),S,released,cut or printed part changed
+Printed parts,MEC-024-B lift box body (printed),S,preliminary,cut or printed part changed
+Printed parts,MEC-024-B lift box lid (printed),N,preliminary,cut or printed part changed
+Printed parts,MEC-024-C shield retainer (printed),A,preliminary,new
+Printed parts,MEC-024-D terminal frame (printed),A,preliminary,new
+Printed parts,SNS-F01-A front panel insert (printed),K,released,cut or printed part changed
+Printed parts,SNS-F01-B front panel insert (printed),K,released,cut or printed part changed
+Printed parts,SNS-R01-A rear panel insert (printed),S,released,cut or printed part changed
+Printed parts,SNS-R01-B rear panel insert (printed),S,released,cut or printed part changed
+Other made parts,MEC-003 Arm post (other made part),D,released,cut or printed part changed
+Other made parts,PT-01 Insulating plate (other made part),E,hold,unchanged

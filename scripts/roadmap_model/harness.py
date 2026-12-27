@@ -1660,16 +1660,17 @@ def cad_changes(HR):
 PRELIMINARY = "PRELIMINARY"
 
 
-def preliminary_cables(pack_dir):
-    """Cable lists of the rev23 harness, one per variant (pack harness/cable_list_PRELIMINARY_A.csv and _B.csv).
+def preliminary_cables(pack_dir, configs=("A", "B")):
+    """Cable lists of the PRELIMINARY harness of a hardware pack, one per variant (pack harness/cable_list_PRELIMINARY_<config>.csv;
+    configs names the file suffix of variant A and of variant B, for hardware rev 4.6 they are A1 and B1).
 
     Returns rows with a variant column: 'A and B' when the cable is the same in both lists, else 'A' or 'B'.
-    PRELIMINARY: rev22 cable numbers, not confirmed by the electrical lead; every view of these rows says so.
+    PRELIMINARY: not confirmed by the electrical lead; every view of these rows says so.
     """
     import csv
     lists = {}
-    for v in ("A", "B"):
-        with open(os.path.join(pack_dir, "harness", "cable_list_%s_%s.csv" % (PRELIMINARY, v)), encoding="utf-8") as f:
+    for v, name in zip(("A", "B"), configs):
+        with open(os.path.join(pack_dir, "harness", "cable_list_%s_%s.csv" % (PRELIMINARY, name)), encoding="utf-8") as f:
             lists[v] = {r["cable"].strip(): {k: (x or "").strip() for k, x in r.items()} for r in csv.DictReader(f)}
     out = []
     for cid in sorted(set(lists["A"]) | set(lists["B"]), key=lambda c: (int("".join(ch for ch in c[1:] if ch.isdigit()) or 0), c)):

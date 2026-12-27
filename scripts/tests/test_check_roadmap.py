@@ -750,7 +750,7 @@ class Rev23PartialRefresh(unittest.TestCase):
         self.assertEqual(set(C.page_snapshot_dates(t)), {"8 Dec 2026"})
 
     def test_public_link_admits_only_the_pack_copy(self):
-        ok = "https://github.com/openAMRobot/openamrobot-docs/blob/main/scripts/roadmap_model/rev23/README.md"
+        ok = "https://github.com/openAMRobot/openamrobot-docs/blob/main/scripts/roadmap_model/rev46/README.md"
         self.assertTrue(C.PUBLIC_LINK.match(ok))
         self.assertFalse(C.PUBLIC_LINK.match("https://github.com/openAMRobot/openamrobot-docs/blob/main/STATE.md"))
         self.assertTrue(C.PUBLIC_LINK.match("https://github.com/openAMRobot/openamr-platform-hw/blob/main/README.md"))
