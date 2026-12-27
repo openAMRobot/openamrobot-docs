@@ -19,7 +19,7 @@
     var R1 = k.shelf(b, {name: 'shelf row 1', x: 3.0, y: 4.5, yaw: PI, len: 4.2, levels: ZS}), R2 = k.shelf(b, {name: 'shelf row 2', x: 4.5, y: 4.5, yaw: 0, len: 4.2, levels: ZS}),
       R3 = k.shelf(b, {name: 'shelf row 3', x: 5.3, y: 4.5, yaw: PI, len: 4.2, levels: ZS}), R4 = k.shelf(b, {name: 'shelf row 4', x: 6.8, y: 4.5, yaw: 0, len: 4.2, levels: ZS});
     var RR = k.shelf(b, {name: 'reserve rack', x: 4.0, y: 8.4, yaw: PI / 2, len: 5.2, depth: .62, levels: [CR, 1.12, 1.66, 2.16], top: 2.62, frame: '#2f5f9e', board: '#c9ccd0'});
-    k.dock(b, 1.3, .3, 0);
+    k.dock(b, 6.95, .13, PI);  // the robot's charging dock with power, at the south wall beside the packing bench
     k.bench(b, 8.6, .55, PI, 2.6);
     k.rollCage(b, 11.35, 3.5, 0); k.rollCage(b, 11.35, 4.5, 0); k.rollCage(b, 10.9, 6.4, PI / 2);
     k.pallet(b, 9.2, 7.9, 0);
@@ -77,7 +77,7 @@
     K.mark('atRack0');
     K.turn(PI / 2, .7);
     K.mark('facedRack');
-    K.head(K.now() - 2, 42, 1.5);
+    K.head(K.now() - 2, 52, 1.5);
     K.drive(.4465, .25);
     K.sync();
     K.mark('docked');
@@ -132,7 +132,7 @@
     K.mark('atStop1_0');
     K.turn(-PI / 2, .7);
     K.mark('facedStop1');
-    K.head(K.now() - 2, 33, 1.5);
+    K.head(K.now() - 2, 46, 1.5);
     K.drive(3.75 - (3.0 - .012 + D), .2);
     K.sync();
     K.mark('atStop1');
@@ -179,7 +179,7 @@
     var bagA = new K.Item(k.bag(), {kind: 'bag', name: 'picker bag'}); bagA.size = [.13, .09, .19];
     bagA.on(trolley.obj, .1, 0, .634, PI / 2);
     var bagB = new K.Item(k.bag('#d2b48c'), {kind: 'bag', name: 'picker bag 2'}); bagB.on(trolley.obj, -.12, 0, .634, PI / 2);
-    var m = K.marks, tPark = m.atBench - 15, tLeave = tPark - 7.2, stops = [5.8, 5.3, 4.8, 4.3, 3.8, 3.3], tp = T2 + 1.5;
+    var m = K.marks, tPark = m.atBench - 15.5, tLeave = tPark - 7.2, stops = [5.8, 5.3, 4.8, 4.3, 3.8, 3.3], tp = T2 + 1.5;
     function shelfPick(t, yaw) {  // leave the trolley, turn to the shelf, take a product, put it into the trolley tote
       K.attach(trolley, 'world', t);
       t = picker.turn(t + .1, yaw, .7);
@@ -195,7 +195,7 @@
     stops.forEach(function (y, i) { var t0 = tp + i * cyc, t = picker.go(t0, 6.05, y, -PI / 2, .7); t = shelfPick(t + .4, i % 2 ? 0 : PI); if (t + 4.6 < t0 + cyc - .8) shelfPick(t + .6, i % 2 ? PI : 0); });
     tp = picker.go(tLeave, 6.05, 2.05, -PI / 2, .9);
     tp = picker.go(tp, 9.85, 2.05, null, .9);
-    tp = picker.turn(tp, -PI / 2, .7);
+    tp = picker.turn(tp, -PI / 2, 1.4);
     K.mark('pickerParked', tp);
     // the picker's items join the totes at the bench: two bags from the trolley onto the bench top, at the end of the bench
     // away from the robot (the robot stops 1.6 m and more, centre to centre, from where the picker stands)
@@ -204,7 +204,7 @@
       K.attach(bag, picker.hand, t + .7, {p: [0, 0, -.2], yaw: PI / 2});
       picker.key('hz', t + .8, .6, 1.1); picker.key('hx', t + .8, .6, .45);
       var a = picker.go(t + 1.5, x, 1.5, null, .8);
-      a = picker.turn(a, -PI / 2, .6);
+      a = picker.turn(a, -PI / 2, 1.2);
       picker.key('hx', a, .5, .68); picker.key('hz', a + .2, .6, 1.085);
       K.attach(bag, 'world', a + 1.0, {p: [x, .82, .86], yaw: 0});
       picker.key('hx', a + 1.2, .6, .36); picker.key('hz', a + 1.2, .6, 1.0);
@@ -213,8 +213,8 @@
     K.attach(trolley, 'world', tp + .3);
     tp = bagToBench(bagB, tp + .5, 9.42, .5);
     tp = picker.go(tp, 9.85, 2.05, null, .8);
-    tp = picker.turn(tp, -PI / 2, .6);
-    tp = bagToBench(bagA, Math.max(tp + .3, m.atBench + .5), 9.1, .72);
+    tp = picker.turn(tp, -PI / 2, 1.2);
+    tp = bagToBench(bagA, Math.max(tp + .3, m.atBench - 2), 9.1, .72);
     picker.key('carry', tp, .8, 0);
     K.mark('bagIn', tp - .9);
     void R3; void R4; void pkL2; void pkR1;
@@ -222,7 +222,7 @@
     // ------------------------------------------------------------- shots
     var rb = function (t) { var p = K.baseAt(t); return [p.x, p.y, .28]; };
     K.shot({name: 'title card', dur: 2, card: K.cards.title('Compact fulfilment hub.', 'Keep your pickers picking.'), capSpeed: 1});
-    var s1 = K.shot({name: 'establishing: hub, robot leaves the dock for the reserve rack', dur: 4.5, t0: 5.5, speed: 2.9, inset: true, cam: K.camMove([1.9, .35, 3.0, 3.6, 6.4, .4, 60], [2.2, .6, 2.9, 3.7, 6.6, .4, 58])});
+    var s1 = K.shot({name: 'establishing: hub, the robot drives to the reserve rack', dur: 4.5, t0: 8.4, speed: 1, inset: true, cam: K.camMove([1.9, .35, 3.0, 3.3, 6.4, .4, 60], [2.1, .5, 2.95, 3.3, 6.6, .4, 58])});
     var s2 = K.shot({name: 'turn to face the rack; the left arm draws the stock tote onto its riser', dur: 6.5, t0: m.atRack0 - 1.5, speed: 3.5, inset: true,
       cam: K.camMove([1.7, 7.05, 2.0, 3.85, 8.05, .8, 42], [2.35, 7.25, 1.55, 3.8, 8.0, .86, 40], K.smooth)});
     var s3 = K.shot({name: 'tracking: drive to the pick face; head camera and base front camera in view', dur: 4.5, t0: m.leaveRack + 1, speed: 4.5, inset: true, cam: K.camTrack([-.35, -2.9, 2.1, 0, .2, .75, 44], [-.55, -1.75, 1.45, .05, .1, .85, 44])});
@@ -230,11 +230,11 @@
       cam: K.camMove([4.05, 6.95, 1.55, 4.3, 5.42, .88, 36], [4.12, 6.65, 1.42, 4.3, 5.4, .86, 36])});
     var s5 = K.shot({name: 'head camera: a carton goes into the facing', dur: 2.5, t0: rs[2].place - 3.2, speed: 1.5, cam: K.camHead()});
     var s6 = K.shot({name: 'wide: the pick face is full', dur: 5, t0: rs[3].place - 3, speed: 3, inset: true, cam: K.camMove([3.4, 3.35, 1.8, 4.2, 5.4, .9, 40], [3.45, 3.55, 1.72, 4.2, 5.4, .9, 40])});
-    var s7 = K.shot({name: 'wide from above: lunch peak, order split, robot and picker in their aisles', dur: 5.375, t0: T2 + .5, speed: 3, inset: true, cam: K.camMove([4.9, .6, 3.05, 4.9, 4.9, .3, 62], [4.9, 1.0, 3.05, 4.9, 5.1, .3, 60])});
+    var s7 = K.shot({name: 'wide from above: lunch peak, order split, robot and picker in their aisles', dur: 5.375, t0: T2 + .5, speed: (m.atStop1 - 1 - T2) / 5.375, inset: true, cam: K.camMove([4.9, .6, 3.05, 4.9, 4.9, .3, 62], [4.9, 1.0, 3.05, 4.9, 5.1, .3, 60])});
     var s8 = K.shot({name: 'from above and behind: both arms pick into Order A and Order B', dur: 7, t0: m.atStop1 - .5, speed: 3, inset: true,
       cam: K.camMove([4.95, 5.72, 2.8, 3.4, 5.72, .8, 44], [4.8, 5.72, 2.68, 3.4, 5.72, .8, 44])});
-    var s9 = K.shot({name: 'tracking: turn back, drive on, turn to the next shelf stop, PET bottles', dur: 5, t0: m.leaveStop1 + .5, speed: 7.4, inset: true, cam: K.camTrack([-.3, -3.0, 2.1, .1, .1, .8, 44], [-.6, -2.0, 1.55, .35, 0, .9, 44])});
-    var s10 = K.shot({name: 'final wide: totes to consolidation, the picker\'s items join at the bench', dur: 6.5, t0: m.atBench - 16, speed: 4, inset: true, cam: K.camMove([8.2, 5.9, 2.9, 8.45, 1.2, .8, 38], [8.2, 5.3, 2.6, 8.45, 1.2, .8, 38])});
+    var s9 = K.shot({name: 'tracking: drive on, turn to the next shelf stop, PET bottles, turn back', dur: 5, t0: m.atStop2_0 - 4, speed: 7.4, inset: true, cam: K.camTrack([-.3, -3.0, 2.1, .1, .1, .8, 44], [-.6, -2.0, 1.55, .35, 0, .9, 44])});
+    var s10 = K.shot({name: 'final wide: totes to consolidation, the picker\'s items join at the bench', dur: 6.5, t0: m.atBench0 - 5, speed: 2.5, inset: true, cam: K.camMove([5.2, 2.9, 3.1, 8.05, 1.5, .5, 56], [5.2, 2.9, 3.1, 8.55, 1.3, .6, 47], K.smooth)});
     if (K.CARDS !== 'noroadmap') K.shot({name: 'roadmap card', dur: 4, card: K.cards.roadmap(), capSpeed: 1});
 
     // ------------------------------------------------------------- on-screen texts
@@ -242,14 +242,16 @@
     K.clock(s7.v0, s10.v0 + s10.dur, '11:00', 'Lunch peak');
     K.event(s1.v0 + .2, 3.05, 'A pick face is almost empty');
     K.event(s1.v0 + 3.4, 3.3, 'Robot: refill it from reserve stock', true);
-    K.note(K.vt(s2, m.atRack0), 3, 'Differential drive today.\nFour-wheel steering is in development.', rb, -620, -40);
+    K.note(K.vt(s2, m.atRack0), 3, 'Differential drive today.\nFour-wheel steering is in development.', rb, -760, -40);
     K.lower(s3.v0 + .3, 4.0, 'Your systems decide what needs to happen. The robot performs the physical task.');
     K.lower(s9.v0 + .2, 3.6, 'The robot picks eligible products; people handle the rest and the exceptions.');
     K.lower(s10.v0 + 2.8, 3.5, 'The same robot changes role by the hour.');
     K.panel(s7.v0 + .3, s7.v0 + 5.25, 'Order: 8 items', [{head: true, text: 'ROBOT-ELIGIBLE: 3'}, {text: 'Rice, carton', hi: true}, {text: 'Sweetcorn, can', hi: true}, {text: 'Water, PET bottle', hi: true},
       {head: true, text: 'FOR THE PICKER: 5', color: '#9fd0ff'}, {text: 'Bread', dim: true}, {text: 'Eggs', dim: true}, {text: 'Tomatoes', dim: true}, {text: 'Yoghurt', dim: true}, {text: 'Crisps', dim: true}], {w: 470});
-    K.event(s9.v0 + s9.dur - .6, 3.0, 'An order is picked');
-    K.event(s10.v0 + 2.5, 3.1, 'Robot: move the tote to consolidation', true);
+    // the order is picked when the last bottle stands in its tote; the instruction follows while the robot is on its way
+    var a1 = K.vt(s9, Math.max(pkL3.place, pkR3.place) + .5), a2 = a1 + 3.1;
+    K.event(a1, 3.0, 'An order is picked');
+    K.event(a2, 3.1, 'Robot: move the tote to consolidation', true);
     // head camera view: phases, detection frames, verification
     K.phase(s1.v0, K.vt(s2, m.docked - 1), 'Perceive'); K.phase(K.vt(s2, m.docked - 1), K.vt(s2, m.docked + .8), 'Decide'); K.phase(K.vt(s2, m.docked + .8), s3.v0, 'Act');
     K.detect(K.vt(s2, m.toteGrip + 2.2) - 3.1, K.vt(s2, m.toteGrip + 2.2), stock, 'stock tote');
@@ -262,11 +264,11 @@
     }
     cartons.forEach(function (c, i) { [s4, s5, s6].forEach(function (sh) { var q = span(sh, rs[i].grasp - 2.5, rs[i].grasp + .2); if (q) K.detect(q[0], q[1], c, 'carton'); }); });
     K.tick(Math.min(K.vt(s6, m.faceFull + 2.9), s6.v0 + s6.dur - 3.02), s6.v0 + s6.dur, 'Pick face full');
-    K.phase(s7.v0, s7.v0 + 3.9, 'Perceive'); K.phase(s7.v0 + 3.9, s8.v0 + .3, 'Decide'); K.phase(s8.v0 + .3, s9.v0 + .6, 'Act'); K.phase(s9.v0 + .6, K.vt(s9, m.atStop2), 'Perceive'); K.phase(K.vt(s9, m.atStop2), s10.v0, 'Act');
-    K.phase(s10.v0, s10.v0 + 3.3, 'Verify'); K.phase(s10.v0 + 3.3, s10.v0 + s10.dur, 'Act');
+    K.phase(s7.v0, s7.v0 + 3.9, 'Perceive'); K.phase(s7.v0 + 3.9, s8.v0 + .3, 'Decide'); K.phase(s8.v0 + .3, s9.v0 + .3, 'Act'); K.phase(s9.v0 + .3, K.vt(s9, m.atStop2), 'Perceive'); K.phase(K.vt(s9, m.atStop2), a1, 'Act');
+    K.phase(a1, a2, 'Verify'); K.phase(a2, s10.v0 + s10.dur, 'Act');
     [[iR, pkL1, 'carton'], [iB, pkR1, 'can'], [iC, pkL2, 'can'], [iP, pkR2, 'carton']].forEach(function (q) { var d = span(s8, q[1].grasp - 3.5, q[1].grasp + .3); if (d) K.detect(d[0], d[1], q[0], q[2]); });
     [[wL.item, pkL3], [wR.item, pkR3]].forEach(function (q) { var d = span(s9, q[1].grasp - 4, q[1].grasp + .3); if (d) K.detect(d[0], d[1], q[0], 'PET bottle'); });
-    K.tick(s10.v0 + .1, s10.v0 + 3.3, 'Order A: 3 of 3 robot items'); K.tick(s10.v0 + .3, s10.v0 + 3.3, 'Order B: 3 of 3 robot items');
+    K.tick(a1 + .1, a1 + 3.3, 'Order A: 3 of 3 robot items'); K.tick(a1 + .3, a1 + 3.3, 'Order B: 3 of 3 robot items');
     K.A = {s: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10], picker: picker, bagA: bagA, pf: pf, rs: rs, pk: [pkL1, pkR1, pkL2, pkR2, pkL3, pkR3]};
   };
 })();

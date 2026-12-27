@@ -2,7 +2,7 @@
  "scene": "A",
  "frames_checked": 130,
  "every": 10,
- "hits": 4,
+ "hits": 3,
  "groups": {
   "left jaws / tote left": {
    "n": 3,
@@ -10,13 +10,6 @@
    "f0": 260,
    "f1": 280,
    "t0": 33.72
-  },
-  "right jaws / shelf row 1 shelf at 0.86": {
-   "n": 1,
-   "max": 14,
-   "f0": 870,
-   "f1": 870,
-   "t0": 185.27
   }
  },
  "list": [
@@ -43,14 +36,6 @@
    "part": "jaws",
    "obstacle": "tote left",
    "depth_mm": 6.2
-  },
-  {
-   "frame": 870,
-   "t": 185.27,
-   "arm": "right",
-   "part": "jaws",
-   "obstacle": "shelf row 1 shelf at 0.86",
-   "depth_mm": 14
   }
  ]
 }
