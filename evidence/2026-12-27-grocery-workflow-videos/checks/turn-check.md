@@ -14,21 +14,21 @@ centre line. The base outline alone sweeps a circle of 1.03 m diameter (radius 0
 | A | 20.05 to 24.25 | 3.75, 7.50 | 0 to 90 | 0.621 | right arm, at 0.72 m height | 0.900 | reserve rack shelf at 0.42 | 0.279 | PASS |
 | A | 42.85 to 50.15 | 3.75, 7.50 | 90 to -90 | 0.621 | right arm, at 0.72 m height | 0.900 | reserve rack shelf at 0.42 | 0.279 | PASS |
 | A | 55.85 to 60.00 | 3.75, 5.40 | -90 to 0 | 0.621 | right arm, at 0.72 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
-| A | 177.60 to 181.75 | 3.75, 5.70 | -90 to -180 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
-| A | 213.35 to 217.50 | 3.75, 5.70 | -180 to -90 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
-| A | 223.25 to 227.40 | 3.75, 3.88 | -90 to 0 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
-| A | 250.45 to 254.60 | 3.75, 3.88 | 0 to -90 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
-| A | 267.90 to 272.10 | 7.50, 1.65 | 0 to -90 | 0.621 | left arm, at 0.73 m height | 0.750 | packing bench | 0.129 | PASS |
+| A | 186.95 to 191.15 | 3.75, 5.70 | -90 to -180 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
+| A | 227.50 to 231.70 | 3.75, 5.70 | -180 to -90 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
+| A | 237.40 to 241.60 | 3.75, 3.88 | -90 to 0 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
+| A | 270.75 to 274.95 | 3.75, 3.88 | 0 to -90 | 0.621 | left arm, at 0.73 m height | 0.750 | shelf row 2 shelf at 0.16 | 0.129 | PASS |
+| A | 288.20 to 292.40 | 7.50, 1.65 | 0 to -90 | 0.621 | left arm, at 0.73 m height | 0.750 | packing bench | 0.129 | PASS |
 | B | 13.55 to 17.75 | 3.75, 7.45 | 180 to 90 | 0.621 | left arm, at 0.77 m height | 0.850 | roll cage | 0.229 | PASS |
 | B | 50.50 to 58.85 | 3.75, 7.45 | 90 to -90 | 0.528 | carried: case, oats, at 0.35 m height | 0.850 | roll cage | 0.322 | PASS |
 | B | 65.55 to 69.75 | 3.75, 4.61 | -90 to 0 | 0.528 | carried: case, oats, at 0.35 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.222 | PASS |
 | B | 168.60 to 172.75 | 3.75, 4.61 | 0 to 90 | 0.528 | carried: empty tray, at 0.35 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.222 | PASS |
 | B | 226.15 to 230.35 | 5.35, 7.46 | 90 to 180 | 0.621 | right arm, at 0.72 m height | 0.865 | shelf row 3 shelf at 0.16 | 0.244 | PASS |
-| C | 5.30 to 9.50 | 3.75, 2.90 | 90 to 0 | 0.621 | right arm, at 0.72 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
-| C | 58.60 to 62.80 | 3.75, 2.90 | 0 to 90 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 2 shelf at 0.16 | 0.129 | PASS |
-| C | 66.95 to 71.15 | 3.75, 4.44 | 90 to 0 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
-| C | 131.55 to 135.75 | 3.75, 4.44 | 0 to 90 | 0.622 | left arm, at 0.72 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.128 | PASS |
-| C | 140.15 to 144.35 | 3.75, 6.08 | 90 to 0 | 0.622 | left arm, at 0.72 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.128 | PASS |
+| C | 5.30 to 9.50 | 3.75, 2.91 | 90 to 0 | 0.621 | right arm, at 0.72 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
+| C | 63.20 to 67.40 | 3.75, 2.91 | 0 to 90 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
+| C | 71.55 to 75.70 | 3.75, 4.45 | 90 to 0 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
+| C | 144.00 to 148.20 | 3.75, 4.45 | 0 to 90 | 0.622 | left arm, at 0.72 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.128 | PASS |
+| C | 152.55 to 156.75 | 3.75, 6.08 | 90 to 0 | 0.622 | left arm, at 0.72 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.128 | PASS |
 
 18 turns checked, 0 with less than 0.05 m margin; largest swept radius 0.622 m, smallest margin 0.128 m. Raw output: `scene-a-turns.json`, `scene-b-turns.json`, `scene-c-turns.json`.
 

@@ -1,22 +1,22 @@
 ffprobe -v error -count_frames -show_entries stream=...:format=duration,size,bit_rate (one line per file)
 
-grocery-01-hub-replenish-and-pick.mp4: h264 High yuv420p 1920x1080 24/1 fps, 1437 frames, 59.88 s, 19105359 bytes, 2552 kbit/s, streams: video
+grocery-01-hub-replenish-and-pick.mp4: h264 High yuv420p 1920x1080 24/1 fps, 1437 frames, 59.88 s, 19108961 bytes, 2553 kbit/s, streams: video
   -> PASS (limit 20000000 bytes, 45 to 60 s)
-  sha256 a4365d6ee63a30786aa64b1477a34061fa552673dde8ffb38d5939a6c42b3546
+  sha256 6de1ee58a15dd8e9e3ec37f9b185b5642c667ff4958ff14d04489e9c4ebcd52b
 grocery-02-store-case-exchange.mp4: h264 High yuv420p 1920x1080 24/1 fps, 1395 frames, 58.12 s, 19083486 bytes, 2626 kbit/s, streams: video
   -> PASS (limit 20000000 bytes, 45 to 60 s)
   sha256 42d27383abdf0a475414a9e99422dc910a6e57bc81730de965a4b5bfef6f718e
-grocery-03-store-morning-readiness.mp4: h264 High yuv420p 1920x1080 24/1 fps, 1242 frames, 51.75 s, 18929508 bytes, 2926 kbit/s, streams: video
+grocery-03-store-morning-readiness.mp4: h264 High yuv420p 1920x1080 24/1 fps, 1238 frames, 51.58 s, 18927103 bytes, 2935 kbit/s, streams: video
   -> PASS (limit 20000000 bytes, 45 to 60 s)
-  sha256 94451158c34ad18e910f5a4b1701a706c84bbcbf35b5637d0b2ac0954dd7783a
-grocery-00-three-workflows.mp4: h264 High yuv420p 1920x1080 24/1 fps, 4098 frames, 170.75 s, 57020701 bytes, 2671 kbit/s, streams: video
+  sha256 a0dab2e54ead3ab4014a68a987d76ef60f64d3237e6aadc4d4cc0d0ffd6ed76a
+grocery-00-three-workflows.mp4: h264 High yuv420p 1920x1080 24/1 fps, 4094 frames, 170.58 s, 57030695 bytes, 2674 kbit/s, streams: video
   -> PASS (limit 60000000 bytes)
-  sha256 2032f2dd92a72a79a504cd648d189e1b2e83e532d1946bc795adb68e2b869683
-grocery-01-hub-replenish-and-pick-poster.png: 540765 bytes -> PASS (limit 1,000,000 bytes)
-  sha256 f62f28ef240f1de37353008066e6cb4037f76a815cfcf6a15943492a14f93fb6
+  sha256 11dcf24658d5d89a63ae19e87d019326322bc3966e2b0af128372844e2ca3328
+grocery-01-hub-replenish-and-pick-poster.png: 540340 bytes -> PASS (limit 1,000,000 bytes)
+  sha256 342f851936cc374140047fed8f9067fe1c922210f1f23db0557be5666f510601
 grocery-02-store-case-exchange-poster.png: 515263 bytes -> PASS (limit 1,000,000 bytes)
   sha256 b1725a9bcca2a0c5c6164d0c4b423d5e4fad95d7cd1015b90061dcfeb08e2576
-grocery-03-store-morning-readiness-poster.png: 520709 bytes -> PASS (limit 1,000,000 bytes)
-  sha256 dd9cc39f946514be34c06b3eaf33af23d93208302ef6d34e02ea1a7d04c2798f
-grocery-00-three-workflows-poster.png: 607024 bytes -> PASS (limit 1,000,000 bytes)
-  sha256 7037ccf4a03ec808a3e8d6b0e60bd7c506adf473e2ac95bce432655320e3f2e0
+grocery-03-store-morning-readiness-poster.png: 508881 bytes -> PASS (limit 1,000,000 bytes)
+  sha256 276e5d690061ace13f41c098a47252cd9a8bdb32c20323c60db179c5b106fee0
+grocery-00-three-workflows-poster.png: 607247 bytes -> PASS (limit 1,000,000 bytes)
+  sha256 d71b2b5890a96ff759e5b65a85d8fb325f2f57bbdcd99eca0cf6c37da2c89aed

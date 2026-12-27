@@ -5,8 +5,9 @@ last frame of every title card, chip, overlay, lower third, note, inset state an
 `tools/review_frames.py`, which reads the text timeline of the scene). The checklist is `review-checklist.md`.
 
 Who looked: the AI tool that built the scenes (pass 1, contact sheets and single frames) and, from pass 2 on, two
-independent AI reviewer runs per scene that were given only the frames, the checklist and the scene specification, not the
-scene code. No person has reviewed the videos (see "Not verified" in the README).
+independent AI reviewer runs per scene (three in pass 8) that were given only the frames, the checklist and the scene
+specification, not the scene code. After pass 7 the owner of the repository watched the videos and reported the
+intersections that pass 8 deals with. No person has watched the renders made after that (see "Not verified" in the README).
 
 Frame numbers are those of the render that was reviewed in that pass. Times in the fix column are video seconds of the
 final render.
@@ -35,6 +36,8 @@ final render.
 | 7 | A | 89 in full size (two reviewers), second full pass | 6 (0 high, 1 medium, 5 low) | accepted with reasons, nothing changed |
 | 7 | B | 84 in full size (two reviewers), second full pass | 9 (0 high, 1 medium, 8 low) | the medium and one low item already fixed after pass 5, the rest accepted with reasons |
 | 7 | C | 86 in full size (two reviewers), second full pass | 6 (0 high, 1 medium, 5 low) | accepted with reasons, nothing changed |
+| 8 | A | 121 in full size (three reviewers), new full render after the owner's finding | 7 (0 high, 0 medium, 7 low) | accepted with reasons or not fixed, nothing changed |
+| 8 | C | 128 in full size (three reviewers), new full render after the owner's finding | 6 (0 high, 0 medium, 6 low) | accepted with reasons, one item checked with a new tool, nothing changed |
 
 Rows of the reviewers that describe the same defect are merged in the tables below.
 
@@ -392,6 +395,83 @@ repeat the finding of pass 5 and are covered by its fix (the quarter orbit, fram
 | 866 to 950 (accepted) | Low: during "7 Verify" the right arm stays stretched towards the shelf while the left arm is folded back | Accepted: the right arm holds its pose beside the placed case while the head camera checks product, quantity and position; it touches nothing |
 | 1210 to 1212 (accepted) | Low: the chip "Verify" and the tick "Empty tray: cleared" come about 0.2 s before the grippers open over the container | Accepted, not changed: the tick comes when the tray is inside the container; the grippers open on the last frame of the shot |
 
+## Pass 8: the owner's finding, hands and products passing through products and shelves
+
+The owner of the repository watched the videos of the first version and reported that a product that is put on a shelf
+nearly passes through the product already standing there, and that the hands catch products and the shelves. Passes 1 to 7
+had not reported this. Two reasons: the reviewers saw one frame per second and the moments are short, and the collision check
+of the engine does not know products, a carried product or the shape of the fingers. It had been described more broadly than
+that; the README now carries the correction.
+
+Measured on the first version with the intersection measure that was written for this pass (`tools/intersect.js`, every
+frame, depth above 4 mm; results in `scene-a-intersections-before.json`, `scene-c-intersections-before.json`,
+`scene-b-intersections.json`):
+
+| Scene | Frames with a contact | Deepest | Largest items |
+|---|---|---|---|
+| A | 193 of 1293 | 63.2 mm | Carried carton inside the neighbouring cartons of the oats facing, in the close head camera shot (frames 599 to 610 and 652 to 658, 57 to 63 mm); fingers and the last arm link inside cans (frames 912 to 950, up to 29 mm) and bottles (frames 1104 to 1119, up to 25 mm); carried carton, fingers and gripper inside the shelf board at 0.86 m (up to 17 mm) |
+| C | 117 of 1098 | 49.5 mm | Carried carton inside its neighbours (frames 287 to 289 and 385 to 388, up to 50 mm); fingers inside the restocked bottles (up to 26 mm) and, for 51 frames, inside the bottle beside the leaning one (13 mm); fingers inside cans (16 mm) |
+| B | 186 of 1251 | 57.2 mm | See the README ("Intersection measure, note"); scene B is not changed in this pass |
+
+Causes and fixes in scenes A and C:
+
+| Cause | Fix |
+|---|---|
+| The route of a carried product ended 3 cm in front of its place with the hand still turning, so the product swung through its neighbours | The product is turned and lifted at a point 15 cm in front of the shelf, then it moves straight in and down; the hand leaves the same way |
+| A joint move between the stowed pose and the shelf, or from the handover to the tote, swung the hand forward through the shelf front | The arm first goes to a point in front of the shelf and reaches the product on a line; it folds back in two joint steps, chosen so that the finger tips reach least far forward |
+| 17 mm between facings is less than the thickness of a finger (22 mm beside the product) | 35 mm between the products of the facings in which the arms work (38 mm for the water bottles of scene A); the place behind a product that an arm takes is empty. Stated under Simplified in the README, because the task asks for about 17 mm |
+| The gripper opened 24 mm wider than the product before a grasp | 18 mm wider |
+| Scene C: a finger does not fit between a leaning bottle and the bottle it leans on | The crooked bottle is set down turned by 32 degrees and 30 mm short of its place; the arm takes it again from the front and turns it straight |
+
+After the fixes (`scene-a-intersections.json`, `scene-c-intersections.json`): scene A 41 frames with a contact, deepest
+9.0 mm; scene C 20 frames, deepest 9.7 mm; no carried product inside another product. The remaining contacts are listed in
+the README and are accepted, not fixed. Engine errors 0; the recorded arm solutions replay without a new solution (A 3360,
+C 2278 calls); collision check, turn check, clearance check and bench check were run again. Scenes A and C were rendered
+again in full (scene C is now 1238 frames, 4 fewer) and the combined video was built again (4094 frames).
+
+Fingers against the walls of the totes (`tools/totewall.js`, every frame, written in this pass after a reviewer's remark on
+the carry pose): scene C no cut; scene A no cut except in frames 295 to 297, the three frames after the left gripper lets go
+of the rim of the stock tote (up to 39 mm below the rim). That rim hook is unchanged from the first renders; not fixed.
+
+Superseded by this pass: the accepted row of scene C in passes 4 and 7 about the lean of the crooked bottle (6.4 degrees),
+and the sentence in "Where the loop ended" that none of the accepted findings is a product or hand passing through an object.
+That sentence was true of the reviewers' lists and not of the videos.
+
+Review of the new renders (249 frames at full size, three independent AI reviewer runs per scene, frame lists from
+`tools/review_frames.py` plus the shelf work frames named below): 0 high, 0 medium, 13 low. Nothing was changed after it.
+Scene B was not rendered again and no reviewer looked at it again.
+
+### Scene A (121 frames of the new render, three reviewers; 0 high, 0 medium, 7 low; nothing changed)
+
+Frames: one per second, every on-screen text, the first and last frame of every shot, every 12th frame of the ranges in which
+an arm works at a shelf or a tote (frames 420 to 704, 900 to 1064, 1100 to 1141) and the frames of the remaining contacts of
+the measure. No reviewer reported a hand, finger or carried product passing through a product, a shelf board, a tote wall or
+the robot. The reviewers note that contacts of a few millimetres cannot be judged at the size of the grippers in the wide shots.
+
+| Frame | Defect | Fix |
+|---|---|---|
+| 528 (accepted) | Low: the grip on the carried carton cannot be read in this frame; the open left gripper lies beside the carton and the jaws of the right gripper are hidden behind the left forearm | Accepted, as in passes 6 and 7: the frame is the handover between the arms; the carton hangs between the jaws in the frames before and after it |
+| 540 to 552 (accepted) | Low: the label "Stock" on the tote is cut by the lower frame edge | Accepted: the same framing as in the first renders; the shot is framed on the arms and the shelf, the label is read in the frames before |
+| 756 to 767 (accepted) | Low: the corner caption lies across the rear corner of the robot's base after the robot has backed away | Accepted: the same framing as in the first renders; the caption is complete, the arms and the shelf are free |
+| 898 to 972 (accepted) | Low: product tops of the shelf row behind the camera fill the lowest tenth of the frame | Accepted: the camera looks over the opposite shelf row, as in the first renders; the action is not hidden |
+| 1068 | Low: a faint "PET bottle" label shows in the head camera inset for a single frame, about one second before the two detection frames appear | Not fixed. The same frame of the first renders shows it too (found by comparing the two renders after this report); it is not a result of the correction |
+| 1092 to 1100, 1180 to 1184 (accepted) | Low: with both forearms pointing at the shelf, the finger tips end at the front of the carton row below the bottles with no visible gap; no finger is seen inside a carton | Accepted: these are the points in front of the shelf that the arms now go to before a grasp and after it; the measure on every frame reports no contact in these frames |
+| 1308 to 1340 (accepted) | Low: the picker sets the second bag on the bench near the parked robot | Accepted since pass 6: the clearance check measures at least 1.31 m between the centre of the figure and the outline of the base |
+
+### Scene C (128 frames of the new render, three reviewers; 0 high, 0 medium, 6 low; nothing changed)
+
+Frames: as for scene A; the shelf work ranges are frames 226 to 403, 505 to 603, 620 to 791 and 834 to 851. No reviewer
+reported a hand, finger or carried product passing through a product, a shelf board, a tote wall or the robot.
+
+| Frame | Defect | Fix |
+|---|---|---|
+| 131 to 156 | Low: in the carry pose during the drive the open fingers hang at the front rims of the two totes; from the camera it cannot be told whether a finger is in front of a wall or in it | Checked with `tools/totewall.js` on every frame: no finger or arm link cuts a tote wall in scene C. The pose is the stow pose of the first renders |
+| 286 (accepted) | Low: at the first handover the open left gripper covers the place where the right gripper holds the carton | Accepted, as in passes 6 and 7: one frame of the handover between the arms; at the second handover the grip is seen |
+| 486 to 592 (accepted) | Low: the "gap" frames in the head camera inset enclose the whole facing, in which products stand further back; only the front place is empty | Accepted: the frame outlines the facing whose front place is empty, as in the first renders |
+| 612 to 632 (accepted) | Low: the base of the bottle that was set down crooked reaches a little past the front edge of the shelf board | Accepted and stated under Simplified: the bottle stands 30 mm in front of its row, with 18 mm of its 66 mm base over the edge of the board; that is the fault the robot then corrects |
+| 656 to 668 (accepted) | Low: when the frame "crooked: recover" appears, the wrist and forearm of the right arm hide the lower part of the bottle inside it | Accepted: the bottle is seen free and turned in frames 620 to 632 before the frame appears, and free inside the frame from frame 680 |
+| 1142 (accepted) | Low: the first frame of the roadmap card shows the background and the caption only | Accepted: the card text fades in, as in the first renders and in scene A |
+
 ## Where the loop ended
 
 The task asks to repeat the pass until a full pass finds nothing. That point was not reached. The last full pass (pass 7,
@@ -403,4 +483,10 @@ chip can be lit for a shorter time when its phase is short. The accepted medium 
 frames in which a grip cannot be read (a handover between the arms in scene C, a carton coming into the head camera view in
 scene A) and the distance of the picker from the parked robot in scene A, which the clearance check measures as 1.31 m.
 The work stopped here because of the time limit of the task, not because a pass came back empty. The reviewers are AI runs
-on sampled frames; no person has looked at the videos.
+on sampled frames.
+
+Added with pass 8: the sentence above about a product or hand passing through an object was true of the reviewers' lists
+and not of the videos. The owner of the repository saw such intersections in the first renders; pass 8 measures them,
+corrects scenes A and C and lists what remains. Pass 8 looked at the new renders of scenes A and C only (0 high, 0 medium,
+13 low). It is not a full pass over all three scenes, and it did not come back empty either. No person has watched the new
+renders.

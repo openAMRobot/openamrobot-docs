@@ -1,0 +1,186 @@
+{
+ "check": "intersection measure with the drawn geometry (tools/intersect.js, run with tools/intersect_run.js), depth above 4 mm",
+ "state": "state after the correction of the shelf motions (review pass 8)",
+ "scene": "A",
+ "every_nth_frame": 1,
+ "frames_checked": 1293,
+ "shelf_products": 2942,
+ "frames_with_contact": 41,
+ "deepest_mm": 9,
+ "groups": [
+  {
+   "pair": "left finger 1 / carton oats",
+   "shot": 4,
+   "first_frame": 428,
+   "last_frame": 438,
+   "samples": 11,
+   "deepest_mm": 9
+  },
+  {
+   "pair": "left finger 1 / carton oats",
+   "shot": 4,
+   "first_frame": 577,
+   "last_frame": 587,
+   "samples": 11,
+   "deepest_mm": 9
+  },
+  {
+   "pair": "right finger 2 / shelf row 2 shelf at 0.86",
+   "shot": 6,
+   "first_frame": 726,
+   "last_frame": 729,
+   "samples": 2,
+   "deepest_mm": 8
+  },
+  {
+   "pair": "right finger 2 / shelf product can",
+   "shot": 8,
+   "first_frame": 945,
+   "last_frame": 966,
+   "samples": 8,
+   "deepest_mm": 7.9
+  },
+  {
+   "pair": "held can beans / shelf row 1 shelf at 0.86",
+   "shot": 8,
+   "first_frame": 969,
+   "last_frame": 969,
+   "samples": 1,
+   "deepest_mm": 7
+  },
+  {
+   "pair": "left link 7 / shelf row 2 shelf at 1.20",
+   "shot": 9,
+   "first_frame": 1128,
+   "last_frame": 1138,
+   "samples": 5,
+   "deepest_mm": 7
+  },
+  {
+   "pair": "right link 7 / shelf row 2 shelf at 1.20",
+   "shot": 9,
+   "first_frame": 1128,
+   "last_frame": 1138,
+   "samples": 5,
+   "deepest_mm": 7.1
+  },
+  {
+   "pair": "left link 7 / shelf product bottle",
+   "shot": 9,
+   "first_frame": 1131,
+   "last_frame": 1133,
+   "samples": 3,
+   "deepest_mm": 5.5
+  },
+  {
+   "pair": "left finger 2 / shelf product bottle",
+   "shot": 9,
+   "first_frame": 1131,
+   "last_frame": 1133,
+   "samples": 3,
+   "deepest_mm": 6.4
+  },
+  {
+   "pair": "right link 7 / shelf product bottle",
+   "shot": 9,
+   "first_frame": 1131,
+   "last_frame": 1133,
+   "samples": 3,
+   "deepest_mm": 5.6
+  },
+  {
+   "pair": "right finger 2 / shelf product bottle",
+   "shot": 9,
+   "first_frame": 1131,
+   "last_frame": 1133,
+   "samples": 3,
+   "deepest_mm": 6.5
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "name": "title card",
+   "f0": 0,
+   "f1": 48,
+   "card": true
+  },
+  {
+   "i": 1,
+   "name": "establishing: hub, the robot drives to the reserve rack",
+   "f0": 48,
+   "f1": 156,
+   "card": false
+  },
+  {
+   "i": 2,
+   "name": "turn to face the rack; the left arm draws the stock tote ont",
+   "f0": 156,
+   "f1": 312,
+   "card": false
+  },
+  {
+   "i": 3,
+   "name": "tracking: drive to the pick face; head camera and base front",
+   "f0": 312,
+   "f1": 420,
+   "card": false
+  },
+  {
+   "i": 4,
+   "name": "close: left arm takes a carton, right arm sets the previous ",
+   "f0": 420,
+   "f1": 588,
+   "card": false
+  },
+  {
+   "i": 5,
+   "name": "head camera: a carton goes into the facing",
+   "f0": 588,
+   "f1": 648,
+   "card": false
+  },
+  {
+   "i": 6,
+   "name": "wide: the pick face is full",
+   "f0": 648,
+   "f1": 768,
+   "card": false
+  },
+  {
+   "i": 7,
+   "name": "wide from above: lunch peak, order split, robot and picker i",
+   "f0": 768,
+   "f1": 897,
+   "card": false
+  },
+  {
+   "i": 8,
+   "name": "from above and behind: both arms pick into Order A and Order",
+   "f0": 897,
+   "f1": 1065,
+   "card": false
+  },
+  {
+   "i": 9,
+   "name": "tracking: drive on, turn to the next shelf stop, PET bottles",
+   "f0": 1065,
+   "f1": 1185,
+   "card": false
+  },
+  {
+   "i": 10,
+   "name": "final wide: totes to consolidation, the picker's items join ",
+   "f0": 1185,
+   "f1": 1341,
+   "card": false
+  },
+  {
+   "i": 11,
+   "name": "roadmap card",
+   "f0": 1341,
+   "f1": 1437,
+   "card": true
+  }
+ ]
+}
