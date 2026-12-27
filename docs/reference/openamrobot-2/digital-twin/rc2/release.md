@@ -7,10 +7,7 @@ description: What the OpenAMRobot 2.0 rc.2 software and simulation release conta
 
 # rc.2 release information
 
-!!! danger "DRAFT: not for publication"
-    This is the first draft of 25 December 2026. Every line marked **PENDING** needs a receipt or an owner's answer
-    before the page is published. Nothing here is a release decision: the decision is the release owner's, recorded in
-    [openamrobot-release pull request 26](https://github.com/openAMRobot/openamrobot-release/pull/26).
+The release decision is recorded in [Release #26](https://github.com/openAMRobot/openamrobot-release/pull/26).
 
 **For:** anyone who needs the exact content, the evidence and the limits of rc.2.
 
@@ -97,7 +94,7 @@ Status on 25 December 2026. None of the six is fully closed. The electrical desi
 
 ## Why rc.2 did not ship on 18 December
 
-We held rc.2 past the 18 December target because the frozen candidate still needed operator UI link-loss qualification and the source archive needed independent acceptance. The initial Isaac Sim import failed, so qualification was narrowed to import and USD checks with a simulation-tools overlay. During follow-up, the archive was rebuilt to remove supplier CAD, and a 22 December ROS package sync interrupted clean installs until the installer could fetch the tested Gazebo builds from the 16 November snapshot.
+We held rc.2 past the 18 December target because the frozen candidate still needed operator UI link-loss qualification and the source archive needed independent acceptance. The initial Isaac Sim import failed, so qualification was narrowed to import and USD checks with a simulation-tools overlay. During follow-up, the archive was rebuilt to remove supplier CAD, and a 22 December ROS package sync interrupted clean installs until the installer could fetch the tested Gazebo builds from the 16 November snapshot. Other release checks were also open on that date, including firmware, navigation and manipulation. Their final status is in the table above.
 
 ## Licences, contribute and report
 
