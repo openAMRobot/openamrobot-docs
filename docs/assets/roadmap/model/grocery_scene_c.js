@@ -160,7 +160,7 @@
     K.lower(s5.v0 + .3, 4.0, 'Today: robot products on the middle shelves, 0.5 to 1.4 m.');
     K.lower(s8.v0 + .6, 4.5, 'Fragile, loose, chilled and fresh goods stay with people.');
     K.event(s9.v0 + .3, 3.6, 'Exception reported: true stockout', true);
-    K.handheld(s9.v0 + 1.0, s9.v0 + s9.dur, 'Staff handheld', '1 open exception', ['True stockout: lentils, can', 'Aisle 1, bay 5, middle shelf', 'Reported by the robot just now'], {left: true});
+    K.handheld(s9.v0 + .35, s9.v0 + s9.dur, 'Staff handheld', '1 open exception', ['True stockout: lentils, can', 'Aisle 1, bay 5, middle shelf', 'Reported by the robot just now'], {left: true});
     K.event(s10.v0 + .5, 4.2, 'Shelves ready at opening. 1 open exception reported.');
     // head camera view: phase chip in the deck's words, detection frames, a verification tick per facing
     var g4 = gap(m4, 'muesli'), g3 = gap(m3, 'muesli'), h4 = gap(w4, 'water'), h3 = gap(w3, 'water'), ce = co.get(2, 0), so = new K.Item(new T.Object3D(), {kind: 'slot', name: 'empty facing'});
@@ -177,7 +177,7 @@
     K.tick(K.vt(s7, rc.place + .6), s8.v0, 'Water, facing 2: restored');
     K.detect(s8.v0 + .4, Math.max(K.vt(s8, pk.grasp), s8.v0 + 3.45), soup, 'misplaced item', '#ff5b5b');
     K.detect(s8.v0 + .7, s9.v0 + s9.dur, so, 'true stockout', '#ff5b5b');
-    K.tick(K.vt(s8, pk.place + .4), s9.v0 + 1.2, 'Misplaced item: in the right tote');
+    K.tick(K.vt(s8, pk.place + .4), s9.v0 + s9.dur, 'Misplaced item: in the right tote');
     K.tick(s9.v0 + 1.2, s10.v0 + s10.dur, 'Exception reported');
     K.C = {s: [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10], r: [r1, r2, r3, r4], rc: rc, pk: pk, pts: [p1, p2, p3]};
     void R0; void R1; void R3; void R4; void R5; void R6;

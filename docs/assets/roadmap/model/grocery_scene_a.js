@@ -235,7 +235,7 @@
     var s8 = K.shot({name: 'from above and behind: both arms pick into Order A and Order B', dur: 7, t0: m.atStop1 - .5, speed: 3, inset: true,
       cam: K.camMove([4.95, 5.72, 2.8, 3.4, 5.72, .8, 44], [4.8, 5.72, 2.68, 3.4, 5.72, .8, 44])});
     var s9 = K.shot({name: 'tracking: drive on, turn to the next shelf stop, PET bottles, turn back', dur: 5, t0: m.atStop2_0 - 4, speed: 7.4, inset: true, cam: K.camTrack([-.3, -3.0, 2.1, .1, .1, .8, 44], [-.6, -2.0, 1.55, .35, 0, .9, 44])});
-    var s10 = K.shot({name: 'final wide: totes to consolidation, the picker\'s items join at the bench', dur: 6.5, t0: m.atBench0 - 5, speed: 2.5, inset: true, cam: K.camMove([5.2, 2.9, 3.1, 8.05, 1.5, .35, 56], [5.2, 2.9, 3.1, 8.45, 1.42, .95, 53], function (u) { return K.smooth(Math.min(1, 2 * u)); })});
+    var s10 = K.shot({name: 'final wide: totes to consolidation, the picker\'s items join at the bench', dur: 6.5, t0: m.atBench0 - 5, speed: 2.5, inset: true, cam: K.camMove([5.2, 2.9, 3.1, 8.05, 1.5, .35, 56], [5.2, 2.9, 3.1, 8.45, 1.42, 1.0, 53], function (u) { return K.smooth(Math.min(1, 2.4 * u)); })});
     if (K.CARDS !== 'noroadmap') K.shot({name: 'roadmap card', dur: 4, card: K.cards.roadmap(), capSpeed: 1});
 
     // ------------------------------------------------------------- on-screen texts
@@ -246,7 +246,7 @@
     K.note(K.vt(s2, m.atRack0), 3, 'Differential drive today.\nFour-wheel steering is in development.', rb, -760, -40);
     K.lower(s3.v0 + .3, 4.0, 'Your systems decide what needs to happen. The robot performs the physical task.');
     K.lower(s9.v0 + .2, 3.6, 'The robot picks eligible products; people handle the rest and the exceptions.');
-    K.lower(s10.v0 + 2.8, 3.5, 'The same robot changes role by the hour.');
+    K.lower(s10.v0 + 2.6, 3.8, 'The same robot changes role by the hour.');
     K.panel(s7.v0 + .3, s7.v0 + 5.25, 'Order: 8 items', [{head: true, text: 'ROBOT-ELIGIBLE: 3'}, {text: 'Rice, carton', hi: true}, {text: 'Sweetcorn, can', hi: true}, {text: 'Water, PET bottle', hi: true},
       {head: true, text: 'FOR THE PICKER: 5', color: '#9fd0ff'}, {text: 'Bread', dim: true}, {text: 'Eggs', dim: true}, {text: 'Tomatoes', dim: true}, {text: 'Yoghurt', dim: true}, {text: 'Crisps', dim: true}], {w: 470});
     // the order is picked when the last bottle stands in its tote; the instruction follows while the robot is on its way
