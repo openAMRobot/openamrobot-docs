@@ -25,7 +25,13 @@ The same block (repository, branch, parent SHA, expected outcome) was printed be
 | `grocery-01-hub-replenish-and-pick.mp4` | Scene A, compact fulfilment hub | 1437 | 59.88 s | 19,108,961 | 20 MB |
 | `grocery-02-store-case-exchange.mp4` | Scene B, shelf-ready case exchange | 1395 | 58.12 s | 19,075,596 | 20 MB |
 | `grocery-03-store-morning-readiness.mp4` | Scene C, morning readiness item by item | 1238 | 51.58 s | 18,927,103 | 20 MB |
-| `grocery-00-three-workflows.mp4` | Opening card, scenes A, B and C without their roadmap cards, roadmap card, end card | 4094 | 170.58 s | 57,031,777 | 60 MB |
+| `grocery-00-three-workflows.mp4` (removed, see below) | Opening card, scenes A, B and C without their roadmap cards, roadmap card, end card | 4094 | 170.58 s | 57,031,777 | 60 MB |
+
+The combined video was removed from the branch on 28 December 2026, after the review by the docs owner in pull request 157: it
+repeats the three scenes, and a file of 57 MB stays in the Git history for good. It is meant for a video platform. The file is
+at commit `6302c0f` (SHA-256 `0d4858a8978e3e9f259de64b245e6f82f8691e867fb1f9c68480775f66258994`); its poster stays in the folder. The three
+scenes, their posters and the still pictures are also proposed for `main` on their own, without change, in pull request 159
+(https://github.com/openAMRobot/openamrobot-docs/pull/159).
 
 All four: H.264, yuv420p, 1920 x 1080, 24 fps, no audio (ffprobe output in `checks/ffprobe.txt`). One poster PNG per video in the
 same folder (grocery-01-hub-replenish-and-pick-poster.png 540,340 bytes; grocery-02-store-case-exchange-poster.png 512,430 bytes; grocery-03-store-morning-readiness-poster.png 508,881 bytes; grocery-00-three-workflows-poster.png 607,247 bytes; limit 1 MB each).

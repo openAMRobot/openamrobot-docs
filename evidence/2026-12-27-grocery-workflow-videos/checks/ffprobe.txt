@@ -12,6 +12,7 @@ grocery-03-store-morning-readiness.mp4: h264 High yuv420p 1920x1080 24/1 fps, 12
 grocery-00-three-workflows.mp4: h264 High yuv420p 1920x1080 24/1 fps, 4094 frames, 170.58 s, 57031777 bytes, 2674 kbit/s, streams: video
   -> PASS (limit 60000000 bytes)
   sha256 0d4858a8978e3e9f259de64b245e6f82f8691e867fb1f9c68480775f66258994
+  (measured at commit 6302c0f; the file was removed from the branch on 28 December 2026, see README.md)
 grocery-01-hub-replenish-and-pick-poster.png: 540340 bytes -> PASS (limit 1,000,000 bytes)
   sha256 342f851936cc374140047fed8f9067fe1c922210f1f23db0557be5666f510601
 grocery-02-store-case-exchange-poster.png: 512430 bytes -> PASS (limit 1,000,000 bytes)
