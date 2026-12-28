@@ -1,11 +1,12 @@
 {
- "check": "intersection measure with the drawn geometry (tools/intersect.js, run with tools/intersect_run.js), depth above 4 mm",
+ "check": "intersection measure with the drawn geometry (tools/intersect.js, run with tools/intersect_run.js), depth above 4 mm; tool as extended in review pass 9 (shelf-ready cases as walls and content instead of a solid box, cases standing on the robot, a held object against the base, the lift column and the chest equipment)",
  "state": "state before the correction (commit bbb4290 of the branch)",
  "scene": "A",
  "every_nth_frame": 1,
  "frames_checked": 1293,
  "shelf_products": 2981,
- "frames_with_contact": 193,
+ "fixed_cases": 0,
+ "frames_with_contact": 194,
  "deepest_mm": 63.2,
  "groups": [
   {
@@ -15,6 +16,14 @@
    "last_frame": 438,
    "samples": 12,
    "deepest_mm": 11.3
+  },
+  {
+   "pair": "held carton oats / robot: arm profile / chest equipment",
+   "shot": 4,
+   "first_frame": 481,
+   "last_frame": 481,
+   "samples": 1,
+   "deepest_mm": 7
   },
   {
    "pair": "held carton oats / shelf product carton",

@@ -1,142 +1,14 @@
 {
- "check": "intersection measure with the drawn geometry (tools/intersect.js, run with tools/intersect_run.js), depth above 4 mm",
- "state": "scene B, not changed by the correction of review pass 8; two contacts were looked at on frames and are visible (held case / damaged case, frames 369 to 379; held tray / collection container, frames 1073 to 1111), the others were not checked frame by frame",
+ "check": "intersection measure with the drawn geometry (tools/intersect.js, run with tools/intersect_run.js), depth above 4 mm; tool as extended in review pass 9 (shelf-ready cases as walls and content instead of a solid box, cases standing on the robot, a held object against the base, the lift column and the chest equipment)",
+ "state": "state after the correction of scene B (review pass 9)",
  "scene": "B",
  "every_nth_frame": 1,
- "frames_checked": 1251,
+ "frames_checked": 1252,
  "shelf_products": 0,
- "frames_with_contact": 186,
- "deepest_mm": 57.2,
- "groups": [
-  {
-   "pair": "right finger 1 / case case, oats",
-   "shot": 4,
-   "first_frame": 321,
-   "last_frame": 327,
-   "samples": 7,
-   "deepest_mm": 30.8
-  },
-  {
-   "pair": "held case case, oats / case damaged case",
-   "shot": 4,
-   "first_frame": 369,
-   "last_frame": 379,
-   "samples": 11,
-   "deepest_mm": 57.2
-  },
-  {
-   "pair": "right finger 1 / case case, oats",
-   "shot": 4,
-   "first_frame": 426,
-   "last_frame": 430,
-   "samples": 5,
-   "deepest_mm": 31.1
-  },
-  {
-   "pair": "right finger 1 / case empty tray",
-   "shot": 6,
-   "first_frame": 570,
-   "last_frame": 573,
-   "samples": 4,
-   "deepest_mm": 30.8
-  },
-  {
-   "pair": "held case empty tray / shelf row 2 shelf at 0.52",
-   "shot": 6,
-   "first_frame": 651,
-   "last_frame": 692,
-   "samples": 42,
-   "deepest_mm": 13.8
-  },
-  {
-   "pair": "right finger 1 / case empty tray",
-   "shot": 6,
-   "first_frame": 693,
-   "last_frame": 702,
-   "samples": 6,
-   "deepest_mm": 36.8
-  },
-  {
-   "pair": "right finger 2 / case empty tray",
-   "shot": 7,
-   "first_frame": 701,
-   "last_frame": 703,
-   "samples": 3,
-   "deepest_mm": 36.1
-  },
-  {
-   "pair": "left finger 1 / case case, oats",
-   "shot": 7,
-   "first_frame": 702,
-   "last_frame": 704,
-   "samples": 3,
-   "deepest_mm": 28.8
-  },
-  {
-   "pair": "left finger 2 / case case, oats",
-   "shot": 7,
-   "first_frame": 702,
-   "last_frame": 704,
-   "samples": 3,
-   "deepest_mm": 37.7
-  },
-  {
-   "pair": "right finger 1 / case case, oats",
-   "shot": 7,
-   "first_frame": 711,
-   "last_frame": 715,
-   "samples": 5,
-   "deepest_mm": 30.7
-  },
-  {
-   "pair": "held case case, oats / shelf row 2 shelf at 0.52",
-   "shot": 7,
-   "first_frame": 716,
-   "last_frame": 765,
-   "samples": 50,
-   "deepest_mm": 13.5
-  },
-  {
-   "pair": "right finger 1 / case case, oats",
-   "shot": 7,
-   "first_frame": 860,
-   "last_frame": 864,
-   "samples": 5,
-   "deepest_mm": 30.9
-  },
-  {
-   "pair": "left finger 1 / case empty tray",
-   "shot": 10,
-   "first_frame": 1065,
-   "last_frame": 1065,
-   "samples": 1,
-   "deepest_mm": 13.6
-  },
-  {
-   "pair": "right finger 1 / case empty tray",
-   "shot": 10,
-   "first_frame": 1065,
-   "last_frame": 1072,
-   "samples": 8,
-   "deepest_mm": 30.9
-  },
-  {
-   "pair": "held case empty tray / collection container",
-   "shot": 10,
-   "first_frame": 1073,
-   "last_frame": 1111,
-   "samples": 39,
-   "deepest_mm": 23.5
-  },
-  {
-   "pair": "right finger 1 / case empty tray",
-   "shot": 11,
-   "first_frame": 1186,
-   "last_frame": 1187,
-   "samples": 2,
-   "deepest_mm": 30.9
-  }
- ],
+ "fixed_cases": 434,
+ "frames_with_contact": 0,
+ "deepest_mm": 0,
+ "groups": [],
  "shots": [
   {
    "i": 0,
@@ -170,13 +42,13 @@
    "i": 4,
    "name": "4 Bring it to the shelf: both arms set the case on the left ",
    "f0": 302,
-   "f1": 446,
+   "f1": 447,
    "card": false
   },
   {
    "i": 5,
    "name": "tracking: turn, drive to the product zone, turn to face the ",
-   "f0": 446,
+   "f0": 447,
    "f1": 555,
    "card": false
   },
@@ -184,13 +56,13 @@
    "i": 6,
    "name": "5 Prepare the shelf: both arms pull the empty tray onto the ",
    "f0": 555,
-   "f1": 698,
+   "f1": 699,
    "card": false
   },
   {
    "i": 7,
    "name": "6 Place the case: one gripper through the centre channel, th",
-   "f0": 698,
+   "f0": 699,
    "f1": 866,
    "card": false
   },

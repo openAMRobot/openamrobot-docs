@@ -1,0 +1,103 @@
+{
+ "check": "arms and cases against the drawn parts of scene B that are not boxes of the collision check or of the intersection measure: the wire walls of the roll cage and the uprights of the shelf (tools/cagewall.js, run with tools/intersect_run.js, every frame)",
+ "state": "state before the correction of scene B: scene code of commit 7b47fbe (roll cage 720 mm wide and 800 mm deep, its right wall 0.23 m from the centre line of the robot)",
+ "scene": "B",
+ "every_nth_frame": 1,
+ "frames_checked_near_the_roll_cage": 629,
+ "roll_cage_m": {
+  "x": [
+   3.2600000000000002,
+   3.98
+  ],
+  "y": [
+   8.299999999999999,
+   9.1
+  ],
+  "walls_z": [
+   0.19,
+   1.7
+  ],
+  "open": "front"
+ },
+ "frames_with_contact": 27,
+ "groups": [
+  {
+   "pair": "right finger 2 / right wall",
+   "shot": 4,
+   "first_frame": 279,
+   "last_frame": 305,
+   "samples": 27,
+   "deepest_mm": 4.7
+  }
+ ],
+ "nearest": [
+  {
+   "pair": "right finger 2 / right wall",
+   "smallest_distance_mm": -6,
+   "frame": 304
+  },
+  {
+   "pair": "right link 7 / right wall",
+   "smallest_distance_mm": -1.3,
+   "frame": 284
+  },
+  {
+   "pair": "right link 6 / right wall",
+   "smallest_distance_mm": 17.4,
+   "frame": 291
+  },
+  {
+   "pair": "right link 5 / right wall",
+   "smallest_distance_mm": 18.1,
+   "frame": 291
+  },
+  {
+   "pair": "right link 4 / right wall",
+   "smallest_distance_mm": 25.8,
+   "frame": 322
+  },
+  {
+   "pair": "right finger 1 / right wall",
+   "smallest_distance_mm": 29.1,
+   "frame": 444
+  },
+  {
+   "pair": "right link 3 / right wall",
+   "smallest_distance_mm": 42.2,
+   "frame": 324
+  },
+  {
+   "pair": "case case, oats (L) / right wall",
+   "smallest_distance_mm": 123.3,
+   "frame": 360
+  },
+  {
+   "pair": "right link 2 / right wall",
+   "smallest_distance_mm": 125.1,
+   "frame": 326
+  },
+  {
+   "pair": "right link 1 / right wall",
+   "smallest_distance_mm": 127.1,
+   "frame": 437
+  },
+  {
+   "pair": "left link 4 / left wall",
+   "smallest_distance_mm": 163.4,
+   "frame": 437
+  },
+  {
+   "pair": "left link 3 / left wall",
+   "smallest_distance_mm": 169.1,
+   "frame": 437
+  }
+ ],
+ "shelf_uprights": {
+  "shelf": "shelf row 2",
+  "frames_checked_at_the_shelf": 417,
+  "front_face_of_the_uprights_x_m": 4.85,
+  "deepest_arm_vertex_x_m": 4.725,
+  "frame": 861,
+  "clear_mm": 124.8
+ }
+}

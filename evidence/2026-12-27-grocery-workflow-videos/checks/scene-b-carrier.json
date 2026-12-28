@@ -1,9 +1,9 @@
 {
  "scene": "B",
  "step5_left_arm": {
-  "samples_in_the_carrier_volume": 55,
-  "smallest_clearance_to_the_case_wall_mm": 74.9,
-  "at_sim_time_s": 112.6
+  "samples_in_the_carrier_volume": 21,
+  "smallest_clearance_to_the_case_wall_mm": 81,
+  "at_sim_time_s": 108.1
  },
  "carrier": {
   "plate_top_m": 0.355,
@@ -13,33 +13,18 @@
    220
   ],
   "channel_mm": 120,
-  "case_front_x_m": 0.49,
+  "case_rear_x_m": 0.16,
+  "case_front_x_m": 0.46,
   "width_over_cases_mm": 520
  },
  "gripper_and_wrist_profile_in_tool_frame": [
   {
    "along_tool_axis_mm": [
-    -80,
-    -60
-   ],
-   "width_x_mm": 76,
-   "width_y_mm": 84
-  },
-  {
-   "along_tool_axis_mm": [
-    -60,
-    -40
-   ],
-   "width_x_mm": 75,
-   "width_y_mm": 88
-  },
-  {
-   "along_tool_axis_mm": [
     -40,
     -20
    ],
-   "width_x_mm": 64,
-   "width_y_mm": 92
+   "width_x_mm": 66,
+   "width_y_mm": 41
   },
   {
    "along_tool_axis_mm": [
@@ -47,15 +32,15 @@
     0
    ],
    "width_x_mm": 74,
-   "width_y_mm": 89
+   "width_y_mm": 57
   },
   {
    "along_tool_axis_mm": [
     0,
     20
    ],
-   "width_x_mm": 63,
-   "width_y_mm": 66
+   "width_x_mm": 56,
+   "width_y_mm": 57
   },
   {
    "along_tool_axis_mm": [
@@ -63,7 +48,7 @@
     40
    ],
    "width_x_mm": 71,
-   "width_y_mm": 55
+   "width_y_mm": 45
   },
   {
    "along_tool_axis_mm": [
@@ -87,7 +72,7 @@
     100
    ],
    "width_x_mm": 77,
-   "width_y_mm": 92
+   "width_y_mm": 91
   },
   {
    "along_tool_axis_mm": [
@@ -95,7 +80,7 @@
     120
    ],
    "width_x_mm": 67,
-   "width_y_mm": 100
+   "width_y_mm": 82
   },
   {
    "along_tool_axis_mm": [
@@ -103,7 +88,7 @@
     140
    ],
    "width_x_mm": 54,
-   "width_y_mm": 96
+   "width_y_mm": 72
   },
   {
    "along_tool_axis_mm": [
@@ -111,7 +96,7 @@
     160
    ],
    "width_x_mm": 55,
-   "width_y_mm": 96
+   "width_y_mm": 65
   },
   {
    "along_tool_axis_mm": [
@@ -119,10 +104,10 @@
     180
    ],
    "width_x_mm": 55,
-   "width_y_mm": 83
+   "width_y_mm": 45
   }
  ],
- "samples_with_the_right_arm_between_the_positions": 68,
- "smallest_clearance_to_the_tray_wall_mm": 74.7,
- "at_sim_time_s": 117.8
+ "samples_with_the_right_arm_between_the_positions": 21,
+ "smallest_clearance_to_the_tray_wall_mm": 81,
+ "at_sim_time_s": 115.4
 }

@@ -1,0 +1,94 @@
+{
+ "check": "arms and cases against the drawn parts of scene B that are not boxes of the collision check or of the intersection measure: the wire walls of the roll cage and the uprights of the shelf (tools/cagewall.js, run with tools/intersect_run.js, every frame)",
+ "state": "state after the correction of scene B (review pass 9): roll cage 800 mm wide and 720 mm deep, its right wall 0.31 m from the centre line of the robot",
+ "scene": "B",
+ "every_nth_frame": 1,
+ "frames_checked_near_the_roll_cage": 643,
+ "roll_cage_m": {
+  "x": [
+   3.26,
+   4.06
+  ],
+  "y": [
+   8.3,
+   9.02
+  ],
+  "walls_z": [
+   0.19,
+   1.7
+  ],
+  "open": "front"
+ },
+ "frames_with_contact": 0,
+ "groups": [],
+ "nearest": [
+  {
+   "pair": "right finger 2 / right wall",
+   "smallest_distance_mm": 56,
+   "frame": 444
+  },
+  {
+   "pair": "right link 4 / right wall",
+   "smallest_distance_mm": 64,
+   "frame": 324
+  },
+  {
+   "pair": "right link 7 / right wall",
+   "smallest_distance_mm": 73.1,
+   "frame": 444
+  },
+  {
+   "pair": "right link 3 / right wall",
+   "smallest_distance_mm": 73.9,
+   "frame": 325
+  },
+  {
+   "pair": "right finger 1 / right wall",
+   "smallest_distance_mm": 83.1,
+   "frame": 443
+  },
+  {
+   "pair": "right link 6 / right wall",
+   "smallest_distance_mm": 99.8,
+   "frame": 291
+  },
+  {
+   "pair": "right link 5 / right wall",
+   "smallest_distance_mm": 100.6,
+   "frame": 291
+  },
+  {
+   "pair": "left link 4 / left wall",
+   "smallest_distance_mm": 180.5,
+   "frame": 435
+  },
+  {
+   "pair": "right link 2 / right wall",
+   "smallest_distance_mm": 181,
+   "frame": 327
+  },
+  {
+   "pair": "right link 1 / right wall",
+   "smallest_distance_mm": 186.2,
+   "frame": 439
+  },
+  {
+   "pair": "left link 3 / left wall",
+   "smallest_distance_mm": 186.3,
+   "frame": 435
+  },
+  {
+   "pair": "left link 7 / left wall",
+   "smallest_distance_mm": 188.6,
+   "frame": 431
+  }
+ ],
+ "shelf_uprights": {
+  "shelf": "shelf row 2",
+  "frames_checked_at_the_shelf": 416,
+  "front_face_of_the_uprights_x_m": 4.85,
+  "deepest_arm_vertex_x_m": 4.725,
+  "frame": 582,
+  "clear_mm": 124.9
+ }
+}

@@ -15,5 +15,5 @@ grid are explained in the script of the same number (`.` is always a pose withou
 The studies were used to lay out the scenes. The check that counts is the one of the video engine: every grasp and placement of
 the three scenes is solved with the same kinematics inside the joint limits, and a pose that cannot be reached, a straight
 approach that is shorter than planned or a carried object that would jump is reported as an error. The storyboard runs of all
-three scenes end with an empty error list (scene A 3452, scene B 285, scene C 2325 solutions, recorded in
+three scenes end with an empty error list (in the final state after review passes 8 and 9: scene A 3360, scene B 424, scene C 2278 solutions, recorded in
 `docs/assets/roadmap/model/grocery_ik_a.bin`, `_b.bin`, `_c.bin`).

@@ -19,11 +19,11 @@ centre line. The base outline alone sweeps a circle of 1.03 m diameter (radius 0
 | A | 237.40 to 241.60 | 3.75, 3.88 | -90 to 0 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
 | A | 270.75 to 274.95 | 3.75, 3.88 | 0 to -90 | 0.621 | left arm, at 0.73 m height | 0.750 | shelf row 2 shelf at 0.16 | 0.129 | PASS |
 | A | 288.20 to 292.40 | 7.50, 1.65 | 0 to -90 | 0.621 | left arm, at 0.73 m height | 0.750 | packing bench | 0.129 | PASS |
-| B | 13.55 to 17.75 | 3.75, 7.45 | 180 to 90 | 0.621 | left arm, at 0.77 m height | 0.850 | roll cage | 0.229 | PASS |
-| B | 50.50 to 58.85 | 3.75, 7.45 | 90 to -90 | 0.528 | carried: case, oats, at 0.35 m height | 0.850 | roll cage | 0.322 | PASS |
-| B | 65.55 to 69.75 | 3.75, 4.61 | -90 to 0 | 0.528 | carried: case, oats, at 0.35 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.222 | PASS |
-| B | 168.60 to 172.75 | 3.75, 4.61 | 0 to 90 | 0.528 | carried: empty tray, at 0.35 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.222 | PASS |
-| B | 226.15 to 230.35 | 5.35, 7.46 | 90 to 180 | 0.621 | right arm, at 0.72 m height | 0.865 | shelf row 3 shelf at 0.16 | 0.244 | PASS |
+| B | 13.55 to 17.75 | 3.75, 7.45 | 180 to 90 | 0.621 | left arm, at 0.73 m height | 0.850 | roll cage | 0.229 | PASS |
+| B | 47.40 to 55.75 | 3.75, 7.45 | 90 to -90 | 0.528 | carried: case, oats, at 0.35 m height | 0.850 | roll cage | 0.322 | PASS |
+| B | 62.45 to 66.65 | 3.75, 4.61 | -90 to 0 | 0.528 | carried: case, oats, at 0.35 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.222 | PASS |
+| B | 160.30 to 164.50 | 3.75, 4.61 | 0 to 90 | 0.528 | carried: empty tray, at 0.35 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.222 | PASS |
+| B | 218.00 to 222.15 | 5.35, 7.46 | 90 to 180 | 0.621 | left arm, at 0.72 m height | 0.865 | shelf row 3 shelf at 0.16 | 0.244 | PASS |
 | C | 5.30 to 9.50 | 3.75, 2.91 | 90 to 0 | 0.621 | right arm, at 0.72 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
 | C | 63.20 to 67.40 | 3.75, 2.91 | 0 to 90 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |
 | C | 71.55 to 75.70 | 3.75, 4.45 | 90 to 0 | 0.621 | right arm, at 0.73 m height | 0.750 | shelf row 1 shelf at 0.16 | 0.129 | PASS |

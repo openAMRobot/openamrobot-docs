@@ -5,9 +5,9 @@ last frame of every title card, chip, overlay, lower third, note, inset state an
 `tools/review_frames.py`, which reads the text timeline of the scene). The checklist is `review-checklist.md`.
 
 Who looked: the AI tool that built the scenes (pass 1, contact sheets and single frames) and, from pass 2 on, two
-independent AI reviewer runs per scene (three in pass 8) that were given only the frames, the checklist and the scene
+independent AI reviewer runs per scene (three in passes 8 and 9) that were given only the frames, the checklist and the scene
 specification, not the scene code. After pass 7 the owner of the repository watched the videos and reported the
-intersections that pass 8 deals with. No person has watched the renders made after that (see "Not verified" in the README).
+intersections that pass 8 deals with, and then asked for the same correction of scene B (pass 9). No person has watched the renders made after that (see "Not verified" in the README).
 
 Frame numbers are those of the render that was reviewed in that pass. Times in the fix column are video seconds of the
 final render.
@@ -472,6 +472,165 @@ reported a hand, finger or carried product passing through a product, a shelf bo
 | 656 to 668 (accepted) | Low: when the frame "crooked: recover" appears, the wrist and forearm of the right arm hide the lower part of the bottle inside it | Accepted: the bottle is seen free and turned in frames 620 to 632 before the frame appears, and free inside the frame from frame 680 |
 | 1142 (accepted) | Low: the first frame of the roadmap card shows the background and the caption only | Accepted: the card text fades in, as in the first renders and in scene A |
 
+## Pass 9 (28 December 2026): scene B, cases through cases, the shelf board, the container and the roll cage wall
+
+After pass 8 the owner of the repository asked for the same correction of scene B.
+
+The measure was extended first, because a shelf-ready case is not a product box (`tools/intersect.js`): for the arms a case
+is its four walls and its content (a finger that holds a wall between the jaws does not count, a finger through a wall does);
+the cases on the shelves and on the roll cage are obstacles; a case that stands on the carrier is checked against the site
+and the other cases while the robot moves; a carried object is checked against the base, the lift column and the chest
+equipment of the robot. All six result files were written again with the extended tool. The counts of pass 8 above (193 and
+41 frames for scene A, 117 for scene C, 186 for scene B) are those of the tool as it was then; with the extended tool scenes
+A and C have one more item, one frame in which the carried carton touches the box of the chest equipment (scene A frame 481,
+7.0 mm, before and after pass 8; scene C frame 262, 4.0 mm, before pass 8 only). Scene A now reads 194 frames before and 42
+after pass 8, scene C 118 before and 20 after.
+
+Measured on scene B as it was rendered until then (`scene-b-intersections-before.json`): contacts in 421 of 1251 frames,
+deepest 80.7 mm.
+
+| Frames | Contact | Deepest | Cause | Fix |
+|---|---|---|---|---|
+| 369 to 379 | The carried case and the damaged case on the roll cage | 57 mm | The case was moved sideways to its carrier position with its front still 7 cm inside the roll cage | The damaged case stands 0.16 m deeper on the roll cage; the hands pull the case back to 0.385 m in front of the centre of the base (0.42 m before) before the sideways move |
+| 544 to 882 | The cases on the carrier and the front edge of the shelf board at 0.52 m | 14 mm | The robot stopped 2 cm in front of the shelf board, and the cases on the carrier reach 33 mm past the front of the base | The robot stops 8 cm in front of the shelf board; both arms reach 6 cm further, for which the lift stands 8 cm lower (the hands are then higher against the shoulders) |
+| 612 to 621, 801 to 812 | The tray, then the new case, and the cases beside their place on the shelf | 81 mm | The sideways move between the shelf position and the carrier position was made with the front of the tray or case still 8 cm inside the row | The tray is pulled back until it is clear of the row and only then moved sideways; the new case is moved in front of its place and then straight in |
+| 570 to 581, 851 to 864 | The outer finger of each gripper and the side wall of the case beside the worked position | 46 mm | 17 mm between the cases is less than the thickness of a finger (22 mm) | The two cases beside the worked position stand 45 mm from it; the hands go to a point in front of the shelf, then straight in, and come out the same way. Stated under Simplified in the README |
+| 702, 703 | A finger and a wall of a case on the carrier | 9 mm | The hands went from the tray on the carrier to the new case on a joint move | The hands go on straight lines to a point 6 cm in front of the grasp and from there to the walls of the case |
+| 1041 to 1111 | The tray on the carrier, then in the hands, and the front wall of the collection container | 24 mm | The robot stops 1 cm in front of the container and the tray reaches 33 mm past the front of the base | The front wall of the container is 0.33 m high, lower than the carrier plate (0.355 m) |
+| 279 to 305 | The outer finger of the right gripper and the wire wall at the right side of the roll cage; the last arm link touches the wall | 5 mm through the wall | The roll cage stood with its 720 mm side to the aisle, its right wall 0.23 m from the centre line of the robot. The walls are drawn as bars and are not boxes of the collision check or of the measure, so neither saw the contact. Found with `tools/cagewall.js`, written after a reviewer of the first render of this pass could not tell whether the right gripper was in front of the corner post of the roll cage or in it | The roll cage stands with its 800 mm side to the aisle (800 x 720 mm), its right wall 0.31 m from the centre line of the robot. The left wall and the front are where they were. Scene B rendered once more |
+| 399 to 444 | The case, in the hands and then on the carrier, and the lower level of the roll cage | 3.7 mm, under the 4 mm that the measure reports; found with the threshold lowered to 1 mm | The robot stopped 2 cm in front of the roll cage | The robot stops 4 cm in front of it; the arms reach 2 cm further with the lift 6 cm lower |
+
+After the fixes (`scene-b-intersections.json`): no contact in 1252 frames, none at four samples per frame (5005 samples),
+and none with the threshold lowered from 4 mm to 1 mm.
+Walls of the roll cage and uprights of the shelf (`tools/cagewall.js`, every frame, `scene-b-roll-cage-walls-before.json`
+and `scene-b-roll-cage-walls.json`): before, the contact of the table in 27 frames; after, none in 643 frames near the roll
+cage. The nearest arm vertex is 56 mm from a wall (the outer finger of the right gripper, frame 444), the carried case stays
+203 mm from the walls, and at the shelf the arms stay 125 mm in front of the uprights.
+Engine errors 0; the 424 recorded arm solutions replay without a new solution. Collision check of the engine: 0 hits on every
+10th frame and on every frame. Turn check: the five turns of scene B keep at least 0.222 m margin. On-screen texts: 35, none
+under 3 s. Base clearance: no contact; 0.08 m to the shelf board, 0.04 m to the roll cage, 0.01 m to the collection container.
+Staff figure: never nearer than 1.62 m to the outline of the base. Carrier check: the working arm stays at least 81 mm from
+the neighbouring case or tray (74 mm before). Scene B was rendered again in full (1395 frames, as before; the speed factors
+of the shots changed with the motions) and the combined video was built again (4094 frames). That was done twice in this
+pass: after the correction of the case motions, and once more after the roll cage was turned. All values above are those
+of the final state.
+
+Corrected in this pass besides the scene: the carrier values said that the case fronts are 64 mm past the front of the base
+outline. Measured on the drawn case they are 33 mm past it (0.46 m from the centre of the base); the old value was taken
+from the hand position, which is 30 mm in front of the centre of the case. `tools/wrist.js` now reads the case position
+from the scene, and it takes the width profile of the gripper from the fingers and the last two arm links only (with all
+arm vertices the elbow of the folded arm fell into the slices; the largest widths stay 77 mm and 99 mm). The count of arm solutions in `reach/README.md` was that of the first renders and now gives the final state.
+
+### Scene B, first render of the pass (139 frames, three reviewers; 0 high, 1 medium, 3 low)
+
+Frames at full size, lists from `tools/review_frames.py` (one per second, every on-screen text, every card) plus every 12th
+frame of the case work (frames 302 to 446, 555 to 865 and 1019 to 1214). Three independent AI reviewer runs, each with a
+third of the frames, the checklist, the specification excerpt and the list of accepted items; none had seen the scene code.
+No reviewer reported a visible intersection. One remark without a severity led to the last row of the table above: at
+frames 276, 300 and 448 a reviewer could not tell whether the right gripper was in front of the corner post of the roll
+cage or in it; the measurement written for it found the contact with the wire wall.
+The other places that a reviewer could not decide from the frame are answered by the measure, which reports no contact in
+them: the inner fingers over the cartons of the case (314 to 350), the rear top corner of the carried case near the
+shoulder block (362 to 374) and near the lift column (396 to 446, 804 to 807), the finger tips of the left gripper above
+the case on the carrier during the drive (492, 516), and the right gripper beside the empty tray (540 to 555).
+
+| Frame | Defect | Fix |
+|---|---|---|
+| 866 to 948 | Medium: in "7 Verify" the robot's right arm lies between the camera and the case that was placed; the reviewer saw only fragments of that case at about x 940 to 1010 | Measured (`tools/visible.js`, `scene-b-verify-visibility.json`): the case is at x 1020 to 1208, y 455 to 626 of the picture, right of where the reviewer placed it. From frame 887 to the end of the shot 34 of 35 points on its open top and 15 of 20 points on its front are free of the robot; the right gripper hangs in front of its left front corner. Four other camera positions were tried in stills (in the aisle at the robot's right, and three from above); none shows the placed case more clearly in a row of like cases, so the camera stays. Not changed; kept as a low item: the main picture does not mark which case is checked, the inset does |
+| 819 to 864 (accepted) | Low: in "6 Place the case" the far gripper is hidden behind the case and the near arm in the main picture | Accepted: the inset shows both grippers at the case in these frames |
+| 1079 to 1151 | Low: the event box "1 open exception: damaged case, handed to the team" ends 8 to 12 px above the head of the staff figure | Fixed: the box starts 0.4 s later (frame 1081 instead of 1072), when the figure has walked on; it stays for 3.1 s |
+| 1157 to 1164 (accepted) | Low: in the full-screen head camera shot the robot's own cover and the lip of the carrier hide the grippers in the first frames | Accepted: the head camera looks down past the cover; the grippers and the tray are in view from frame 1166 |
+
+### Scene B, second render of the pass, the final one (147 frames, three reviewers; 0 high, 0 medium, 3 low; nothing changed)
+
+After the roll cage was turned, scene B was rendered again in full and looked at again in full: frames at full size, lists
+from `tools/review_frames.py` plus every 12th frame of the case work and the frames around the event box (1078 to 1098).
+Three independent AI reviewer runs, each with a third of the frames (49 each: 1 to 555, 556 to 972, 996 to 1394), the
+checklist, the specification excerpt and the list of accepted items; none had seen the scene code. No reviewer reported a
+visible intersection of a finger, gripper, arm, case or tray with a case, the shelf, the roll cage, the carrier, the
+container or the robot. All on-screen texts were read and match the specification word for word; the corner caption is on
+every frame; the event box does not cover the head of the staff figure (13 px between them at the nearest).
+
+| Frame | Defect | Fix |
+|---|---|---|
+| 193 to 264 (accepted) | Low: the staff figure behind the pallet is cut by the top edge of the frame (head and shoulders outside in 193 and 204, the head at the edge until 264); it is whole from 288 | Accepted: the camera of this shot frames the robot and the roll cage; the figure stands in the middle ground and is not the subject. Not changed in this pass |
+| 723 to 735 (accepted) | Low: while both grippers close on the case on the carrier, the lower third "Prepared light cases first. Two-arm handling towards 10 to 12 kg is an engineering target." covers the lowest corner of the case and the carrier plate under it | Accepted: the inset shows both grippers at the case in these frames, and from frame 747 the case is above the lower third |
+| 950 (checked, no defect) | Low: reported as the inset already showing the aisle while the robot in the main picture still faces the shelf | Checked on the frame: at 950 the inset still shows the shelf row, as in 948; the view along the aisle is that of frame 972, where the robot has turned. What changes at 950 is the step: caption 4.4x, status "Act", step chip "8 Clear and hand over". The camera goes on without a cut, as the shot list states for its entries 9 and 10 |
+
+Places that a reviewer named as too close to decide from the frame, each answered by the measures, which report no contact
+there: the tip of the left gripper beside the top corner of the damaged case (324 to 350); the tip of the right gripper on
+the line of the front corner post of the roll cage (276 to 300; `tools/cagewall.js`: nearest distance of an arm to a wall
+56 mm); the front of the case on the carrier at the lower level of the roll cage (420 to 446); the finger tips of the left
+gripper above the carried case during the drive (492, 516); the right gripper beside the empty tray and its neighbour
+(579 to 612); the tray beside the lift carriage (636 to 698); the outer finger of the left gripper in the gap beside the
+new case (819 to 864); the right gripper above the side wall of the tray on the way to the container (1019, 1020). The
+reviewers state that contacts of a centimetre or two cannot be judged at full-frame size; the numbers are those of
+`tools/intersect.js` and `tools/cagewall.js`, with the limits given in the README.
+The combined video was built again from the same frames; it was checked with ffprobe and not looked at again frame by frame.
+
+### Still pictures of 28 December 2026
+
+The owner asked for a set of pictures from each video. The 21 pictures (seven per scene, `stills.md`) show video frames
+from free camera positions, so they were looked at as pictures of their own.
+
+First look: one independent AI reviewer run opened the 21 pictures of the first version of the set at full size, each with
+the sentence that is published with it; 0 high, 5 medium, 37 low. It found no certain intersection, no camera inside an
+object, no object cut open by the near plane, and the corner caption complete and readable on every picture.
+
+| Picture of the first version | Finding | What was done |
+|---|---|---|
+| Scene A, `two-arm-order-picking` (frame 1010) | Medium: the sentence said that both arms work at the shelf; one arm is at the shelf, the gripper of the other is hidden behind the robot | Sentence and file name corrected (`order-picking-at-lunch-peak`): one arm reaches into the shelf |
+| Scene A, `totes-at-the-packing-bench` (frame 1300) | Medium: the right gripper appears under the worktop of the bench and over one of its legs, which reads as a collision; not decidable from the picture | The bench check on every frame (`scene-a-bench.json`) reports no contact of the arms with the legs, the lower shelf or the cardboard stack. The arm does hang in front of the bench below the height of the worktop in its carrying pose, so the picture was replaced by a frame in which the robot turns to the bench and the arm is in free space (`order-totes-to-the-packing-bench`; frame 1250, after the second look frame 1262) |
+| Scene B, `new-case-into-the-shelf` (frame 830) | Medium: the weakest picture; only one arm and the lift column in view, cardboard backs fill the lower left | Taken again at frame 800 from the aisle at the robot's right (`new-case-to-the-shelf`): both grippers at the case, the free position on the shelf and the empty tray on the carrier are in view |
+| Scene B, `verify-the-placed-case` (frame 940) | Medium: the sentence said that the robot has moved back and looks at the placed case; the head is cut by the top edge and the arm hides the place | Taken again from further back and higher, with the whole robot (`verify-at-the-shelf`); the sentence names what is in view and does not claim that the placed case can be told from its neighbours |
+| Scene C, `bottle-handover-between-the-arms` (frame 556) | Medium: no handover in the picture; one gripper holds a bottle above the stock tote, the other is at the water facing | Sentence and file name corrected (`bottle-above-the-stock-tote`) |
+| Scene A, `hub-overview` (frame 100) and `pick-face-full` (frame 690) | Low: a weak overview (small robot, the blank back of a shelf row in the middle); the sentence of the second said "stands in front" while both grippers are at the shelf | Both replaced: `drive-to-the-pick-face` (frame 385) and `hub-at-lunch-peak` (frame 800) |
+| Scene B, `case-onto-the-carrier`; scene C, `carton-into-the-gap`, `crooked-bottle-corrected`, `stockout-found`, `aisle-ready` | Low: the sentence names something that the picture does not show clearly (the left carrier position, the stock tote, the bottle standing crooked, the robot in front of the empty facing, the end of the round) | Sentences corrected; two file names changed (`bottle-set-straight`, `aisle-near-the-end-of-the-round`) |
+| Most pictures | Low: places where a finger or an arm overlaps an object in the view and the depth cannot be read (given as undecided), parts of the robot or of an object cut by the edge of the picture, converging verticals of the wide angles | Not changed. None of the 21 frames lies in a frame range in which the measure reports a contact; the pictures show video frames from another side, with the limits of the measure given in the README |
+| Scene B, `case-grasp-seen-from-the-roll-cage` and two others | Low: the chest plate of the robot carries the marking "BOTSHARE" | Not changed: it is part of the robot model of the page and is in the videos as well |
+
+A triangle-level check of the arm vertices against every drawn part of the site, bars and furniture legs included, was
+tried for these pictures and dropped: it did not pass its own controls (with one version of its rule, points in free space
+above the shelf boards read as inside a solid). It is not part of the evidence and no result of it is used. Drawn parts
+without a box in the checks are covered only where a tool was written for them, as the README states.
+
+Second look: another reviewer run opened the 13 pictures that were new or had a new sentence after the first look; 0 high,
+4 medium, 33 low. No clear intersection in any picture, the caption complete on all.
+
+| Picture | Finding | What was done |
+|---|---|---|
+| Scene A, `order-totes-to-the-packing-bench` (frame 1250) | Medium, two items: the packing bench named in the sentence is only a strip at the right edge; the head of the robot lies over the body of the picker, and a pick shelf fills the left third | Taken again at frame 1262 from the end of the bench: the worktop is in the foreground at the right, the picker stands apart from the robot, both grippers are in view |
+| Scene C, `carton-into-the-gap` (frame 300) | Medium, two items: the camera is very close to the shelf, bottles and cans fill the left 40 % of the picture; neither a gap nor a held carton can be seen | Taken again from the other side of the robot and renamed `carton-to-the-muesli-facing`: first at frame 264, after the third look at frame 290 (see below) |
+| Scene B, `verify-at-the-shelf`; scene C, `bottle-set-straight`, `stockout-found` | Low: the sentence could say more exactly what is in view (the lowered arm, the open gripper, where the empty facing is) | Sentences corrected |
+| Scene A, `stock-tote-from-the-reserve-rack` | Low: the tote already stands on its riser, so the drawing motion cannot be seen | Not changed: the reviewer calls the sentence acceptable; in the video the tote reaches its place 20 frames after this frame |
+| Most pictures | Low: 16 places given as undecided overlaps (a finger tip over a tote wall, a case corner at a board of the roll cage, a gripper at the front edge of a shelf) and parts cut by the edge of the picture | Not changed, for the reason given in the table of the first look |
+| Whole set | Low: 10 of the 13 pictures show the robot from behind or from the rear quarter, and in most the base is cut by the bottom edge; little variety for a public page | Taken up in one picture: the one at the packing bench now shows the robot from the front quarter. Otherwise not changed: the robot faces the shelf it works on and the aisle is 1.5 m wide, so a camera in the aisle stands behind or beside the robot |
+
+Third look: a reviewer run opened the five pictures changed after the second look (two taken again, three with a new
+sentence); 0 high, 1 medium and 10 low rows in its table (the first line of its result file says 11). No cut line in any
+place it calls undecided; caption complete on all five.
+
+| Picture | Finding | What was done |
+|---|---|---|
+| Scene C, `carton-to-the-muesli-facing` (frame 264) | Medium: the carton on its way is in view, but the gripper that holds it is hidden behind the forearm of the other arm, so the carton reads as hanging under the forearm, and the grey spare tote in the foreground can be taken for the stock tote | Taken again at frame 290 from a nearer position on the same side: the carton is in the gripper of the placing arm in front of its facing, the free place at the front of the row is in view. In the video this is the moment after the handover: the left arm has brought the carton up from the stock tote, the right arm sets it into the facing |
+| Scene A, `order-totes-to-the-packing-bench` (frame 1262) | Low: a gripper is drawn over the rim of the blue tote behind the green one (undecided); only the label "Order B" can be read; the robot is seen from behind and above | Not changed: frame 1262 is in no contact range of the intersection measure, and the reviewer keeps the picture and the sentence |
+| Scene C, `bottle-set-straight` | Low: "closes" is motion that a still cannot show | Sentence corrected: "the open gripper is around the front bottle of the water facing, about to set it straight" |
+| Scene B, `verify-at-the-shelf`; scene C, `stockout-found` | Low: undecided overlaps (finger tips at the front edge of a shelf board, a gripper in front of the cartons of the shelf below); a letter of a product label shows beside the caption box | Not changed |
+
+Fourth look: a reviewer run opened the one picture taken again after the third look (`carton-to-the-muesli-facing`,
+frame 290); 0 high, 0 medium, 9 low, verdict keep. The low rows are places where the depth cannot be read in a still (one
+finger of the gripper is in view on the carton, the elbow stands in front of it), the robot parts in the foreground and a
+note on the sentence, which was taken up ("at the muesli facing" in place of "in front of the muesli facing"). One row
+asks whether the pale wrist housing of the arm is a transparency fault. An enlargement of the picture shows the shells
+opaque: nothing behind them shows through, the pale look is light on their upper faces and the rings are the facets of
+the mesh.
+
+State of the picture set after the four looks: every picture was opened by a reviewer run in the image that is committed.
+No look found a high item, and the last look at each changed picture found no medium item. Two sentences were changed
+after the last look at their picture, following the notes of that look (`bottle-set-straight`,
+`carton-to-the-muesli-facing`). The set was not looked at once more as a whole after the last changes, and no person has
+looked at it.
+
 ## Where the loop ended
 
 The task asks to repeat the pass until a full pass finds nothing. That point was not reached. The last full pass (pass 7,
@@ -490,3 +649,9 @@ and not of the videos. The owner of the repository saw such intersections in the
 corrects scenes A and C and lists what remains. Pass 8 looked at the new renders of scenes A and C only (0 high, 0 medium,
 13 low). It is not a full pass over all three scenes, and it did not come back empty either. No person has watched the new
 renders.
+
+Added with pass 9: scene B was corrected, rendered twice and looked at in full after each render (139 and 147 frames, three
+reviewer runs each). The look at the final render found 0 high, 0 medium and 3 low items and no visible intersection. It is
+a look at scene B only: scenes A and C were not looked at again, and their contacts of up to about 1 cm remain. A pass over
+all three scenes that finds nothing was not reached. No person has watched the new render of scene B, the rebuilt combined
+video or the still pictures.

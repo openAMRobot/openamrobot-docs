@@ -1,11 +1,12 @@
 {
- "check": "intersection measure with the drawn geometry (tools/intersect.js, run with tools/intersect_run.js), depth above 4 mm",
+ "check": "intersection measure with the drawn geometry (tools/intersect.js, run with tools/intersect_run.js), depth above 4 mm; tool as extended in review pass 9 (shelf-ready cases as walls and content instead of a solid box, cases standing on the robot, a held object against the base, the lift column and the chest equipment)",
  "state": "state before the correction (commit bbb4290 of the branch)",
  "scene": "C",
  "every_nth_frame": 1,
  "frames_checked": 1098,
  "shelf_products": 7752,
- "frames_with_contact": 117,
+ "fixed_cases": 0,
+ "frames_with_contact": 118,
  "deepest_mm": 49.5,
  "groups": [
   {
@@ -15,6 +16,14 @@
    "last_frame": 236,
    "samples": 7,
    "deepest_mm": 11.3
+  },
+  {
+   "pair": "held carton muesli / robot: arm profile / chest equipment",
+   "shot": 3,
+   "first_frame": 262,
+   "last_frame": 262,
+   "samples": 1,
+   "deepest_mm": 4
   },
   {
    "pair": "held carton muesli / shelf product carton",
