@@ -2,6 +2,12 @@
 
 All notable changes to the OpenAMRobot documentation site are recorded here. The format follows Keep a Changelog; the site has no version numbers, so entries are dated.
 
+## 2026-12-28
+
+### Changed
+
+- rc.2 is published (pre-release, 28 December 2026). The Home page and the Start here page offer the rc.2 installation first and keep the rc.1 quick start for the first demonstration. The rc.2 release information names the release page.
+
 ## 2026-12-27
 
 ### Added
