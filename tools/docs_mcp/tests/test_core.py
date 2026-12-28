@@ -119,7 +119,7 @@ class CoreTests(unittest.TestCase):
             core.Docs(str(d))
 
 
-@unittest.skipUnless(importlib.util.find_spec("mcp"), "mcp package not installed")
+@unittest.skipUnless(importlib.util.find_spec("mcp"), "mcp package not installed")  # optional package, added in #135
 class ProtocolTests(unittest.TestCase):
     def test_tools_are_read_only_and_bad_ref_is_an_error(self):
         from mcp.client import Client
