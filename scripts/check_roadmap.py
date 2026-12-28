@@ -26,7 +26,7 @@ parses them and fails when:
   light-look fallback and its frame probe included), or robot.html does not
   start with the Follow preset, Frames and Labels off and High quality on, or
   tints one arm, or model/model.js draws a light strip (an led material or a
-  cyan emissive colour) on the robot, or the robot page store video, pictures,
+  cyan emissive colour) on the robot, or the robot page grocery videos, pictures,
   thumbnails or contact sheet are missing, over their size limits, not
   labelled as simulation visualization, or push its first load over budget; or
   model/finish.json names an unknown material class or part;
@@ -68,13 +68,20 @@ EXPLODED_MAX_BYTES = 350 * 1024
 EXPLODED_CONTROLS = ["b-asm", "b-explode", "b-open", "b-cut", "b-reset", "b-nums", "b-hq", "b-tour", "b-pause", "b-stop", "b-rec"]
 MEDIA = ["media/openamrobot-2-tour-1080p.mp4", "media/openamrobot-2-tour-1080x1350.mp4"]
 MEDIA_MAX_BYTES = 15 * 1024 * 1024
-# robot.html: offline-rendered store video and pictures (simulation visualization)
-STORE_VIDEO = "media/openamrobot-2-store-1080p.mp4"
-STORE_POSTER = "media/openamrobot-2-store-1080p-poster.png"
-STORE_PICTURES = [("01_aisle_follow", (1920, 1080)), ("02_pick_side", (1920, 1080)), ("03_place_tote", (1920, 1080)),
-                  ("04_front_low", (1920, 1080)), ("05_store_overview", (1920, 1080)), ("06_dock", (1920, 1080)),
-                  ("02_pick_side_1080x1350", (1080, 1350)), ("04_front_low_1080x1350", (1080, 1350))]
+# robot.html: offline-rendered grocery videos and pictures (simulation visualization): media/<video>.mp4 with
+# media/<video>-poster.png and its pictures media/store/<name>.jpg with thumbnails. botshare.ai loads the first video, its
+# poster and the pictures 01, 02, 03 and 06_dock from these addresses: change the content, not the names.
+STORE_VIDEOS = {
+    "openamrobot-2-store-1080p": ["11_hub_reserve_rack", "01_aisle_follow", "12_hub_pick_face", "05_store_overview",
+                                  "02_pick_side", "03_place_tote", "13_hub_packing_bench"],
+    "openamrobot-2-store-case-exchange-1080p": ["21_case_grasp", "22_case_on_carrier", "23_case_drive",
+                                                "24_case_tray_out", "25_case_new_in", "26_case_verify", "27_case_collection"],
+    "openamrobot-2-store-morning-1080p": ["04_front_low", "31_morning_carton", "32_morning_stock_tote",
+                                          "33_morning_bottle_straight", "34_morning_misplaced_item", "35_morning_stockout", "36_morning_aisle"],
+}
+STORE_PICTURE_SIZE = (1920, 1080)
 STORE_SHEET = "media/store/contact_sheet.jpg"
+STORE_LINKED = ["media/store/06_dock.jpg"]  # not shown on the page, loaded by botshare.ai
 PICTURE_MAX_BYTES = 1000 * 1000
 THUMB_MAX_BYTES = 120 * 1000
 # payload budget of the 2 Nov 2026 update: default view at most 15 MB, High quality at most 40 MB
@@ -1104,39 +1111,44 @@ def jpeg_size(path):
 
 
 def check_store_media(root, html, err):
-    """robot.html: the store video (poster, preload none, download link), the pictures and their lazy
+    """robot.html: the grocery videos (poster, preload none, download link), their pictures and the lazy
     thumbnails, all labelled as simulation visualization, within their size limits and the first-load budget."""
     h = html["robot.html"]
-    full = os.path.join(root, STORE_VIDEO)
-    if not os.path.isfile(full):
-        err("robot.html", "store video %s is missing" % STORE_VIDEO)
-    elif os.path.getsize(full) > MEDIA_MAX_BYTES:
-        err("robot.html", "%s is %d bytes, over %d" % (STORE_VIDEO, os.path.getsize(full), MEDIA_MAX_BYTES))
-    poster = os.path.join(root, STORE_POSTER)
-    if not os.path.isfile(poster) or os.path.getsize(poster) > PICTURE_MAX_BYTES:
-        err("robot.html", "poster %s is missing or over %d bytes" % (STORE_POSTER, PICTURE_MAX_BYTES))
-    if 'src="%s"' % STORE_VIDEO not in h or 'href="%s" download' % STORE_VIDEO not in h:
-        err("robot.html", "the store video is not shown with a download link")
+    for name, pictures in STORE_VIDEOS.items():
+        video, poster = "media/%s.mp4" % name, "media/%s-poster.png" % name
+        full = os.path.join(root, video)
+        if not os.path.isfile(full):
+            err("robot.html", "store video %s is missing" % video)
+        elif os.path.getsize(full) > MEDIA_MAX_BYTES:
+            err("robot.html", "%s is %d bytes, over %d" % (video, os.path.getsize(full), MEDIA_MAX_BYTES))
+        fp = os.path.join(root, poster)
+        if not os.path.isfile(fp) or os.path.getsize(fp) > PICTURE_MAX_BYTES:
+            err("robot.html", "poster %s is missing or over %d bytes" % (poster, PICTURE_MAX_BYTES))
+        if 'src="%s"' % video not in h or 'href="%s" download' % video not in h:
+            err("robot.html", "%s is not shown with a download link" % video)
+        for picture in pictures:
+            pic, th = "media/store/%s.jpg" % picture, "media/store/thumbs/%s.jpg" % picture
+            fp, ft = os.path.join(root, pic), os.path.join(root, th)
+            if not os.path.isfile(fp):
+                err("robot.html", "picture %s is missing" % pic)
+                continue
+            if os.path.getsize(fp) > PICTURE_MAX_BYTES:
+                err("robot.html", "%s is %d bytes, over %d" % (pic, os.path.getsize(fp), PICTURE_MAX_BYTES))
+            if jpeg_size(fp) != STORE_PICTURE_SIZE:
+                err("robot.html", "%s is %s, not %d x %d" % ((pic, jpeg_size(fp)) + STORE_PICTURE_SIZE))
+            if not os.path.isfile(ft) or os.path.getsize(ft) > THUMB_MAX_BYTES:
+                err("robot.html", "thumbnail %s is missing or over %d bytes" % (th, THUMB_MAX_BYTES))
+            if not re.search(r'<a href="%s"><img data-src="%s"[^>]*loading="lazy"' % (re.escape(pic), re.escape(th)), h):
+                err("robot.html", "%s is not linked from a lazy-loaded thumbnail" % pic)
     for v in re.findall(r"<video\b[^>]*>", h):
         if 'preload="none"' not in v or "poster=" not in v:
             err("robot.html", "a video loads before it is played or has no poster")
-    if "Simulation visualization" not in h or "Not footage of the real robot" not in h:
-        err("robot.html", "the store video and pictures must be labelled as simulation visualization, not real-robot footage")
-    for name, (w, hh) in STORE_PICTURES:
-        pic, th = "media/store/%s.jpg" % name, "media/store/thumbs/%s.jpg" % name
-        fp = os.path.join(root, pic)
-        if not os.path.isfile(fp):
-            err("robot.html", "picture %s is missing" % pic)
-            continue
-        if os.path.getsize(fp) > PICTURE_MAX_BYTES:
-            err("robot.html", "%s is %d bytes, over %d" % (pic, os.path.getsize(fp), PICTURE_MAX_BYTES))
-        if jpeg_size(fp) != (w, hh):
-            err("robot.html", "%s is %s, not %d x %d" % (pic, jpeg_size(fp), w, hh))
-        ft = os.path.join(root, th)
-        if not os.path.isfile(ft) or os.path.getsize(ft) > THUMB_MAX_BYTES:
-            err("robot.html", "thumbnail %s is missing or over %d bytes" % (th, THUMB_MAX_BYTES))
-        if not re.search(r'<a href="%s"><img data-src="%s"[^>]*loading="lazy"' % (re.escape(pic), re.escape(th)), h):
-            err("robot.html", "%s is not linked from a lazy-loaded thumbnail" % pic)
+    for need in ("Simulation visualization", "Not footage of the real robot", "development targets", "no cycle time can be read"):
+        if need not in h:
+            err("robot.html", "the store videos and pictures must be labelled as simulation visualization, not real-robot footage (missing: %s)" % need)
+    for pic in STORE_LINKED:
+        if not os.path.isfile(os.path.join(root, pic)):
+            err("robot.html", "%s is missing (loaded by botshare.ai)" % pic)
     sheet = os.path.join(root, STORE_SHEET)
     if not os.path.isfile(sheet) or os.path.getsize(sheet) > PICTURE_MAX_BYTES:
         err("robot.html", "contact sheet %s is missing or over %d bytes" % (STORE_SHEET, PICTURE_MAX_BYTES))
@@ -1168,24 +1180,20 @@ def mp4_seconds(path):
 
 
 def check_store_video_text(root, html, err):
-    """robot.html: the text under the store video states the duration of the file and a speed that matches the
-    simulated time over that duration (the caption of the render carries the same speed)."""
-    full = os.path.join(root, STORE_VIDEO)
-    if not os.path.isfile(full):
-        return
-    m = re.search(r"no audio, ([\d.]+) s, ([\d.]+) MB; played at ([\d.]+)x speed \(([\d.]+) s of simulated time in ([\d.]+) s of video\)",
-                  html["robot.html"])
-    if not m:
-        err("robot.html", "the store video text does not state duration, size and speed")
-        return
-    dur = mp4_seconds(full)
-    stated, mb, speed, sim, vid = (float(v) for v in m.groups())
-    if dur is None or abs(stated - dur) > 0.1 or abs(vid - dur) > 0.1:
-        err("robot.html", "store video text says %.1f s, the file lasts %s s" % (stated, dur))
-    if abs(mb - os.path.getsize(full) / 1e6) > 0.05:
-        err("robot.html", "store video text says %.1f MB, the file is %d bytes" % (mb, os.path.getsize(full)))
-    if dur and abs(sim / dur - speed) > 0.05 * speed:
-        err("robot.html", "store video text says %gx speed, %.1f s of sim time in %.1f s is %.2fx" % (speed, sim, dur, sim / dur))
+    """robot.html: the text under each grocery video states the duration and the size of the file."""
+    for name in STORE_VIDEOS:
+        full = os.path.join(root, "media", name + ".mp4")
+        if not os.path.isfile(full):
+            continue
+        m = re.search(r'no audio, ([\d.]+) s, ([\d.]+) MB\. Download: <a href="media/%s\.mp4"' % re.escape(name), html["robot.html"])
+        if not m:
+            err("robot.html", "the text of %s does not state duration and size" % name)
+            continue
+        dur, (stated, mb) = mp4_seconds(full), (float(v) for v in m.groups())
+        if dur is None or abs(stated - dur) > 0.1:
+            err("robot.html", "text of %s says %.1f s, the file lasts %s s" % (name, stated, dur))
+        if abs(mb - os.path.getsize(full) / 1e6) > 0.05:
+            err("robot.html", "text of %s says %.1f MB, the file is %d bytes" % (name, mb, os.path.getsize(full)))
 
 
 def check_nav(p, html, err):

@@ -2,6 +2,13 @@
 
 All notable changes to the OpenAMRobot documentation site are recorded here. The format follows Keep a Changelog; the site has no version numbers, so entries are dated.
 
+## 2026-12-28
+
+### Changed
+
+- Robot page of the roadmap, "Video and pictures": three grocery videos (hub replenishment and order picking, shelf-ready case exchange, morning readiness) and 21 pictures replace the dark-store video and its eight pictures of 4 November 2026. Simulation visualization with hardware rev 4.6 issue 6 (interim); the robot steps are development targets. The first video, its poster and five pictures keep the addresses of the earlier files, because botshare.ai loads them from there.
+- `scripts/check_roadmap.py`: the store media check covers three videos, their posters, 21 pictures and the texts under the videos, with the same size limits as before.
+
 ## 2026-12-27
 
 ### Added
