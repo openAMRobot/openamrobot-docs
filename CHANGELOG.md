@@ -10,6 +10,7 @@ All notable changes to the OpenAMRobot documentation site are recorded here. The
 
 ### Changed
 
+- rc.2 installation page: the prerequisites say that ROS 2 Jazzy does not have to be installed first (the script installs it), as the reviewer noted.
 - Menu: the rc.2 release information and installation pages are listed under "Try the Digital Twin" (the section was named "(rc.1)").
 
 ## 2026-12-08
