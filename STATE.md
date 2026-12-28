@@ -243,11 +243,11 @@ Not yet done, and why: (1) `scripts/roadmap_model/build.py` was not rerun: the s
 
 Branch `media/grocery-videos` from `main` at `c7a2f49`. Evidence: `evidence/2026-12-28-grocery-videos/README.md`. Media files only.
 
-- `docs/assets/roadmap/media/grocery/`: three videos of OpenAMRobot 2.0 in grocery sites (hub replenishment and picking, shelf-ready case exchange, morning readiness), one poster for each and 21 still pictures in `stills/`. 1920 x 1080. Every frame and picture carries the caption "OpenAMRobot 2.0, simulation visualization". Made by an AI tool; nothing in them is tested, measured, certified or deployed.
+- `evidence/2026-12-28-grocery-videos/media/`: three videos of OpenAMRobot 2.0 in grocery sites (hub replenishment and picking, shelf-ready case exchange, morning readiness), one poster for each and 21 still pictures in `stills/`. 1920 x 1080. Every frame and picture carries the caption "OpenAMRobot 2.0, simulation visualization". Made by an AI tool; nothing in them is tested, measured, certified or deployed.
 - Copied without change from pull request 157. The scene code, the robot model, the checks and the review record are there; it is based on pull request 155 (roadmap update to hardware rev 4.6 issue 6, on hold) and waits for it.
 - The videos show hardware rev 4.6 issue 6 (interim). The pages of the site show rev23 until pull request 155 is merged.
 - The combined video (57 MB) is not in this repository's `main`: it repeats the three scenes and would stay in the Git history. It is meant for a video platform.
-- Open: no page shows the videos yet. `docs/reference/use-cases.md` says that grocery requirements belong to OpenAMRobot 3.0, the videos show OpenAMRobot 2.0; the text has to be settled before a page shows them. What such a page has to say is in the evidence README. Small finger contacts of up to about 1 cm remain in scenes A and C. No viewing of the final renders by a person is recorded.
+- Open: the media is stored outside the deployed site. Public use awaits a human playback check, docs-owner approval and publication context. `docs/reference/use-cases.md` says that grocery requirements belong to OpenAMRobot 3.0, the videos show OpenAMRobot 2.0; the text has to be settled before a page shows them. What such a page has to say is in the evidence README. Small finger contacts of up to about 1 cm remain in scenes A and C. No viewing of the final renders by a person is recorded.
 
 ## Owner handles
 

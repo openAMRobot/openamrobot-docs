@@ -4,7 +4,7 @@ Date: 28 December 2026. Media files only. Repository `openAMRobot/openamrobot-do
 `c7a2f49bc08b8fb0d70903912b448e6a492a7d30` (`main`).
 
 Three videos, their posters and 21 still pictures of OpenAMRobot 2.0 in generic grocery sites, in
-`docs/assets/roadmap/media/grocery/`: 27 files, 66,668,275 bytes. They are copied without change from pull request 157
+`evidence/2026-12-28-grocery-videos/media/`: 27 files, 66,668,275 bytes. They are copied without change from pull request 157
 (https://github.com/openAMRobot/openamrobot-docs/pull/157, commit `6302c0fb315173432b595b49c4d98ad461a56df8`), so that they do not wait for the roadmap
 update of pull request 155. The scene code, the robot model, the render commands, the checks and the review record stay in
 pull request 157.
@@ -12,7 +12,7 @@ pull request 157.
 Not included: the combined video (57,031,777 bytes). It repeats the three scenes, and a file of that size stays in the Git
 history for good. It is meant for a video platform; the documentation reviewer asked for this decision in pull request 157.
 
-No page of the site shows the videos or the pictures yet.
+The media lives outside the MkDocs source tree. Public use awaits a recorded human playback check and docs-owner approval of the context below.
 
 ## Videos
 
