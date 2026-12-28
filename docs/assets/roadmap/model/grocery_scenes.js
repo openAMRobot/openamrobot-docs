@@ -183,9 +183,9 @@
     };
     return act;
   }
-  function rollCage(b, x, y, yaw, o) {  // wire roll cage 720 x 800, 1.7 m
+  function rollCage(b, x, y, yaw, o) {  // wire roll cage 720 x 800, 1.7 m (o.w, o.d: another footprint)
     o = o || {};
-    var m = K.mat('#8e959c', .45, .6), base = K.mat('#4a5057', .6, .3), w = .72, d = .8, h = 1.7, i;
+    var m = K.mat('#8e959c', .45, .6), base = K.mat('#4a5057', .6, .3), w = o.w || .72, d = o.d || .8, h = 1.7, i;
     b.push(x, y, 0, yaw || 0);
     b.cbox('roll cage', base, 0, 0, .17, w, d, .04);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { b.cyl(K.mat('#22262a', .7), c[0] * (w / 2 - .07), c[1] * (d / 2 - .07), .075, .06, .04, 'y', 12); });

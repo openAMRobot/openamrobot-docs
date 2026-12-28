@@ -13,7 +13,7 @@
     // the shelf-ready case: 300 x 200 x 220 mm, open (low) front, six cartons with the narrow side out
     var CL = .30, CW = .20, CH = .22, CT = .006, PITCH_Y = CW + .017;
     // the case carrier (concept): plate top 355 mm above the floor, two case positions, 120 mm free centre channel
-    var PZ = .355, CYL = .16, XC = .34, XS = .42, XF = .64, GX = .18, HW = CW / 2 - CT / 2, PB = 60, ZT = PZ + CH - .015;
+    var PZ = .355, CYL = .16, XC = .34, XS = .385, XF = .64, GX = .18, HW = CW / 2 - CT / 2, PB = 60, ZT = PZ + CH - .015;
     var card = K.mat('#b58d5c', .9), cardIn = K.mat('#c9a573', .9), CASES = ['oats', 'tea', 'cocoa', 'pasta', 'muesli', 'rice'];
     function caseGeo(b, name, o) {  // origin: bottom centre; local x: length (open front at -x), y: width
       o = o || {};
@@ -38,7 +38,7 @@
       var g = new T.Group(), b = new K.Batch();
       caseGeo(b, name, o); b.build(g);
       var it = new K.Item(g, {kind: 'case', name: (o && o.label) || ('case ' + (name || 'empty'))});
-      it.size = [CL, CW, CH];
+      it.size = [CL, CW, CH]; it.caseEmpty = !!(o && o.empty);
       return it;
     }
     // ------------------------------------------------------------- site: discount store before opening, reduced lights
@@ -49,36 +49,42 @@
     var R1 = k.shelf(b, {name: 'shelf row 1', x: 3.0, y: 4.5, yaw: PI, len: 4.2, levels: ZB}), R2 = k.shelf(b, {name: 'shelf row 2', x: 4.5, y: 4.5, yaw: 0, len: 4.2, levels: ZB}),
       R3 = k.shelf(b, {name: 'shelf row 3', x: 5.3, y: 4.5, yaw: PI, len: 4.2, levels: ZB}), R4 = k.shelf(b, {name: 'shelf row 4', x: 6.8, y: 4.5, yaw: 0, len: 4.2, levels: ZB});
     var R0 = k.shelf(b, {name: 'shelf row 0', x: 1.5, y: 4.0, yaw: 0, len: 4.2, levels: ZB}), R5 = k.shelf(b, {name: 'shelf row 5', x: 8.3, y: 4.5, yaw: PI, len: 4.2, levels: ZB});
-    // goods in open-front shelf-ready cases, 17 mm apart; one middle-shelf position of row 2 holds an empty tray
-    var LY = function (i) { return -1.845 + i * PITCH_Y; }, TI = 9, TZ = .52, slotW = R2.W(.013 + CL / 2, LY(TI), TZ);
+    // goods in open-front shelf-ready cases, 17 mm apart; one middle-shelf position of row 2 holds an empty tray. Beside that
+    // position the gap is 45 mm (GW) on both sides, so that the outer finger of each gripper fits between the cases
+    var LY = function (i) { return -1.845 + i * PITCH_Y; }, TI = 9, TZ = .52, GW = .045, slotW = R2.W(.013 + CL / 2, LY(TI), TZ), fixed = [];
     [R0, R1, R2, R3, R4, R5].forEach(function (sh, si) {
       ZB.forEach(function (z, zi) {
         for (var i = 0; i < 18; i++) {
           if (sh === R2 && zi === 1 && i === TI) continue;
-          var w = sh.W(.013 + CL / 2, LY(i), z), name = sh === R2 && zi === 1 && Math.abs(i - TI) <= 2 ? 'oats' : CASES[(Math.floor(i / 3) + si * 2 + zi) % CASES.length];
-          b.push(w[0], w[1], z, sh.yaw); caseGeo(b, name); b.pop();
+          var wide = sh === R2 && zi === 1 ? (i < TI ? -1 : 1) * (GW - .017) : 0;
+          var w = sh.W(.013 + CL / 2, LY(i) + wide, z), name = sh === R2 && zi === 1 && Math.abs(i - TI) <= 2 ? 'oats' : CASES[(Math.floor(i / 3) + si * 2 + zi) % CASES.length];
+          b.push(w[0], w[1], z, sh.yaw); caseGeo(b, name); b.pop(); fixed.push([w[0], w[1], z, sh.yaw]);
         }
       });
     });
     // staging area near the back room door: an opened pallet, the roll cage with prepared light cases, the cardboard collection container
-    var CGX = 3.62, CGY = 8.7, ZC = .42, ZU = 1.15, BINX = 5.35, BINF = 8.4, YT = slotW[1];
-    k.rollCage(b, CGX, CGY, 0, {open: 'front'});
-    b.cbox('roll cage level', K.mat('#8e959c', .5, .5), CGX, CGY, ZC - .01, .7, .78, .02).cbox('roll cage level', K.mat('#8e959c', .5, .5), CGX, CGY, ZU - .01, .7, .78, .02);
-    [[CGX - .13, CGY - .08, .19, 'tea'], [CGX + .13, CGY - .08, .19, 'cocoa'], [CGX + .13, CGY - .07, ZU, 'pasta']].forEach(function (c) { b.push(c[0], c[1], c[2], PI / 2); caseGeo(b, c[3]); b.pop(); });
+    // The roll cage stands with its open long side to the aisle: 800 mm wide, 720 mm deep. The robot takes the case at
+    // x = 3.75, and with the 720 mm side to the aisle the right wall of the cage (x = 3.98) was 0.23 m from the centre line of
+    // the robot: the outer finger of the right gripper went through it. Now that wall is at x = 4.06; the left wall and the front are where they were.
+    var CGW = .8, CGD = .72, CGX = 3.26 + CGW / 2, CGY = 8.3 + CGD / 2, ZC = .42, ZU = 1.15, BINX = 5.35, BINF = 8.4, YT = slotW[1];
+    k.rollCage(b, CGX, CGY, 0, {open: 'front', w: CGW, d: CGD});
+    b.cbox('roll cage level', K.mat('#8e959c', .5, .5), CGX, CGY, ZC - .01, CGW - .02, CGD - .02, .02).cbox('roll cage level', K.mat('#8e959c', .5, .5), CGX, CGY, ZU - .01, CGW - .02, CGD - .02, .02);
+    [[3.49, 8.62, .19, 'tea'], [3.75, 8.62, .19, 'cocoa'], [3.75, 8.63, ZU, 'pasta']].forEach(function (c) { b.push(c[0], c[1], c[2], PI / 2); caseGeo(b, c[3]); b.pop(); fixed.push([c[0], c[1], c[2], PI / 2]); });
     k.pallet(b, 2.1, 8.35, 0);
     k.dock(b, 6.2, 9.07, 0);  // the robot's charging dock with power, at the north wall
     [[1.75, 8.15, .144, 'rice'], [2.05, 8.5, .144, 'muesli'], [2.45, 8.2, .144, 'tea'], [1.8, 8.55, .144, 'cocoa'], [2.0, 8.3, .364, 'rice']].forEach(function (c, i) { b.push(c[0], c[1], c[2], PI / 2 + (i % 2 ? .06 : -.04)); caseGeo(b, c[3]); b.pop(); });
     b.box(K.mat('#cfd8dc', .3, 0), 2.62, 8.62, .2, .5, .34, .012);  // the removed stretch film
     // back room door in the north wall
     b.box(K.mat('#4b5661', .7), .95, 9.17, 1.05, 1.1, .05, 2.1).box(K.mat('#2b3139', .6), .95, 9.14, 1.05, .04, .03, 2.1).box(K.mat('#c9ced3', .4, .6), 1.38, 9.13, 1.05, .03, .04, .16);
-    // cardboard collection container: low front, flattened cardboard inside
+    // cardboard collection container, flattened cardboard inside. Its front (0.33 m) is lower than the carrier plate (0.355 m):
+    // the tray on the carrier reaches over it when the robot stands at the container
     var bin = K.mat('#6a7a59', .8), bw = .8, bd = .7;
     b.push(BINX, BINF + bd / 2, 0, 0);
-    b.cbox('collection container', bin, 0, -bd / 2 + .004, .225, bw, .008, .45).cbox('collection container', bin, 0, bd / 2 - .004, .31, bw, .008, .62);
+    b.cbox('collection container', bin, 0, -bd / 2 + .004, .165, bw, .008, .33).cbox('collection container', bin, 0, bd / 2 - .004, .31, bw, .008, .62);
     b.cbox('collection container', bin, -bw / 2 + .004, 0, .31, .008, bd, .62).cbox('collection container', bin, bw / 2 - .004, 0, .31, .008, bd, .62);
     b.box(K.mat('#3d4636', .8), 0, 0, .02, bw, bd, .04);
     for (var ci = 0; ci < 6; ci++) b.push(.03 * (ci % 3 - 1), .02 * (ci % 2), .05 + ci * .024, .08 * (ci % 3 - 1)).box(ci % 2 ? card : cardIn, 0, 0, 0, .66, .56, .02).pop();
-    b.box(K.mat('#f4f5f6', .6), 0, -bd / 2 - .0006, .3, .3, .001, .1).box(K.mat('#3d4636', .6), 0, -bd / 2 - .0012, .3, .2, .001, .03);
+    b.box(K.mat('#f4f5f6', .6), 0, -bd / 2 - .0006, .2, .3, .001, .1).box(K.mat('#3d4636', .6), 0, -bd / 2 - .0012, .2, .2, .001, .03);
     b.pop();
     b.build(K.world);
 
@@ -96,8 +102,10 @@
       cb.build(g); K.robot.g.add(g);
     })();
     // the three cases that move, and the case the team stages in step 1
+    // the damaged case stands 0.16 m deeper on the roll cage level than the case the robot takes, clear of that case's way out
+    var BD = .16;
     var nc = caseItem('oats', {label: 'case, oats'}), bad = caseItem('oats', {damaged: true, label: 'damaged case'}), tray = caseItem('oats', {empty: true, label: 'empty tray'}), up = caseItem('tea');
-    nc.at(3.75, 8.313 + CL / 2, ZC, PI / 2); bad.at(3.44, 8.313 + CL / 2 + .01, ZC, PI / 2 + .05); tray.at(slotW[0], slotW[1], TZ, 0);
+    nc.at(3.75, 8.313 + CL / 2, ZC, PI / 2); bad.at(3.44, 8.313 + CL / 2 + BD, ZC, PI / 2 + .05); tray.at(slotW[0], slotW[1], TZ, 0);
     var slot = new K.Item(new T.Object3D(), {kind: 'slot', name: 'free space'}); slot.size = [CL, CW, CH]; slot.at(slotW[0], slotW[1], TZ, 0);
 
     // ------------------------------------------------------------- two-arm handling: one gripper on each side wall
@@ -109,23 +117,33 @@
       K.armGoal('L', hnd('L', XC + .04, CYL, .1), o || {label: 'ready'}); K.armGoal('R', hnd('R', XC + .04, -CYL, .1), o || {label: 'ready'});
       K.sync(['L', 'R']);
     }
-    function grasp(x, cy, far, label) {
+    function grasp(x, cy, far, label, d, pre) {  // d: hands raised by d against the shoulders (far reach)
+      // pre: the hands first go on straight lines to a point at this x, at the height of the approach, and from there
+      // straight to the place over the side walls, so that no finger swings through a neighbouring case
       var ax = far ? -.04 : .06;
+      d = d || 0;
       K.sync(['L', 'R']);
-      K.armGoal('L', hnd('L', x + ax, cy, .07), {label: 'over ' + label}); K.armGoal('R', hnd('R', x + ax, cy, .07), {label: 'over ' + label});
+      if (pre) { both(pre, cy, d + .07, {v: .16, label: 'in front of ' + label}); both(x + ax, cy, d + .07, {v: .14, label: 'over ' + label}); }
+      else { K.armGoal('L', hnd('L', x + ax, cy, d + .07), {label: 'over ' + label}); K.armGoal('R', hnd('R', x + ax, cy, d + .07), {label: 'over ' + label}); }
       K.sync(['L', 'R']);
       K.grip('L', .03, .3, K.tl.c.L - .6); K.grip('R', .03, .3, K.tl.c.R - .6);
-      both(x, cy, 0, {v: .09, label: 'onto the side walls of ' + label});
+      both(x, cy, d, {v: .09, label: 'onto the side walls of ' + label});
       K.grip('L', .008, .35); K.grip('R', .008, .35); K.sync(['L', 'R']);
       return K.now();
     }
-    function release(x, cy, far) {
+    function release(x, cy, far, d) {
       K.sync(['L', 'R']);
       K.grip('L', .03, .3); K.grip('R', .03, .3); K.sync(['L', 'R']);
-      both(x + (far ? -.04 : .06), cy, .07, {v: .14, label: 'off the side walls'});
+      both(x + (far ? -.04 : .06), cy, (d || 0) + .07, {v: .14, label: 'off the side walls'});
     }
     function liftTo(sh) { K.sync(); K.lift(sh); K.sync(); }
     var LC = .99 + ZC - PZ, LS = .99 + TZ - PZ, LO = .99 + CH + .03, LB = .99 + .47 - PZ;  // lift: cage level, shelf level, over a case on the carrier, over the container front
+    // Far reach. The cases on the carrier reach 33 mm past the front of the base. The robot therefore stops DS (shelf) and
+    // DC (roll cage) further back than the base alone would need, so that these cases stay in front of the shelf board and
+    // of the cage level. The hands then work FS or FC higher against the shoulders (the lift stands lower by the same
+    // amount), which is what lets the arms reach that far. A case is pulled back to XS before it moves sideways: there its
+    // front is out of the row of cases on the shelf and its rear end is still in front of the lift column.
+    var DS = .06, DC = .02, FS = .08, FC = .06, XFS = XF + DS, XFC = XF + DC, XP = .46;  // XP: hands in front of the shelf, 6 cm before the fronts of the cases
 
     // ------------------------------------------------------------- timeline
     K.init({x: 5.75, y: 7.45, yaw: PI, hp: 2});  // waits 2.26 m (centre to centre) from where the team stages the last case, head camera level
@@ -136,61 +154,64 @@
     K.turn(-PI / 2, .7);
     K.mark('facedCage');
     K.head(K.now() - 2.5, 46, 1.5);
-    K.sync(['Z'], K.marks.atCage0); K.lift(LC);
-    K.drive(.4035, .25);
+    K.sync(['Z'], K.marks.atCage0); K.lift(LC - FC);
+    K.drive(.4035 - DC, .25);
     K.sync();
     K.mark('docked');
     K.wait(['B', 'Z', 'L', 'R'], 1.5);
     // step 4: bring it to the shelf. Both arms lift the case and set it on the left carrier position
-    grasp(XF, 0, true, 'the case');
+    grasp(XFC, 0, true, 'the case', FC);
     K.mark('caseGrip');
     K.attach(nc, 'L', K.now() - .05);
-    liftTo(LC + .03);
-    both(XS, 0, 0); both(XS, CYL, 0); both(XC, CYL, 0, {v: .1});
+    liftTo(LC - FC + .03);
+    both(XS, 0, FC); both(XS, CYL, FC); both(XC, CYL, FC, {v: .1});
     liftTo(.99);
+    both(XC, CYL, 0, {v: .08, label: 'down onto the carrier'});
     K.attach(nc, 'base', K.now(), {p: [XC - GX + CL / 2, CYL, PZ], yaw: 0});
     release(XC, CYL, false); ready();
     K.sync();
     K.mark('caseOn');
     K.head(K.now(), 14, 1.2);
-    K.drive(-.4035, .3);
+    K.drive(-(.4035 - DC), .3);
     K.turn(-PI, .7);
     K.path([['l', 7.45 - YT]], .8);
     K.mark('atShelf0');
     K.turn(PI / 2, .7);
     K.mark('facedShelf');
     K.head(K.now() - 2, 58, 1.5);
-    K.sync(['Z'], K.marks.atShelf0 - 5); K.lift(LS);
-    K.drive(.3035, .25);
+    K.sync(['Z'], K.marks.atShelf0 - 5); K.lift(LS - FS);
+    K.drive(.3035 - DS, .25);
     K.sync();
     K.mark('atShelf');
     K.wait(['B', 'Z', 'L', 'R'], 1.0);
     // step 5: prepare the shelf. Both arms pull the empty tray out and set it on the right carrier position
-    grasp(XF, 0, true, 'the empty tray');
+    grasp(XFS, 0, true, 'the empty tray', FS, XP);
     K.mark('trayGrip');
     K.attach(tray, 'L', K.now() - .05);
-    liftTo(LO);
-    both(XS, 0, 0); both(XS, -CYL, 0); both(XC, -CYL, 0, {v: .1});
+    liftTo(LO - FS);
+    both(XS, 0, FS); both(XS, -CYL, FS); both(XC, -CYL, FS, {v: .1});
     liftTo(.99);
+    both(XC, -CYL, 0, {v: .08, label: 'down onto the carrier'});
     K.attach(tray, 'base', K.now(), {p: [XC - GX + CL / 2, -CYL, PZ], yaw: 0});
     release(XC, -CYL, false);
     K.mark('trayOn');
     // step 6: place the case. Both arms grip the new case (the right gripper works through the centre channel), the lift raises it
-    grasp(XC, CYL, false, 'the new case');
+    grasp(XC, CYL, false, 'the new case', 0, XC + .06);
     K.mark('caseGrip2');
     K.attach(nc, 'L', K.now() - .05);
-    liftTo(LO);
+    both(XC, CYL, FS, {v: .08, label: 'up from the carrier'});
+    liftTo(LO - FS);
     K.mark('caseUp');
-    both(XS, CYL, 0, {v: .1}); both(XS, 0, 0); both(XF, 0, 0, {v: .1});
+    both(XS, CYL, FS, {v: .1}); both(XS, 0, FS); both(XFS, 0, FS, {v: .1});
     K.mark('caseIn');
-    liftTo(LS);
+    liftTo(LS - FS);
     K.attach(nc, 'world', K.now(), {p: slotW, yaw: 0});
     K.mark('casePlaced');
-    release(XF, 0, true); ready();
+    release(XFS, 0, true, FS); both(XP, 0, FS + .07, {v: .16, label: 'back out of the shelf'}); ready();
     K.sync();
     K.mark('handsOff');
     // step 7: verify. The robot backs off a little so that the head camera sees the whole position
-    K.drive(-.2, .2);
+    K.drive(-(.2 - DS), .2);
     K.head(K.now() - 1.5, 42, 1.2);
     K.sync();
     K.wait(['B', 'Z', 'L', 'R'], 5);
@@ -234,10 +255,10 @@
     up.on(staff.hand, .02, 0, -.11, 0);
     staff.key('carry', -1e3, .1, 1); staff.key('hz', -1e3, .1, 1.1, 1.1); staff.key('hx', -1e3, .1, .34, .34);
     var ts = staff.go(.2, 2.95, 7.55, null, .8);  // clear of the pallet corner
-    ts = staff.go(ts, CGX - .13, 7.78, null, .8);
+    ts = staff.go(ts, 3.49, 7.78, null, .8);
     ts = staff.turn(ts, PI / 2, .5);
     staff.key('hx', ts, .7, .66); staff.key('hz', ts, .7, ZU + .13);
-    K.attach(up, 'world', ts + .9, {p: [CGX - .13, 8.313 + CL / 2 + .11, ZU], yaw: PI / 2}, {quiet: true, settle: .25});
+    K.attach(up, 'world', ts + .9, {p: [3.49, 8.313 + CL / 2 + .11, ZU], yaw: PI / 2}, {quiet: true, settle: .25});
     staff.key('hx', ts + 1.2, .6, .36); staff.key('hz', ts + 1.2, .6, 1.0); staff.key('carry', ts + 1.4, .6, 0);
     ts = staff.go(ts + 1.9, 2.95, 7.5, null, .9);  // round the pallet to the back room door, not across it
     ts = staff.go(ts, 1.15, 7.45, null, .9);
@@ -248,7 +269,7 @@
     var tx = m.atBin + .8;
     ts = staff.go(tx, 1.15, 7.45, null, .9);
     ts = staff.go(ts, 2.95, 7.5, null, .9);
-    ts = staff.go(ts, 3.44, 7.74, null, .9);
+    ts = staff.go(ts, 3.44, 7.74 + BD - .01, null, .9);
     ts = staff.turn(ts, PI / 2, .5);
     staff.key('carry', ts, .6, 1); staff.key('hx', ts, .8, .64); staff.key('hz', ts, .8, ZC + .15);
     K.attach(bad, staff.hand, ts + 1.0, {p: [.1, 0, -.13], yaw: 0}, {quiet: true, settle: .3});
@@ -311,7 +332,7 @@
     K.lower(s4.v0 + 2.4, 3.4, 'Replace the case, not every single product.');
     K.lower(s6.v0 + .4, 4.2, 'Prepared light cases first. Two-arm handling towards 10 to 12 kg is an engineering target.');
     K.lower(s8b.v0 + 1.3, 3.5, 'We measure the complete process, not just the robot\'s speed.');
-    K.event(s8b.v0 + 2.2, 3.5, '1 open exception: damaged case, handed to the team');
+    K.event(s8b.v0 + 2.6, 3.1, '1 open exception: damaged case, handed to the team');  // starts when the head of the staff figure has passed the place of the box
     // head camera view: phase chip, detection frames, ticks
     K.phase(s1.v0, K.vt(s3, m.facedCage), 'Perceive'); K.phase(K.vt(s3, m.facedCage), s4.v0, 'Decide'); K.phase(s4.v0, K.vt(s4b, m.atShelf0), 'Act');
     K.phase(K.vt(s4b, m.atShelf0), s5.v0, 'Perceive'); K.phase(s5.v0, s7.v0, 'Act'); K.phase(s7.v0, s8.v0, 'Verify'); K.phase(s8.v0, K.vt(s8c, m.dropped + 1.5), 'Act'); K.phase(K.vt(s8c, m.dropped + 1.5), s9.v0 + s9.dur, 'Verify');
@@ -323,7 +344,7 @@
     K.detect(s7.v0 + .5, s7.v0 + s7.dur, nc, 'case: oats');
     K.tick(s7.v0 + .9, s7.v0 + s7.dur, 'Product: oats'); K.tick(s7.v0 + 1.5, s7.v0 + s7.dur, 'Quantity: 6'); K.tick(s7.v0 + 2.1, s7.v0 + s7.dur, 'Position: correct');
     K.tick(K.vt(s8c, m.dropped + 1.5), s9.v0 + s9.dur, 'Empty tray: cleared');
-    K.B = {s: [s1, s2, s3, s4, s4b, s5, s6, s7, s8, s8b, s8c, s9], nc: nc, tray: tray, bad: bad, staff: staff, dims: {PZ: PZ, CL: CL, CW: CW, CH: CH, XC: XC, XF: XF, pitch: PB, channel: 2 * (CYL - CW / 2)}};
+    K.B = {s: [s1, s2, s3, s4, s4b, s5, s6, s7, s8, s8b, s8c, s9], nc: nc, tray: tray, bad: bad, staff: staff, cases: fixed, dims: {PZ: PZ, CL: CL, CW: CW, CH: CH, CT: CT, XC: XC, X0: XC - GX, X1: XC - GX + CL, XF: XF, XFS: XFS, XFC: XFC, pitch: PB, channel: 2 * (CYL - CW / 2)}};
     void R1; void R3; void R4; void R5; void R0;
   };
 })();
