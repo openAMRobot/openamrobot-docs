@@ -1,0 +1,475 @@
+{
+ "check": "intersection measure with the drawn geometry (tools/intersect.js, run with tools/intersect_run.js), depth above 4 mm; tool as extended in review pass 9 (shelf-ready cases as walls and content instead of a solid box, cases standing on the robot, a held object against the base, the lift column and the chest equipment)",
+ "state": "state before the correction (commit bbb4290 of the branch)",
+ "scene": "A",
+ "every_nth_frame": 1,
+ "frames_checked": 1293,
+ "shelf_products": 2981,
+ "fixed_cases": 0,
+ "frames_with_contact": 194,
+ "deepest_mm": 63.2,
+ "groups": [
+  {
+   "pair": "left finger 1 / carton oats",
+   "shot": 4,
+   "first_frame": 427,
+   "last_frame": 438,
+   "samples": 12,
+   "deepest_mm": 11.3
+  },
+  {
+   "pair": "held carton oats / robot: arm profile / chest equipment",
+   "shot": 4,
+   "first_frame": 481,
+   "last_frame": 481,
+   "samples": 1,
+   "deepest_mm": 7
+  },
+  {
+   "pair": "held carton oats / shelf product carton",
+   "shot": 4,
+   "first_frame": 522,
+   "last_frame": 527,
+   "samples": 6,
+   "deepest_mm": 24
+  },
+  {
+   "pair": "held carton oats / shelf row 2 shelf at 0.86",
+   "shot": 4,
+   "first_frame": 522,
+   "last_frame": 523,
+   "samples": 2,
+   "deepest_mm": 16.8
+  },
+  {
+   "pair": "right finger 2 / shelf product carton",
+   "shot": 4,
+   "first_frame": 539,
+   "last_frame": 549,
+   "samples": 11,
+   "deepest_mm": 9.9
+  },
+  {
+   "pair": "left finger 1 / carton oats",
+   "shot": 4,
+   "first_frame": 570,
+   "last_frame": 583,
+   "samples": 14,
+   "deepest_mm": 11.3
+  },
+  {
+   "pair": "held carton oats / shelf row 2 shelf at 0.86",
+   "shot": 5,
+   "first_frame": 597,
+   "last_frame": 600,
+   "samples": 4,
+   "deepest_mm": 14.6
+  },
+  {
+   "pair": "held carton oats / carton oats",
+   "shot": 5,
+   "first_frame": 599,
+   "last_frame": 610,
+   "samples": 15,
+   "deepest_mm": 63.2
+  },
+  {
+   "pair": "right finger 1 / carton oats",
+   "shot": 5,
+   "first_frame": 602,
+   "last_frame": 602,
+   "samples": 1,
+   "deepest_mm": 4.3
+  },
+  {
+   "pair": "left finger 2 / shelf row 2 shelf at 0.86",
+   "shot": 5,
+   "first_frame": 607,
+   "last_frame": 609,
+   "samples": 3,
+   "deepest_mm": 11.5
+  },
+  {
+   "pair": "right finger 2 / carton oats",
+   "shot": 5,
+   "first_frame": 630,
+   "last_frame": 647,
+   "samples": 18,
+   "deepest_mm": 9.9
+  },
+  {
+   "pair": "held carton oats / shelf row 2 shelf at 0.86",
+   "shot": 6,
+   "first_frame": 651,
+   "last_frame": 652,
+   "samples": 2,
+   "deepest_mm": 13.4
+  },
+  {
+   "pair": "held carton oats / carton oats",
+   "shot": 6,
+   "first_frame": 652,
+   "last_frame": 658,
+   "samples": 9,
+   "deepest_mm": 56.6
+  },
+  {
+   "pair": "left finger 2 / shelf product carton",
+   "shot": 6,
+   "first_frame": 657,
+   "last_frame": 660,
+   "samples": 4,
+   "deepest_mm": 14.1
+  },
+  {
+   "pair": "left finger 2 / shelf row 2 shelf at 0.86",
+   "shot": 6,
+   "first_frame": 660,
+   "last_frame": 661,
+   "samples": 2,
+   "deepest_mm": 12.1
+  },
+  {
+   "pair": "right finger 2 / carton oats",
+   "shot": 6,
+   "first_frame": 667,
+   "last_frame": 677,
+   "samples": 11,
+   "deepest_mm": 9.8
+  },
+  {
+   "pair": "right finger 2 / carton oats",
+   "shot": 6,
+   "first_frame": 691,
+   "last_frame": 696,
+   "samples": 6,
+   "deepest_mm": 28
+  },
+  {
+   "pair": "right finger 1 / shelf row 2 shelf at 0.86",
+   "shot": 6,
+   "first_frame": 696,
+   "last_frame": 697,
+   "samples": 2,
+   "deepest_mm": 12.5
+  },
+  {
+   "pair": "right finger 1 / carton oats",
+   "shot": 6,
+   "first_frame": 696,
+   "last_frame": 696,
+   "samples": 1,
+   "deepest_mm": 4.7
+  },
+  {
+   "pair": "right finger 2 / shelf row 2 shelf at 0.86",
+   "shot": 6,
+   "first_frame": 699,
+   "last_frame": 700,
+   "samples": 2,
+   "deepest_mm": 12.5
+  },
+  {
+   "pair": "left finger 1 / shelf product carton",
+   "shot": 8,
+   "first_frame": 905,
+   "last_frame": 918,
+   "samples": 14,
+   "deepest_mm": 14.3
+  },
+  {
+   "pair": "left finger 2 / shelf product carton",
+   "shot": 8,
+   "first_frame": 905,
+   "last_frame": 923,
+   "samples": 17,
+   "deepest_mm": 14.3
+  },
+  {
+   "pair": "right link 7 / shelf row 1 shelf at 0.86",
+   "shot": 8,
+   "first_frame": 910,
+   "last_frame": 916,
+   "samples": 7,
+   "deepest_mm": 12.5
+  },
+  {
+   "pair": "right link 7 / shelf product can",
+   "shot": 8,
+   "first_frame": 912,
+   "last_frame": 920,
+   "samples": 9,
+   "deepest_mm": 29
+  },
+  {
+   "pair": "right finger 2 / shelf row 1 shelf at 0.86",
+   "shot": 8,
+   "first_frame": 913,
+   "last_frame": 918,
+   "samples": 6,
+   "deepest_mm": 12.5
+  },
+  {
+   "pair": "right finger 1 / shelf row 1 shelf at 0.86",
+   "shot": 8,
+   "first_frame": 915,
+   "last_frame": 919,
+   "samples": 5,
+   "deepest_mm": 12.5
+  },
+  {
+   "pair": "right finger 2 / shelf product can",
+   "shot": 8,
+   "first_frame": 915,
+   "last_frame": 950,
+   "samples": 43,
+   "deepest_mm": 23.8
+  },
+  {
+   "pair": "right link 7 / can beans",
+   "shot": 8,
+   "first_frame": 918,
+   "last_frame": 922,
+   "samples": 5,
+   "deepest_mm": 27.2
+  },
+  {
+   "pair": "right finger 2 / can beans",
+   "shot": 8,
+   "first_frame": 918,
+   "last_frame": 923,
+   "samples": 6,
+   "deepest_mm": 28.9
+  },
+  {
+   "pair": "right finger 1 / shelf product can",
+   "shot": 8,
+   "first_frame": 919,
+   "last_frame": 922,
+   "samples": 4,
+   "deepest_mm": 20.8
+  },
+  {
+   "pair": "right link 7 / shelf product can",
+   "shot": 8,
+   "first_frame": 933,
+   "last_frame": 938,
+   "samples": 6,
+   "deepest_mm": 7
+  },
+  {
+   "pair": "held can beans / shelf row 1 shelf at 0.86",
+   "shot": 8,
+   "first_frame": 952,
+   "last_frame": 952,
+   "samples": 1,
+   "deepest_mm": 4.3
+  },
+  {
+   "pair": "left finger 2 / shelf row 1 shelf at 0.86",
+   "shot": 8,
+   "first_frame": 983,
+   "last_frame": 983,
+   "samples": 1,
+   "deepest_mm": 7.3
+  },
+  {
+   "pair": "left finger 2 / can corn",
+   "shot": 8,
+   "first_frame": 983,
+   "last_frame": 985,
+   "samples": 3,
+   "deepest_mm": 10.7
+  },
+  {
+   "pair": "left finger 2 / shelf product can",
+   "shot": 8,
+   "first_frame": 985,
+   "last_frame": 1003,
+   "samples": 17,
+   "deepest_mm": 16.2
+  },
+  {
+   "pair": "left link 7 / shelf product can",
+   "shot": 8,
+   "first_frame": 996,
+   "last_frame": 1001,
+   "samples": 6,
+   "deepest_mm": 6.5
+  },
+  {
+   "pair": "right finger 1 / shelf product carton",
+   "shot": 8,
+   "first_frame": 1038,
+   "last_frame": 1047,
+   "samples": 10,
+   "deepest_mm": 14.3
+  },
+  {
+   "pair": "right finger 2 / shelf product carton",
+   "shot": 8,
+   "first_frame": 1038,
+   "last_frame": 1047,
+   "samples": 10,
+   "deepest_mm": 14.3
+  },
+  {
+   "pair": "held carton pasta / shelf product carton",
+   "shot": 8,
+   "first_frame": 1059,
+   "last_frame": 1059,
+   "samples": 1,
+   "deepest_mm": 5.8
+  },
+  {
+   "pair": "left finger 2 / shelf row 2 shelf at 0.86",
+   "shot": 9,
+   "first_frame": 1103,
+   "last_frame": 1103,
+   "samples": 1,
+   "deepest_mm": 6.3
+  },
+  {
+   "pair": "right finger 2 / shelf row 2 shelf at 0.86",
+   "shot": 9,
+   "first_frame": 1103,
+   "last_frame": 1103,
+   "samples": 1,
+   "deepest_mm": 6.2
+  },
+  {
+   "pair": "left finger 2 / shelf product bottle",
+   "shot": 9,
+   "first_frame": 1104,
+   "last_frame": 1119,
+   "samples": 18,
+   "deepest_mm": 25.1
+  },
+  {
+   "pair": "right finger 2 / shelf product bottle",
+   "shot": 9,
+   "first_frame": 1104,
+   "last_frame": 1119,
+   "samples": 18,
+   "deepest_mm": 25.1
+  },
+  {
+   "pair": "left link 7 / shelf row 2 shelf at 1.20",
+   "shot": 9,
+   "first_frame": 1108,
+   "last_frame": 1118,
+   "samples": 5,
+   "deepest_mm": 6.6
+  },
+  {
+   "pair": "right link 7 / shelf row 2 shelf at 1.20",
+   "shot": 9,
+   "first_frame": 1108,
+   "last_frame": 1118,
+   "samples": 5,
+   "deepest_mm": 6.6
+  },
+  {
+   "pair": "left link 7 / shelf product bottle",
+   "shot": 9,
+   "first_frame": 1111,
+   "last_frame": 1114,
+   "samples": 4,
+   "deepest_mm": 15
+  },
+  {
+   "pair": "right link 7 / shelf product bottle",
+   "shot": 9,
+   "first_frame": 1111,
+   "last_frame": 1114,
+   "samples": 4,
+   "deepest_mm": 15
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "name": "title card",
+   "f0": 0,
+   "f1": 48,
+   "card": true
+  },
+  {
+   "i": 1,
+   "name": "establishing: hub, the robot drives to the reserve rack",
+   "f0": 48,
+   "f1": 156,
+   "card": false
+  },
+  {
+   "i": 2,
+   "name": "turn to face the rack; the left arm draws the stock tote ont",
+   "f0": 156,
+   "f1": 312,
+   "card": false
+  },
+  {
+   "i": 3,
+   "name": "tracking: drive to the pick face; head camera and base front",
+   "f0": 312,
+   "f1": 420,
+   "card": false
+  },
+  {
+   "i": 4,
+   "name": "close: left arm takes a carton, right arm sets the previous ",
+   "f0": 420,
+   "f1": 588,
+   "card": false
+  },
+  {
+   "i": 5,
+   "name": "head camera: a carton goes into the facing",
+   "f0": 588,
+   "f1": 648,
+   "card": false
+  },
+  {
+   "i": 6,
+   "name": "wide: the pick face is full",
+   "f0": 648,
+   "f1": 768,
+   "card": false
+  },
+  {
+   "i": 7,
+   "name": "wide from above: lunch peak, order split, robot and picker i",
+   "f0": 768,
+   "f1": 897,
+   "card": false
+  },
+  {
+   "i": 8,
+   "name": "from above and behind: both arms pick into Order A and Order",
+   "f0": 897,
+   "f1": 1065,
+   "card": false
+  },
+  {
+   "i": 9,
+   "name": "tracking: drive on, turn to the next shelf stop, PET bottles",
+   "f0": 1065,
+   "f1": 1185,
+   "card": false
+  },
+  {
+   "i": 10,
+   "name": "final wide: totes to consolidation, the picker's items join ",
+   "f0": 1185,
+   "f1": 1341,
+   "card": false
+  },
+  {
+   "i": 11,
+   "name": "roadmap card",
+   "f0": 1341,
+   "f1": 1437,
+   "card": true
+  }
+ ]
+}

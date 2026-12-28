@@ -1,0 +1,23 @@
+[   12.3] read IFSelect_ReturnStatus.IFSelect_RetDone
+[   74.9] transferred
+[   74.9] free 1
+[   74.9] body 0 OAMR2-COV-01 rev R9 Cover:1 3896
+[   75.7] body 200 Spring lock washer DIN 7980 - 6:4 63064
+[   77.3] body 400 Washer ISO 7093-1 - 5 (WHB-01 foot screw under BAS 299763
+[   77.4] body 600 Screw ISO 4762 M5 x 12 (TW-01 feet, from below BAS 308923
+[   78.3] body 800 OpenArm 2.0, J2_C:1 431429
+[   79.1] body 1000 OpenArm 2.0, DM4310_simplified:5 600572
+[   79.4] body 1200 OpenArm 2.0, CBE3-8_simplified:62 653653
+[   80.2] body 1400 NUCLEO-G491RE C20 body 1:1 717175
+[   80.3] body 1600 NUCLEO-G491RE, U5 package, solder ball:1 721077
+[   80.6] body 1800 NUCLEO-G491RE SB39 body 1:1 730853
+[   82.1] body 2000 Heat-set insert M5 x 9 (ARM-011-2 cradle, tilt axi 870414
+[   84.7] body 2200 Screw ISO 7380-1 M4 x 8 (camera Gemini 336L to bra 1357119
+[   87.6] body 2400 NUCLEO-H723ZG CN9 body 1:1 1554773
+[   87.8] body 2600 NUCLEO-H723ZG JP3 body 1:1 1566410
+[   87.8] body 2800 NUCLEO-H723ZG, R0603:17 1567458
+[   87.9] body 3000 NUCLEO-H723ZG, U7 package, solder ball:1 1571308
+[   88.0] body 3200 Screw ISO 4762 M5 x 12 (ELB-01 feet, from below BA 1575274
+[   89.9] body 3400 Harness bundle: C09 C16 C31 C32 (segment 52, H7 up 1777160
+[   89.9] bodies 3527 mismatch 0 protos 680 tris 1777220
+[   89.9] saved

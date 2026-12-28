@@ -1,0 +1,41 @@
+{
+ "check": "fingers and the last two arm links against the walls of the totes, every frame (tools/totewall.js, run with tools/intersect_run.js)",
+ "state": "state after the correction of the shelf motions (review pass 8)",
+ "scene": "A",
+ "frames_checked": 1293,
+ "totes": [
+  "Stock",
+  "on the robot, left 0",
+  "on the robot, right 1",
+  "on the robot, right 2",
+  "on the robot, left 3",
+  "on the robot, right 4"
+ ],
+ "frames_with_cut": 3,
+ "groups": [
+  {
+   "pair": "left finger 2 / tote Stock wall +y",
+   "shot": 2,
+   "first_frame": 295,
+   "last_frame": 296,
+   "samples": 2,
+   "deepest_below_rim_mm": 18.3
+  },
+  {
+   "pair": "left finger 1 / tote Stock wall +x",
+   "shot": 2,
+   "first_frame": 297,
+   "last_frame": 297,
+   "samples": 1,
+   "deepest_below_rim_mm": 34.4
+  },
+  {
+   "pair": "left finger 2 / tote Stock wall +x",
+   "shot": 2,
+   "first_frame": 297,
+   "last_frame": 297,
+   "samples": 1,
+   "deepest_below_rim_mm": 38.9
+  }
+ ]
+}

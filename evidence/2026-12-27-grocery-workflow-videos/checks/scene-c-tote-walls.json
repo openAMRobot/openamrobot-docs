@@ -1,0 +1,14 @@
+{
+ "check": "fingers and the last two arm links against the walls of the totes, every frame (tools/totewall.js, run with tools/intersect_run.js)",
+ "state": "state after the correction of the shelf motions (review pass 8)",
+ "scene": "C",
+ "frames_checked": 1094,
+ "totes": [
+  "on the robot, left 0",
+  "on the robot, right 1",
+  "on the robot, left 2",
+  "on the robot, right 3"
+ ],
+ "frames_with_cut": 0,
+ "groups": []
+}

@@ -1,0 +1,96 @@
+{
+ "scene": "B",
+ "sample_s": 0.05,
+ "turns": [
+  {
+   "t0": 13.55,
+   "t1": 17.75,
+   "at": [
+    3.75,
+    7.45
+   ],
+   "yaw_deg": [
+    180,
+    90
+   ],
+   "swept_radius_m": 0.621,
+   "widest_part": "openarm_left",
+   "widest_at_height_m": 0.73,
+   "free_radius_m": 0.85,
+   "nearest": "roll cage",
+   "margin_m": 0.229
+  },
+  {
+   "t0": 47.4,
+   "t1": 55.75,
+   "at": [
+    3.75,
+    7.45
+   ],
+   "yaw_deg": [
+    90,
+    -90
+   ],
+   "swept_radius_m": 0.528,
+   "widest_part": "carried: case, oats",
+   "widest_at_height_m": 0.35,
+   "free_radius_m": 0.85,
+   "nearest": "roll cage",
+   "margin_m": 0.322
+  },
+  {
+   "t0": 62.45,
+   "t1": 66.65,
+   "at": [
+    3.75,
+    4.608
+   ],
+   "yaw_deg": [
+    -90,
+    0
+   ],
+   "swept_radius_m": 0.528,
+   "widest_part": "carried: case, oats",
+   "widest_at_height_m": 0.35,
+   "free_radius_m": 0.75,
+   "nearest": "shelf row 1 shelf at 0.16",
+   "margin_m": 0.222
+  },
+  {
+   "t0": 160.3,
+   "t1": 164.5,
+   "at": [
+    3.75,
+    4.608
+   ],
+   "yaw_deg": [
+    0,
+    90
+   ],
+   "swept_radius_m": 0.528,
+   "widest_part": "carried: empty tray",
+   "widest_at_height_m": 0.35,
+   "free_radius_m": 0.75,
+   "nearest": "shelf row 1 shelf at 0.16",
+   "margin_m": 0.222
+  },
+  {
+   "t0": 218,
+   "t1": 222.15,
+   "at": [
+    5.35,
+    7.464
+   ],
+   "yaw_deg": [
+    90,
+    180
+   ],
+   "swept_radius_m": 0.621,
+   "widest_part": "openarm_left",
+   "widest_at_height_m": 0.72,
+   "free_radius_m": 0.865,
+   "nearest": "shelf row 3 shelf at 0.16",
+   "margin_m": 0.244
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "check": "intersection measure with the drawn geometry (tools/intersect.js, run with tools/intersect_run.js), depth above 4 mm; tool as extended in review pass 9 (shelf-ready cases as walls and content instead of a solid box, cases standing on the robot, a held object against the base, the lift column and the chest equipment)",
+ "state": "state before the correction of scene B: scene code of commit 7b47fbe (motions and geometry as rendered until then), with only the list of the fixed cases added for this measure",
+ "scene": "B",
+ "every_nth_frame": 1,
+ "frames_checked": 1251,
+ "shelf_products": 0,
+ "fixed_cases": 434,
+ "frames_with_contact": 421,
+ "deepest_mm": 80.7,
+ "groups": [
+  {
+   "pair": "held case case, oats / case damaged case",
+   "shot": 4,
+   "first_frame": 369,
+   "last_frame": 379,
+   "samples": 11,
+   "deepest_mm": 57.2
+  },
+  {
+   "pair": "on the robot: case case, oats / shelf row 2 shelf at 0.52",
+   "shot": 5,
+   "first_frame": 544,
+   "last_frame": 715,
+   "samples": 172,
+   "deepest_mm": 13.5
+  },
+  {
+   "pair": "left finger 2 / case on a shelf or on the roll cage, side wall -y",
+   "shot": 6,
+   "first_frame": 570,
+   "last_frame": 581,
+   "samples": 12,
+   "deepest_mm": 45.8
+  },
+  {
+   "pair": "right finger 2 / case on a shelf or on the roll cage, side wall +y",
+   "shot": 6,
+   "first_frame": 570,
+   "last_frame": 581,
+   "samples": 12,
+   "deepest_mm": 45.8
+  },
+  {
+   "pair": "held case empty tray / case on a shelf or on the roll cage",
+   "shot": 6,
+   "first_frame": 612,
+   "last_frame": 621,
+   "samples": 10,
+   "deepest_mm": 80.5
+  },
+  {
+   "pair": "held case empty tray / shelf row 2 shelf at 0.52",
+   "shot": 6,
+   "first_frame": 651,
+   "last_frame": 692,
+   "samples": 42,
+   "deepest_mm": 13.8
+  },
+  {
+   "pair": "on the robot: case empty tray / shelf row 2 shelf at 0.52",
+   "shot": 6,
+   "first_frame": 693,
+   "last_frame": 882,
+   "samples": 190,
+   "deepest_mm": 13.5
+  },
+  {
+   "pair": "left finger 1 / case case, oats, side wall -y",
+   "shot": 7,
+   "first_frame": 702,
+   "last_frame": 702,
+   "samples": 1,
+   "deepest_mm": 8.4
+  },
+  {
+   "pair": "right finger 1 / case empty tray, side wall +y",
+   "shot": 7,
+   "first_frame": 703,
+   "last_frame": 703,
+   "samples": 1,
+   "deepest_mm": 9.2
+  },
+  {
+   "pair": "held case case, oats / shelf row 2 shelf at 0.52",
+   "shot": 7,
+   "first_frame": 716,
+   "last_frame": 765,
+   "samples": 50,
+   "deepest_mm": 13.5
+  },
+  {
+   "pair": "held case case, oats / case on a shelf or on the roll cage",
+   "shot": 7,
+   "first_frame": 801,
+   "last_frame": 812,
+   "samples": 12,
+   "deepest_mm": 80.7
+  },
+  {
+   "pair": "left finger 2 / case on a shelf or on the roll cage, side wall -y",
+   "shot": 7,
+   "first_frame": 851,
+   "last_frame": 864,
+   "samples": 14,
+   "deepest_mm": 45.6
+  },
+  {
+   "pair": "right finger 2 / case on a shelf or on the roll cage, side wall +y",
+   "shot": 7,
+   "first_frame": 851,
+   "last_frame": 864,
+   "samples": 14,
+   "deepest_mm": 45.6
+  },
+  {
+   "pair": "on the robot: case empty tray / collection container",
+   "shot": 10,
+   "first_frame": 1041,
+   "last_frame": 1072,
+   "samples": 32,
+   "deepest_mm": 23.5
+  },
+  {
+   "pair": "held case empty tray / collection container",
+   "shot": 10,
+   "first_frame": 1073,
+   "last_frame": 1111,
+   "samples": 39,
+   "deepest_mm": 23.5
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "name": "title card",
+   "f0": 0,
+   "f1": 48,
+   "card": true
+  },
+  {
+   "i": 1,
+   "name": "1 Receive and prepare: the team finishes staging and steps a",
+   "f0": 48,
+   "f1": 120,
+   "card": false
+  },
+  {
+   "i": 2,
+   "name": "2 Create the task list: your systems; the establishing move ",
+   "f0": 120,
+   "f1": 192,
+   "card": false
+  },
+  {
+   "i": 3,
+   "name": "3 Find the case: the robot turns to face the roll cage",
+   "f0": 192,
+   "f1": 302,
+   "card": false
+  },
+  {
+   "i": 4,
+   "name": "4 Bring it to the shelf: both arms set the case on the left ",
+   "f0": 302,
+   "f1": 446,
+   "card": false
+  },
+  {
+   "i": 5,
+   "name": "tracking: turn, drive to the product zone, turn to face the ",
+   "f0": 446,
+   "f1": 555,
+   "card": false
+  },
+  {
+   "i": 6,
+   "name": "5 Prepare the shelf: both arms pull the empty tray onto the ",
+   "f0": 555,
+   "f1": 698,
+   "card": false
+  },
+  {
+   "i": 7,
+   "name": "6 Place the case: one gripper through the centre channel, th",
+   "f0": 698,
+   "f1": 866,
+   "card": false
+  },
+  {
+   "i": 8,
+   "name": "7 Verify: product, quantity and position",
+   "f0": 866,
+   "f1": 950,
+   "card": false
+  },
+  {
+   "i": 9,
+   "name": "8 Clear and hand over: the robot turns back and drives on wi",
+   "f0": 950,
+   "f1": 1019,
+   "card": false
+  },
+  {
+   "i": 10,
+   "name": "the robot stops at the collection container; both arms lift ",
+   "f0": 1019,
+   "f1": 1156,
+   "card": false
+  },
+  {
+   "i": 11,
+   "name": "head camera: both arms drop the tray into the collection con",
+   "f0": 1156,
+   "f1": 1215,
+   "card": false
+  },
+  {
+   "i": 12,
+   "name": "final wide: the shelf is complete; the robot returns to the ",
+   "f0": 1215,
+   "f1": 1299,
+   "card": false
+  },
+  {
+   "i": 13,
+   "name": "roadmap card",
+   "f0": 1299,
+   "f1": 1395,
+   "card": true
+  }
+ ]
+}

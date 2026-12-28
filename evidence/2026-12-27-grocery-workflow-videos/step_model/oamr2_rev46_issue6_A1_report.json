@@ -1,0 +1,2211 @@
+{
+ "target": 560000,
+ "bodies_step": 3527,
+ "bodies_tessellated": 2420,
+ "bodies_visible": 337,
+ "min_visible_px": 12,
+ "views": 386,
+ "px_mm": 1.2142857142857142,
+ "triangles_file": 498804,
+ "triangles_rendered": 533488,
+ "materials": [
+  "RAL 9006 satin (cover, front and rear panels, base, corner supports)",
+  "Metal b7",
+  "Rubber",
+  "Plastic #2f2f2f",
+  "Plastic #0000ff",
+  "Metal 3f",
+  "Plastic #ffffff",
+  "Plastic #2f5faf",
+  "Plastic #ffffef",
+  "RAL 2004 orange, printed",
+  "RAL 2004 satin (inner sheet metal)",
+  "RAL 9005 satin (side panels)",
+  "Metal 7e",
+  "Metal 98",
+  "Plastic #3f8f9f",
+  "Plastic #ff0000",
+  "Plastic #3f7fef",
+  "Metal 6b",
+  "Sensor window",
+  "Metal c6",
+  "Metal cc",
+  "Plastic #efefdf",
+  "Aluminium plate or profile",
+  "Lift profile, anodised aluminium",
+  "Plastic #cfcfef",
+  "PCB",
+  "Energy chain, black plastic",
+  "RAL 9005 black, printed",
+  "E-stop red",
+  "Plastic #9faf6f",
+  "Plastic #5fafdf",
+  "Plastic #5f8fbf",
+  "Plastic #ffdfbf",
+  "Plastic #00ffff",
+  "RESET blue",
+  "Plastic #003f00",
+  "Plastic #007f00",
+  "Plastic #ff7f00",
+  "Metal bf",
+  "Metal 80",
+  "Plastic #7f7f6f",
+  "Metal ae",
+  "Metal 90",
+  "Plastic #ffff00",
+  "Plastic #cfcfaf",
+  "Plastic #0f0f00",
+  "Plastic #1f6f2f"
+ ],
+ "bodies": [
+  {
+   "body": 0,
+   "name": "OAMR2-COV-01 rev R9 Cover:1",
+   "node": "base",
+   "triangles_step": 3896,
+   "triangles_glb": 3896,
+   "visible_px": 184768
+  },
+  {
+   "body": 1,
+   "name": "MMP.01.00.00.002 rev E Cover flange:1",
+   "node": "base",
+   "triangles_step": 1770,
+   "triangles_glb": 1770,
+   "visible_px": 32015
+  },
+  {
+   "body": 4,
+   "name": "MMP.01.00.00.002 rev E Cover flange:1",
+   "node": "base",
+   "triangles_step": 1770,
+   "triangles_glb": 1770,
+   "visible_px": 32015
+  },
+  {
+   "body": 53,
+   "name": "OAMR2-BASE-01 rev R13 Base:1",
+   "node": "base",
+   "triangles_step": 28996,
+   "triangles_glb": 28996,
+   "visible_px": 42766
+  },
+  {
+   "body": 172,
+   "name": "MMP.05.00.00.001 rev E Support:1",
+   "node": "base",
+   "triangles_step": 2752,
+   "triangles_glb": 2198,
+   "visible_px": 659
+  },
+  {
+   "body": 173,
+   "name": "MMP.05.00.00.002 rev E Support, mirrored:1",
+   "node": "base",
+   "triangles_step": 2752,
+   "triangles_glb": 2198,
+   "visible_px": 659
+  },
+  {
+   "body": 174,
+   "name": "MMP.05.00.00.002 rev E Support, mirrored:1",
+   "node": "base",
+   "triangles_step": 2752,
+   "triangles_glb": 2198,
+   "visible_px": 659
+  },
+  {
+   "body": 175,
+   "name": "MMP.05.00.00.001 rev E Support:1",
+   "node": "base",
+   "triangles_step": 2752,
+   "triangles_glb": 1822,
+   "visible_px": 521
+  },
+  {
+   "body": 184,
+   "name": "Blickle LPA-VSTH 35K (603175), GH-LPA035_G15:1",
+   "node": "base",
+   "triangles_step": 13716,
+   "triangles_glb": 7146,
+   "visible_px": 1209
+  },
+  {
+   "body": 185,
+   "name": "Blickle LPA-VSTH 35K (603175), AM_LPA_06x34,1_D8:1",
+   "node": "base",
+   "triangles_step": 1072,
+   "triangles_glb": 390,
+   "visible_px": 76
+  },
+  {
+   "body": 186,
+   "name": "Blickle LPA-VSTH 35K (603175), VSTH_35_6K_G15:1",
+   "node": "base",
+   "triangles_step": 8110,
+   "triangles_glb": 2338,
+   "visible_px": 712
+  },
+  {
+   "body": 187,
+   "name": "Blickle LPA-VSTH 35K (603175), GH-LPA035_G15:1",
+   "node": "base",
+   "triangles_step": 13716,
+   "triangles_glb": 7150,
+   "visible_px": 1210
+  },
+  {
+   "body": 188,
+   "name": "Blickle LPA-VSTH 35K (603175), AM_LPA_06x34,1_D8:1",
+   "node": "base",
+   "triangles_step": 1072,
+   "triangles_glb": 398,
+   "visible_px": 78
+  },
+  {
+   "body": 189,
+   "name": "Blickle LPA-VSTH 35K (603175), VSTH_35_6K_G15:1",
+   "node": "base",
+   "triangles_step": 8110,
+   "triangles_glb": 2328,
+   "visible_px": 708
+  },
+  {
+   "body": 190,
+   "name": "Blickle LPA-VSTH 35K (603175), GH-LPA035_G15:1",
+   "node": "base",
+   "triangles_step": 13716,
+   "triangles_glb": 7154,
+   "visible_px": 1211
+  },
+  {
+   "body": 191,
+   "name": "Blickle LPA-VSTH 35K (603175), AM_LPA_06x34,1_D8:1",
+   "node": "base",
+   "triangles_step": 1072,
+   "triangles_glb": 390,
+   "visible_px": 76
+  },
+  {
+   "body": 192,
+   "name": "Blickle LPA-VSTH 35K (603175), VSTH_35_6K_G15:1",
+   "node": "base",
+   "triangles_step": 8110,
+   "triangles_glb": 2338,
+   "visible_px": 712
+  },
+  {
+   "body": 193,
+   "name": "Blickle LPA-VSTH 35K (603175), GH-LPA035_G15:1",
+   "node": "base",
+   "triangles_step": 13716,
+   "triangles_glb": 7146,
+   "visible_px": 1209
+  },
+  {
+   "body": 194,
+   "name": "Blickle LPA-VSTH 35K (603175), AM_LPA_06x34,1_D8:1",
+   "node": "base",
+   "triangles_step": 1072,
+   "triangles_glb": 402,
+   "visible_px": 79
+  },
+  {
+   "body": 195,
+   "name": "Blickle LPA-VSTH 35K (603175), VSTH_35_6K_G15:1",
+   "node": "base",
+   "triangles_step": 8110,
+   "triangles_glb": 2326,
+   "visible_px": 707
+  },
+  {
+   "body": 228,
+   "name": "ZLLG80ASM250-L-B2 V1.01 hub motor, double shaft, body:1",
+   "node": "base",
+   "triangles_step": 3846,
+   "triangles_glb": 186,
+   "visible_px": 28
+  },
+  {
+   "body": 229,
+   "name": "Hub motor turning part, rotor shell half, chassis side:1",
+   "node": "wheel_right",
+   "triangles_step": 28062,
+   "triangles_glb": 2125,
+   "visible_px": 1275
+  },
+  {
+   "body": 230,
+   "name": "Hub motor turning part, rotor shell half, outer side:1",
+   "node": "wheel_right",
+   "triangles_step": 27311,
+   "triangles_glb": 1876,
+   "visible_px": 1242
+  },
+  {
+   "body": 231,
+   "name": "ZLLG80ASM250-L-B2 V1.01 hub motor, double shaft, body:1",
+   "node": "base",
+   "triangles_step": 1030,
+   "triangles_glb": 145,
+   "visible_px": 32
+  },
+  {
+   "body": 232,
+   "name": "ZLTECH ZLLG80ASM250-L-B2, WR213C-CPD10473P1-SHELL-A_3D MODEL:1",
+   "node": "base",
+   "triangles_step": 1890,
+   "triangles_glb": 370,
+   "visible_px": 88
+  },
+  {
+   "body": 233,
+   "name": "ZLTECH ZLLG80ASM250-L-B2, WR213C157-2:1",
+   "node": "base",
+   "triangles_step": 1172,
+   "triangles_glb": 45,
+   "visible_px": 13
+  },
+  {
+   "body": 235,
+   "name": "ZLTECH ZLLG80ASM250-L-B2, WR213C322P1-01:1",
+   "node": "base",
+   "triangles_step": 2692,
+   "triangles_glb": 36,
+   "visible_px": 21
+  },
+  {
+   "body": 236,
+   "name": "ZLTECH ZLLG80ASM250-L-B2, WR213C121P1-09:1",
+   "node": "base",
+   "triangles_step": 1726,
+   "triangles_glb": 94,
+   "visible_px": 13
+  },
+  {
+   "body": 237,
+   "name": "ZLTECH ZLLG80ASM250-L-B2, WR213C329P1-01:1",
+   "node": "base",
+   "triangles_step": 1428,
+   "triangles_glb": 36,
+   "visible_px": 28
+  },
+  {
+   "body": 244,
+   "name": "ZLLG80ASM250-L-B2 V1.01 hub motor, double shaft, body:1",
+   "node": "base",
+   "triangles_step": 1296,
+   "triangles_glb": 128,
+   "visible_px": 19
+  },
+  {
+   "body": 247,
+   "name": "Hub motor turning part, tyre:1",
+   "node": "wheel_right",
+   "triangles_step": 5030,
+   "triangles_glb": 5030,
+   "visible_px": 4309
+  },
+  {
+   "body": 250,
+   "name": "Hub motor lead, cable with cores and wires:1",
+   "node": "base",
+   "triangles_step": 6828,
+   "triangles_glb": 143,
+   "visible_px": 23
+  },
+  {
+   "body": 252,
+   "name": "ZLLG80ASM250-L-B2 V1.01 hub motor, double shaft, body:1",
+   "node": "base",
+   "triangles_step": 3846,
+   "triangles_glb": 186,
+   "visible_px": 28
+  },
+  {
+   "body": 253,
+   "name": "Hub motor turning part, rotor shell half, chassis side:1",
+   "node": "wheel_left",
+   "triangles_step": 28062,
+   "triangles_glb": 2126,
+   "visible_px": 1275
+  },
+  {
+   "body": 254,
+   "name": "Hub motor turning part, rotor shell half, outer side:1",
+   "node": "wheel_left",
+   "triangles_step": 27311,
+   "triangles_glb": 1876,
+   "visible_px": 1242
+  },
+  {
+   "body": 255,
+   "name": "ZLLG80ASM250-L-B2 V1.01 hub motor, double shaft, body:1",
+   "node": "base",
+   "triangles_step": 1030,
+   "triangles_glb": 145,
+   "visible_px": 32
+  },
+  {
+   "body": 256,
+   "name": "ZLTECH ZLLG80ASM250-L-B2, WR213C-CPD10473P1-SHELL-A_3D MODEL:1",
+   "node": "base",
+   "triangles_step": 1890,
+   "triangles_glb": 370,
+   "visible_px": 88
+  },
+  {
+   "body": 257,
+   "name": "ZLTECH ZLLG80ASM250-L-B2, WR213C157-2:1",
+   "node": "base",
+   "triangles_step": 1172,
+   "triangles_glb": 45,
+   "visible_px": 13
+  },
+  {
+   "body": 259,
+   "name": "ZLTECH ZLLG80ASM250-L-B2, WR213C322P1-01:1",
+   "node": "base",
+   "triangles_step": 2692,
+   "triangles_glb": 67,
+   "visible_px": 20
+  },
+  {
+   "body": 260,
+   "name": "ZLTECH ZLLG80ASM250-L-B2, WR213C121P1-09:1",
+   "node": "base",
+   "triangles_step": 1726,
+   "triangles_glb": 94,
+   "visible_px": 13
+  },
+  {
+   "body": 261,
+   "name": "ZLTECH ZLLG80ASM250-L-B2, WR213C329P1-01:1",
+   "node": "base",
+   "triangles_step": 1428,
+   "triangles_glb": 54,
+   "visible_px": 24
+  },
+  {
+   "body": 268,
+   "name": "ZLLG80ASM250-L-B2 V1.01 hub motor, double shaft, body:1",
+   "node": "base",
+   "triangles_step": 1296,
+   "triangles_glb": 128,
+   "visible_px": 19
+  },
+  {
+   "body": 271,
+   "name": "Hub motor turning part, tyre:1",
+   "node": "wheel_left",
+   "triangles_step": 5030,
+   "triangles_glb": 5030,
+   "visible_px": 4309
+  },
+  {
+   "body": 274,
+   "name": "Hub motor lead, cable with cores and wires:1",
+   "node": "base",
+   "triangles_step": 6828,
+   "triangles_glb": 88,
+   "visible_px": 12
+  },
+  {
+   "body": 276,
+   "name": "LiFePO4 cell 4 of the 4S battery tray [envelope]:1",
+   "node": "base",
+   "triangles_step": 1588,
+   "triangles_glb": 1517,
+   "visible_px": 416
+  },
+  {
+   "body": 277,
+   "name": "LiFePO4 cell 3 of the 4S battery tray [envelope]:1",
+   "node": "base",
+   "triangles_step": 1588,
+   "triangles_glb": 1588,
+   "visible_px": 1568
+  },
+  {
+   "body": 278,
+   "name": "LiFePO4 cell 2 of the 4S battery tray [envelope]:1",
+   "node": "base",
+   "triangles_step": 1588,
+   "triangles_glb": 1491,
+   "visible_px": 407
+  },
+  {
+   "body": 279,
+   "name": "LiFePO4 cell 1 of the 4S battery tray [envelope]:1",
+   "node": "base",
+   "triangles_step": 1588,
+   "triangles_glb": 1527,
+   "visible_px": 420
+  },
+  {
+   "body": 280,
+   "name": "BT-L rev C Battery tray left (pockets for the rivet nuts of the tower feet and the castor rivet nut tail):1",
+   "node": "base",
+   "triangles_step": 1182,
+   "triangles_glb": 1024,
+   "visible_px": 254
+  },
+  {
+   "body": 281,
+   "name": "OAMR2-WHB-01 rev R13 Outboard wheel bracket:1",
+   "node": "base",
+   "triangles_step": 2612,
+   "triangles_glb": 2612,
+   "visible_px": 1436
+  },
+  {
+   "body": 282,
+   "name": "OAMR2-WHB-01 rev R13 Outboard wheel bracket:1",
+   "node": "base",
+   "triangles_step": 2612,
+   "triangles_glb": 2612,
+   "visible_px": 1436
+  },
+  {
+   "body": 283,
+   "name": "OAMR2-ARCH-01 rev R9 Centre bracket (arch):1",
+   "node": "base",
+   "triangles_step": 28196,
+   "triangles_glb": 18790,
+   "visible_px": 4048
+  },
+  {
+   "body": 284,
+   "name": "OAMR2-WHB-02 rev R8 Inboard wheel bracket:1",
+   "node": "base",
+   "triangles_step": 2980,
+   "triangles_glb": 1390,
+   "visible_px": 372
+  },
+  {
+   "body": 285,
+   "name": "OAMR2-WHB-02 rev R8 Inboard wheel bracket:1",
+   "node": "base",
+   "triangles_step": 2980,
+   "triangles_glb": 1158,
+   "visible_px": 296
+  },
+  {
+   "body": 322,
+   "name": "OAMR2-WHB-03 rev R12 Tyre guard:1",
+   "node": "base",
+   "triangles_step": 1632,
+   "triangles_glb": 1552,
+   "visible_px": 1347
+  },
+  {
+   "body": 323,
+   "name": "OAMR2-WHB-03 rev R12 Tyre guard:1",
+   "node": "base",
+   "triangles_step": 1632,
+   "triangles_glb": 1552,
+   "visible_px": 1347
+  },
+  {
+   "body": 324,
+   "name": "MMP.00.00.00.003 rev F Side panel:1",
+   "node": "base",
+   "triangles_step": 4316,
+   "triangles_glb": 4316,
+   "visible_px": 86662
+  },
+  {
+   "body": 325,
+   "name": "MMP.00.00.00.003 rev F Side panel:1",
+   "node": "base",
+   "triangles_step": 4316,
+   "triangles_glb": 4316,
+   "visible_px": 86662
+  },
+  {
+   "body": 326,
+   "name": "LiFePO4 cell 4 of the 4S battery tray (right tray) [envelope]:1",
+   "node": "base",
+   "triangles_step": 1588,
+   "triangles_glb": 1524,
+   "visible_px": 417
+  },
+  {
+   "body": 327,
+   "name": "LiFePO4 cell 3 of the 4S battery tray (right tray) [envelope]:1",
+   "node": "base",
+   "triangles_step": 1588,
+   "triangles_glb": 1588,
+   "visible_px": 1568
+  },
+  {
+   "body": 328,
+   "name": "LiFePO4 cell 2 of the 4S battery tray (right tray) [envelope]:1",
+   "node": "base",
+   "triangles_step": 1588,
+   "triangles_glb": 1492,
+   "visible_px": 406
+  },
+  {
+   "body": 329,
+   "name": "LiFePO4 cell 1 of the 4S battery tray (right tray) [envelope]:1",
+   "node": "base",
+   "triangles_step": 1588,
+   "triangles_glb": 1588,
+   "visible_px": 455
+  },
+  {
+   "body": 330,
+   "name": "BT-R rev G Battery tray right with BMS holder:1",
+   "node": "base",
+   "triangles_step": 20266,
+   "triangles_glb": 476,
+   "visible_px": 254
+  },
+  {
+   "body": 331,
+   "name": "OAMR2-LDR-04 rev R4 LiDAR adapter plate:1",
+   "node": "base",
+   "triangles_step": 1388,
+   "triangles_glb": 746,
+   "visible_px": 171
+  },
+  {
+   "body": 336,
+   "name": "SLAMTEC RPLIDAR S3, 00_374:1",
+   "node": "base",
+   "triangles_step": 12154,
+   "triangles_glb": 12148,
+   "visible_px": 353
+  },
+  {
+   "body": 337,
+   "name": "SLAMTEC RPLIDAR S3, 0002_231:1",
+   "node": "base",
+   "triangles_step": 9988,
+   "triangles_glb": 9988,
+   "visible_px": 600
+  },
+  {
+   "body": 343,
+   "name": "SLAMTEC RPLIDAR S3, 00_17:1",
+   "node": "base",
+   "triangles_step": 840,
+   "triangles_glb": 840,
+   "visible_px": 68
+  },
+  {
+   "body": 344,
+   "name": "SLAMTEC RPLIDAR S3, S3_FILM_16:1",
+   "node": "base",
+   "triangles_step": 360,
+   "triangles_glb": 360,
+   "visible_px": 72
+  },
+  {
+   "body": 356,
+   "name": "Mean Well SD-50B-24 brake supply, DC/DC 24 V 2.1 A (envelope 159 x 97 x 38, on its side, 11 mm in front of the driver):1",
+   "node": "base",
+   "triangles_step": 348,
+   "triangles_glb": 348,
+   "visible_px": 99
+  },
+  {
+   "body": 374,
+   "name": "F0 Class T fuse block Blue Sea 5007100 with 110 A fuse PWR-003 [envelope]:1",
+   "node": "base",
+   "triangles_step": 962,
+   "triangles_glb": 962,
+   "visible_px": 1032
+  },
+  {
+   "body": 388,
+   "name": "BMS-C01 rev C BMS front cap (printed PETG orange, rim 8 mm, ears 5 mm with gussets):1",
+   "node": "base",
+   "triangles_step": 8622,
+   "triangles_glb": 158,
+   "visible_px": 52
+  },
+  {
+   "body": 389,
+   "name": "BMS-C02 rev B BMS cap clips, pair (printed PETG orange, finger tabs):1",
+   "node": "base",
+   "triangles_step": 6104,
+   "triangles_glb": 264,
+   "visible_px": 95
+  },
+  {
+   "body": 451,
+   "name": "DIN rail TS35 x 7.5, 152 mm, R2 on the TW-02 rear wall [stands 0.7 on the rivet nut heads; envelope]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 13
+  },
+  {
+   "body": 452,
+   "name": "End clamp E3 on R2 [stands 0.7 on the rivet nut heads; envelope]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 50
+  },
+  {
+   "body": 453,
+   "name": "Terminal block TB1, pitch 6.2 [stands 0.7 on the rivet nut heads; envelope from the rev24 X-STOP model]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 133
+  },
+  {
+   "body": 459,
+   "name": "End clamp E5 on R2 [stands 0.7 on the rivet nut heads; envelope]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 28
+  },
+  {
+   "body": 460,
+   "name": "Safety relay Pilz PNOZ s3 750103:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 65
+  },
+  {
+   "body": 471,
+   "name": "K1 ABB AF26-30-00-11 with CA4-01 and CA4-10 [orientation proposed]:1",
+   "node": "base",
+   "triangles_step": 20,
+   "triangles_glb": 20,
+   "visible_px": 176
+  },
+  {
+   "body": 472,
+   "name": "K2 ABB AF26-30-00-11 with CA4-01 and 2 x CA4-10 [orientation proposed]:1",
+   "node": "base",
+   "triangles_step": 20,
+   "triangles_glb": 20,
+   "visible_px": 79
+  },
+  {
+   "body": 473,
+   "name": "negative stud bar PWR-017, Blue Sea 2127 MaxiBus 250 A, 4 studs 5/16 in:1",
+   "node": "base",
+   "triangles_step": 1044,
+   "triangles_glb": 1044,
+   "visible_px": 468
+  },
+  {
+   "body": 482,
+   "name": "HSB-01 rev C Resistor bracket:1",
+   "node": "base",
+   "triangles_step": 1920,
+   "triangles_glb": 1346,
+   "visible_px": 357
+  },
+  {
+   "body": 504,
+   "name": "Regen resistor Arcol HS100 5R0 F PWR-010:1",
+   "node": "base",
+   "triangles_step": 1052,
+   "triangles_glb": 664,
+   "visible_px": 130
+  },
+  {
+   "body": 505,
+   "name": "Reserved volume for the precharge circuit of K1 and K2, no part inside:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 247
+  },
+  {
+   "body": 510,
+   "name": "XB-01 rev D Distribution block bracket:1",
+   "node": "base",
+   "triangles_step": 2668,
+   "triangles_glb": 2668,
+   "visible_px": 885
+  },
+  {
+   "body": 515,
+   "name": "DIN rail 35 x 7.5 perforated, 125 mm, of the distribution block -X1 [rail type of the BOM line on HOLD]:1",
+   "node": "base",
+   "triangles_step": 944,
+   "triangles_glb": 490,
+   "visible_px": 101
+  },
+  {
+   "body": 516,
+   "name": "Distribution block -X1 Weidmueller WPD 100 2X25/6X10 GY 1561910000:1",
+   "node": "base",
+   "triangles_step": 20,
+   "triangles_glb": 20,
+   "visible_px": 320
+  },
+  {
+   "body": 517,
+   "name": "End clamp Phoenix Contact CLIPFIX 35-5 3022276:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 161
+  },
+  {
+   "body": 518,
+   "name": "End clamp Phoenix Contact CLIPFIX 35-5 3022276:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 64
+  },
+  {
+   "body": 523,
+   "name": "Cable tie mount for one screw M4:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 23
+  },
+  {
+   "body": 524,
+   "name": "Cable tie mount for one screw M4:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 23
+  },
+  {
+   "body": 537,
+   "name": "QB-01 rev B Breaker rail bracket:1",
+   "node": "base",
+   "triangles_step": 1144,
+   "triangles_glb": 21,
+   "visible_px": 46
+  },
+  {
+   "body": 548,
+   "name": "Cover of the charge inlet Anderson SB50, dust cover with lanyard, candidate Anderson Power 113890P1 [reserved]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 811
+  },
+  {
+   "body": 549,
+   "name": "Warning label of the charge inlet 60 x 15, vinyl 0.2, stuck on the rear panel surface above the inlet:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 601
+  },
+  {
+   "body": 673,
+   "name": "MEC-003 rev D Arm post:1",
+   "node": "lift_stage",
+   "triangles_step": 2048,
+   "triangles_glb": 2048,
+   "visible_px": 11514
+  },
+  {
+   "body": 718,
+   "name": "EZ00647 fixed profile 240 x 60, L 493 (DOLD Hexalift, stroke 350):1",
+   "node": "base",
+   "triangles_step": 6060,
+   "triangles_glb": 6060,
+   "visible_px": 69964
+  },
+  {
+   "body": 719,
+   "name": "EZ00140 moving profile 209.5 x 53.3, L 470 (DOLD Hexalift, stroke 350):1",
+   "node": "lift_stage",
+   "triangles_step": 6068,
+   "triangles_glb": 6068,
+   "visible_px": 54693
+  },
+  {
+   "body": 720,
+   "name": "DOLD Hexalift EB530, EZ00199:1",
+   "node": "base",
+   "triangles_step": 4528,
+   "triangles_glb": 4528,
+   "visible_px": 1481
+  },
+  {
+   "body": 721,
+   "name": "DOLD Hexalift EB530, Countersunk screw Taptite II M8 x 16 (DOLD WN177, 41506 02):1",
+   "node": "base",
+   "triangles_step": 674,
+   "triangles_glb": 274,
+   "visible_px": 49
+  },
+  {
+   "body": 722,
+   "name": "DOLD Hexalift EB530, Countersunk screw Taptite II M8 x 16 (DOLD WN177, 41506 02):2",
+   "node": "base",
+   "triangles_step": 674,
+   "triangles_glb": 274,
+   "visible_px": 49
+  },
+  {
+   "body": 723,
+   "name": "DOLD Hexalift EB530, Countersunk screw Taptite II M8 x 16 (DOLD WN177, 41506 02):3",
+   "node": "base",
+   "triangles_step": 674,
+   "triangles_glb": 274,
+   "visible_px": 49
+  },
+  {
+   "body": 724,
+   "name": "DOLD Hexalift EB530, Countersunk screw Taptite II M8 x 16 (DOLD WN177, 41506 02):4",
+   "node": "base",
+   "triangles_step": 674,
+   "triangles_glb": 274,
+   "visible_px": 49
+  },
+  {
+   "body": 1845,
+   "name": "IFX007T shield board on DFR0131 [envelope 68.6 x 53.4 x 1.6, size assumed]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 71
+  },
+  {
+   "body": 1846,
+   "name": "IFX007T shield components [envelope 54 x 40 x 15, size assumed]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 258
+  },
+  {
+   "body": 1848,
+   "name": "MEC-022 rev E Arch backing plate:1",
+   "node": "base",
+   "triangles_step": 1396,
+   "triangles_glb": 1396,
+   "visible_px": 1385
+  },
+  {
+   "body": 1859,
+   "name": "igus 1500.068.075.0 energy chain, 24 links, brackets 14068.3, body:1",
+   "node": "chain_link",
+   "triangles_step": 724,
+   "triangles_glb": 724,
+   "visible_px": 842
+  },
+  {
+   "body": 1860,
+   "name": "igus 1500.068.075.0 energy chain, 24 links, brackets 14068.3, body:1",
+   "node": "chain_link",
+   "triangles_step": 708,
+   "triangles_glb": 708,
+   "visible_px": 633
+  },
+  {
+   "body": 1861,
+   "name": "igus 1500.068.075.0 energy chain, 24 links, brackets 14068.3, body:1",
+   "node": "chain_link",
+   "triangles_step": 76,
+   "triangles_glb": 76,
+   "visible_px": 695
+  },
+  {
+   "body": 1921,
+   "name": "igus 1500.068.075.0 energy chain, 24 links, brackets 14068.3, body:1",
+   "node": "lift_stage",
+   "triangles_step": 4952,
+   "triangles_glb": 4952,
+   "visible_px": 1841
+  },
+  {
+   "body": 1922,
+   "name": "igus 1500.068.075.0 energy chain, 24 links, brackets 14068.3, body:1",
+   "node": "base",
+   "triangles_step": 4264,
+   "triangles_glb": 4264,
+   "visible_px": 1707
+  },
+  {
+   "body": 1923,
+   "name": "ARM-012-1 rev D camera light housing:1",
+   "node": "lift_stage",
+   "triangles_step": 1880,
+   "triangles_glb": 1880,
+   "visible_px": 9899
+  },
+  {
+   "body": 1924,
+   "name": "MEC-004 rev K Adapter plate:1",
+   "node": "lift_stage",
+   "triangles_step": 3764,
+   "triangles_glb": 3764,
+   "visible_px": 6423
+  },
+  {
+   "body": 1925,
+   "name": "MEC-024-A rev S lift box body:1",
+   "node": "base",
+   "triangles_step": 6426,
+   "triangles_glb": 6424,
+   "visible_px": 5535
+  },
+  {
+   "body": 1926,
+   "name": "MEC-019 rev G Lift base plate:1",
+   "node": "base",
+   "triangles_step": 3420,
+   "triangles_glb": 3420,
+   "visible_px": 1333
+  },
+  {
+   "body": 1927,
+   "name": "UPR-J04-1 rev B post duct upper (4 bosses in the cable channel around the M6 x 30 holes: wall 1.7 instead of 0.2):1",
+   "node": "lift_stage",
+   "triangles_step": 1212,
+   "triangles_glb": 1212,
+   "visible_px": 1300
+  },
+  {
+   "body": 1928,
+   "name": "UPR-J04-2 rev B post duct lower (2 bosses in the cable channel around the M6 x 25 holes: wall 1.7 instead of 0.2):1",
+   "node": "lift_stage",
+   "triangles_step": 1492,
+   "triangles_glb": 1492,
+   "visible_px": 1478
+  },
+  {
+   "body": 1929,
+   "name": "UPR-J04-3 rev B post duct cover:1",
+   "node": "lift_stage",
+   "triangles_step": 1204,
+   "triangles_glb": 1204,
+   "visible_px": 5204
+  },
+  {
+   "body": 1930,
+   "name": "MEC-024-A rev L lift box lid (4 countersinks dia 6.6 x 90 deg for ISO 10642 M3):1",
+   "node": "base",
+   "triangles_step": 1480,
+   "triangles_glb": 1480,
+   "visible_px": 7692
+  },
+  {
+   "body": 1931,
+   "name": "MEC-024-B rev S lift box body:1",
+   "node": "base",
+   "triangles_step": 7868,
+   "triangles_glb": 7852,
+   "visible_px": 7290
+  },
+  {
+   "body": 1932,
+   "name": "MEC-024-B rev N lift box lid:1",
+   "node": "base",
+   "triangles_step": 2580,
+   "triangles_glb": 2576,
+   "visible_px": 12929
+  },
+  {
+   "body": 1933,
+   "name": "UI-003-L rev H screen pocket left:1",
+   "node": "lift_stage",
+   "triangles_step": 1670,
+   "triangles_glb": 1670,
+   "visible_px": 8014
+  },
+  {
+   "body": 1934,
+   "name": "UI-003-R rev H screen pocket right:1",
+   "node": "lift_stage",
+   "triangles_step": 1670,
+   "triangles_glb": 1670,
+   "visible_px": 8019
+  },
+  {
+   "body": 1935,
+   "name": "UI-004-L rev C portrait jaw left:1",
+   "node": "lift_stage",
+   "triangles_step": 100,
+   "triangles_glb": 100,
+   "visible_px": 2447
+  },
+  {
+   "body": 1936,
+   "name": "UI-004-R rev C portrait jaw right:1",
+   "node": "lift_stage",
+   "triangles_step": 100,
+   "triangles_glb": 100,
+   "visible_px": 2447
+  },
+  {
+   "body": 1937,
+   "name": "ARM-011-1 rev H camera yoke:1",
+   "node": "head",
+   "triangles_step": 4758,
+   "triangles_glb": 4758,
+   "visible_px": 9334
+  },
+  {
+   "body": 1938,
+   "name": "ARM-012-2 rev B gate:1",
+   "node": "lift_stage",
+   "triangles_step": 118,
+   "triangles_glb": 118,
+   "visible_px": 1209
+  },
+  {
+   "body": 1939,
+   "name": "ARM-011-2 rev F camera cradle:1",
+   "node": "head",
+   "triangles_step": 1616,
+   "triangles_glb": 1616,
+   "visible_px": 4818
+  },
+  {
+   "body": 1940,
+   "name": "ARM-011-3 rev E camera rear frame:1",
+   "node": "head",
+   "triangles_step": 1488,
+   "triangles_glb": 1488,
+   "visible_px": 2326
+  },
+  {
+   "body": 1945,
+   "name": "LFS-01-A rev C quarter shell A (two snap seats for the 6 mm hex key) (right front):1",
+   "node": "base",
+   "triangles_step": 608,
+   "triangles_glb": 608,
+   "visible_px": 14606
+  },
+  {
+   "body": 1946,
+   "name": "LFS-01-B rev B quarter shell B (right rear):1",
+   "node": "base",
+   "triangles_step": 244,
+   "triangles_glb": 244,
+   "visible_px": 14677
+  },
+  {
+   "body": 1947,
+   "name": "LFS-01-A rev C quarter shell A (two snap seats for the 6 mm hex key) (left rear):1",
+   "node": "base",
+   "triangles_step": 608,
+   "triangles_glb": 608,
+   "visible_px": 14457
+  },
+  {
+   "body": 1948,
+   "name": "LFS-01-B rev B quarter shell B (left front):1",
+   "node": "base",
+   "triangles_step": 244,
+   "triangles_glb": 244,
+   "visible_px": 14606
+  },
+  {
+   "body": 1949,
+   "name": "LFS-02 rev A seam cap (right side):1",
+   "node": "base",
+   "triangles_step": 54,
+   "triangles_glb": 54,
+   "visible_px": 1140
+  },
+  {
+   "body": 1950,
+   "name": "LFS-02 rev A seam cap (left side):1",
+   "node": "base",
+   "triangles_step": 54,
+   "triangles_glb": 54,
+   "visible_px": 1140
+  },
+  {
+   "body": 1951,
+   "name": "LFS-02 rev A seam cap (front end):1",
+   "node": "base",
+   "triangles_step": 54,
+   "triangles_glb": 54,
+   "visible_px": 1135
+  },
+  {
+   "body": 1952,
+   "name": "LFS-02 rev A seam cap (rear end):1",
+   "node": "base",
+   "triangles_step": 54,
+   "triangles_glb": 54,
+   "visible_px": 1139
+  },
+  {
+   "body": 1953,
+   "name": "LFS-03 rev A front plug:1",
+   "node": "base",
+   "triangles_step": 68,
+   "triangles_glb": 68,
+   "visible_px": 3890
+  },
+  {
+   "body": 1954,
+   "name": "UPR-J02 rev N chain bracket with duct:1",
+   "node": "lift_stage",
+   "triangles_step": 2949,
+   "triangles_glb": 2944,
+   "visible_px": 7766
+  },
+  {
+   "body": 1955,
+   "name": "UPR-J03-2 rev F duct cover:1",
+   "node": "lift_stage",
+   "triangles_step": 1816,
+   "triangles_glb": 1814,
+   "visible_px": 4955
+  },
+  {
+   "body": 1963,
+   "name": "MEC-013 rev K chain fixed end bracket:1",
+   "node": "base",
+   "triangles_step": 1222,
+   "triangles_glb": 1222,
+   "visible_px": 11374
+  },
+  {
+   "body": 1998,
+   "name": "UPR-F01 rev H chest cover (printed, black, logo 71 x 49, word BOTSHARE bold 51 mm):1",
+   "node": "lift_stage",
+   "triangles_step": 19596,
+   "triangles_glb": 19570,
+   "visible_px": 12000
+  },
+  {
+   "body": 2022,
+   "name": "USB hub StarTech ST7300USBME, 7 ports, 7 to 48 V [envelope 145 x 54 x 45]:1",
+   "node": "lift_stage",
+   "triangles_step": 1380,
+   "triangles_glb": 1372,
+   "visible_px": 58
+  },
+  {
+   "body": 2023,
+   "name": "UPR-J01-R rev A lift-top enclosure rear module:1",
+   "node": "lift_stage",
+   "triangles_step": 43314,
+   "triangles_glb": 43314,
+   "visible_px": 9103
+  },
+  {
+   "body": 2024,
+   "name": "UPR-J01-F rev A lift-top enclosure front module:1",
+   "node": "lift_stage",
+   "triangles_step": 12084,
+   "triangles_glb": 12084,
+   "visible_px": 8180
+  },
+  {
+   "body": 2025,
+   "name": "UPR-J01-LID-R rev A lift-top enclosure rear lid (printed PETG black RAL 9005; 5 mm, 4 x M3 countersunk):1",
+   "node": "lift_stage",
+   "triangles_step": 1772,
+   "triangles_glb": 1772,
+   "visible_px": 11729
+  },
+  {
+   "body": 2026,
+   "name": "UPR-J01-LID-F rev A lift-top enclosure front lid:1",
+   "node": "lift_stage",
+   "triangles_step": 1932,
+   "triangles_glb": 1932,
+   "visible_px": 11501
+  },
+  {
+   "body": 2027,
+   "name": "HSP-01 rev B Hub plate:1",
+   "node": "lift_stage",
+   "triangles_step": 3100,
+   "triangles_glb": 3100,
+   "visible_px": 1210
+  },
+  {
+   "body": 2028,
+   "name": "Getac GAD6X4 USB-C PD supply for the screen [envelope 70 x 37.6 x 26, manufacturer size]:1",
+   "node": "lift_stage",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 128
+  },
+  {
+   "body": 2029,
+   "name": "Emergency stop Schneider XB4BS8444 with collar ZB4BZ009 and contact blocks, in the front lid UPR-J01-LID-F:1",
+   "node": "lift_stage",
+   "triangles_step": 708,
+   "triangles_glb": 708,
+   "visible_px": 1198
+  },
+  {
+   "body": 2099,
+   "name": "DFRobot DFR0131 screw terminal row [envelope 63.3 x 7.5 x 8.5, size and place assumed]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 23
+  },
+  {
+   "body": 2100,
+   "name": "DFRobot DFR0131 screw terminal row [envelope 63.3 x 7.5 x 8.5, size and place assumed]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 34
+  },
+  {
+   "body": 2107,
+   "name": "MEC-024-C rev A shield retainer:1",
+   "node": "base",
+   "triangles_step": 1100,
+   "triangles_glb": 1100,
+   "visible_px": 19
+  },
+  {
+   "body": 2116,
+   "name": "TW-02 rev K Rear wall with deck:1",
+   "node": "base",
+   "triangles_step": 3596,
+   "triangles_glb": 3596,
+   "visible_px": 1491
+  },
+  {
+   "body": 2117,
+   "name": "TW-01 rev J Tower frame:1",
+   "node": "base",
+   "triangles_step": 5728,
+   "triangles_glb": 175,
+   "visible_px": 209
+  },
+  {
+   "body": 2118,
+   "name": "PT-01 rev E Insulating plate:1",
+   "node": "base",
+   "triangles_step": 3742,
+   "triangles_glb": 1634,
+   "visible_px": 455
+  },
+  {
+   "body": 2119,
+   "name": "J-STOP-F panel feed-through:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 57
+  },
+  {
+   "body": 2120,
+   "name": "J-STOP-F plug with harness:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 17
+  },
+  {
+   "body": 2121,
+   "name": "J-STOP-R panel feed-through:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 44
+  },
+  {
+   "body": 2122,
+   "name": "J-STOP-R plug with harness:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 14
+  },
+  {
+   "body": 2156,
+   "name": "3 LED RGB Module 0.72W SWP:1",
+   "node": "base",
+   "triangles_step": 3694,
+   "triangles_glb": 952,
+   "visible_px": 232
+  },
+  {
+   "body": 2157,
+   "name": "3 LED RGB Module 0.72W SWP:2",
+   "node": "base",
+   "triangles_step": 3694,
+   "triangles_glb": 952,
+   "visible_px": 232
+  },
+  {
+   "body": 2163,
+   "name": "Orbbec Gemini 336L, 1111_3_1:1",
+   "node": "base",
+   "triangles_step": 129097,
+   "triangles_glb": 31795,
+   "visible_px": 1045
+  },
+  {
+   "body": 2164,
+   "name": "Orbbec Gemini 336L, LENS_2_1, body",
+   "node": "base",
+   "triangles_step": 1066,
+   "triangles_glb": 1066,
+   "visible_px": 234
+  },
+  {
+   "body": 2171,
+   "name": "Orbbec Gemini 336L, PRT0002_1_1:1",
+   "node": "base",
+   "triangles_step": 2422,
+   "triangles_glb": 1066,
+   "visible_px": 15
+  },
+  {
+   "body": 2188,
+   "name": "Orbbec Gemini 336L, 0002_2_1:1",
+   "node": "base",
+   "triangles_step": 570,
+   "triangles_glb": 570,
+   "visible_px": 1174
+  },
+  {
+   "body": 2191,
+   "name": "MEC-009 rev C base camera bracket:1",
+   "node": "base",
+   "triangles_step": 1498,
+   "triangles_glb": 648,
+   "visible_px": 106
+  },
+  {
+   "body": 2212,
+   "name": "J-FI front insert sensor connector:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 76
+  },
+  {
+   "body": 2213,
+   "name": "J-FP front panel connector:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 83
+  },
+  {
+   "body": 2214,
+   "name": "RESET push button Schneider XB4BA31 with collar ZB4BZ009 and ZBE101, in the steel front panel:1",
+   "node": "base",
+   "triangles_step": 692,
+   "triangles_glb": 692,
+   "visible_px": 484
+  },
+  {
+   "body": 2215,
+   "name": "MMP-FRONT-PANEL rev M Front panel:1",
+   "node": "base",
+   "triangles_step": 4136,
+   "triangles_glb": 4136,
+   "visible_px": 36789
+  },
+  {
+   "body": 2216,
+   "name": "Emergency stop Schneider XB4BS8444 with collar ZB4BZ009 and contact blocks, in the steel front panel:1",
+   "node": "base",
+   "triangles_step": 836,
+   "triangles_glb": 836,
+   "visible_px": 1054
+  },
+  {
+   "body": 2217,
+   "name": "MaxBotix XL-MaxSonar-EZ MB1240:1",
+   "node": "base",
+   "triangles_step": 8360,
+   "triangles_glb": 6795,
+   "visible_px": 152
+  },
+  {
+   "body": 2218,
+   "name": "SNS-F01-A rev K front panel insert, left part:1",
+   "node": "base",
+   "triangles_step": 3470,
+   "triangles_glb": 3470,
+   "visible_px": 693
+  },
+  {
+   "body": 2219,
+   "name": "SNS-F01-B rev K front panel insert, right part:1",
+   "node": "base",
+   "triangles_step": 2808,
+   "triangles_glb": 2808,
+   "visible_px": 418
+  },
+  {
+   "body": 2224,
+   "name": "MaxBotix XL-MaxSonar-EZ MB1240:1",
+   "node": "base",
+   "triangles_step": 8360,
+   "triangles_glb": 6800,
+   "visible_px": 152
+  },
+  {
+   "body": 2225,
+   "name": "TF-Luna ToF module (Benewake, purchased model):1",
+   "node": "base",
+   "triangles_step": 1060,
+   "triangles_glb": 1058,
+   "visible_px": 372
+  },
+  {
+   "body": 2234,
+   "name": "3 LED RGB Module 0.72W SWP:1",
+   "node": "base",
+   "triangles_step": 3694,
+   "triangles_glb": 952,
+   "visible_px": 232
+  },
+  {
+   "body": 2235,
+   "name": "3 LED RGB Module 0.72W SWP:2",
+   "node": "base",
+   "triangles_step": 3694,
+   "triangles_glb": 952,
+   "visible_px": 232
+  },
+  {
+   "body": 2241,
+   "name": "Battery switch -QS1 Blue Sea Systems 6004:1",
+   "node": "base",
+   "triangles_step": 1524,
+   "triangles_glb": 1524,
+   "visible_px": 2765
+  },
+  {
+   "body": 2260,
+   "name": "J-RI rear insert sensor connector:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 79
+  },
+  {
+   "body": 2261,
+   "name": "Sticker \"Switch off before charging\" 60 x 15, vinyl 0.2, on the rear panel surface:1",
+   "node": "base",
+   "triangles_step": 9504,
+   "triangles_glb": 9504,
+   "visible_px": 637
+  },
+  {
+   "body": 2262,
+   "name": "MMP-REAR-PANEL rev N Rear panel:1",
+   "node": "base",
+   "triangles_step": 4484,
+   "triangles_glb": 4484,
+   "visible_px": 36771
+  },
+  {
+   "body": 2263,
+   "name": "Anderson SB50 charge connector, fixed with 2 x M3 in SNS-R01-A (model checked against the datasheet):1",
+   "node": "base",
+   "triangles_step": 10526,
+   "triangles_glb": 2838,
+   "visible_px": 51
+  },
+  {
+   "body": 2264,
+   "name": "MaxBotix XL-MaxSonar-EZ MB1240:3",
+   "node": "base",
+   "triangles_step": 8360,
+   "triangles_glb": 6795,
+   "visible_px": 152
+  },
+  {
+   "body": 2265,
+   "name": "SNS-R01-A rev S rear panel insert, left part:1",
+   "node": "base",
+   "triangles_step": 5508,
+   "triangles_glb": 5504,
+   "visible_px": 854
+  },
+  {
+   "body": 2266,
+   "name": "SNS-R01-B rev S rear panel insert, right part:1",
+   "node": "base",
+   "triangles_step": 2284,
+   "triangles_glb": 2284,
+   "visible_px": 313
+  },
+  {
+   "body": 2275,
+   "name": "MaxBotix XL-MaxSonar-EZ MB1240:1",
+   "node": "base",
+   "triangles_step": 8360,
+   "triangles_glb": 6800,
+   "visible_px": 152
+  },
+  {
+   "body": 2276,
+   "name": "TF-Luna ToF module (Benewake, purchased model):1",
+   "node": "base",
+   "triangles_step": 1060,
+   "triangles_glb": 1058,
+   "visible_px": 372
+  },
+  {
+   "body": 2283,
+   "name": "ELB-01 rev R Electronics bridge:1",
+   "node": "base",
+   "triangles_step": 10368,
+   "triangles_glb": 7310,
+   "visible_px": 1244
+  },
+  {
+   "body": 2284,
+   "name": "J-RS fixed half, pluggable terminal block 17 poles pitch 3.81 [envelope, pole count from the envelope length]:1",
+   "node": "base",
+   "triangles_step": 284,
+   "triangles_glb": 284,
+   "visible_px": 259
+  },
+  {
+   "body": 2285,
+   "name": "J-RS angled plug with harness, pluggable terminal block 17 poles pitch 3.81:1",
+   "node": "base",
+   "triangles_step": 2868,
+   "triangles_glb": 184,
+   "visible_px": 30
+  },
+  {
+   "body": 2286,
+   "name": "J-LIFT fixed half, pluggable terminal block 7 poles pitch 3.81 [envelope, pole count from the envelope length]:1",
+   "node": "base",
+   "triangles_step": 124,
+   "triangles_glb": 124,
+   "visible_px": 220
+  },
+  {
+   "body": 2287,
+   "name": "J-LIFT angled plug with harness, pluggable terminal block 7 poles pitch 3.81:1",
+   "node": "base",
+   "triangles_step": 1188,
+   "triangles_glb": 628,
+   "visible_px": 138
+  },
+  {
+   "body": 2288,
+   "name": "J-FS fixed half, pluggable terminal block 17 poles pitch 3.81 [envelope, pole count from the envelope length]:1",
+   "node": "base",
+   "triangles_step": 284,
+   "triangles_glb": 284,
+   "visible_px": 53
+  },
+  {
+   "body": 2289,
+   "name": "J-FS angled plug with harness, pluggable terminal block 17 poles pitch 3.81:1",
+   "node": "base",
+   "triangles_step": 2868,
+   "triangles_glb": 1492,
+   "visible_px": 406
+  },
+  {
+   "body": 2290,
+   "name": "J-CAN1 fixed half, pluggable terminal block 7 poles pitch 3.81 [envelope, pole count from the envelope length]:1",
+   "node": "base",
+   "triangles_step": 124,
+   "triangles_glb": 124,
+   "visible_px": 155
+  },
+  {
+   "body": 2291,
+   "name": "J-CAN1 angled plug with harness, pluggable terminal block 7 poles pitch 3.81:1",
+   "node": "base",
+   "triangles_step": 1188,
+   "triangles_glb": 836,
+   "visible_px": 197
+  },
+  {
+   "body": 2292,
+   "name": "J-IO fixed half, pluggable terminal block 7 poles pitch 3.81 [envelope, pole count from the envelope length]:1",
+   "node": "base",
+   "triangles_step": 124,
+   "triangles_glb": 124,
+   "visible_px": 146
+  },
+  {
+   "body": 2293,
+   "name": "J-IO angled plug with harness, pluggable terminal block 7 poles pitch 3.81:1",
+   "node": "base",
+   "triangles_step": 1188,
+   "triangles_glb": 1018,
+   "visible_px": 252
+  },
+  {
+   "body": 2294,
+   "name": "J-LID fixed half, pluggable terminal block 4 poles pitch 3.81 [envelope, pole count from the envelope length]:1",
+   "node": "base",
+   "triangles_step": 76,
+   "triangles_glb": 76,
+   "visible_px": 63
+  },
+  {
+   "body": 2295,
+   "name": "J-5V fixed half, pluggable terminal block 4 poles pitch 3.81 [envelope, pole count from the envelope length]:1",
+   "node": "base",
+   "triangles_step": 76,
+   "triangles_glb": 76,
+   "visible_px": 47
+  },
+  {
+   "body": 2296,
+   "name": "IMU EV_ICM-42688-P (real board):1",
+   "node": "base",
+   "triangles_step": 1620,
+   "triangles_glb": 152,
+   "visible_px": 33
+  },
+  {
+   "body": 2297,
+   "name": "NUCLEO-H723ZG, board (PCB):1",
+   "node": "base",
+   "triangles_step": 52964,
+   "triangles_glb": 1249,
+   "visible_px": 332
+  },
+  {
+   "body": 2343,
+   "name": "NUCLEO-H723ZG JP4 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 15
+  },
+  {
+   "body": 2346,
+   "name": "NUCLEO-H723ZG, LQFP144_20X20_P050:1",
+   "node": "base",
+   "triangles_step": 26798,
+   "triangles_glb": 331,
+   "visible_px": 63
+  },
+  {
+   "body": 2347,
+   "name": "NUCLEO-H723ZG, _FTSH-105-01-L-DV-K_body:1",
+   "node": "base",
+   "triangles_step": 340,
+   "triangles_glb": 128,
+   "visible_px": 19
+  },
+  {
+   "body": 2350,
+   "name": "NUCLEO-H723ZG CN5 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 43
+  },
+  {
+   "body": 2352,
+   "name": "NUCLEO-H723ZG CN1 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 15
+  },
+  {
+   "body": 2358,
+   "name": "NUCLEO-H723ZG B2 body 3:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 22
+  },
+  {
+   "body": 2372,
+   "name": "NUCLEO-H723ZG B2 body 3:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 27
+  },
+  {
+   "body": 2388,
+   "name": "NUCLEO-H723ZG JP2 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 67
+  },
+  {
+   "body": 2392,
+   "name": "NUCLEO-H723ZG JP5 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 37
+  },
+  {
+   "body": 2394,
+   "name": "NUCLEO-H723ZG U12 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 12
+  },
+  {
+   "body": 2395,
+   "name": "NUCLEO-H723ZG, _SSW-108-23-G-D_terminal:1",
+   "node": "base",
+   "triangles_step": 460,
+   "triangles_glb": 414,
+   "visible_px": 82
+  },
+  {
+   "body": 2397,
+   "name": "NUCLEO-H723ZG CN8 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 51
+  },
+  {
+   "body": 2398,
+   "name": "NUCLEO-H723ZG, _SSW-115-23-G-D_terminal:1",
+   "node": "base",
+   "triangles_step": 852,
+   "triangles_glb": 536,
+   "visible_px": 113
+  },
+  {
+   "body": 2400,
+   "name": "NUCLEO-H723ZG CN9 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 127
+  },
+  {
+   "body": 2401,
+   "name": "NUCLEO-H723ZG, _SSW-110-23-G-D_terminal:1",
+   "node": "base",
+   "triangles_step": 572,
+   "triangles_glb": 570,
+   "visible_px": 122
+  },
+  {
+   "body": 2403,
+   "name": "NUCLEO-H723ZG CN7 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 80
+  },
+  {
+   "body": 2404,
+   "name": "NUCLEO-H723ZG, _SSW-117-23-G-D_terminal:1",
+   "node": "base",
+   "triangles_step": 964,
+   "triangles_glb": 784,
+   "visible_px": 182
+  },
+  {
+   "body": 2405,
+   "name": "NUCLEO-H723ZG, _SSW-117-23-G-D_pin:1",
+   "node": "base",
+   "triangles_step": 828,
+   "triangles_glb": 116,
+   "visible_px": 17
+  },
+  {
+   "body": 2406,
+   "name": "NUCLEO-H723ZG CN10 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 146
+  },
+  {
+   "body": 2558,
+   "name": "NUCLEO-H723ZG JP4 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 12
+  },
+  {
+   "body": 2559,
+   "name": "NUCLEO-H723ZG CN14 body 1:1",
+   "node": "base",
+   "triangles_step": 28,
+   "triangles_glb": 28,
+   "visible_px": 92
+  },
+  {
+   "body": 2561,
+   "name": "NUCLEO-H723ZG CN14 body 3:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 15
+  },
+  {
+   "body": 2582,
+   "name": "NUCLEO-H723ZG, _T-1S6-09-TSW-1-09-2-S:1",
+   "node": "base",
+   "triangles_step": 108,
+   "triangles_glb": 100,
+   "visible_px": 14
+  },
+  {
+   "body": 2584,
+   "name": "NUCLEO-H723ZG, _T-1S6-09-TSW-1-09-2-S:1",
+   "node": "base",
+   "triangles_step": 108,
+   "triangles_glb": 100,
+   "visible_px": 14
+  },
+  {
+   "body": 2587,
+   "name": "NUCLEO-H723ZG CN13 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 32
+  },
+  {
+   "body": 2597,
+   "name": "NUCLEO-H723ZG JP4 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 32
+  },
+  {
+   "body": 2600,
+   "name": "NUCLEO-H723ZG JP3 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 34
+  },
+  {
+   "body": 2603,
+   "name": "NUCLEO-H723ZG JP4 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 18
+  },
+  {
+   "body": 2876,
+   "name": "NUCLEO-H723ZG U17 body 1:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 64
+  },
+  {
+   "body": 3195,
+   "name": "SH shield block:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 152
+  },
+  {
+   "body": 3196,
+   "name": "WAGO 221-415 in carrier 221-500 (+3V3):1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 120
+  },
+  {
+   "body": 3197,
+   "name": "WAGO 221-415 in carrier 221-500 (+5V):1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 53
+  },
+  {
+   "body": 3198,
+   "name": "WAGO 221-415 in carrier 221-500 (GND):1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 196
+  },
+  {
+   "body": 3199,
+   "name": "LiDAR USB-UART adapter NAV-003 (on its holder, deck rev24):1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 213
+  },
+  {
+   "body": 3208,
+   "name": "NAV-H01 rev D NAV-003 holder:1",
+   "node": "base",
+   "triangles_step": 2436,
+   "triangles_glb": 544,
+   "visible_px": 115
+  },
+  {
+   "body": 3211,
+   "name": "CAR-01 rev D Carrier, compute:1",
+   "node": "base",
+   "triangles_step": 5876,
+   "triangles_glb": 456,
+   "visible_px": 310
+  },
+  {
+   "body": 3220,
+   "name": "Seeed reComputer Robotics J4011 (Orin NX 8 GB, J401 carrier, enclosure; manufacturer STEP; I/O face to the bay centre):1",
+   "node": "base",
+   "triangles_step": 153786,
+   "triangles_glb": 1221,
+   "visible_px": 755
+  },
+  {
+   "body": 3233,
+   "name": "CS-01 rev C Cable saddle (printed PETG orange, 22 x 12 x 11, heat-set insert M4, tunnel for one cable tie):1",
+   "node": "base",
+   "triangles_step": 1740,
+   "triangles_glb": 49,
+   "visible_px": 24
+  },
+  {
+   "body": 3245,
+   "name": "DIN rail 35 x 7.5, 231 mm, breaker block, PRELIMINARY placement:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 16
+  },
+  {
+   "body": 3246,
+   "name": "End clamp Phoenix Contact CLIPFIX 35-5 3022276 [PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 69
+  },
+  {
+   "body": 3248,
+   "name": "Breaker 5SY4132-7 C32, -Q16 traction, before K1 [18 x 90 x 76, Siemens data sheet; PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 91
+  },
+  {
+   "body": 3249,
+   "name": "Breaker 5SY4113-7 C13, -Q15 left arm C07, before K1 [18 x 90 x 76, Siemens data sheet; PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 73
+  },
+  {
+   "body": 3250,
+   "name": "Breaker 5SY4125-7 C25, -Q18 shared right arm and lift feed, before K1 [PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 102
+  },
+  {
+   "body": 3251,
+   "name": "Breaker 5SY4132-7 C32, -Q17 charge inlet C13 [18 x 90 x 76, Siemens data sheet; PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 74
+  },
+  {
+   "body": 3252,
+   "name": "Breaker 5SY4110-7 C10, -Q14 computer C14 [18 x 90 x 76, Siemens data sheet; PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 75
+  },
+  {
+   "body": 3253,
+   "name": "Breaker 5SY4106-7 C6, -Q11 control supply -T1 and K10 contacts [18 x 90 x 76, Siemens data sheet; PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 98
+  },
+  {
+   "body": 3254,
+   "name": "Breaker 5SY4106-7 C6, -Q12 5 V supply C34 and USB hub C32 [18 x 90 x 76, Siemens data sheet; PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 81
+  },
+  {
+   "body": 3255,
+   "name": "Breaker 5SY4106-7 C6, -Q13 panel C31, head light and fan C33 [18 x 90 x 76, Siemens data sheet; PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 75
+  },
+  {
+   "body": 3256,
+   "name": "Breaker 5SY4113-7 C13, -Q19 right arm C09, after K2 [18 x 90 x 76, Siemens data sheet; PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 74
+  },
+  {
+   "body": 3257,
+   "name": "Breaker 5SY4116-7 C16, -Q20 lift C16, after K2 [18 x 90 x 76, Siemens data sheet; PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 183
+  },
+  {
+   "body": 3262,
+   "name": "Disconnect terminal block Phoenix Contact PT 2,5-TG 3210185 for a component plug P-CO, PA3 divider ... [PRELIMINARY]:1",
+   "node": "base",
+   "triangles_step": 20,
+   "triangles_glb": 20,
+   "visible_px": 15
+  },
+  {
+   "body": 3265,
+   "name": "DC/DC converter Mean Well DDR-15G-3.3, 3.3 V sonar supply [PRELIMINARY placement]:1",
+   "node": "base",
+   "triangles_step": 20,
+   "triangles_glb": 20,
+   "visible_px": 38
+  },
+  {
+   "body": 3268,
+   "name": "CAN board SN65HVD230, CAN1, bus to the motor driver:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 56
+  },
+  {
+   "body": 3269,
+   "name": "CAN board SN65HVD230, CAN3 base end, bus to the lift:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 102
+  },
+  {
+   "body": 3270,
+   "name": "CAN board SN65HVD230, CAN2 to the BMS, fourth board of rev 4.6:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 231
+  },
+  {
+   "body": 3281,
+   "name": "ELP-R rev 9 control cartridge:1",
+   "node": "base",
+   "triangles_step": 22844,
+   "triangles_glb": 6314,
+   "visible_px": 1036
+  },
+  {
+   "body": 3282,
+   "name": "5 V converter RSD-60G-5 PWR-007:1",
+   "node": "base",
+   "triangles_step": 748,
+   "triangles_glb": 748,
+   "visible_px": 707
+  },
+  {
+   "body": 3299,
+   "name": "ZB-01 rev K Drive bridge:1",
+   "node": "base",
+   "triangles_step": 3892,
+   "triangles_glb": 136,
+   "visible_px": 45
+  },
+  {
+   "body": 3304,
+   "name": "LS-01 rev D lane yoke x-120:1",
+   "node": "base",
+   "triangles_step": 1788,
+   "triangles_glb": 658,
+   "visible_px": 146
+  },
+  {
+   "body": 3305,
+   "name": "LS-01 rev D lane yoke x-5:1",
+   "node": "base",
+   "triangles_step": 1788,
+   "triangles_glb": 368,
+   "visible_px": 71
+  },
+  {
+   "body": 3307,
+   "name": "RD-01 rev E riser duct:1",
+   "node": "base",
+   "triangles_step": 2400,
+   "triangles_glb": 1946,
+   "visible_px": 566
+  },
+  {
+   "body": 3332,
+   "name": "Motor driver ZLAC8015D:1",
+   "node": "base",
+   "triangles_step": 716,
+   "triangles_glb": 47,
+   "visible_px": 19
+  },
+  {
+   "body": 3522,
+   "name": "J-ARM-L arm L power connector in UPR-J01-F, mates with the OpenArm 2.0 supply lead:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 434
+  },
+  {
+   "body": 3523,
+   "name": "J-ARM-R arm R power connector in UPR-J01-F, mates with the OpenArm 2.0 supply lead:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 446
+  },
+  {
+   "body": 3524,
+   "name": "J-CMP compute feed connector, 2 poles, 20 A or more [envelope, type open, electrical lead]:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 84
+  },
+  {
+   "body": 3525,
+   "name": "R-PWR-L riser connector of the arm L supply C07, Anderson SB50 pair:1",
+   "node": "base",
+   "triangles_step": 12,
+   "triangles_glb": 12,
+   "visible_px": 45
+  }
+ ],
+ "extent_mm": [
+  853.26,
+  582.4,
+  1253.46
+ ]
+}

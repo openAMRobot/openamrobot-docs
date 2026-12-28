@@ -1,0 +1,41 @@
+{
+ "scene": "A",
+ "frames_checked": 130,
+ "every": 10,
+ "hits": 3,
+ "groups": {
+  "left jaws / tote left": {
+   "n": 3,
+   "max": 6.3,
+   "f0": 260,
+   "f1": 280,
+   "t0": 33.72
+  }
+ },
+ "list": [
+  {
+   "frame": 260,
+   "t": 33.72,
+   "arm": "left",
+   "part": "jaws",
+   "obstacle": "tote left",
+   "depth_mm": 6.1
+  },
+  {
+   "frame": 270,
+   "t": 35.18,
+   "arm": "left",
+   "part": "jaws",
+   "obstacle": "tote left",
+   "depth_mm": 6.3
+  },
+  {
+   "frame": 280,
+   "t": 36.63,
+   "arm": "left",
+   "part": "jaws",
+   "obstacle": "tote left",
+   "depth_mm": 6.2
+  }
+ ]
+}

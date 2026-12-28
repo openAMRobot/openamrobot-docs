@@ -1,0 +1,315 @@
+{
+ "check": "intersection measure with the drawn geometry (tools/intersect.js, run with tools/intersect_run.js), depth above 4 mm; tool as extended in review pass 9 (shelf-ready cases as walls and content instead of a solid box, cases standing on the robot, a held object against the base, the lift column and the chest equipment)",
+ "state": "state before the correction (commit bbb4290 of the branch)",
+ "scene": "C",
+ "every_nth_frame": 1,
+ "frames_checked": 1098,
+ "shelf_products": 7752,
+ "fixed_cases": 0,
+ "frames_with_contact": 118,
+ "deepest_mm": 49.5,
+ "groups": [
+  {
+   "pair": "left finger 1 / carton muesli",
+   "shot": 3,
+   "first_frame": 230,
+   "last_frame": 236,
+   "samples": 7,
+   "deepest_mm": 11.3
+  },
+  {
+   "pair": "held carton muesli / robot: arm profile / chest equipment",
+   "shot": 3,
+   "first_frame": 262,
+   "last_frame": 262,
+   "samples": 1,
+   "deepest_mm": 4
+  },
+  {
+   "pair": "held carton muesli / shelf product carton",
+   "shot": 3,
+   "first_frame": 287,
+   "last_frame": 289,
+   "samples": 3,
+   "deepest_mm": 37.5
+  },
+  {
+   "pair": "held carton muesli / shelf row 2 shelf at 0.86",
+   "shot": 3,
+   "first_frame": 287,
+   "last_frame": 287,
+   "samples": 1,
+   "deepest_mm": 8.4
+  },
+  {
+   "pair": "right finger 2 / shelf product carton",
+   "shot": 3,
+   "first_frame": 297,
+   "last_frame": 302,
+   "samples": 6,
+   "deepest_mm": 9.9
+  },
+  {
+   "pair": "held carton muesli / shelf product carton",
+   "shot": 3,
+   "first_frame": 385,
+   "last_frame": 386,
+   "samples": 2,
+   "deepest_mm": 11
+  },
+  {
+   "pair": "held carton muesli / shelf row 2 shelf at 0.86",
+   "shot": 3,
+   "first_frame": 385,
+   "last_frame": 385,
+   "samples": 1,
+   "deepest_mm": 14.8
+  },
+  {
+   "pair": "held carton muesli / carton muesli",
+   "shot": 3,
+   "first_frame": 386,
+   "last_frame": 388,
+   "samples": 3,
+   "deepest_mm": 49.5
+  },
+  {
+   "pair": "left finger 2 / shelf row 2 shelf at 0.86",
+   "shot": 3,
+   "first_frame": 390,
+   "last_frame": 390,
+   "samples": 1,
+   "deepest_mm": 5.7
+  },
+  {
+   "pair": "right finger 1 / shelf product carton",
+   "shot": 3,
+   "first_frame": 394,
+   "last_frame": 400,
+   "samples": 7,
+   "deepest_mm": 9.8
+  },
+  {
+   "pair": "right finger 2 / carton muesli",
+   "shot": 3,
+   "first_frame": 395,
+   "last_frame": 400,
+   "samples": 6,
+   "deepest_mm": 9.9
+  },
+  {
+   "pair": "left finger 2 / shelf product bottle",
+   "shot": 5,
+   "first_frame": 510,
+   "last_frame": 510,
+   "samples": 1,
+   "deepest_mm": 4.7
+  },
+  {
+   "pair": "left finger 2 / shelf row 2 shelf at 0.86",
+   "shot": 5,
+   "first_frame": 512,
+   "last_frame": 512,
+   "samples": 1,
+   "deepest_mm": 11.6
+  },
+  {
+   "pair": "right finger 2 / shelf product bottle",
+   "shot": 5,
+   "first_frame": 528,
+   "last_frame": 529,
+   "samples": 2,
+   "deepest_mm": 9.5
+  },
+  {
+   "pair": "right finger 1 / PET bottle water",
+   "shot": 5,
+   "first_frame": 529,
+   "last_frame": 532,
+   "samples": 4,
+   "deepest_mm": 26.4
+  },
+  {
+   "pair": "right finger 2 / PET bottle water",
+   "shot": 5,
+   "first_frame": 593,
+   "last_frame": 593,
+   "samples": 1,
+   "deepest_mm": 5
+  },
+  {
+   "pair": "left finger 2 / shelf product can",
+   "shot": 5,
+   "first_frame": 594,
+   "last_frame": 594,
+   "samples": 1,
+   "deepest_mm": 9.9
+  },
+  {
+   "pair": "right finger 1 / PET bottle water",
+   "shot": 6,
+   "first_frame": 624,
+   "last_frame": 630,
+   "samples": 7,
+   "deepest_mm": 25.1
+  },
+  {
+   "pair": "right finger 2 / PET bottle water",
+   "shot": 6,
+   "first_frame": 625,
+   "last_frame": 627,
+   "samples": 3,
+   "deepest_mm": 10.6
+  },
+  {
+   "pair": "right finger 1 / PET bottle water",
+   "shot": 7,
+   "first_frame": 688,
+   "last_frame": 694,
+   "samples": 7,
+   "deepest_mm": 24.4
+  },
+  {
+   "pair": "right finger 2 / PET bottle water",
+   "shot": 7,
+   "first_frame": 692,
+   "last_frame": 693,
+   "samples": 2,
+   "deepest_mm": 8.4
+  },
+  {
+   "pair": "right finger 1 / shelf product bottle",
+   "shot": 7,
+   "first_frame": 695,
+   "last_frame": 745,
+   "samples": 51,
+   "deepest_mm": 12.9
+  },
+  {
+   "pair": "right finger 1 / PET bottle water",
+   "shot": 7,
+   "first_frame": 715,
+   "last_frame": 720,
+   "samples": 6,
+   "deepest_mm": 9
+  },
+  {
+   "pair": "right finger 1 / shelf product bottle",
+   "shot": 7,
+   "first_frame": 779,
+   "last_frame": 783,
+   "samples": 5,
+   "deepest_mm": 12.2
+  },
+  {
+   "pair": "right finger 2 / PET bottle water",
+   "shot": 7,
+   "first_frame": 783,
+   "last_frame": 783,
+   "samples": 1,
+   "deepest_mm": 4.9
+  },
+  {
+   "pair": "right finger 2 / shelf product can",
+   "shot": 8,
+   "first_frame": 838,
+   "last_frame": 847,
+   "samples": 17,
+   "deepest_mm": 15.9
+  },
+  {
+   "pair": "right link 7 / shelf product can",
+   "shot": 8,
+   "first_frame": 839,
+   "last_frame": 844,
+   "samples": 6,
+   "deepest_mm": 6.6
+  }
+ ],
+ "shots": [
+  {
+   "i": 0,
+   "name": "title card",
+   "f0": 0,
+   "f1": 48,
+   "card": true
+  },
+  {
+   "i": 1,
+   "name": "establishing: the aisle before opening; the robot arrives wi",
+   "f0": 48,
+   "f1": 130,
+   "card": false
+  },
+  {
+   "i": 2,
+   "name": "close, head camera and base front camera in view: the robot ",
+   "f0": 130,
+   "f1": 228,
+   "card": false
+  },
+  {
+   "i": 3,
+   "name": "close: the left arm takes a carton from the stock tote while",
+   "f0": 228,
+   "f1": 407,
+   "card": false
+  },
+  {
+   "i": 4,
+   "name": "tracking: turn back, drive on, turn to the second shelf",
+   "f0": 407,
+   "f1": 490,
+   "card": false
+  },
+  {
+   "i": 5,
+   "name": "PET bottles: handover between the arms, the first bottle goe",
+   "f0": 490,
+   "f1": 598,
+   "card": false
+  },
+  {
+   "i": 6,
+   "name": "head camera, full screen: the second bottle is released and ",
+   "f0": 598,
+   "f1": 667,
+   "card": false
+  },
+  {
+   "i": 7,
+   "name": "recover: regrip and correct once, then verify",
+   "f0": 667,
+   "f1": 784,
+   "card": false
+  },
+  {
+   "i": 8,
+   "name": "shelf 3: the camera view finds a misplaced item; the right a",
+   "f0": 784,
+   "f1": 930,
+   "card": false
+  },
+  {
+   "i": 9,
+   "name": "the empty facing is a true stockout: reported as an exceptio",
+   "f0": 930,
+   "f1": 1026,
+   "card": false
+  },
+  {
+   "i": 10,
+   "name": "final slow pan along the aisle",
+   "f0": 1026,
+   "f1": 1146,
+   "card": false
+  },
+  {
+   "i": 11,
+   "name": "roadmap card",
+   "f0": 1146,
+   "f1": 1242,
+   "card": true
+  }
+ ]
+}
