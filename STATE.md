@@ -253,6 +253,16 @@ Not yet done, and why: (1) `scripts/roadmap_model/build.py` was not rerun: the s
 - `hooks/page_context.py` maps `reference/openamrobot-2/digital-twin/rc1/` to openamr-upperbody-sw.
 - Published (29 Nov 2026): `v2.0.0-rc.1` is a pre-release (openamrobot-release release 461864697, tag on `22bc3dc`; openamrobot-manifest tag on `9c8dec5`). The quick start and installation pages check out the tag, and the pre-publication notes on the index, installation, quick start and release pages are removed. The "valid after publication" lines above are history.
 
+## Grocery workflow videos of 28 December 2026
+
+Branch `media/grocery-videos` from `main` at `c7a2f49`. Evidence: `evidence/2026-12-28-grocery-videos/README.md`. Media files only.
+
+- `evidence/2026-12-28-grocery-videos/media/`: three videos of OpenAMRobot 2.0 in grocery sites (hub replenishment and picking, shelf-ready case exchange, morning readiness), one poster for each and 21 still pictures in `stills/`. 1920 x 1080. Every frame and picture carries the caption "OpenAMRobot 2.0, simulation visualization". Made by an AI tool; nothing in them is tested, measured, certified or deployed.
+- Copied without change from pull request 157. The scene code, the robot model, the checks and the review record are there; it is based on pull request 155 (roadmap update to hardware rev 4.6 issue 6, on hold) and waits for it.
+- The videos show hardware rev 4.6 issue 6 (interim). The pages of the site show rev23 until pull request 155 is merged.
+- The combined video (57 MB) is not in this repository's `main`: it repeats the three scenes and would stay in the Git history. It is meant for a video platform.
+- Open: the media is stored outside the deployed site. Public use awaits a human playback check, docs-owner approval and publication context. `docs/reference/use-cases.md` says that grocery requirements belong to OpenAMRobot 3.0, the videos show OpenAMRobot 2.0; the text has to be settled before a page shows them. What such a page has to say is in the evidence README. Small finger contacts of up to about 1 cm remain in scenes A and C. No viewing of the final renders by a person is recorded.
+
 ## Owner handles
 
 Owners on the roadmap pages and in `geometry_issues.csv` are GitHub handles from this list, or "owner: to be assigned" (`scripts/roadmap_model/analyse.py` OWN for the issues):
@@ -333,3 +343,11 @@ build/link checks and Mohamed's re-review are required on the corrected head.
 ## README contributor box (7 December 2026)
 
 Adds a short "Join the team" box near the top of README.md (Documentation track, good first issues, links to botshare.ai/contribute and the contributing guide). No site content, build or dependency change.
+
+26 December: documented why the RC.2 publication missed the 18 December target.
+
+27 December: recorded independent acceptance of the rebuilt RC.2 archive and clarified simulation and install evidence on the draft release page.
+
+27 December: added the rc.2 installation page and put the rc.2 release information and installation pages in the menu.
+
+28 December: the rc.2 installation page no longer suggests installing ROS first.

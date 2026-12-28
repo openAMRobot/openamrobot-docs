@@ -4,8 +4,14 @@ All notable changes to the OpenAMRobot documentation site are recorded here. The
 
 ## 2026-12-27
 
+### Added
+
+- rc.2 installation page (`rc2/installation.md`): the bootstrap command for the rc.2 profile at manifest `52ac8f3`, the tested Gazebo builds and how the script gets them from the dated ROS snapshot, the six pinned repositories, the independent install and `scn01_drive` result, and what was not tested.
+
 ### Changed
 
+- rc.2 installation page: the prerequisites say that ROS 2 Jazzy does not have to be installed first (the script installs it), as the reviewer noted.
+- Menu: the rc.2 release information and installation pages are listed under "Try the Digital Twin" (the section was named "(rc.1)").
 - Roadmap pages: hardware rev 4.6 issue 6 of 26 December 2026, an interim issue. The hardware sections of the six pages, the 3D model and the static picture of the exploded view follow the public extract of the package in openamr-platform-hw (branch `hw/rev4.6-issue6`). Hardware page: release status table (released, preliminary, hold), payload limits (8.2 kg for A1 and 6.3 kg for B1, both arms together), the Thor option kit as an option on hold, the BOM summary without prices, six pictures of the CAD model and links to the files. Progress page: the hardware row names rev 4.6 issue 6 and its open items. Architecture page: lift controller NUCLEO-G491RE, contactors K1 and K2 with their pole map, safety relay with its contact fuse, BMS settings, ready-made battery pack. Nothing is cut, printed, assembled, powered or measured. The software text is as of 14 December 2026.
 - `scripts/roadmap_model/`: `rev46.py`, `rev46_pages.py` and `rev46_pack.py` replace `rev23.py` and `rev23_pages.py`; the data pack is `rev46/`, built from the public package files (`rev46/SOURCE.txt`).
 
