@@ -2,6 +2,12 @@
 
 All notable changes to the OpenAMRobot documentation site are recorded here. The format follows Keep a Changelog; the site has no version numbers, so entries are dated.
 
+## 2026-12-28
+
+### Added
+
+- Dark-store picking: three grocery workflow videos (simulation visualizations of the OpenAMRobot 2.0 model, rev 4.6 issue 6) linked from the use cases page with their limits, one still on that page and on the retail page. The videos stay in `evidence/2026-12-28-grocery-videos/`.
+
 ## 2026-12-27
 
 ### Added

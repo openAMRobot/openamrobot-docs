@@ -8,6 +8,10 @@ OpenAMRobot’s direction combines mobile navigation with a lift and arm-agnosti
 
 **Try it:** the [dark-store pick simulation](../reference/openamrobot-2/dark-store-simulation.md) shows OpenAMRobot 2.0 picking a grocery order from two aisles and handing it over at a packing table, with reach and grasp checks for every shelf location. It is a visualization only; grocery requirements belong to OpenAMRobot 3.0.
 
+![The robot at a shelf in a hub at lunch peak, simulation visualization](../assets/simulation/grocery-hub-order-picking.jpg){ width="560" }
+
+*OpenAMRobot 2.0, simulation visualization: not a photograph and not a test. Three short videos of the grocery workflows are on the [dark-store picking](../reference/use-cases.md#dark-store-picking) page.*
+
 **Measure:** task completion, intervention rate, cycle time, item-handling success, aisle disruption and recovery behavior.
 
 !!! info "Pilot principle"
