@@ -1,6 +1,6 @@
 # Scene B, shelf-ready case exchange: shot list
 
-Video `docs/assets/roadmap/media/grocery/grocery-02-store-case-exchange.mp4`. One still per shot at 1280 x 720 in `scene-b/` (`shot_NN.jpg`, NN = shot number minus 1).
+Video `evidence/2026-12-28-grocery-videos/media/grocery-02-store-case-exchange.mp4`. One still per shot at 1280 x 720 in `scene-b/` (`shot_NN.jpg`, NN = shot number minus 1).
 Positions in metres in the site frame (z up). The speed is the factor of the corner caption. Where the speed factor changes inside one camera move, the list has two entries without a cut between them: 2 and 3 (establishing move), 9 and 10 (verify, then the drive to the container).
 This is the final state after the review fixes (`../checks/review-pass.md`): the list comes from the scene timeline and the stills are frames of the final render at 55 % of each shot.
 The first storyboard, with stills taken in the page before the first full render, is in the history of the branch (commits `ad21e2c`, `7159da2`, `2e212b3`).

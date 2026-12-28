@@ -1,6 +1,6 @@
 # Scene C, morning readiness: shot list
 
-Video `docs/assets/roadmap/media/grocery/grocery-03-store-morning-readiness.mp4`. One still per shot at 1280 x 720 in `scene-c/` (`shot_NN.jpg`, NN = shot number minus 1).
+Video `evidence/2026-12-28-grocery-videos/media/grocery-03-store-morning-readiness.mp4`. One still per shot at 1280 x 720 in `scene-c/` (`shot_NN.jpg`, NN = shot number minus 1).
 Positions in metres in the site frame (z up). The speed is the factor of the corner caption.
 This is the final state after the review fixes (`../checks/review-pass.md`): the list comes from the scene timeline and the stills are frames of the final render at 55 % of each shot.
 The first storyboard, with stills taken in the page before the first full render, is in the history of the branch (commits `ad21e2c`, `7159da2`, `2e212b3`).

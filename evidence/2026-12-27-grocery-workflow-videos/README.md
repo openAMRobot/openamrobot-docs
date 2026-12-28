@@ -13,14 +13,14 @@ measured, certified or deployed; the robot steps are development targets shown i
 | Parent SHA | `e7319657922b84651661b4841c3d2ecf34dda044` |
 | Robot source (read only) | `openAMRobot/openamr-platform-hw`, branch `hw/rev4.6-issue6`, commit `da6e9a1c843e06b7111940610bf7c381933be1f8`, folder `mechanical/cad/OpenAMRobot_2.0_rev4.6`, configuration A1 |
 | STEP archive | `01_Full_assembly/MMP_00_00_00_000_full_assembly_rev24_A1.step.zip`, SHA-256 `e8c3fef35090167647f5086fada917490ee5107db4291acdd139a771c2c9acf4` (checked before use) |
-| Expected outcome | Four MP4 files and their posters in `docs/assets/roadmap/media/grocery/`, the video scenes and the STEP-based robot model behind a URL parameter of `robot.html`, this evidence folder, a section in `STATE.md`, a draft pull request against `roadmap/hw-rev4.6-issue6` |
+| Expected outcome | Four MP4 files and their posters in `evidence/2026-12-28-grocery-videos/media/`, the video scenes and the STEP-based robot model behind a URL parameter of `robot.html`, this evidence folder, a section in `STATE.md`, a draft pull request against `roadmap/hw-rev4.6-issue6` |
 | Not touched | Safety logic, wiring, firmware, hardware documents, licence files, dependency manifests, the public page model and the defaults and controls of `robot.html` |
 
 The same block (repository, branch, parent SHA, expected outcome) was printed before every commit of the branch.
 
 ## Result
 
-| File in `docs/assets/roadmap/media/grocery/` | Content | Frames | Duration | Size (bytes) | Limit |
+| File in `evidence/2026-12-28-grocery-videos/media/` | Content | Frames | Duration | Size (bytes) | Limit |
 |---|---|---|---|---|---|
 | `grocery-01-hub-replenish-and-pick.mp4` | Scene A, compact fulfilment hub | 1437 | 59.88 s | 19,108,961 | 20 MB |
 | `grocery-02-store-case-exchange.mp4` | Scene B, shelf-ready case exchange | 1395 | 58.12 s | 19,075,596 | 20 MB |
@@ -37,7 +37,7 @@ All four: H.264, yuv420p, 1920 x 1080, 24 fps, no audio (ffprobe output in `chec
 same folder (grocery-01-hub-replenish-and-pick-poster.png 540,340 bytes; grocery-02-store-case-exchange-poster.png 512,430 bytes; grocery-03-store-morning-readiness-poster.png 508,881 bytes; grocery-00-three-workflows-poster.png 607,247 bytes; limit 1 MB each).
 
 Picture set, added on 28 December 2026 at the owner's request: 21 still pictures, seven per scene, in
-`docs/assets/roadmap/media/grocery/stills/` (JPEG, 1920 x 1080, 225,117 to 507,081 bytes each, 7,994,964 bytes in total). Each shows the state of one video
+`evidence/2026-12-28-grocery-videos/media/stills/` (JPEG, 1920 x 1080, 225,117 to 507,081 bytes each, 7,994,964 bytes in total). Each shows the state of one video
 frame from a camera position that the video does not use, without the on-screen texts of the video and with the corner
 caption "OpenAMRobot 2.0, simulation visualization". One line per picture with frame, camera and a sentence on what it
 shows: `stills.md`.
@@ -66,11 +66,11 @@ The scenes load only with the URL parameter `grocery` of `robot.html`
 
 ```
 (cd docs/assets/roadmap && python3 -m http.server 8765) &
-node scripts/render_store.js 1920 1080 docs/assets/roadmap/media/grocery/grocery-01-hub-replenish-and-pick.mp4 \
+node scripts/render_store.js 1920 1080 evidence/2026-12-28-grocery-videos/media/grocery-01-hub-replenish-and-pick.mp4 \
   --fps 24 --workers 3 --frames-dir <frames>/a --target-bytes 19400000 --preset slow --query "grocery=A"
-node scripts/render_store.js 1920 1080 docs/assets/roadmap/media/grocery/grocery-02-store-case-exchange.mp4 \
+node scripts/render_store.js 1920 1080 evidence/2026-12-28-grocery-videos/media/grocery-02-store-case-exchange.mp4 \
   --fps 24 --workers 3 --frames-dir <frames>/b --target-bytes 19400000 --preset slow --query "grocery=B"
-node scripts/render_store.js 1920 1080 docs/assets/roadmap/media/grocery/grocery-03-store-morning-readiness.mp4 \
+node scripts/render_store.js 1920 1080 evidence/2026-12-28-grocery-videos/media/grocery-03-store-morning-readiness.mp4 \
   --fps 24 --workers 3 --frames-dir <frames>/c --target-bytes 19400000 --preset slow --query "grocery=C"
 node scripts/render_store.js 1920 1080 x.mp4 --fps 24 --workers 1 --frames 0:312 --frames-dir <frames>/x --query "grocery=X"
 ```
@@ -96,7 +96,7 @@ needed. Between the first and the final full render the scenes were rendered aga
 Combined video (no scene rendered a second time):
 
 ```
-bash evidence/2026-12-27-grocery-workflow-videos/tools/combine.sh <frames> docs/assets/roadmap/media/grocery/grocery-00-three-workflows.mp4
+bash evidence/2026-12-27-grocery-workflow-videos/tools/combine.sh <frames> evidence/2026-12-28-grocery-videos/media/grocery-00-three-workflows.mp4
 # <frames>/x: frames 0 to 311 of "grocery=X" (opening card 72, roadmap card 120, end card 120 frames)
 # final build (after the correction of scene B): 4094 frames, 170.58 s, two-pass at 2673 kbit/s, preset slow, 57,031,777 bytes, 241 s (five earlier builds took 455 s with a cold disk cache, 209 s, 207 s, 208 s and 209 s)
 ```

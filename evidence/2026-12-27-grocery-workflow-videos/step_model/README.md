@@ -19,4 +19,4 @@ Result: 533,488 triangles as rendered (498,804 indexed), 15,756,928 bytes. The o
 Python packages used for the conversion, installed in a virtual environment of the build session only (nothing was added to a
 manifest of this repository): cadquery-ocp 8.0.1.2.0 (Open CASCADE bindings, Apache-2.0 and LGPL-2.1-only with the OCCT
 exception), numpy 2.5.5 (BSD-3-Clause), trimesh 5.2.6 (MIT), fast-simplification 0.2.0 (MIT), scipy 1.18.1 (BSD-3-Clause),
-pillow 13.0.0 (MIT-CMU). The GLB holds geometry of the project's own STEP file only.
+pillow 13.0.0 (MIT-CMU). The GLB derives from the project assembly STEP, which includes purchased-component geometry. The retained-body report lists body names, but it does not establish redistribution permission. Before publication, map the retained bought-part bodies to their sources and document redistribution permission under [Platform HW #55](https://github.com/openAMRobot/openamr-platform-hw/issues/55) and [#56](https://github.com/openAMRobot/openamr-platform-hw/pull/56), or replace those shapes with cleared geometry. This requirement also applies to the derived GLB.

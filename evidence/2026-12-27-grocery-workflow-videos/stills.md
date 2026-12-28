@@ -1,6 +1,6 @@
 # Still pictures of the three scenes
 
-Folder: `docs/assets/roadmap/media/grocery/stills/`. JPEG, 1920 x 1080, quality 0.92, each below 1 MB. Every picture shows the state of one frame of its video (robot, arms, products, staff figure) from a camera position that the video does not use, without the on-screen texts of the video and with the corner caption "OpenAMRobot 2.0, simulation visualization". Rendered with `tools/stills.js` from `tools/stills.json` (video frame and camera per picture); the camera is given as position and look-at point in metres in the site frame and the field of view in degrees.
+Folder: `evidence/2026-12-28-grocery-videos/media/stills/`. JPEG, 1920 x 1080, quality 0.92, each below 1 MB. Every picture shows the state of one frame of its video (robot, arms, products, staff figure) from a camera position that the video does not use, without the on-screen texts of the video and with the corner caption "OpenAMRobot 2.0, simulation visualization". Rendered with `tools/stills.js` from `tools/stills.json` (video frame and camera per picture); the camera is given as position and look-at point in metres in the site frame and the field of view in degrees.
 
 ## Scene A, hub: replenish and pick (video `grocery-01-hub-replenish-and-pick.mp4`)
 
