@@ -1,0 +1,6 @@
+check_decisions.py of openAMRobot/.github, with the register of main. Numbers of findings only.
+this branch: 52
+main (0d2d593): 57
+added by this branch: 4
+removed by this branch: 9
+added, register entry CHARGING: 4

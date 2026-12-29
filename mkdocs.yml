@@ -109,6 +109,7 @@ nav:
 - Build and operate:
   - Hardware and bill of materials: reference/openamrobot-2/hardware-architecture.md
   - What was tested on hardware: reference/openamrobot-2/hardware-test-status.md
+  - Electronics and wiring, rev 4.6 issue 7 (PRELIMINARY): reference/openamrobot-2/electronics-and-wiring.md
   - Build:
     - build/index.md
     - Bring-up:
