@@ -22,6 +22,12 @@ All notable changes to the OpenAMRobot documentation site are recorded here. The
 - Software row of the progress page, `reference/openamrobot-2/roadmap.md` and `hardware-architecture.md`: v2.0.0-rc.2, published on 28 December 2026. Milestones of the owner plan of 30 November 2026. All other software text is as of 14 December 2026.
 - `scripts/roadmap_model/`: `rev46.py`, `rev46_pages.py` and `rev46_pack.py` replace `rev23.py` and `rev23_pages.py`; the data pack is `rev46/`, built from the public package files (`rev46/SOURCE.txt`).
 
+## 2026-12-28
+
+### Added
+
+- Dark-store picking: three grocery workflow videos (simulation visualizations of the OpenAMRobot 2.0 model, rev 4.6 issue 6) linked from the use cases page with their limits, one still on that page and on the retail page. The videos stay in `evidence/2026-12-28-grocery-videos/`.
+
 ## 2026-12-27
 
 ### Added

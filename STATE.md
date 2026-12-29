@@ -360,3 +360,5 @@ Adds a short "Join the team" box near the top of README.md (Documentation track,
 27 December: added the rc.2 installation page and put the rc.2 release information and installation pages in the menu.
 
 28 December: the rc.2 installation page no longer suggests installing ROS first.
+
+28 December: the use cases page shows the grocery workflow videos with their limits, as a draft for the owner's approval.
