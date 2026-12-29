@@ -29,7 +29,7 @@ import os
 import re
 import sys
 
-from bom715 import STOCK_RX, public
+from bom715 import private_names, STOCK_RX, public
 from bom717f import FORBIDDEN, PURCHASE_RX, BomError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -209,9 +209,10 @@ def record(option, row):
     rec = {"No": row["Component Index"], "Importance": row["Importance"], "Function": public_text(row["Function"]),
            "Option": row["Option"], "Specification": SPEC_LABEL.get(row["Function"], "") + public_text(row["Component / Specification"]).replace(old, new),
            "Qty": public_text(row["Qty per Robot"]), "Note": PAGE_NOTE.get(row["Function"], "")}
-    bad = {f: v for f, v in rec.items() if FORBIDDEN.search(v) or STOCK_RX.search(v)}
+    bad = {f: v for f, v in rec.items() if FORBIDDEN.search(v) or STOCK_RX.search(v) or private_names.hits(v, required=True)}
     if bad or not rec["Specification"] or not rec["Qty"]:
-        raise BomError("%s %s: text not fit for publication after cleaning: %r" % (TABS[option][0], rec["No"], bad or rec))
+        raise BomError("%s %s: text not fit for publication after cleaning, fields %s, strings %s of the private list"
+                       % (TABS[option][0], rec["No"], sorted(bad) or "Specification or Qty is empty", sorted({i for v in bad.values() for i in private_names.hits(v, required=True)}) or "none"))
     return rec
 
 

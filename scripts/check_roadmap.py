@@ -12,7 +12,8 @@ parses them and fails when:
 - the snapshot dates disagree (with --today: are not today's date);
 - a forbidden term appears (em dash, prices, contact details, supplier or
   distributor names, quote numbers, personal first names, links into the
-  private audit repository, or a private term from ROADMAP_PRIVATE_TERMS);
+  private audit repository, a name of the list of private_names.py, or a
+  private term from ROADMAP_PRIVATE_TERMS);
 - the top navigation of a page does not list the six pages in order;
 - the shared model (model/model.js, model/base_glb.js, model/exploded.json)
   is inconsistent: an exploded.json id that model.js does not define, an
@@ -56,6 +57,9 @@ import re
 import struct
 import sys
 from html.parser import HTMLParser
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import private_names  # noqa: E402
 
 PAGES = ["index.html", "robot.html", "exploded.html", "hardware.html", "architecture.html", "progress.html"]
 NAV = [("index.html", "Overview"), ("robot.html", "Robot"), ("exploded.html", "Exploded view"), ("hardware.html", "Hardware"),
@@ -104,8 +108,7 @@ DATE = r"\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}"
 # Supplier and distributor names (manufacturers may be named; sellers may not).
 SELLERS = ["Digi-?Key", "Mouser", "OpenELAB", "Farnell", "element14", "RS Components", "Conrad", "Reichelt",
            "AliExpress", "Amazon", "Arrow Electronics", "TME", "Botland", "Robotshop", "Eckstein", "Berrybase"]
-# First names from internal owner columns; people are named by GitHub handle and role only.
-NAMES = ["Alex", "Anushka", "Cuma", "Pragati", "Majd", "Kunal", "Mohamed", "Karthikeyan", "Evans", "Satya", "Anand"]
+# People are named by GitHub handle and role only. The list of names stands outside this repository: private_names.py.
 FORBIDDEN = [
     ("em dash", re.compile("—")),
     ("price", re.compile(r"[€$£]\s?\d|\b(?:USD|EUR|GBP|CHF|INR)\s?\d|\b\d[\d,.]*\s?(?:€|USD|EUR|GBP|CHF|INR)\b")),
@@ -113,7 +116,6 @@ FORBIDDEN = [
     ("phone number", re.compile(r"\+\d{2}[\s\d]{8,}")),
     ("quote number", re.compile(r"\b(?:quote|quotation|offer|angebot)\s*(?:no\.?|number|nr\.?|#)\s*:?\s*[A-Z0-9/-]*\d", re.I)),
     ("supplier or distributor name", re.compile(r"\b(?:%s)\b" % "|".join(SELLERS))),
-    ("personal first name", re.compile(r"(?<![@/\w-])(?:%s)\b(?![-\w])" % "|".join(NAMES))),
     ("link into the private audit repository", re.compile(r"github\.com/openAMRobot/audits\b", re.I)),
     ("purchasing status", re.compile(r"\b(?:invoiced|pro[- ]forma|not yet quoted|firm quot(?:e|ation))\b", re.I)),
     ("stock status", re.compile(r"\b(?:stock risk|stock check|out of stock|lead time|blocked on quotes?)\b|/\s*stock\b", re.I)),
@@ -602,7 +604,7 @@ def check_no_duplicate_fittings(root, html, err):
             err("robot.html", "buildTotes adds geometry outside the totes (tote rails on the cover); not in the BOM or the CAD")
 
 
-# Owner corrections of 2 Nov 2026 (Alex; to be entered in P-03 and M-01): the second E-stop (formerly the chest E-stop)
+# Owner corrections of 2 Nov 2026 (to be entered in P-03 and M-01): the second E-stop (formerly the chest E-stop)
 # on top of the adapter plate behind the post, button up (A5); the moving chest bottom up: head light, then the Getac,
 # the head light top edge 10 mm below the Getac bottom edge (A3).
 # 7 Dec 2026 (owner decision of 7 Dec 2026: the upper body follows the full-robot CAD of 6 Dec 2026; this supersedes A3 and A5 of 2 Nov 2026 where they differ): the second E-stop
@@ -1519,17 +1521,7 @@ def sensor_pose_errors(snap, verts, upper=None):
 
 # ---------------------------------------------------------------- 2 Nov 2026 model checks (section G1)
 PARTNER_TERMS = re.compile(r"\b(?:Enactic|Reazon)\b", re.I)
-# Names that must never appear in public files are matched by SHA-256 of the lower-case word, so that the
-# checker itself does not publish them.
-PRIVATE_TERM_HASHES = frozenset({"825f8c148027f1a6e404fc8912d13a17186212f3f648b95b27b27bca385a584b"})
 
-
-def private_term(text):
-    """First word of text whose lower-case SHA-256 is a private term, or None."""
-    for w in re.findall(r"[A-Za-z][A-Za-z0-9_-]*", text):
-        if hashlib.sha256(w.lower().encode()).hexdigest() in PRIVATE_TERM_HASHES:
-            return w
-    return None
 SOURCE_SNAPSHOT = "model/source_snapshot.json"  # written by scripts/roadmap_model/build.py
 
 
@@ -1549,8 +1541,8 @@ def check_model_sources(root, html, err):
         m = PARTNER_TERMS.search(t)
         if m:
             err(p, "names %s (Use Case 1 partner and upstream cooperation are not published)" % m.group(0))
-        if private_term(t):
-            err(p, "names the Use Case 1 partner (not published)")
+        for i in private_names.hits(t, "customer"):
+            err(p, "names a private partner (string %d of the private list)" % i)
         if "\u2014" in t:
             err(p, "contains an em dash")
     try:
@@ -2456,6 +2448,8 @@ def main():
             t = re.sub(r"<script>window\.OPENARM=.*?</script>", "", t, flags=re.S)
             t = re.sub(r"<script>\(\(\)=>\{var jn=window\.THREE.*?</script>", "", t, flags=re.S)
         t = re.sub(r"url\(data:[^)]*\)", "", t)
+        for i in private_names.hits(t, "person", page=True):
+            err(p, "personal name (string %d of the private list)" % i)
         for label, rx in FORBIDDEN + [("private term", r) for _, r in priv]:
             for m in rx.finditer(t):
                 ctx = t[max(0, m.start() - 40):m.end() + 40].replace("\n", " ")

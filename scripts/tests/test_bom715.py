@@ -11,14 +11,21 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "roadmap_model"))
+sys.path.insert(0, HERE)
 import bom715 as B  # noqa: E402
 from bom714 import obj_span  # noqa: E402
+import sample_names  # noqa: E402
 
 PAGE = os.path.abspath(os.path.join(HERE, "..", "..", "docs", "assets", "roadmap", "hardware.html"))
 HEAD = ["ID"] + list(B.FIELDS)
+
+
+def setUpModule():
+    unittest.addModuleCleanup(sample_names.install())
 
 
 def row(k, qty="1", text="M8 screw"):
@@ -57,14 +64,14 @@ class Rows(unittest.TestCase):
 
 class Publication(unittest.TestCase):
     def test_script_terminator_and_private_note_stay_out(self):
-        bom = {"LFT-099": dict(zip(HEAD, row("LFT-099", text="M8 </script><script>alert(1)</script>, about 27 EUR, ask Alex, DigiKey RFQ")))}
+        bom = {"LFT-099": dict(zip(HEAD, row("LFT-099", text="M8 </script><script>alert(1)</script>, about 27 " "EUR, ask %s, DigiKey RFQ" % sample_names.LEAD)))}
         parts = {}
         B.merge(parts, {}, bom)
         page = "<script>var PARTS=%s;</script>" % B.script_json(parts)
         self.assertEqual(page.count("</script>"), 1)
         a, b = obj_span(page, "var PARTS")
         text = json.loads(page[a:b])["LFT-099"]["Model / order code"]
-        for bad in ("EUR", "Alex", "DigiKey"):
+        for bad in ("EUR", sample_names.LEAD, "DigiKey"):
             self.assertNotIn(bad, text)
 
 
@@ -144,24 +151,25 @@ if __name__ == "__main__":
 
 
 class PrivateTermTest(unittest.TestCase):
-    """Partner names are matched by hash, so neither the source nor this test contains them."""
+    """Names come from the list outside the repository; the tests use made-up ones."""
 
-    def test_sentence_with_hashed_term_is_removed(self):
-        import hashlib
-        probe = "Zqxprobe"
-        saved = B.PRIVATE_TERM_HASHES
-        B.PRIVATE_TERM_HASHES = frozenset({hashlib.sha256(probe.lower().encode()).hexdigest()})
-        try:
-            out = B.public("Lift column selected. Quote via %s team; M8 screws." % probe)
-        finally:
-            B.PRIVATE_TERM_HASHES = saved
-        self.assertNotIn(probe, out)
+    def test_sentence_with_a_partner_name_is_removed(self):
+        out = B.public("Lift column selected. Quote via %s team; M8 screws." % sample_names.PARTNER)
+        self.assertNotIn(sample_names.PARTNER, out)
         self.assertIn("Lift column selected", out)
 
-    def test_source_files_do_not_spell_private_terms(self):
-        root = Path(HERE).parent
-        for p in [root / "check_roadmap.py", root / "roadmap_model" / "bom715.py"]:
-            words = {w.lower() for w in re.findall(r"[A-Za-z][A-Za-z0-9_-]*", p.read_text())}
-            for h in B.PRIVATE_TERM_HASHES:
-                import hashlib
-                self.assertFalse(any(hashlib.sha256(w.encode()).hexdigest() == h for w in words), p)
+    def test_two_names_with_a_slash_both_become_roles(self):
+        self.assertEqual(B.public("%s/%s to confirm" % (sample_names.MECHANICAL, sample_names.LEAD)),
+                         "the mechanical owner/the project lead to confirm")
+
+    def test_an_import_without_the_list_stops(self):
+        with patch.dict(os.environ):
+            del os.environ["OAMR_PRIVATE_STRINGS"]
+            with self.assertRaisesRegex(SystemExit, "is not set"):
+                B.public("M8 screws")
+
+    def test_a_page_may_carry_a_handle_but_not_a_name(self):
+        hits = B.private_names.hits
+        self.assertEqual(hits("ask @%s, https://github.com/%s" % ((sample_names.LEAD,) * 2), "person", page=True), [])
+        self.assertEqual(hits("ask %s." % sample_names.LEAD, "person", page=True), [1])
+        self.assertEqual(hits("a/%s" % sample_names.PARTNER.upper(), "customer", page=True), [4])

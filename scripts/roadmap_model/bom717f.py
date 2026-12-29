@@ -31,7 +31,7 @@ import re
 import sys
 
 from bom714 import obj_span
-from bom715 import STOCK_RX, public, script_json
+from bom715 import STOCK_RX, private_names, public, script_json
 
 ISSUE = "7.17-F"
 ISSUE_DATE = "3 Dec 2026"
@@ -61,7 +61,6 @@ OFF_ROBOT = ("Capture station", "Validation fixture", "Commissioning tools", "Be
              "Lift fallback only", "B planning allocation")
 FORBIDDEN = re.compile(
     r"[€$£]\s?\d|\b(?:USD|EUR|GBP)\b|[\w.+-]+@[\w-]+\.\w|—|"
-    r"\b(?:Alex|Anushka|Cuma|Pragati|Majd|Kunal|Mohamed|Karthikeyan|Evans|Satya|Anand)\b|"
     r"\b(?:Digi-?Key|Mouser|Farnell|Conrad|Reichelt|AliExpress|Amazon)\b")
 
 
@@ -185,9 +184,10 @@ def record(k, row):
            "Selection status": DISPOSITION.get(row["Engineering disposition"], public717(row["Engineering disposition"])),
            "Release boundary": public717(row["Connection / release boundary"])}
     rec.update(PAGE_OVERRIDE.get(k, {}))
-    bad = {f: v for f, v in rec.items() if FORBIDDEN.search(v) or (f != "Scope" and STOCK_RX.search(v))}
+    bad = {f: v for f, v in rec.items() if FORBIDDEN.search(v) or private_names.hits(v, required=True) or (f != "Scope" and STOCK_RX.search(v))}
     if bad:
-        raise BomError("%s: text not fit for publication after cleaning: %r" % (k, bad))
+        raise BomError("%s: text not fit for publication after cleaning, fields %s, strings %s of the private list"
+                       % (k, sorted(bad), sorted({i for v in bad.values() for i in private_names.hits(v, required=True)}) or "none"))
     return rec
 
 

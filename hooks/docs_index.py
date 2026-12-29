@@ -13,11 +13,11 @@ without MkDocs (scripts/tests/test_docs_index.py).
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 import yaml
 
@@ -40,16 +40,14 @@ FOLDER_SECTIONS = {
     "about": "Project", "community": "Project", "paths": "Start here", "start-here": "Start here",
     "safety": "Safety",
 }
-# A confidential name must never reach the index; it is matched by the SHA-256 of the lower-case word, so that
-# this file does not spell it (same rule as scripts/check_roadmap.py).
-PRIVATE_TERM_HASHES = frozenset({"825f8c148027f1a6e404fc8912d13a17186212f3f648b95b27b27bca385a584b"})
+# A confidential name must never reach the index. The list of names stands outside this repository: scripts/private_names.py.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import private_names  # noqa: E402
 
 
 def private_word(text: str):
-    for w in re.findall(r"[A-Za-z][A-Za-z0-9_-]*", text):
-        if hashlib.sha256(w.lower().encode()).hexdigest() in PRIVATE_TERM_HASHES:
-            return w
-    return None
+    """Index of the first private name in the text, or None."""
+    return next(iter(private_names.hits(text, "customer")), None)
 
 
 def contains_private_term(value: object) -> bool:
