@@ -125,9 +125,20 @@ A build that finishes is not yet a working installation. Start the twin in the `
 ros2 launch openamrobot_build1_scene build1.launch.py profile:=fast rviz:=false
 ```
 
-Gazebo opens in about 10 seconds on a machine like the one above. Then follow the
-[rc.1 quick start](../rc1/quick-start.md#4-check-that-it-is-ready) to check that the twin is ready, and run the first
-drive scenario in a second terminal. Use `~/oamr_rc2_ws` where the quick start says `~/oamr_dt_ws`.
+Gazebo opens in about 10 seconds on a machine like the one above. In a second terminal, run the four lines of
+[step 6](#6-environment-of-every-new-terminal) first, then the first drive scenario:
+
+```bash
+ros2 run openamrobot_build1_scene run_scenario.py scn01_drive
+```
+
+The independent run recorded a **PASS**: the base drove 2.01 m (allowed 1.85 to 2.15 m), the heading changed by 1.2
+degrees (allowed -5 to 5) and a turn measured 86.5 degrees (allowed 78 to 102). The software Stop started locked and
+was released before the drive. Your numbers will differ a little; the scenario reports PASS or FAIL for each check.
+
+**An rc.2 quick start is planned.** It has not been written because nobody has yet walked every step on a native
+Ubuntu 24.04 x86_64 machine. The [rc.1 quick start](../rc1/quick-start.md) is a separate route: it uses the rc.1
+checkout and the workspace `~/oamr_dt_ws`, and it has not been repeated on rc.2.
 
 !!! note "Simulation can be slow on a virtual machine"
     On the test virtual machine, without a graphics card, the simulation ran at about 2% of real time, and the first

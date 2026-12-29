@@ -365,3 +365,5 @@ The hardware stop is reported as fitted, with the test result pending owner veri
 27 December: added the rc.2 installation page and put the rc.2 release information and installation pages in the menu.
 
 28 December: the rc.2 installation page no longer suggests installing ROS first.
+
+28 December: rc.2 is published; Home and Start here offer the rc.2 installation first.
