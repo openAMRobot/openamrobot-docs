@@ -37,7 +37,7 @@ All notable changes to the OpenAMRobot documentation site are recorded here. The
 
 ### Fixed
 
-- rc.1 Digital Twin, installation and requirements pages: the three pinned Gazebo builds are no longer on packages.ros.org, so the manual command stops. The pages say so and give the command that installs the current builds (#152).
+- rc.1 Digital Twin, installation and requirements pages: the three pinned Gazebo builds are no longer on packages.ros.org, so the manual command stops. The pages say so and give the command that installs the current builds. The installation page also says that this fallback does not hold the builds, and it points to Install rc.2, where the script takes the tested builds from the dated ROS snapshot (#152).
 
 ## 2026-12-08
 

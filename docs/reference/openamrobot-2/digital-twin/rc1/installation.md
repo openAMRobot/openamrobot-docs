@@ -81,7 +81,12 @@ later `apt upgrade` does not replace them.
     sudo apt-get install -y ros-jazzy-gz-sim-vendor ros-jazzy-gz-tools-vendor ros-jazzy-sdformat-vendor
     ```
 
-    The script does the same and prints a warning. rc.1 was not tested on the newer builds.
+    The script does the same: it installs the current builds, does not run `apt-mark hold` and prints a warning. The
+    hold is there to keep the tested builds, and these are not the tested ones. rc.1 was not tested on the newer
+    builds.
+
+    This is about rc.1 only. When the tested builds are not in the apt index, the rc.2 install script takes them from
+    the dated ROS snapshot of 16 November 2026; see [Install rc.2](../rc2/installation.md).
 
 ```bash
 sudo apt-get install -y --allow-downgrades \
