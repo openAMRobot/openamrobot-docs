@@ -1,5 +1,8 @@
 """Rear section layout, owner correction A1 (owner, 2 Nov 2026; to be entered in P-03 and M-01).
 
+Superseded layout: the base interior that this file describes (front bay, rear section, receiver space, harness routes) is replaced by
+hardware rev 4.6 (rev46.py). The wireless charging receiver in it is superseded for good (owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later).
+
 TZBOT WCM-500-24 receiver prepared (installed later) on the centre line, 170 mm along x and 150 mm across y, as close to the
 rear panel inner face as possible without touching the rear TF-Luna, the rear MB7060s, their mounts or the rear panel flange
 (owner correction of 2 Nov 2026; the 240 x 210 mm zone is withdrawn), bottom 2 mm below the base-sheet underside; 15 mm

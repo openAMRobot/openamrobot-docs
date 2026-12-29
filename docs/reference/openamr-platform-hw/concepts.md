@@ -18,8 +18,8 @@ actually been wired, flashed, and driven. The base is one configuration of a lar
 (the "industrial product version"): the same chassis and compute, extended with optional attachments
 and sensor packs.
 
-This page separates the two so nothing here implies the base build ships with a lift, a conveyor, or
-a wireless charger — it does not.
+This page separates the two so nothing here implies the base build ships with a lift or a conveyor. It does
+not.
 
 ## The full product architecture (superset)
 
@@ -47,7 +47,7 @@ Shown in the architecture diagram but **not part of the base**:
 
 - **Extra safety pack** — ultrasonic (JSN-SR04) + IR (E18-D80NK) proximity rings.
 - **Attachments** — tilt sorting, conveyor, **lift** (BLDC lift/rotate), end-effectors.
-- **Charging** — **wireless charging** (TZBOT WCM-500-24, prepared in 2.0 with the receiver installed later; the WCM-300 is the existing unit on the release 001 robot today) with docking.
+- **Charging**: OpenAMRobot 2.0 is charged manually only, through its SB50 inlet; there is no wireless charging now or later (owner ruling of 27 December 2026). The WCM-300 is only the existing unit on the release 001 robot.
 - **Battery/BMS** — 24 V smart battery pack + BMS (serial), vs. the base's plain 24 V pack.
 - **Higher-power drives** — ZLTech ZLAC8015D/8030L drivers, hub-motor wheels.
 - **Tracking / AI** — QR + line tracking, on-board NVIDIA (Jetson) for heavier perception.

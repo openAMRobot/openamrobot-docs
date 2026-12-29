@@ -1,0 +1,2 @@
+[watch 41.5 s] loop of the earlier page ended: http://127.0.0.1:8765/robot.html#nomtx
+{"parts":242,"mismatches":0,"robot_state":{"lift":0.99,"bp":"bp000","hp":30},"exploded_home_offset_m":0,"errors":0}

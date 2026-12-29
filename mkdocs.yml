@@ -61,8 +61,10 @@ nav:
     - Developer: paths/developer.md
     - Entrepreneur: paths/entrepreneur.md
   - Explore the robot (interactive roadmap): reference/openamrobot-2/roadmap.md
-- Try the Digital Twin (rc.1):
-  - Start here: reference/openamrobot-2/digital-twin/rc1/index.md
+- Try the Digital Twin:
+  - rc.2 release information: reference/openamrobot-2/digital-twin/rc2/release.md
+  - Install rc.2: reference/openamrobot-2/digital-twin/rc2/installation.md
+  - Start here (rc.1): reference/openamrobot-2/digital-twin/rc1/index.md
   - System requirements: reference/openamrobot-2/digital-twin/rc1/requirements.md
   - Installation: reference/openamrobot-2/digital-twin/rc1/installation.md
   - Quick start: reference/openamrobot-2/digital-twin/rc1/quick-start.md
@@ -107,6 +109,7 @@ nav:
 - Build and operate:
   - Hardware and bill of materials: reference/openamrobot-2/hardware-architecture.md
   - Bring up rc.1 on a real robot (Release 1): reference/openamrobot-2/digital-twin/rc1/real-robot-release1.md
+  - Electronics and wiring, rev 4.6 issue 7 (PRELIMINARY): reference/openamrobot-2/electronics-and-wiring.md
   - Build:
     - build/index.md
     - Bring-up:

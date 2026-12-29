@@ -1,0 +1,6 @@
+as expected | the model as it is | 0 message(s)
+as expected | drawn again: tz_receiver in placement.json | 1 message(s): charging receiver: tz_receiver is drawn (placement.json): no wireless charging now or later (owner ruling of 27 Dec 2026)
+as expected | listed again: wireless_charging_receiver in the component registry of model.js | 1 message(s): charging receiver: wireless_charging_receiver stands in the component registry: no wireless charging now or later (owner ruling of 27 Dec 2026)
+as expected | back in exploded.json | 1 message(s): charging receiver: wireless_charging_receiver stands in exploded.json: no wireless charging now or later (owner ruling of 27 Dec 2026)
+as expected | open issue row again in geometry_issues.csv | 1 message(s): charging receiver: open issue row GI-036 (TZBOT receiver / floor transmitter WCM-500-24 (charging gap)): no wireless charging now or later (owner ruling of 27 Dec 2026)
+as expected | whole check_roadmap.py: exit 0 with 0 error(s) without the part, exit 1 with the part; new: ERROR: withdrawn parts: charging receiver: tz_receiver is drawn (placement.json): no wireless charging now or later (owner ruling of 27 Dec 2026)

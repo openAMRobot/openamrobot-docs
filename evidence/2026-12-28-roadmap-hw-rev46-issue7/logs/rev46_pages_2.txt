@@ -1,0 +1,1 @@
+rev46 page sections written (rev 4.6 issue 7, snapshot 29 Dec 2026): index, robot, exploded, hardware, architecture, progress; 0 data texts changed
