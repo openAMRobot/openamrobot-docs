@@ -1,13 +1,16 @@
 """Tests of hooks/docs_index.py (no MkDocs needed)."""
-import hashlib
 import importlib.util
 import json
 import pathlib
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import yaml
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import sample_names  # noqa: E402
 
 HOOK = pathlib.Path(__file__).resolve().parents[2] / "hooks" / "docs_index.py"
 spec = importlib.util.spec_from_file_location("docs_index", HOOK)
@@ -15,6 +18,10 @@ di = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(di)
 
 COMMIT = "a" * 40
+
+
+def setUpModule():
+    unittest.addModuleCleanup(sample_names.install())
 
 
 def rec(**kw):
@@ -84,12 +91,12 @@ class IndexTests(unittest.TestCase):
     def test_index_is_json_serialisable(self):
         json.dumps(di.build_index([rec()], {}, "https://example.org/", COMMIT))
 
-    def test_private_word_is_found_by_hash_only(self):
+    def test_private_word_is_found_and_named_by_index_only(self):
+        self.assertEqual(di.private_word("Built for %s." % sample_names.PARTNER), 4)
         self.assertIsNone(di.private_word("Plain text about a robot."))
 
     def test_build_rejects_private_terms_in_all_output_sources(self):
-        term = "synthetic-private-term"
-        term_hash = hashlib.sha256(term.encode()).hexdigest()
+        term = sample_names.PARTNER
         for field in ("fact", "metadata", "page body"):
             with self.subTest(field=field), tempfile.TemporaryDirectory() as tmp:
                 root = pathlib.Path(tmp)
@@ -102,7 +109,7 @@ class IndexTests(unittest.TestCase):
                 if field == "metadata":
                     page["tags"] = [term]
                 config = {"config_file_path": root / "mkdocs.yml", "site_dir": root / "site", "site_url": "https://example.org/"}
-                with patch.object(di, "_PAGES", [page]), patch.object(di, "_git", return_value=""), patch.object(di, "PRIVATE_TERM_HASHES", {term_hash}):
+                with patch.object(di, "_PAGES", [page]), patch.object(di, "_git", return_value=""):
                     with self.assertRaisesRegex(ValueError, "contains a private term"):
                         di.on_post_build(config)
                 self.assertEqual(list((root / "site").iterdir()), [])

@@ -18,29 +18,22 @@ added, changed, removed and overridden records. JSON written into the page is es
 Usage: python3 scripts/roadmap_model/bom715.py <BOM Issue 7.14.xlsx> <BOM Issue 7.15.xlsx> [docs/assets/roadmap/hardware.html]
 """
 import json
-import hashlib
+import os
 import re
 import sys
 
-from bom714 import obj_span, tr
+sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import private_names  # noqa: E402
+from bom714 import obj_span, tr  # noqa: E402
 
 ISSUE = "Issue 7.15 (8 Nov 2026)"
 FIELDS = ("Subsystem", "Component / assembly", "Manufacturer", "Model / order code", "Qty", "Selection status", "Procurement status")
 BLOCK_ADD = {"LFT-008": "upper", "MEC-022": "upper"}
 SELLERS = r"Digi-?Key|Mouser|OpenELAB|Farnell|element14|RS Components|Conrad|Reichelt|AliExpress|Amazon|TME|Botland|Robotshop"
-NAMES = {"Alex": "the project lead", "Evans": "the electrical and firmware lead", "Kunal": "the navigation lead",
-         "Mohamed": "the tech lead", "Cuma": "the mechanical owner"}
-for _n in ("Anushka", "Pragati", "Majd", "Karthikeyan", "Satya", "Anand"):
-    NAMES[_n] = "the owner"
-
-
-# Partner names that must never be published, as SHA-256 of the lower-case word, so this file does not publish them.
-PRIVATE_TERM_HASHES = frozenset({"825f8c148027f1a6e404fc8912d13a17186212f3f648b95b27b27bca385a584b"})
 
 
 def _private(text):
-    return any(hashlib.sha256(w.lower().encode()).hexdigest() in PRIVATE_TERM_HASHES
-               for w in re.findall(r"[A-Za-z][A-Za-z0-9_-]*", text))
+    return bool(private_names.hits(text, "customer", required=True))
 
 
 def public(t):
@@ -50,8 +43,8 @@ def public(t):
     t = re.sub(r"\((?:RS|DigiKey|Mouser)\s+[\w-]+\s*\)", "", t)
     t = re.sub(r"\bRS\s+\d{3}-\d{3,4}\b,?\s*", "", t)
     t = re.sub(r"\b(?:%s)\b" % SELLERS, "a distributor", t)
-    for k, v in NAMES.items():
-        t = re.sub(r"\b%s\b" % k, v, t)
+    for r in private_names.rules("person", required=True):
+        t = r.rx.sub(r.role, t)
     t = re.sub(r"[^.;]*\b(?:Enactic|Reazon)\b[^.;]*[.;]?\s*", "", t, flags=re.I)
     t = "".join(c for c in re.findall(r"[^.;]*[.;]?\s*", t) if not _private(c))
     t = re.sub(r"\(\s*\)", "", t)

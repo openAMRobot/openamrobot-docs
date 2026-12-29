@@ -14,8 +14,10 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "roadmap_model"))
 sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import bom717f as B  # noqa: E402
 from bom714 import obj_span  # noqa: E402
+import sample_names  # noqa: E402
 
 PAGE = os.path.abspath(os.path.join(HERE, "..", "..", "docs", "assets", "roadmap", "hardware.html"))
 HEAD = ["BOM ID", "Variant", "Group", "Component / allocation", "Part number / functional configuration", "Qty A¹", "Qty B¹", "Unit",
@@ -23,8 +25,12 @@ HEAD = ["BOM ID", "Variant", "Group", "Component / allocation", "Part number / f
         "Product / evidence"]
 
 
+def setUpModule():
+    unittest.addModuleCleanup(sample_names.install())
+
+
 def row(k, variant="Shared", qa="1", qb="1", scope="Onboard", disp="Review baseline", part="M8 screw", boundary="Check the fit."):
-    return [k, variant, "Lift mechanics", "Part", part, qa, qb, "ea", scope, disp, "Alex / Cuma", boundary, "Hardware BOM r6",
+    return [k, variant, "Lift mechanics", "Part", part, qa, qb, "ea", scope, disp, "%s / %s" % (sample_names.LEAD, sample_names.MECHANICAL), boundary, "Hardware BOM r6",
             "https://example.com/product"]
 
 
@@ -56,12 +62,13 @@ class Rows(unittest.TestCase):
 
 class Publication(unittest.TestCase):
     def test_purchasing_stock_price_seller_and_names_stay_out(self):
-        bom = B.check_rows(HEAD, [row("LFT-099", part="M8 screw, out of stock (RS 123-0407, about 27 EUR); price on request",
-                                      boundary="Project order of eight; no repeat PO. Confirm exact SKU before order. Cuma to measure. "
-                                               "RFQ needs a quote. Ask Evans — then DigiKey.")])
+        bom = B.check_rows(HEAD, [row("LFT-099", part="M8 screw, out of stock (RS 123-0407, about 27 " "EUR); price on request",
+                                      boundary="Project order of eight; no repeat PO. Confirm exact SKU before order. %s to measure. "
+                                               "RFQ needs a quote. Ask %s — then DigiKey."
+                                               % (sample_names.MECHANICAL, sample_names.ELECTRICAL))])
         parts, _rep = B.merge({}, bom)
         text = " ".join(parts["LFT-099"].values())
-        for bad in ("EUR", "stock", "PO", "RFQ", "quote", "Cuma", "Evans", "Alex", "DigiKey", "—", "example.com", "Hardware BOM r6", "price"):
+        for bad in ("EUR", "stock", "PO", "RFQ", "quote", *(r[4] for r in sample_names.ROWS), "DigiKey", "—", "example.com", "Hardware BOM r6", "price"):
             self.assertNotIn(bad, text, bad)
         self.assertIn("Confirm exact SKU.", text)
         self.assertIn("The mechanical owner to measure.", text)
