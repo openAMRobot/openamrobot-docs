@@ -353,6 +353,11 @@ build/link checks and Mohamed's re-review are required on the corrected head.
 
 Adds a short "Join the team" box near the top of README.md (Documentation track, good first issues, links to botshare.ai/contribute and the contributing guide). No site content, build or dependency change.
 
+## Hardware test status evidence (19 December 2026)
+
+The status page links the frozen-candidate C7 and R1 simulation receipts.
+The hardware stop is reported as fitted, with the test result pending owner verification.
+
 26 December: documented why the RC.2 publication missed the 18 December target.
 
 27 December: recorded independent acceptance of the rebuilt RC.2 archive and clarified simulation and install evidence on the draft release page.
