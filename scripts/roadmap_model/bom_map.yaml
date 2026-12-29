@@ -45,8 +45,8 @@ CAP-002: {by: none, cls: not drawn, reason: offboard}
 CAP-003: {by: none, cls: not drawn, reason: offboard}
 CAP-004: {by: none, cls: not drawn, reason: offboard}
 CAP-005: {by: none, cls: not drawn, reason: offboard}
-CMP-001: {by: compute, cls: envelope, geo: "PROVENANCE.yaml compute (Orin NX 8 GB on Robotics 104, D-01; earlier J401 outline until the Robotics 104 drawing)", pos: "CAD v0.2 electronics bracket MMP.04.00.00.002 top", mass: 0.25, msrc: "estimate"}
-CMP-002: {by: compute, cls: envelope, geo: "Robotics 104 carrier (D-01), earlier J401 outline until its drawing", pos: "CAD v0.2", mass: 0.2, msrc: "estimate"}
+CMP-001: {by: compute, cls: envelope, geo: "PROVENANCE.yaml compute (Jetson Orin on the J401 carrier; module and carrier SKU to be confirmed)", pos: "CAD v0.2 electronics bracket MMP.04.00.00.002 top", mass: 0.25, msrc: "estimate"}
+CMP-002: {by: compute, cls: envelope, geo: "outline of the J401 carrier (Seeed reComputer Robotics J4011 in the model)", pos: "CAD v0.2", mass: 0.2, msrc: "estimate"}
 CMP-003: {by: inside:compute, cls: envelope, geo: "inside the compute envelope", pos: "carrier M.2 slot", mass: 0.008, msrc: "estimate"}
 CMP-005: {by: inside:compute, cls: envelope, geo: "inside the compute envelope", pos: "on the module", mass: 0.15, msrc: "estimate"}
 CMP-006: {by: fan}
@@ -73,7 +73,7 @@ MEC-003: {by: arm_profile, cls: primitive, geo: "HFS6-60120 60 x 120 x 340", pos
 MEC-004: {by: adapter_plate, cls: primitive, geo: "360 x 100 x 10 6082-T6", pos: "B7: rear edge flush with the column rear face", mass: 0.97, msrc: "volume x 2700 kg/m3"}
 MEC-005: {by: bay_plate, cls: proposed, geo: "3 mm 5052 aluminium sheet, proposed outline", pos: "front bay floor (E1)", mass: 0.0, msrc: "computed from outline x 3 mm x 2680 kg/m3"}
 MEC-006: {by: rear_plate, cls: proposed, geo: "3 mm aluminium cable-routing plate, proposed outline", pos: "rear zone floor behind the cells", mass: 0.0, msrc: "computed"}
-MEC-007: {by: battery_tray, cls: provisional, geo: "design intent battery_tray (D k): two trays of 4 upright cells (D-27; sized from delivered EVE cell data, 300 +/- 20 kgf, two-tray RFQ)", pos: "rear side pockets, left and right", mass: 1.479, msrc: "mass_ledger.yaml (design-intent solids, trays with straps)"}
+MEC-007: {by: battery_tray, cls: provisional, geo: "design intent battery_tray (D k): two trays of 4 upright cells (D-27; sized from delivered EVE cell data, 300 +/- 20 kgf, two-tray layout)", pos: "rear side pockets, left and right", mass: 1.479, msrc: "mass_ledger.yaml (design-intent solids, trays with straps)"}
 MEC-008: {by: "lidar_support, lidar_spacer", cls: CAD-derived, geo: "MMP.07.00.00.001 and .002 STEP", pos: "CAD v0.2", mass: 0.6, msrc: "estimate"}
 MEC-009: {by: camera_mount, cls: CAD-derived, geo: "MMP.01.00.00.003 STEP", pos: "CAD v0.2", mass: 0.04, msrc: "estimate"}
 MEC-010: {by: tof_mount, cls: CAD-derived, geo: "MMP.00.00.00.005 STEP", pos: "CAD v0.2", mass: 0.02, msrc: "estimate"}
@@ -142,13 +142,13 @@ TST-006: {by: none, cls: not drawn, reason: offboard}
 UI-001: {by: getac_tablet, cls: placeholder, geo: "datums getac_tablet_size 17.6 x 234 x 149.8", pos: "datums.yaml getac_tablet_z_above_column_top, centre 40 mm lower (A3, portrait on a fixed mount)", mass: 0.59, msrc: "datums getac_tablet_mass"}
 UI-002: {by: tablet_mount}
 UI-003: {by: inside:getac_tablet, cls: not drawn, reason: "tablet speaker, part of UI-001"}
-WCH-001: {by: none, cls: not drawn, reason: "not in BOM 7.17-F (history list: not fitted); wireless charging is next cycle, the space is reserved"}
-WCH-002: {by: none, cls: not drawn, reason: "not in BOM 7.17-F (history list: not fitted); wireless charging is next cycle, the space is reserved (model part tz_receiver shows the reserved space)"}
-WCH-003: {by: none, cls: not drawn, reason: "not in BOM 7.17-F (history list: not fitted); offboard floor station"}
-WCH-004: {by: none, cls: not drawn, reason: "not in BOM 7.17-F (history list: not fitted)"}
-WCH-005: {by: none, cls: not drawn, reason: "not in BOM 7.17-F (history list: not fitted)"}
-WCH-006: {by: none, cls: not drawn, reason: "not in BOM 7.17-F (history list: not fitted)"}
-WCH-007: {by: none, cls: not drawn, reason: "not in BOM 7.17-F (history list: not fitted)"}
+WCH-001: {by: none, cls: not drawn, reason: "superseded: owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later"}
+WCH-002: {by: none, cls: not drawn, reason: "superseded: owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later"}
+WCH-003: {by: none, cls: not drawn, reason: "superseded: owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later"}
+WCH-004: {by: none, cls: not drawn, reason: "not drawn; the wire list of hardware rev 4.6 issue 7 holds no row of a charge relay or of its start and fault lines, and none was created; receiver not fitted (wireless charging removed, owner ruling of 27 Dec 2026)"}
+WCH-005: {by: none, cls: not drawn, reason: "not drawn; the wire list of hardware rev 4.6 issue 7 holds no row of a charge relay or of its start and fault lines, and none was created; receiver not fitted (wireless charging removed, owner ruling of 27 Dec 2026)"}
+WCH-006: {by: none, cls: not drawn, reason: "superseded: owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later"}
+WCH-007: {by: none, cls: not drawn, reason: "superseded: owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later"}
 WIR-001: {by: harness, cls: proposed, geo: "cable tubes", pos: "harness route", mass: 2.2, msrc: "computed from route lengths (cable_list.csv)"}
 WIR-002: {by: harness, cls: proposed, geo: "cable tubes", pos: "harness route", mass: 0.15, msrc: "computed from route lengths"}
 # ---- rows new in BOM 7.17-F (3 Dec 2026)

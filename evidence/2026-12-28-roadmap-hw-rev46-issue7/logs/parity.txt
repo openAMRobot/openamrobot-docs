@@ -1,0 +1,1 @@
+{"mapped_items": 50, "matched": 12, "out_of_tolerance": 29, "pending": 6, "not_compared": 4, "unmapped_urdf": 3, "roadmap_only": 195, "unmapped_roadmap": 0}

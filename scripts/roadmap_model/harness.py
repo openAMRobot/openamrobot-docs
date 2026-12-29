@@ -92,7 +92,7 @@ STRUCT_GLB = {"base_plate", "side_panel_left", "side_panel_right", "front_panel"
               "ultrasonic_mount_front_right", "ultrasonic_mount_rear_left", "ultrasonic_mount_rear_right", "tof_mount_front",
               "tof_mount_rear", "controller_plate"}
 NO_SUPPORT_GLB = {"cover", "cover_flange_front", "cover_flange_rear"}   # removable: never a tie surface, never crossed
-STRUCT_PLACEMENT = ("bay_plate", "rear_plate", "motor_brackets", "lift_base_plate", "rp_", "side_plates", "ch_", "tz_receiver_frame")
+STRUCT_PLACEMENT = ("bay_plate", "rear_plate", "motor_brackets", "lift_base_plate", "rp_", "side_plates", "ch_")
 IGNORE_PLACEMENT = ("harness", "fasteners", "shims", "can_term", "base_cutout", "service_loop", "lift_energy_chain", "us_locknut",
                     "feedthru")
 TOP_ACCESS = ("rz_fba", "rz_fbb", "rz_f0", "rz_fchg", "rz_pre", "bay_fbc")
@@ -108,7 +108,7 @@ ZONES = [
      "service": "cover off: shelf lifts off its standoffs, then the lower plate (DP-FT connectors)"},
     {"id": "Z-FBL", "name": "front bay left side zone (power: FB-C, USB-PD, 3.3 V)", "lo": [0.130, 0.172, 0.054], "hi": [0.280, 0.250, 0.205],
      "service": "cover off: parts on the left side plate, fuses up; stays when the tiers lift out"},
-    {"id": "Z-FBR", "name": "front bay right side zone (signal: USB hub, USB-CAN-FD, LiDAR UART)", "lo": [0.130, -0.250, 0.054], "hi": [0.280, -0.172, 0.205],
+    {"id": "Z-FBR", "name": "front bay right side zone of the superseded layout of 14 Dec 2026 (signal: USB hub, USB-CAN-FD, LiDAR UART)", "lo": [0.130, -0.250, 0.054], "hi": [0.280, -0.172, 0.205],
      "service": "cover off: parts on the right side plate; feed-throughs in the right side panel"},
     {"id": "Z-COL", "name": "lift column (static)", "lo": [-0.200, -0.100, 0.304], "hi": [0.200, 0.100, 0.834],
      "service": "DP-LIFT-L and DP-LIFT-R disconnect every lift cable; sleeve P-clips on the -y T-slot"},
@@ -302,7 +302,7 @@ def build_model(ctx):
         else:
             comps[k] = (v.min(0), v.max(0))
     for k, g in geo.items():
-        if g.get("group", "base") != "base" or k.startswith(IGNORE_PLACEMENT) or k in ("tz_metal_free_zone",):
+        if g.get("group", "base") != "base" or k.startswith(IGNORE_PLACEMENT) or k in ("tz_metal_free_zone",):   # superseded ghost of the layout of 14 Dec 2026
             continue
         if g.get("option") and g.get("option") != ctx.get("fb_default"):
             continue
@@ -346,11 +346,13 @@ def build_model(ctx):
     # (the LiDAR looks out through the front and the slot is visible); there is no inward band. Inside the base, parts may rise
     # above the slot level (rear section) and their leads may leave at the top and run down inside.
     keep += cover_slot_keepouts(FACTS)
+    # superseded begin: free zone of the wireless charging receiver of the layout of 14 Dec 2026 (no wireless charging now or later)
     mf = geo.get("tz_metal_free_zone")
     if mf:
         b = prim_box(mf["prims"][0])
         keep.append({"id": "tz_metal_free_zone", "lo": list(b[0]), "hi": list(b[1]), "members": ["tz_receiver", "tof_rear"],
-                     "why": "receiver metal-free frame (20 mm on the sides, 15 mm above) (only the receiver's own cables and the rear TF-Luna lead enter it)"})
+                     "why": "superseded free zone of the layout of 14 Dec 2026 (only the rear TF-Luna lead enters it)"})
+    # superseded end
     withdraw = []
     for side in ("left", "right"):
         k = "battery_tray_" + side
@@ -1213,7 +1215,7 @@ HARNESSES = [
     {"id": "W08", "name": "Lift column harness", "route": "lift cable openings beside the lift, DP-LIFT-L (lift motor power) and DP-LIFT-R (CAN3), rear and -y faces of the static column: lift motor, lift controller CAN3"},
     {"id": "W09", "name": "Upper-body harness", "route": "lift cable openings left (power) and right (signal) of the lift, DP-LIFT-L and DP-LIFT-R, the left bundle behind the lift node to the -y side, fixed sleeve on the -y face of the static column, energy chain behind the column, moving trunk under the adapter plate, risers at the arm post: arms (power, CAN-FD, wrist cameras), ZED Mini, Getac USB-PD, head light, second E-stop"},
 ]
-DEFERRED = {}   # 7 Dec 2026: no deferred cable (the receiver output cable went with the wireless charging set)
+DEFERRED = {}   # 7 Dec 2026: no deferred cable (the one of the superseded wireless charging set is gone)
 UP_MOV = {"arm_l", "arm_r", "zed", "getac", "light", "estop2"}
 UP_COL = {"lift_node", "lift_motor"}
 FRONT_SENS = {"estop", "reset", "us_fl", "us_fr", "tof_f", "lidar", "gemini"}
@@ -1660,16 +1662,17 @@ def cad_changes(HR):
 PRELIMINARY = "PRELIMINARY"
 
 
-def preliminary_cables(pack_dir):
-    """Cable lists of the rev23 harness, one per variant (pack harness/cable_list_PRELIMINARY_A.csv and _B.csv).
+def preliminary_cables(pack_dir, configs=("A", "B")):
+    """Cable lists of the PRELIMINARY harness of a hardware pack, one per variant (pack harness/cable_list_PRELIMINARY_<config>.csv;
+    configs names the file suffix of variant A and of variant B, for hardware rev 4.6 they are A1 and B1).
 
     Returns rows with a variant column: 'A and B' when the cable is the same in both lists, else 'A' or 'B'.
-    PRELIMINARY: rev22 cable numbers, not confirmed by the electrical lead; every view of these rows says so.
+    PRELIMINARY: not confirmed by the electrical lead; every view of these rows says so.
     """
     import csv
     lists = {}
-    for v in ("A", "B"):
-        with open(os.path.join(pack_dir, "harness", "cable_list_%s_%s.csv" % (PRELIMINARY, v)), encoding="utf-8") as f:
+    for v, name in zip(("A", "B"), configs):
+        with open(os.path.join(pack_dir, "harness", "cable_list_%s_%s.csv" % (PRELIMINARY, name)), encoding="utf-8") as f:
             lists[v] = {r["cable"].strip(): {k: (x or "").strip() for k, x in r.items()} for r in csv.DictReader(f)}
     out = []
     for cid in sorted(set(lists["A"]) | set(lists["B"]), key=lambda c: (int("".join(ch for ch in c[1:] if ch.isdigit()) or 0), c)):

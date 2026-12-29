@@ -12,7 +12,7 @@ import json
 import os
 import re
 
-from frames import HERE, MODEL, REPO, load_yaml, tzbot_layout
+from frames import HERE, MODEL, REPO, load_yaml
 
 PAGE = os.path.join(REPO, "docs", "assets", "roadmap", "hardware.html")
 E = html.escape
@@ -48,8 +48,8 @@ SECTION_INPUTS = {   # generated files each model section reads
     "parity": ("parity_summary.json", "parity_report.csv", "mass_summary.json", "mass_export.yaml"),
 }
 MODEL_SECTIONS = tuple(SECTION_INPUTS)
-NOT_FITTED = ("the safety relay unit, the contactors, the 24 V converters, the lift stop sensors with the flag rod, the wireless "
-              "receiver, the CAN2 and bus-monitor boards")
+NOT_FITTED = ("the safety relay unit, the contactors, the 24 V converters, the lift stop sensors with the flag rod, the CAN2 and "
+              "bus-monitor boards")
 
 
 def not_regenerated(names):
@@ -101,11 +101,11 @@ def state_notes(s):
                    "roadmap model: its cables to parts that are no longer fitted do not apply, and its W numbers are a different numbering "
                    "scheme from the BOM %s register." % (PREV_SNAP, PAGE_BOM))
     else:
-        harness = ("The routed harness in the 3D model section below (trunks W01 to W09, cable_list.csv) was rebuilt for this snapshot "
-                   "without the cables to parts that are no longer fitted: %d of its %d cables are routed in the model, the others end at "
-                   "parts that have no confirmed position yet or have no clear route in the current layout. It is a routing study of the "
-                   "roadmap model, not the BOM %s register, and its W numbers are a different numbering scheme from that register."
-                   % (routed, len(cab), PAGE_BOM))
+        harness = ("The harness in the 3D model section below (trunks W01 to W09, cable_list.csv) is a routing study of the roadmap model of "
+                   "%s, without the cables to parts that are no longer fitted: %d of its %d cables have a route, the others end at parts "
+                   "that had no confirmed position or no clear route in that layout. It is not the BOM %s register, and its W numbers are a "
+                   "different numbering scheme from that register. The 3D view now draws the PRELIMINARY cable routes of hardware rev 4.6 "
+                   "in its place." % (BUILD, routed, len(cab), PAGE_BOM))
     # mass: mass_export.yaml and mass_summary.json (mass_export.py)
     total = json.load(open(os.path.join(HERE, "mass_summary.json")))["totals"]["L1000"]["mass_kg"]
     export = open(os.path.join(MODEL, "mass_export.yaml"), encoding="utf-8").read()
@@ -203,7 +203,8 @@ def model_section():
         '<p>The shared model draws every onboard Option A line of BOM %s that it has a geometry or position source for. '
         'Positions come from datums.yaml (%s), sensor_frames.yaml and the section B facts through '
         '<code>scripts/roadmap_model/build.py</code>; nothing is placed by hand. A part without a position source is drawn '
-        'provisional with a label; parts the model proposes (front bay, rear zone, harness, fasteners) are marked proposed.</p>'
+        'provisional with a label; parts the model proposes (front bay, rear zone, harness, fasteners) are marked proposed. '
+        'Parts of hardware rev 4.6 stand where the boxes of its CAD stand (<code>rev46.py</code>).</p>'
         % (cov_bom, E(an.get("datums_revision", "2026-11-01.c"))) +
         "<p><b>Coverage:</b> %d BOM records, %d onboard for Option A by the model rule (rows off the robot, Option B rows, quantity 0 and "
         "the fallback lift excluded); %d onboard lines drawn, %d not drawn (a line is not drawn when no outline or position is confirmed; "
@@ -219,11 +220,12 @@ def model_section():
             st["L1000"]["a_max_fore"], st["L1350"]["a_max_fore"], st["L1350"]["a_max_lat"], ld["L1350"]["drive_pair_kg"]) +
         "<p><b>Front electronics bay</b> (one layout, owner correction A2): %s, %d parts placed, not placed: %s; see the front bay section below.</p>" % (
             E(bs["front_bay"]["single"]["fit"].get("layout", "")), bs["front_bay"]["single"]["fit"]["placed"], E(", ".join(bs["front_bay"]["single"]["fit"]["not_placed"])) or "none") +
-        "<p><b>Rear section</b> (owner correction A1 and the receiver position of 2 Nov 2026): 8 x LF105 upright, 4 per side pocket (8S); power electronics on "
-        "the MEC-006 plate above the space reserved for a wireless charging receiver (not fitted), underside 122 mm above the floor, with a second level "
-        "allowed for the BMS and PWR-017 and nothing above a fuse. Not placed: %s (geometry issue %s). K1 and K2: %s.</p>"
-        % (E(", ".join(nofit)) or "none", gi("Rear layout"), E("; ".join(k1k2))) +
-        "<p><b>Harness:</b> %d cables in %d named harnesses (W01 to W09), %d on supported routes (%.1f m with the 10 %% service margin); "
+        "<p><b>Rear section</b> (owner correction A1 of 2 Nov 2026, layout of the model of %s; hardware rev 4.6 is newer): 8 x LF105 upright, 4 per side "
+        "pocket (8S); power electronics on the MEC-006 plate, underside 122 mm above the floor, with a second level "
+        "allowed for the BMS and PWR-017 and nothing above a fuse. Not placed: %s%s. K1 and K2: %s.</p>"
+        % (BUILD, E(", ".join(nofit)) or "none", " (geometry issue %s)" % gi("Rear layout") if gi("Rear layout") != "?" else "", E("; ".join(k1k2))) +
+        "<p><b>Harness</b> (routing study of the model of %s; the 3D view now draws the PRELIMINARY cable routes of hardware rev 4.6 in its place): "
+        "%d cables in %d named harnesses (W01 to W09), %d on supported routes (%.1f m with the 10 %% service margin); "
         "%d partly routed or not routed (endpoint not placed, no compliant passage in the rear layout, or a lift or upper-body cable: see below and "
         "the geometry issues). Routes run along the floor, the side panels and the uprights, branch inward at each consumer and cross the drive "
         "section on the two over-wheel guards. %d tie points at 150 mm or less "
@@ -231,15 +233,16 @@ def model_section():
         "7 Dec 2026: the cable channels beside the lift are cancelled (the two lift cable openings left and right of the lift, DP-LIFT-L and DP-LIFT-R, "
         "the sleeve on the static column and the trunk under the adapter plate of the 9 Nov 2026 model) and all cables enter from the rear. Shown: the "
         "%s (%d links, R %.0f mm); cable route at the rear as in the CAD; not routed in this model. Labels at both ends of every cable. "
-        "<b>Fasteners:</b> %d schedule rows (named and proposed), the start of MEC-014; small parts load with High quality only.</p>" % (
-            len(cab), len(hr.get("harnesses", [])), len(routed), total_len, len(cab) - len(routed), len(hr.get("ties", [])), len(hr.get("grommets", [])),
+        "<b>Fasteners:</b> %d types in the fastener list of hardware rev 4.6 (fastener_schedule.csv, pieces per configuration); small parts load with High quality only.</p>" % (
+            BUILD, len(cab), len(hr.get("harnesses", [])), len(routed), total_len, len(cab) - len(routed), len(hr.get("ties", [])), len(hr.get("grommets", [])),
             E(hr["chain"]["type"].split(" (")[0]) if hr.get("chain") else "-", hr["chain"]["links"] if hr.get("chain") else 0,
             hr["chain"]["R"] * 1000 if hr.get("chain") else 0, len(fas)) +
         harness_table(hr, cab) +
         "<p>Files: %s, %s, %s, %s, %s, %s, %s; layout STEP for SolidWorks: %s.</p>" % (
             A("model/bom_coverage.csv", "bom_coverage.csv"), A("model/fastener_schedule.csv", "fastener_schedule.csv"),
             A("model/cable_list.csv", "cable_list.csv"), A("model/harness_routes.json", "harness_routes.json"),
-            A("model/harness_cad_changes.csv", "harness_cad_changes.csv"), A("model/assembly_sequence.csv", "assembly_sequence.csv"),
+            A("model/harness_cad_changes.csv", "harness_cad_changes.csv"),
+            A("model/assembly_sequence.csv", "assembly_sequence.csv") + " (the 31 steps of hardware rev23; the assembly guide rev 4.6 is newer)",
             A("model/geometry_issues.csv", "geometry_issues.csv"),
             A("model/export/openamrobot2_layout.step", "openamrobot2_layout.step") + " (the layout of 9 Nov 2026, not regenerated: it still contains "
             "the parts that are no longer fitted)"))
@@ -325,7 +328,7 @@ def issues_section():
     c = collections.Counter(r["severity"] for r in rows)
     body = ("<p>Generated from %s by <code>scripts/roadmap_model/analyse.py</code> on the shared model: interference of all part pairs at L1000, L1175 and "
             "L1350, bp000 and bp050, hp15 to hp35 and both Getac positions; a single-joint arm sweep through the URDF limits at 10 deg steps at L1000 and "
-            "L1350; the Gemini 336L and ZED Mini views and the LiDAR plane; mass, stability, the TZBOT receiver, service access and the K1/K2 fit. "
+            "L1350; the Gemini 336L and ZED Mini views and the LiDAR plane; mass, stability, service access and the K1/K2 fit. "
             "Box parts are tested exactly, meshes on 0.75 mm surface samples. %d blocker, %d major, %d minor.</p>" % (A("model/geometry_issues.csv", "geometry_issues.csv"), c["blocker"], c["major"], c["minor"]) +
             new_note(rows) +
             table(head, mk(big)) + "<details><summary>%d minor issues</summary>%s</details>" % (len(small), table(head, mk(small))) + closed_html())
@@ -337,7 +340,7 @@ def conflicts_section():
     rows = [[E(c["item"]), E(c["a"]), E(c["b"]), E(c["status"])] for c in C["conflicts"]]
     body = ("<p>Where documents disagree, the newer explicit owner decision is shown and the conflict is listed here with the decision "
             "it needs. Where a repository disagrees with the documents in force, the document wins unless the repository change is later. "
-            "The first %d rows are those of the refresh of 7 and 8 Dec 2026 and of the audit of 8 Dec 2026 (BOM 7.17-F, the procurement BOM of 7 Dec 2026, the full-robot CAD of 6 Dec 2026, the firmware under review and the owner decisions of "
+            "The first %d rows are those of the refresh of 7 and 8 Dec 2026, of the audit of 8 Dec 2026 and of the hardware updates after it (BOM 7.17-F, the procurement BOM of 7 Dec 2026, the full-robot CAD of 6 Dec 2026, the firmware under review and the owner decisions of "
             "26 Nov to 8 Dec 2026 against P-03 rev20.6, the decisions register and the software datums); the rows after them are the record "
             "of 9 Nov 2026 and earlier. A row that an owner decision of 7 or 8 Dec 2026 settled starts with \"decided 7 Dec 2026\" or \"decided 8 Dec 2026\" and names the "
             "documents that are to follow; it stays listed until they do.</p>"
@@ -352,7 +355,6 @@ def decisions_section():
     an = json.load(open(os.path.join(HERE, "analysis_summary.json")))
     ep = an["estop"]
     pl = an["lift_base_plate"]
-    tz = an["tzbot"]
     ic = an["intended_contacts"][0]
     lp = load_yaml(os.path.join(HERE, "facts.yaml"))["lift_plate"]
     # A5 second E-stop
@@ -370,16 +372,14 @@ def decisions_section():
     ab = pl["above_plate"]
     mu = pl["max_utilisation"]
     ok = max(mu.values()) <= 0.67
-    # A1 rear section and the prepared receiver
-    rl = tz["rear_layout"]
+    # A1 rear section
+    rl = an["rear_layout"]
     me = rl["measured"]
     t_dim = table(["Dimension", "CAD v0.2 (base GLB), the reference (A9)"], [
         [E("between the two side walls (inner faces)"), "%.0f mm" % me["between_side_walls_mm"]],
         [E("between the rear top-cover supports (inner faces)"), "%.1f mm" % me["between_supports_mm"]],
         [E("rear panel inner face to the edge of the central arch"), "%.0f mm (supports %.0f mm deep)" % (me["rear_panel_to_arch_mm"], me["support_depth_from_rear_panel_mm"])],
         [E("side pocket across (side-wall width - 150) / 2, minus the 20 mm margin"), "%.0f mm (%.0f mm before the margin)" % (rl["pocket_free"]["y_mm"], rl["pocket_free"]["y_formula_mm"])]])
-    t_rx = table(["Rear body", "Clearance to the receiver (mm)", "Inside the metal-free frame (20 mm on the sides, 15 mm above)"],
-                 [[E(k), "%.1f" % v, "yes" if v < 20 else "no"] for k, v in tz["position"]["clearance_to_rear_bodies_mm"].items()])
     body = (
         "<p>Decisions of 2 Nov 2026 by the robot owner, to be entered in P-03 and M-01. Values below are generated by "
         "<code>scripts/roadmap_model/analyse.py</code>, <code>rear_layout.py</code>, <code>front_bay.py</code> and <code>lift_plate_check.py</code>.</p>"
@@ -408,24 +408,19 @@ def decisions_section():
             pl["arms_forward"]["com_m"][2], pl["cases"][0]["bolt_Ft_Rd_kN"], pl["cases"][0]["bolt_Fv_Rd_kN"], pl["cases"][0]["Bp_Rd_kN"], mu["bolt_utilisation"],
             mu["rivet_nut_pull_through_utilisation"], mu["plate_utilisation"], mu["arch_sheet_utilisation"], pl["max_column_tilt_deg"],
             "The load path goes into the arch with margin." if ok else "The 2 mm arch top sheet is the limit: it is over its yield in the worst case. Decided fix (A7, D-21): through-bolts with a backing plate under the arch top sheet (tapped plate or 5 mm S235 with press-in nuts, the mechanical owner confirms); drawing pending (%s)." % gi("Lift base plate MEC-019")) + t_plate + lift_rear_html(an) +
-        "<h3>TZBOT WCM-500-24 receiver, prepared in 2.0, installed later (A1)</h3><p class=\"note\">Wireless charging with the TZBOT WCM-500-24 is prepared in OpenAMRobot 2.0: the receiver position at the rear panel on the centre line, the base-sheet cut-out and the charge wiring are in the design; the receiver unit is installed later. Manual charging through the SB50 connector works at any time. Docking for wireless charging will approach the station, turn 180 degrees and reverse onto the transmitter.</p>"
-        "<p>Prepared in 2.0 (class \"prepared, installed later\"): the base-sheet cut-out, the F-CHG 30 A charge branch, the KCHG charge relay and the start and fault lines to the controller (CBL-P31). "
-        "Manual charging through SB50 with the Daly 28.4 V / 20 A charger (PWR-005) stays available.</p>"
-        "<p>Receiver (manual V2.5, 170 x 150 x 52 mm, about 1.5 kg; installed later) 170 mm along x and 150 mm across y, centred on the long axis, "
-        "x %.3f to %.3f, as close to the rear panel inner face as possible without touching the rear TF-Luna, the rear MB7060s, their mounts or the rear "
-        "panel flange; bottom 50 mm above the floor (2 mm below the base sheet). The metal-free frame (20 mm on the sides, 15 mm above) and the base-sheet cut-out are drawn; no transmitter "
-        "is drawn. Charging gap with a 52 mm floor transmitter: %.0f mm (to solve before the receiver is installed, %s).</p>" % (
-            tz["position"]["x_m"][0], tz["position"]["x_m"][1], tz["floor_gap"]["gap_mm"], gi("TZBOT receiver / floor transmitter")) + t_rx + t_dim +
+        "<h3>Rear section (A1) and charging</h3><p>Superseded: the position of a wireless charging receiver at the rear panel, decided on 2 Nov 2026. "
+        "Owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet at the rear; no wireless charging now or later. <b>WARNING: the charge inlet and breaker -Q17 can be live with key switch -QS1 off.</b> The cables that stay live also with fuse F0 out are listed on the page <a href=\"../../reference/openamrobot-2/electronics-and-wiring/\">Electronics and wiring</a>. The wire list of hardware rev 4.6 issue 7 holds no charge relay (KCHG), no start line and no fault line; none was created. Whether manual charging needs a charge inhibit is an open question to the electrical lead. "
+        "Hardware rev 4.6 issue 7 holds no receiver and no receiver frame; the base sheet BASE-01 rev R13 is unchanged. The rear section and the side pockets of this record, measured on CAD v0.2:</p>" + t_dim +
         "<p>Cells: 4 + 4 LF105 upright (%s, tray %s mm); clear of the side-panel return flanges: %s (%s).</p>" % (
             E(rl["pockets"].get("arrangement", "")), " x ".join("%.0f" % v for v in rl["pockets"].get("tray_mm", [])), "yes" if rl["pockets"].get("clears_flanges") else "no", gi("Rear side pockets")) +
         rear_a9_html())
     body = ("<p class=\"banner phys\">Dated record of the owner decisions of 2 Nov 2026 as analysed for the 9 Nov 2026 model. Superseded since, by "
             "the owner decisions of 26 and 28 Nov 2026 carried in BOM " + PAGE_BOM + ": the lift stop sensors and the flag rod (A6) are not fitted; "
-            "the rear section no longer holds the safety relay unit, the contactors or the 24 V converters; the wireless charging "
-            "receiver is not fitted and only its space stays reserved. The owner decision of 7 Dec 2026 (the upper body follows the latest "
+            "the rear section no longer holds the safety relay unit, the contactors or the 24 V converters. "
+            "Superseded by the owner ruling of 27 Dec 2026: the wireless charging receiver; charging is manual only, now and later. The owner decision of 7 Dec 2026 (the upper body follows the latest "
             "full-robot CAD, today the CAD of 6 Dec 2026) supersedes the second E-stop seat (A5) and the tablet and head camera positions "
             "of this record where that CAD differs. The wheel, lift base plate and battery decisions stand.</p>" + body)
-    return section("decisions", "Owner decisions of 2 Nov 2026: wheels, second E-stop, lift base plate, lift sensors, rear section, wireless charging", body,
+    return section("decisions", "Owner decisions of 2 Nov 2026: wheels, second E-stop, lift base plate, lift sensors, rear section", body,
                    "owner decisions of 2 Nov 2026; roadmap model analysis; CAD MMP.04.00.00.000 and the full assembly STEP (openamr-platform-hw main)")
 
 
@@ -471,11 +466,11 @@ def rear_a9_html():
     fit = g.get("fit", {})
     tc = bs.get("battery_trays", {})
     return ("<h3>Rear power module (rear power owner report rev 2)</h3><p>Explicit layout in <code>scripts/roadmap_model/rear_power.py</code> (proposed; "
-            "catalogue outlines to verify). Levels: receiver top %s mm, %s mm gap (owner decision of 3 Nov 2026), G10 power plate underside %s mm; stud and "
-            "busbar plane %s mm; FB-B shelf %s mm; FB-A shelf %s mm at the rear panel; cover %s mm in the flat part. Everything inside the receiver metal-free zone is "
-            "non-metallic (warning to verify with TZBOT): %s. Parts placed: %s; clashes below 5 mm: %s.</p>" % (
-                lv.get("receiver_top_mm"), lv.get("gap_mm"), lv.get("plate_underside_mm"), lv.get("main_line_mm"), lv.get("fbb_shelf_mm"), lv.get("fba_shelf_mm"),
-                lv.get("cover_flat_mm"), E(", ".join("%s %.1f mm" % (n["part"], n["gap_mm"]) for n in fit.get("within_20mm_of_receiver", []))),
+            "catalogue outlines to verify). Levels: G10 power plate underside %s mm; stud and "
+            "busbar plane %s mm; FB-B shelf %s mm; FB-A shelf %s mm at the rear panel; cover %s mm in the flat part. "
+            "Parts placed: %s; clashes below 5 mm: %s.</p>" % (
+                lv.get("plate_underside_mm"), lv.get("main_line_mm"), lv.get("fbb_shelf_mm"), lv.get("fba_shelf_mm"),
+                lv.get("cover_flat_mm"),
                 "all" if not g.get("final_nofit") else E(", ".join(g["final_nofit"]) + " not placed"), E(", ".join(fit.get("clashes", [])) or "none")) + t +
             "<p>Adaptations of the owner report, each with its measured reason:</p>" + ta +
             "<p>Battery: two removable trays (4 + 4 LF105), joined by the keyed, touch-protected main connector PWR-018 on the 8S series link; the "
@@ -505,14 +500,14 @@ def frontbay_section():
     t = table(["Layout", "Parts placed", "Not placed", "Margin to the cover (mm)", "Parts in the scan band", "Smallest gap (mm)"],
               [[E(f.get("layout", "")), str(f["placed"]), E(", ".join(f["not_placed"]) or "none"), "%.1f" % f["cover_margin_mm"], E(", ".join(f["scan_band_parts"]) or "none"), "%.1f" % f["min_gap_mm"]]])
     zones = "; ".join("%s: %s" % ({"A_lower": "lower plate", "A_upper": "upper shelf", "A_din": "DIN carrier", "bay": "plate"}.get(k, k), ", ".join(v)) for k, v in f["by_zone"].items())
-    body = ("<p>One layout, no options (owner correction A2, 2 Nov 2026; to be entered in P-03 and M-01). The receiver is no longer at the front, so the "
-            "MEC-005 plate lies on the base sheet and every front-bay part uses the full height up to the cover underside (0.290 m), clear of the LiDAR, its "
+    body = ("<p>One layout, no options (owner correction A2, 2 Nov 2026; to be entered in P-03 and M-01). The "
+            "MEC-005 plate lies on the base sheet, so every front-bay part uses the full height up to the cover underside (0.290 m), clear of the LiDAR, its "
             "scan plane 222.05 mm +/-5 mm in the open sector, the Gemini 336L, the ultrasonic ranger and TF-Luna bodies, the E-stop and RESET bodies and the lift-plate "
             "top-access rule, with 10 mm air gaps around converters and top access to every fuse and terminal block. One plate is tried first; a second tier "
             "is used only because one plate does not take every part. The Jetson does not sit on bracket MMP.04.00.00.002; the EV_ICM-42688-P stays at "
             "imu_link with nothing heavy or vibrating on its bracket. Catalogue outlines and their sources are in <code>scripts/roadmap_model/parts.yaml</code> "
             "and <code>front_bay.py</code>.</p>" + t + "<p>Zones: %s.</p>" % E(zones))
-    return section("frontbay", "Front bay: one layout (roadmap model, owner correction of 2 Nov 2026)", body, "front_bay.py; owner correction A2 (2 Nov 2026); P-03 rev20.2, E-01 rev1.6; layout of the roadmap model build of %s" % BUILD)
+    return section("frontbay", "Front bay: one layout (roadmap model, owner correction of 2 Nov 2026; superseded by hardware rev 4.6 issue 7)", body, "front_bay.py; owner correction A2 (2 Nov 2026); P-03 rev20.2, E-01 rev1.6; layout of the roadmap model build of %s" % BUILD)
 
 
 def parity_section():

@@ -2,6 +2,26 @@
 
 All notable changes to the OpenAMRobot documentation site are recorded here. The format follows Keep a Changelog; the site has no version numbers, so entries are dated.
 
+## 2026-12-29
+
+### Added
+
+- Page "Electronics and wiring, rev 4.6 issue 7 (PRELIMINARY)" (`reference/openamrobot-2/electronics-and-wiring.md`): the parts and cables that stay live (battery packs, charge inlet, breaker -Q17 and the listed cables), where every electronic part sits, in eight zones with one picture each, the CAN topology, solderless assembly in numbers, and the open points with the role that decides. Menu entry under "Build and operate" and one link on each of the two electronics pages of the build section. Working documents, not for building or wiring.
+- `scripts/roadmap_model/page_fixes.yaml`: list of the page texts outside the generated blocks that the owner rulings of 27 December 2026 changed, with the reason for each; `rev46_pages.py` applies it.
+- `scripts/check_roadmap.py`: `check_withdrawn_parts` fails when the superseded wireless charging receiver is drawn, listed or has an open issue row again. It replaces `check_known_contacts`, whose only entry was the gap between that superseded receiver and its floor transmitter. `check_out_of_date` fails on sentences of earlier snapshots that hardware rev 4.6 made false. Tests in `scripts/tests/test_check_roadmap.py`.
+- `scripts/tests/test_roadmap_tour.py`: the captions of the guided tour and the stage texts of the exploded view name no superseded component and call no drawn part missing.
+
+### Changed
+
+- Roadmap pages: hardware rev 4.6 issue 7 of 28 December 2026, an interim release, PRELIMINARY, not for build. The hardware sections of the six pages, the 3D model and the static picture of the exploded view follow the public extract of the package in openamr-platform-hw. Hardware page: release status table (released, preliminary, hold), payload limits for both arms together (8.2 kg for A1, 6.2 kg for B1, 4.6 kg for B1 with the Thor option kit; computed with 120 kg for a pair of motor wheels, OP-217 is open), the Thor option kit as an option on HOLD with its four reasons, the owner rulings, the CAN board change, the BOM summary (the BOM tables of the package carry no prices), six pictures of the CAD model and links to the files. Architecture page: only what the hardware changed. Nothing was cut, printed, built, wired, powered or measured by the design team.
+- Exploded view: the captions of the guided tour and the text of the stage Harness name the parts of hardware rev 4.6 issue 7 that the model draws; the note of the build stages leads to the assembly guide rev 4.6.
+- Cable lists of the roadmap model: the last column gives the route length with service loops (`route_and_loops_mm_without_end_allowance`). It is not a cut length; no cable is released for cutting.
+- `scripts/check_roadmap.py`: the required status sentence and the required note of the build stages have new words.
+- Roadmap pages and reference pages: earlier hardware values are removed or labelled as superseded (host link by UART, earlier CAN transceiver boards, RS485 as a used bus, wireless charging and its receiver).
+- Hardware roadmap page: the charger voltage is 27.6 V (input of the electrical lead of 24 December 2026, battery, BMS and charger specification of hardware rev 4.6). The value of BOM 7.17-F is superseded and stands in the list of conflicts; `scripts/check_roadmap.py` fails when a roadmap page names it as the value of now.
+- Software row of the progress page, `reference/openamrobot-2/roadmap.md` and `hardware-architecture.md`: v2.0.0-rc.2, published on 28 December 2026. Milestones of the owner plan of 30 November 2026. All other software text is as of 14 December 2026.
+- `scripts/roadmap_model/`: `rev46.py`, `rev46_pages.py` and `rev46_pack.py` replace `rev23.py` and `rev23_pages.py`; the data pack is `rev46/`, built from the public package files (`rev46/SOURCE.txt`).
+
 ## 2026-12-28
 
 ### Added

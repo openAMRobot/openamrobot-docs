@@ -1,0 +1,663 @@
+# Sentences of the roadmap pages outside the generated blocks that a later owner decision or a new hardware issue makes false.
+# rev46_pages.py applies the list at every run. The pages are never edited by hand: add a row here.
+#
+# Each row: page; in (id of the section, optional); old and new (exact text of the page); count (how often the old text stands
+# there, default 1); why. The run stops when neither the old nor the new text stands there as often as stated, so a sentence
+# that somebody changes on a page is noticed. A second run changes nothing.
+#
+# BOM rows of hardware.html are not listed here: their texts are PAGE_OVERRIDE and HISTORY_OVERRIDE in bom717f.py.
+fixes:
+  # ---------------------------------------------------------------- the current hardware first; what search engines show
+  - page: hardware.html
+    old: 'as the row and drawing record</h1><p class="small"><!--R4:pbom-->'
+    new: 'as the row and drawing record</h1><p class="banner phys">Current hardware: rev 4.6 issue 7 of 28 Dec 2026, interim, PRELIMINARY, not for build. Released, PRELIMINARY and HOLD parts, payload limits and files: <a href="#rev46">Hardware rev 4.6 issue 7</a>. The text above that section is the record of 8 December 2026 and keeps the state of that day, except where a sentence names a later date or hardware rev 4.6; where it differs, the parts and drawings of rev 4.6 issue 7 are the newer record, and the electrical lead decides the wiring.</p><p class="small"><!--R4:pbom-->'
+    why: the page began with the BOM documents of 3 and 7 Dec 2026, and the current hardware stood far below them
+  - page: hardware.html
+    old: 'content="OpenAMRobot 2.0 hardware: procurement BOM of 7 Dec 2026 and BOM 7.17-F, a design issue of 3 Dec 2026: Option A parts,'
+    new: 'content="OpenAMRobot 2.0 hardware: rev 4.6 issue 7 of 28 Dec 2026 (interim, PRELIMINARY, not for build), and as the earlier record the procurement BOM of 7 Dec 2026 and BOM 7.17-F, a design issue of 3 Dec 2026: Option A parts,'
+    why: the description that search engines show names the current hardware
+  - page: index.html
+    old: 'at a glance, snapshot 8 Dec 2026: system map with delivery and verification levels, rc.1 published, rc.2 dates and milestones to v2.0.0, and what to do next.'
+    new: 'at a glance, snapshot 29 Dec 2026: hardware rev 4.6 issue 7 (interim), system map with delivery and verification levels, rc.1 and rc.2 published, milestones to v2.0.0, and what to do next.'
+    why: the description that search engines show names the snapshot of the page label
+  - page: architecture.html
+    old: 'OpenAMRobot 2.0 architecture at 8 Dec 2026: what is connected to what,'
+    new: 'OpenAMRobot 2.0 architecture, snapshot 29 Dec 2026: the changes of hardware rev 4.6 issue 7 (interim), what is connected to what,'
+    why: the description that search engines show names the snapshot of the page label
+  - page: progress.html
+    old: 'progress with evidence, snapshot 14 Dec 2026: capability coverage with delivery and verification, what changed since 8 Dec, rc.1 published, rc.2 dates, firmware'
+    new: 'progress with evidence, snapshot 29 Dec 2026: hardware rev 4.6 issue 7 (interim), capability coverage with delivery and verification, what changed since 8 Dec, rc.1 and rc.2 published, firmware'
+    why: the description that search engines show names the snapshot of the page label
+  # The sentence of the build stages also stands in model/exploded.json (list "files" below) and as STAGES_NOTE in check_roadmap.py: change all three together.
+  - page: exploded.html
+    old: 'Subsystem grouping for orientation. Not an assembly instruction; the 2.0 assembly guide is in preparation.</p>'
+    new: 'Subsystem grouping for orientation. Not an assembly instruction. The assembly guide rev 4.6 is part of the hardware package in openamr-platform-hw (interim, PRELIMINARY, not for build; step 35 on HOLD). Files: <a href="https://github.com/openAMRobot/openamr-platform-hw/tree/main/mechanical/cad/OpenAMRobot_2.0_rev4.6/08_Assembly_guide" target="_blank" rel="noopener">08_Assembly_guide</a></p>'
+    why: the assembly guide rev 4.6 exists
+  # ---------------------------------------------------------------- statements of 8 Dec 2026 that read like statements of today
+  - page: hardware.html
+    old: 'The newest BOM document is the procurement BOM of 7 Dec 2026, a purchasing list for Option A and Option B'
+    new: 'As of 8 Dec 2026 the newest BOM document was the procurement BOM of 7 Dec 2026, a purchasing list for Option A and Option B'
+    why: the package of hardware rev 4.6 issue 7 holds newer BOM tables
+  - page: hardware.html
+    in: pbom-changes
+    old: '<b>What this shows:</b> the newest BOM document. The electrical owner'
+    new: '<b>What this shows:</b> the newest BOM document as of 8 Dec 2026. The electrical owner'
+    why: the same (bom_procurement_2026_12_07.py writes the same text)
+  - page: hardware.html
+    old: '(lift controller CTL-017 on an STM32G474)'
+    new: '(lift controller CTL-017 on a NUCLEO-G491RE)'
+    why: the lift controller of hardware rev 4.6
+  - page: architecture.html
+    old: 'The newest BOM document is the procurement BOM of 7 Dec 2026, a purchasing list that is submitted'
+    new: 'As of 8 Dec 2026 the newest BOM document was the procurement BOM of 7 Dec 2026, a purchasing list that is submitted'
+    why: the package of hardware rev 4.6 issue 7 holds newer BOM tables
+  - page: architecture.html
+    in: state-dec
+    old: 'The procurement BOM of 7 Dec 2026 is the newest BOM document, a purchasing list for both options'
+    new: 'As of 8 Dec 2026 the procurement BOM of 7 Dec 2026 was the newest BOM document, a purchasing list for both options'
+    why: the same
+  - page: architecture.html
+    in: state-dec
+    old: 'This section is the current statement of the page.'
+    new: 'This section is the statement of 8 December 2026; for the hardware the rev 4.6 table above holds.'
+    why: the table of hardware rev 4.6 above it is newer and lists other parts
+  - page: architecture.html
+    old: 'an STM32G474 lift controller (CTL-017) on CAN3'
+    new: 'a lift controller NUCLEO-G491RE (CTL-017) on CAN3'
+    why: the lift controller of hardware rev 4.6
+  - page: index.html
+    in: thisweek
+    old: 'The newest BOM document is the procurement BOM of 7 Dec 2026, a purchasing list for both options'
+    new: 'As of 8 Dec 2026 the newest BOM document was the procurement BOM of 7 Dec 2026, a purchasing list for both options'
+    why: the package of hardware rev 4.6 issue 7 holds newer BOM tables
+  - page: index.html
+    in: milestones
+    old: '<span class="num">22 Jan 2027</span>; contingency <span class="num">29 Jan 2027</span>'
+    new: '<span class="num">22 Jan 2027</span>; at the latest <span class="num">29 January 2027</span>'
+    why: the words of the owner plan
+  - page: progress.html
+    in: conflicts
+    old: 'The procurement BOM of 7 Dec 2026 is the newest BOM document, a purchasing list.'
+    new: 'As of 8 Dec 2026 the procurement BOM of 7 Dec 2026 was the newest BOM document, a purchasing list.'
+    why: the package of hardware rev 4.6 issue 7 holds newer BOM tables
+  - page: progress.html
+    in: refresh-7dec
+    old: 'The procurement BOM of 7 Dec 2026 is the newest BOM document, a purchasing list.'
+    new: 'As of 8 Dec 2026 the procurement BOM of 7 Dec 2026 was the newest BOM document, a purchasing list.'
+    why: the same
+  - page: progress.html
+    in: next
+    old: '<li>Contingency date 29 Jan 2027</li>'
+    new: '<li>At the latest 29 January 2027</li>'
+    why: the words of the owner plan
+  - page: exploded.html
+    old: 'No fasteners, cables or wiring routes are shown; none are documented for 2.0. The battery is a cell-group envelope, provisional, dimensions not released.'
+    new: 'The cables drawn are the PRELIMINARY routes of hardware rev 4.6 issue 7, not confirmed by the electrical lead. The fastener list is in openamr-platform-hw. The battery is drawn as 4 + 4 cells in two side trays, as envelopes.'
+    why: the view draws the harness and the two battery trays, and the package documents routes and fasteners
+  - page: exploded.html
+    old: 'items outside tolerance are marked with a drift chip, and the check becomes blocking after rc.2.'
+    new: 'items outside tolerance are marked with a drift chip. The check still only warns (29 December 2026); it was planned to become blocking after rc.2.'
+    why: rc.2 is published and the check still only warns
+  - page: robot.html
+    old: 'items outside tolerance are marked with a drift chip, and the check becomes blocking after rc.2.'
+    new: 'items outside tolerance are marked with a drift chip. The check still only warns (29 December 2026); it was planned to become blocking after rc.2.'
+    why: rc.2 is published and the check still only warns
+  # ---------------------------------------------------------------- the 3D view: parts that hardware rev 4.6 replaced
+  - page: robot.html
+    old: 'no harness cut, power-on or motion release. Model source: the chassis in this view'
+    new: 'no harness cut, power-on or motion release. <b>The 3D view has changed since that date:</b> the battery, the compute unit, the base controller, the boards, the rear tower, the lift boxes and the cables are now drawn from hardware rev 4.6 issue 7, see the card "Model" below. The sentences on the model that follow are the record of 8 Dec 2026. Model source: the chassis in this view'
+    why: the text describes the model of 8 Dec 2026; the view now draws parts of hardware rev 4.6 issue 7
+  - page: robot.html
+    old: '<p>Base: chassis parts from the full-robot CAD of 6 Dec 2026 (before this snapshot'
+    new: '<p><b>This paragraph and the next one are the record of the model of 8 Dec 2026;</b> the card "Model" above says what the view now draws from hardware rev 4.6 issue 7. Base: chassis parts from the full-robot CAD of 6 Dec 2026 (before this snapshot'
+    why: the section describes the model of 8 Dec 2026, without wiring and with the earlier battery place
+  - page: robot.html
+    old: 'with the chassis and upper body of the full-robot CAD of 6 Dec 2026 and the owner decisions of 7 and 8 Dec 2026; the Gazebo model'
+    new: 'with the chassis and upper body of the full-robot CAD of 6 Dec 2026, the owner decisions of 7 and 8 Dec 2026 and the parts of hardware rev 4.6 issue 7; the Gazebo model'
+    why: the view now draws parts of hardware rev 4.6 issue 7
+  - page: robot.html
+    old: 'the component envelopes in the base are those built on 9 Nov 2026 (openamr-platform-sw 131e500). No bench result'
+    new: 'the component envelopes in the base are those built on 9 Nov 2026 (openamr-platform-sw 131e500), except the parts that hardware rev 4.6 issue 7 replaced. No bench result'
+    why: battery, compute, base controller and other parts now come from hardware rev 4.6 issue 7
+  - page: robot.html
+    old: 'in 3D at the 7 Dec 2026 snapshot, with configuration IDs'
+    new: 'in 3D with the parts of hardware rev 4.6 issue 7, with configuration IDs'
+    why: the description that search engines show names the model of now
+  - page: exploded.html
+    old: '<dt>Model source</dt><dd>The chassis in this view'
+    new: '<dt>Model source</dt><dd><b>The 3D view has changed since 8 Dec 2026:</b> the battery, the compute unit, the base controller, the boards, the rear tower, the lift boxes and the cables are now drawn from hardware rev 4.6 issue 7, see the card "Model" below. The rest of this entry is the record of 8 Dec 2026. The chassis in this view'
+    why: the text describes the model of 8 Dec 2026; the view now draws parts of hardware rev 4.6 issue 7
+  - page: exploded.html
+    old: '<dt>Geometry</dt><dd>Chassis parts are CAD-derived (full-robot CAD of 6 Dec 2026; before this snapshot CAD v0.2 of openamr-platform-hw); base components are simplified envelopes shaped from their datasheet dimensions (the battery as eight LF105 cell boxes inside the cell-group envelope);'
+    new: '<dt>Geometry</dt><dd>The parts of hardware rev 4.6 issue 7 are boxes, or shapes built from the boxes of its CAD. Chassis parts are CAD-derived (full-robot CAD of 6 Dec 2026; before this snapshot CAD v0.2 of openamr-platform-hw); the other base components are simplified envelopes shaped from their datasheet dimensions;'
+    why: battery and electronics of the base now come from the CAD boxes of hardware rev 4.6 issue 7
+  - page: exploded.html
+    old: 'Model build of 7 and 8 Dec 2026, unchanged by this snapshot.'
+    new: 'Model build of 7 and 8 Dec 2026, with the parts of hardware rev 4.6 issue 7 added in this snapshot.'
+    why: this snapshot changed the model
+  - page: exploded.html
+    old: 'from the shared roadmap model at the 7 Dec 2026 snapshot: numbered components'
+    new: 'from the shared roadmap model with the parts of hardware rev 4.6 issue 7: numbered components'
+    why: the description that search engines show names the model of now
+  # ---------------------------------------------------------------- charging: owner ruling of 27 Dec 2026
+  - page: index.html
+    in: thisweek
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'Charging is manual through the connector; wireless charging is not fitted on the current robots and its space is reserved for later.'
+    new: 'Charging is manual only, through the SB50 connector at the rear; there is no wireless charging now or later (owner ruling of 27 Dec 2026).'
+    why: no wireless charging now or later
+  - page: index.html
+    old: 'class="t2" style="font-size:12.5px;">wireless not fitted, space reserved</text>'
+    new: 'class="t2" style="font-size:12.5px;">no wireless charging</text>'
+    count: 2
+    why: no wireless charging now or later (charging box of the system map, two drawings)
+  - page: index.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'wireless charging is not fitted on the current robots and its space is reserved for later. The existing lab robot'
+    new: 'there is no wireless charging now or later (owner ruling of 27 Dec 2026). The existing lab robot'
+    why: no wireless charging now or later (banner of the drawing of 1 Nov 2026)
+  - page: robot.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'wireless charging receiver under the chassis (not fitted on the current robots, which charge manually through the connector; the space is reserved for later), column lateral width'
+    new: 'column lateral width'
+    why: the model holds no receiver
+  - page: robot.html
+    old: '{"label": "Charging receiver", "status": "DOCUMENTED ONLY", "color": "#5b6770", "icon": "ic-doc", "href": "index.html#blk-ov-charging", "frame": "base_footprint", "off": [0.0, -0.25, 0.02]}'
+    new: '{"label": "Charging inlet (SB50)", "status": "DOCUMENTED ONLY", "color": "#5b6770", "icon": "ic-doc", "href": "index.html#blk-ov-charging", "frame": "base_footprint", "off": [-0.378, 0.1, 0.148]}'
+    why: the label points at the SB50 inlet in the rear panel (box of the body in the full assembly STEP)
+  - page: exploded.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'Wireless charging is not fitted; its space is reserved.'
+    new: 'There is no wireless charging now or later (owner ruling of 27 Dec 2026).'
+    why: no wireless charging now or later
+  - page: exploded.html
+    in: video
+    old: '</video><p class="small mute">These two video files were rendered on 14 Dec 2026'
+    new: '</video><p class="small"><b>Not updated.</b> Both video files were made on 14 Dec 2026 from the earlier model (hardware rev23), before rev 4.6. One caption in them still names a space reserved for a wireless charging receiver, which is superseded and no longer in the design.</p><p class="small mute">These two video files were rendered on 14 Dec 2026'
+    why: the tour videos are not rendered again for issue 7; the caption says from which model they are and what is superseded in them
+  - page: exploded.html
+    in: video
+    old: 'describe the earlier base layout in places, for example the receiver space and the harness corridors.'
+    new: 'describe the superseded base layout of that date in places (a space for a charging receiver, harness corridors).'
+    why: the captions of the tour videos of 14 Dec 2026 name a superseded space
+  - page: architecture.html
+    in: state-dec
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '<b>Not fitted in this design issue:</b> the CAN2 link to the BMS, an E-stop status input on the base controller, inductive lift stop sensors, wireless charging. The drawings'
+    new: '<b>Not fitted in this design issue (BOM 7.17-F):</b> the CAN2 link to the BMS (hardware rev 4.6 holds a CAN2 board and a PRELIMINARY lead to the CAN port of the BMS), an E-stop status input on the base controller, inductive lift stop sensors. There is no wireless charging now or later (owner ruling of 27 Dec 2026). The drawings'
+    why: no wireless charging now or later; CAN2 board of rev 4.6
+  - page: architecture.html
+    in: layers
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'Manual charging through the rear SB50 connector (F-CHG 30 A), with the disconnect off. Wireless charging is not fitted on the current robots; the space is reserved for later.'
+    new: 'Manual charging only, through the rear SB50 connector (F-CHG 30 A), with the disconnect off. WARNING: the charge inlet and breaker -Q17 can be live with key switch -QS1 off. The cables that stay live also with fuse F0 out are listed on the page <a href="../../reference/openamrobot-2/electronics-and-wiring/">Electronics and wiring</a>. There is no wireless charging now or later (owner ruling of 27 Dec 2026).'
+    why: no wireless charging now or later; pointer to the list of live cables
+  - page: progress.html
+    in: conflicts
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'P-03 rev20.6 and the register still describe the wireless charging set as wired and the lift stop sensors as fitted. The newer owner decisions keep only the space for wireless charging and remove the sensors;'
+    new: 'P-03 rev20.6 and the register still describe a superseded state: the wireless charging set as wired and the lift stop sensors as fitted. The newer owner decisions remove both: manual charging only, no wireless charging now or later (owner ruling of 27 Dec 2026), and no lift stop sensors;'
+    why: no wireless charging now or later
+  - page: progress.html
+    in: refresh-2nov
+    old: '<h2>Earlier data refresh (2 Nov 2026)</h2>'
+    new: '<h2>Earlier data refresh (2 Nov 2026)</h2><p class="small"><b>Historical record, superseded where a newer section says otherwise.</b> There is no wireless charging now or later (owner ruling of 27 Dec 2026).</p>'
+    why: dated record with a superseded decision on charging (2 Nov 2026)
+  - page: progress.html
+    in: refresh
+    old: '<h2>Earlier data refresh (24 Oct 2026)</h2>'
+    new: '<h2>Earlier data refresh (24 Oct 2026)</h2><p class="small"><b>Historical record, superseded where a newer section says otherwise.</b> There is no wireless charging now or later (owner ruling of 27 Dec 2026).</p>'
+    why: dated record with a superseded decision on charging (20 Oct 2026)
+  - page: hardware.html
+    in: changes-717
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '<tr><td>Charging</td><td class="small">Wireless charging set prepared and wired (WCH-001 to WCH-007)</td><td class="small">Manual charging through the rear connector only; wireless charging not fitted, space reserved for later</td><td class="small">Owner decision of 28 Nov 2026</td></tr>'
+    new: '<tr><td>Charging</td><td class="small">Superseded: wireless charging set prepared and wired (WCH-001 to WCH-007)</td><td class="small">Manual charging through the rear SB50 connector only; no wireless charging now or later</td><td class="small">Owner decision of 28 Nov 2026, owner ruling of 27 Dec 2026</td></tr>'
+    why: no wireless charging now or later
+  - page: hardware.html
+    in: blocks
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'Manual charging through the rear SB50 connector with the offboard charger, main disconnect off. Wireless charging is not fitted on the current robots; the space is reserved for later. Open:'
+    new: 'Manual charging only, through the rear SB50 connector with the offboard charger, main disconnect off. WARNING: the charge inlet and breaker -Q17 can be live with key switch -QS1 off. The cables that stay live also with fuse F0 out are listed on the page <a href="../../reference/openamrobot-2/electronics-and-wiring/">Electronics and wiring</a>. There is no wireless charging now or later (owner ruling of 27 Dec 2026). Open:'
+    why: no wireless charging now or later; pointer to the list of live cables (note of the block Charging in its table; BMETA and note_html in bom717f.py)
+  - page: hardware.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'Manual charging through the rear SB50 connector with the offboard charger, main disconnect off. Wireless charging is not fitted on the current robots; the space is reserved for later. Open:'
+    new: 'Manual charging only, through the rear SB50 connector with the offboard charger, main disconnect off. WARNING: the charge inlet and breaker -Q17 can be live with key switch -QS1 off. The cables that stay live also with fuse F0 out are listed on the page Electronics and wiring. There is no wireless charging now or later (owner ruling of 27 Dec 2026). Open:'
+    why: the same note in the data of the diagram, as plain text (BMETA in bom717f.py)
+  - page: hardware.html
+    in: not-fitted
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '24 V converters, the wireless charging set, the lift stop sensors'
+    new: '24 V converters, the wireless charging set (superseded, no wireless charging now or later: owner ruling of 27 Dec 2026), the lift stop sensors'
+    why: no wireless charging now or later (intro of the table; sections() in bom717f.py)
+  - page: hardware.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '<td class="small">WCM-500-24 on both robots (P-03 rev19.7 item 23)</td>'
+    new: '<td class="small">Superseded (owner ruling of 27 Dec 2026, manual charging only): WCM-500-24 on both robots (P-03 rev19.7 item 23)</td>'
+    why: 'drift 16: the design value is superseded'
+  - page: hardware.html
+    in: shared
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'with the WCM-500-24 charging path on both robots.</p>'
+    new: 'with the WCM-500-24 charging path on both robots (superseded: manual charging only, owner ruling of 27 Dec 2026).</p>'
+    why: dated record of the shared base (22 Oct 2026)
+  - page: hardware.html
+    in: shared
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'because the receiver is the same on both robots (decision 20 Oct). Remaining gap: Sheet A to be updated for the WCM-500-24 (charge wiring, fuse and cable checked against its output), and the WCM-500-24 signal pinout confirmed in writing before the Sheet B signal wiring; no test evidence yet.'
+    new: 'because the receiver was the same on both robots (decision of 20 Oct, superseded by the owner ruling of 27 Dec 2026: manual charging only). The gap named then (Sheet A for the WCM-500-24 and its signal pinout) is superseded with it; no test evidence yet.'
+    why: dated record of the shared base (22 Oct 2026)
+  - page: hardware.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '>TZBOT WCM-500-24 on both</text><text x="510.0" y="302.2" class="t2" style="font-size:12.5px;">robots (decision 20</text>'
+    new: '>Superseded: WCM-500-24</text><text x="510.0" y="302.2" class="t2" style="font-size:12.5px;">on both (decision 20</text>'
+    why: history drawing of the shared base, wide
+  - page: hardware.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '>TZBOT WCM-500-24 on both robots (decision</text>'
+    new: '>Superseded: WCM-500-24 on both (decision</text>'
+    why: history drawing of the shared base, narrow
+  - page: hardware.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '>WCM-500-24 start, fault and</text><text x="916.0" y="183.8" class="t2" style="font-size:12.5px;">ground; pinout to confirm in</text><text x="916.0" y="200.0" class="t2" style="font-size:12.5px;">writing (Sheet B still drawn for</text>'
+    new: '>Superseded: WCM-500-24 start,</text><text x="916.0" y="183.8" class="t2" style="font-size:12.5px;">fault and ground, pinout open</text><text x="916.0" y="200.0" class="t2" style="font-size:12.5px;">(Sheet B still drawn for</text>'
+    why: history drawing of the shared base, wide
+  - page: hardware.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '>WCM-500-24 start, fault and ground;</text><text x="26.0" y="1180.0" class="t2" style="font-size:12.5px;">pinout to confirm in writing (Sheet B</text>'
+    new: '>Superseded: WCM-500-24 start, fault and</text><text x="26.0" y="1180.0" class="t2" style="font-size:12.5px;">ground, pinout open (Sheet B</text>'
+    why: history drawing of the shared base, narrow
+  - page: index.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'WCM-500-24 wireless charging plus manual charging through an Anderson SB50.'
+    new: 'WCM-500-24 wireless charging (superseded: manual charging only, owner ruling of 27 Dec 2026) plus manual charging through an Anderson SB50.'
+    why: caption of the drawing of 1 Nov 2026
+  - page: index.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'WCM-500-24 on both robots added 20 Oct;'
+    new: 'WCM-500-24 on both robots added 20 Oct (superseded on 27 Dec 2026);'
+    why: caption of the shared base drawing
+  - page: progress.html
+    in: refresh-7dec
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'P-03 rev20.6 and the register still describe the wireless charging set as wired and the lift stop sensors as fitted. The newer owner decisions keep only the space for wireless charging and remove the sensors;'
+    new: 'P-03 rev20.6 and the register still describe the wireless charging set as wired (superseded) and the lift stop sensors as fitted. The newer owner decisions of that date keep only the space for wireless charging (superseded: no wireless charging now or later, owner ruling of 27 Dec 2026) and remove the sensors;'
+    why: dated record of 7 Dec 2026
+  - page: progress.html
+    in: plan
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '<dd>WCM-500-24 on both robots is now recorded (P-03 rev19.7 item 23, BOM Issue 7.10 update of 20 Oct).</dd>'
+    new: '<dd>WCM-500-24 on both robots was recorded (P-03 rev19.7 item 23, BOM Issue 7.10 update of 20 Oct), superseded by the owner ruling of 27 Dec 2026: manual charging only.</dd>'
+    why: dated state of 24 Oct 2026
+  - page: progress.html
+    in: plan
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'fuse, disconnect and WCM-500 in CAD.'
+    new: 'fuse, disconnect and WCM-500 (superseded) in CAD.'
+    why: dated state of October 2026
+  - page: progress.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '<td class="small">WCM-500-24 on release 001 and 2.0 (P-03 rev19.7 item 23; register SHARED-BASE and CHARGING; BOM Issue 7.14)</td>'
+    new: '<td class="small">Superseded (owner ruling of 27 Dec 2026, manual charging only): WCM-500-24 on release 001 and 2.0 (P-03 rev19.7 item 23; register SHARED-BASE and CHARGING; BOM Issue 7.14)</td>'
+    why: 'drift 16: the design value is superseded'
+  - page: progress.html
+    in: refresh-2nov
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '(wireless charging prepared, receiver installed later; Getac portrait only on a fixed mount)'
+    new: '(wireless charging prepared with the receiver installed later, superseded on 27 Dec 2026; Getac portrait only on a fixed mount)'
+    why: dated record of 2 Nov 2026
+  - page: progress.html
+    in: refresh
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'the TZBOT WCM-500-24 is used on both robots;'
+    new: 'the TZBOT WCM-500-24 is used on both robots (superseded on 27 Dec 2026);'
+    why: dated record of 20 Oct 2026
+  - page: progress.html
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: '"requirement": "E-stop scope, single RESET, wireless charging, BMS faults"'
+    new: '"requirement": "E-stop scope, single RESET, wireless charging (superseded), BMS faults"'
+    why: requirement P03-20 as recorded in P-03 rev19.7
+
+  # ---------------------------------------------------------------- host link: Ethernet, cable C106 (owner ruling of 27 Dec 2026)
+  - page: index.html
+    in: thisweek
+    old: 'In the firmware under review the board talks micro-ROS over its serial port, a bench link; Ethernet with micro-ROS over UDP is planned and not implemented.'
+    new: 'The hardware link to the host is Ethernet, cable C106 (owner ruling of 27 Dec 2026). In the firmware under review, as read on 8 Dec 2026, the board talks micro-ROS over its serial port, a bench link that is superseded for the hardware; micro-ROS over UDP is not implemented in it.'
+    why: the host link is Ethernet
+  - page: architecture.html
+    in: state-dec
+    old: 'It uses the serial port of the board; Ethernet with UDP is the planned link (connections L8 and L9).'
+    new: 'It uses the serial port of the board, which is superseded for the hardware: Ethernet with UDP is the link of the hardware, cable C106 (connections L8 and L9; owner ruling of 27 Dec 2026).'
+    why: the host link is Ethernet
+  - page: architecture.html
+    in: state-dec
+    old: 'micro-ROS over the USART3 serial port of the STM32H723 board, 115200 baud, through the ST-LINK virtual COM port; the UDP profile is switched off in that build</span>'
+    new: 'micro-ROS over the USART3 serial port of the STM32H723 board, 115200 baud, through the ST-LINK virtual COM port, superseded for the hardware by Ethernet, cable C106; the UDP profile is switched off in that build</span>'
+    why: the host link is Ethernet (connection L8)
+  - page: architecture.html
+    in: state-dec
+    old: 'Proposed. The drawings of 3 Dec 2026 mark it proposed and unimplemented; the BOM row says intended, not implemented.'
+    new: 'Link of the hardware by the owner ruling of 27 Dec 2026 (cable C106, PRELIMINARY). The drawings of 3 Dec 2026 mark it proposed and unimplemented; the BOM row says intended, not implemented.'
+    why: the host link is Ethernet (connection L9)
+  - page: architecture.html
+    in: state-dec
+    old: 'Link to the host: micro-ROS over the board serial port.'
+    new: 'Link to the host in this build: micro-ROS over the board serial port, superseded for the hardware by Ethernet, cable C106.'
+    why: the host link is Ethernet (build profile row)
+  - page: architecture.html
+    in: state-dec
+    old: 'Link to the host in the firmware under review (bench link).'
+    new: 'Link to the host in the firmware under review (bench link), superseded for the hardware by Ethernet, cable C106.'
+    why: the host link is Ethernet (row of the board interface)
+  - page: architecture.html
+    in: layers
+    old: 'micro-ROS over the board serial port (a bench link; Ethernet with UDP is planned, not implemented).'
+    new: 'micro-ROS over the board serial port (a bench link, superseded for the hardware by Ethernet, cable C106; micro-ROS over UDP is not implemented in this build).'
+    why: the host link is Ethernet
+  - page: architecture.html
+    in: layers
+    old: 'In the firmware under review the STM32H723 board talks micro-ROS over its USART3 serial port at 115200 baud, through the ST-LINK virtual COM port. This is a bench link; the UDP profile is switched off in that build. Ethernet with micro-ROS over UDP is the intended production link: the drawings of 3 Dec 2026 mark it as proposed and unimplemented.'
+    new: 'The hardware link is Ethernet with micro-ROS over UDP, cable C106 (owner ruling of 27 Dec 2026); the drawings of 3 Dec 2026 mark it as proposed and unimplemented. In the firmware under review the STM32H723 board talks micro-ROS over its USART3 serial port at 115200 baud, through the ST-LINK virtual COM port, a bench link that is superseded for the hardware. The UDP profile is switched off in that build.'
+    why: the host link is Ethernet
+  - page: progress.html
+    in: coverage
+    old: 'micro-ROS over the USART3 serial port of the board at 115200 baud, a bench link; the UDP profile is switched off in this build</td>'
+    new: 'micro-ROS over the USART3 serial port of the board at 115200 baud, a bench link that is superseded for the hardware by Ethernet, cable C106 (owner ruling of 27 Dec 2026); the UDP profile is switched off in this build</td>'
+    why: the host link is Ethernet (capability row)
+  - page: progress.html
+    in: conflicts
+    old: 'The firmware under review talks micro-ROS over the serial port of the board, a bench link. Shown here: both, each with its status.'
+    new: 'The owner ruling of 27 Dec 2026 sets Ethernet for the hardware (cable C106). The firmware under review, as read on 8 Dec 2026, talks micro-ROS over the serial port of the board, a bench link that is superseded for the hardware. Shown here: both, each with its status.'
+    why: the host link is Ethernet
+  - page: hardware.html
+    in: changes-717
+    old: 'in that firmware the link to the host is micro-ROS over the board serial port (a bench link), and Ethernet with micro-ROS over UDP is planned, not implemented</td>'
+    new: 'in that firmware the link to the host is micro-ROS over the board serial port, a bench link that is superseded for the hardware by Ethernet, cable C106 (owner ruling of 27 Dec 2026); micro-ROS over UDP is not implemented in it</td>'
+    why: the host link is Ethernet
+  - page: hardware.html
+    old: 'micro-ROS over UDP (HOST-ETH): planned, not implemented; the firmware under review uses the board serial port'
+    new: 'cable C106, micro-ROS over UDP (HOST-ETH): not implemented yet; the board serial port of the firmware under review is superseded for the hardware'
+    count: 2
+    why: the host link is Ethernet (edge CTL-001 to CMP-002, drawing and data; EDGES in bom717f.py)
+  - page: hardware.html
+    old: 'Link to the host: in this firmware the board talks micro-ROS over its USART3 serial port at 115200 baud through the ST-LINK virtual COM port, a bench link, and the UDP profile is switched off in that build; Ethernet with micro-ROS over UDP (row HOST-ETH) is the intended production link, which the drawings of 3 Dec 2026 mark as proposed and unimplemented.'
+    new: 'Link to the host: Ethernet, cable C106 (owner ruling of 27 Dec 2026), with micro-ROS over UDP (row HOST-ETH), which the drawings of 3 Dec 2026 mark as proposed and unimplemented. In this firmware the board talks micro-ROS over its USART3 serial port at 115200 baud through the ST-LINK virtual COM port, a bench link that is superseded for the hardware, and the UDP profile is switched off in that build.'
+    count: 2
+    why: the host link is Ethernet (note of the block Base controller, table and data; BMETA in bom717f.py)
+  - page: hardware.html
+    old: 'CAN2 to the BMS and the bus-voltage monitor are not fitted in this cycle.'
+    new: 'CAN2 to the BMS and the bus-voltage monitor are not fitted in BOM 7.17-F; hardware rev 4.6 holds a CAN2 board and a PRELIMINARY lead to the CAN port of the BMS.'
+    count: 2
+    why: CAN2 board of rev 4.6 (note of the block Base controller, table and data; BMETA in bom717f.py)
+
+  # ---------------------------------------------------------------- CAN boards: decided by the electrical lead, approved by the owner (27 Dec 2026)
+  - page: architecture.html
+    in: layers
+    old: '(node 0x01, CANopen, 500 kbit/s, SN65HVD230). CAN2 to the Daly BMS: not fitted in this issue. CAN3: to the lift controller CTL-017 (node 0x10, CANopen, 500 kbit/s), common to both drive options.'
+    new: '(node 0x01, CANopen, 500 kbit/s). CAN2 to the Daly BMS: not fitted in BOM 7.17-F; hardware rev 4.6 holds a CAN2 board and a PRELIMINARY lead to the CAN port of the BMS. CAN3: to the lift controller CTL-017 (node 0x10, CANopen, 500 kbit/s), common to both drive options. The CAN boards are KAmod CAN TJA1051 boards, decided by the electrical lead and approved by the owner.'
+    why: new CAN board; CAN2 board of rev 4.6
+  - page: hardware.html
+    in: pbom-a
+    old: '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">3</td><td class="small"></td>'
+    new: '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Superseded: Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">3</td><td class="small">Superseded by the board KAmod CAN TJA1051 (KamamiLabs), decided by the electrical lead and approved by the owner on 27 Dec 2026. Hardware rev 4.6 issue 7 holds four of them per robot.</td>'
+    why: new CAN board (PAGE_NOTE and SPEC_LABEL in bom_procurement_2026_12_07.py)
+  - page: hardware.html
+    in: pbom-b
+    old: '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">2</td><td class="small"></td>'
+    new: '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Superseded: Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">2</td><td class="small">Superseded by the board KAmod CAN TJA1051 (KamamiLabs), decided by the electrical lead and approved by the owner on 27 Dec 2026. Hardware rev 4.6 issue 7 holds four of them per robot.</td>'
+    why: new CAN board (PAGE_NOTE and SPEC_LABEL in bom_procurement_2026_12_07.py)
+  - page: progress.html
+    in: refresh-7dec
+    # decision-allow: CHARGING old text of the page, quoted here to be replaced
+    old: 'Charging is manual through the connector; wireless charging is not fitted on the current robots and its space is reserved for later.'
+    new: 'Charging is manual through the connector. Superseded: wireless charging not fitted on the current robots and its space reserved for later (owner ruling of 27 Dec 2026: no wireless charging now or later).'
+    why: dated record with a superseded decision on charging (7 Dec 2026)
+  # ---------------------------------------------------------------- v2.0.0-rc.2 is published (28 December 2026)
+  - page: index.html
+    old: 'Next: rc.2 on 18 Dec 2026, conditional on its 13 gates, all Pending when read on 8 Dec 2026 (code freeze 11 Dec, qualification freeze 16 Dec, draft <a href="https://github.com/openAMRobot/openamrobot-release/pull/26" target="_blank" rel="noopener">release #26</a>); M1, the first drive'
+    new: 'rc.2 was published on 28 December 2026 as a <a href="https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2" target="_blank" rel="noopener">pre-release</a>. Next: M1, the first drive'
+    why: rc.2 is published
+  - page: index.html
+    old: 'the decisions register still records the final release on 18 December 2026. rc.2 is a software'
+    new: 'the decisions register still names 18 December 2026 for v2.0.0, which is superseded. rc.2 is a software'
+    why: an older date for v2.0.0 is not called the final release
+  - page: index.html
+    in: thisweek
+    old: '<td>13 gates, all Pending. No rc.2 tag or release branch</td>'
+    new: '<td>13 gates, all Pending when read on 8 Dec 2026. rc.2 was published on 28 December 2026 as a pre-release</td>'
+    why: rc.2 is published
+  - page: index.html
+    in: thisweek
+    old: 'rc.2: target 18 Dec 2026, conditional on 13 gates that were all Pending when read on 8 Dec 2026'
+    new: 'rc.2: published on 28 December 2026 as a <a href="https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2" target="_blank" rel="noopener">pre-release</a>. Before that it was conditional on 13 gates, all Pending when read on 8 Dec 2026'
+    why: rc.2 is published
+  - page: index.html
+    in: thisweek
+    old: 'The working rc.2 candidate is a draft manifest'
+    new: 'On 8 Dec 2026 the working rc.2 candidate was a draft manifest'
+    why: rc.2 is published
+  - page: index.html
+    in: thisweek
+    old: 'No rc.2 tag or release branch exists.'
+    new: 'No rc.2 tag or release branch existed on that day.'
+    why: rc.2 is published
+  - page: index.html
+    in: thisweek
+    old: 'The decisions register still records the final release on 18 December 2026;'
+    new: 'The decisions register still names 18 December 2026 for v2.0.0, which is superseded;'
+    why: an older date for v2.0.0 is not called the final release
+  - page: index.html
+    in: milestones
+    old: 'The decisions register still records the final release on 18 December 2026;'
+    new: 'The decisions register still names 18 December 2026 for v2.0.0, which is superseded;'
+    why: an older date for v2.0.0 is not called the final release
+  - page: index.html
+    in: milestones
+    old: '<td><span class="num">18 Dec 2026</span>, conditional on its gates</td><td>A software and hardware-design release candidate. Independent clean install and whole-archive acceptance are due 17 Dec, the release decision 18 Dec. Nothing in rc.2 is proven on a moving 2.0 robot.</td><td><a href="https://github.com/openAMRobot/openamrobot-release/pull/26" target="_blank" rel="noopener">release #26</a>'
+    new: '<td><span class="num">28 Dec 2026</span>, published as a pre-release</td><td>A software and hardware-design release candidate. Nothing in rc.2 is proven on a moving 2.0 robot.</td><td><a href="https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2" target="_blank" rel="noopener">release v2.0.0-rc.2</a>; gate list: <a href="https://github.com/openAMRobot/openamrobot-release/pull/26" target="_blank" rel="noopener">release #26</a>'
+    why: rc.2 is published
+  - page: index.html
+    in: todo
+    old: 'due <b>18 Dec 2026</b> <span class="small mute">conditional target; owner plan of 5 Dec 2026 (a plan document, not a public source)</span>'
+    new: 'rc.2 was published on <b>28 December 2026</b> <span class="small mute">(pre-release)</span>'
+    why: rc.2 is published
+  - page: robot.html
+    old: 'rc.2, target 18 Dec 2026, conditional on its gates. The stop gate is merged'
+    new: 'rc.2 was published on 28 December 2026 as a <a href="https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2" target="_blank" rel="noopener">pre-release</a>. The stop gate is merged'
+    why: rc.2 is published
+  - page: architecture.html
+    old: 'rc.2, target 18 Dec 2026, conditional on its gates (code freeze 11 Dec, qualification freeze 16 Dec; source: the open draft pull request <a href="https://github.com/openAMRobot/openamrobot-release/pull/26" target="_blank" rel="noopener">openamrobot-release #26</a>). After it,'
+    new: 'rc.2 was published on 28 December 2026 as a <a href="https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2" target="_blank" rel="noopener">pre-release</a>. After it,'
+    why: rc.2 is published
+  - page: architecture.html
+    old: 'The decisions register still records the final release on 18 Dec 2026; that conflict'
+    new: 'The decisions register still names 18 Dec 2026 for v2.0.0, which is superseded; that conflict'
+    why: an older date for v2.0.0 is not called the final release
+  - page: architecture.html
+    in: state-dec
+    old: 'Target 18 Dec 2026, conditional on its gates: code freeze 11 Dec, qualification freeze 16 Dec. The qualification board has 13 gates'
+    new: 'rc.2 was published on 28 December 2026 as a <a href="https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2" target="_blank" rel="noopener">pre-release</a>. As read on 8 Dec 2026, before the release: the qualification board has 13 gates'
+    why: rc.2 is published
+  - page: architecture.html
+    in: state-dec
+    old: 'No repository has an rc.2 tag, release, release branch or milestone.'
+    new: 'No repository had an rc.2 tag, release, release branch or milestone on that day.'
+    why: rc.2 is published
+  - page: architecture.html
+    in: state-dec
+    old: 'still records the final release on 18 Dec 2026; the newer owner plan'
+    new: 'still names 18 Dec 2026 for v2.0.0, which is superseded; the newer owner plan'
+    why: an older date for v2.0.0 is not called the final release
+  - page: progress.html
+    old: '11 Dec 2026: code freeze for rc.2. 16 Dec: qualification freeze. 18 Dec: rc.2, conditional on its gates (13 gates, all Pending when read on 8 Dec 2026; the first, firmware host tests, is due on 8 Dec). 8 Jan 2027: M1,'
+    new: 'rc.2 was published on 28 December 2026 as a <a href="https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2" target="_blank" rel="noopener">pre-release</a>. Hardware: the final rev 4.6 round with the electrical lead''s wiring. 8 Jan 2027: M1,'
+    why: rc.2 is published
+  - page: progress.html
+    old: 'The register still records the final release on 18 December 2026, and a draft'
+    new: 'The register still names 18 December 2026 for v2.0.0, which is superseded, and a draft'
+    why: an older date for v2.0.0 is not called the final release
+  - page: progress.html
+    in: coverage
+    old: 'No rc.2 tag, release, release branch or milestone exists</td>'
+    new: 'Superseded: rc.2 was published on 28 December 2026 as a <a href="https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2" target="_blank" rel="noopener">pre-release</a></td>'
+    why: rc.2 is published
+  - page: progress.html
+    in: attention
+    old: '<h3 style="margin-top:0">rc.2 gates</h3><p>The draft <a href="https://github.com/openAMRobot/openamrobot-release/pull/26" target="_blank" rel="noopener">release #26</a> lists 13 gates for the 18 Dec release decision,'
+    new: '<h3 style="margin-top:0">rc.2 gates</h3><p>rc.2 was published on 28 December 2026 as a <a href="https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2" target="_blank" rel="noopener">pre-release</a>; the gate states below are those read before it. The draft <a href="https://github.com/openAMRobot/openamrobot-release/pull/26" target="_blank" rel="noopener">release #26</a> lists 13 gates for the release decision,'
+    why: rc.2 is published
+  - page: progress.html
+    in: attention
+    old: 'It still records the final release on 18 December 2026, the Pilz'
+    new: 'It still names 18 December 2026 for v2.0.0, which is superseded, the Pilz'
+    why: an older date for v2.0.0 is not called the final release
+  - page: progress.html
+    in: next
+    old: 'The decisions register still records the final release on 18 December 2026;'
+    new: 'The decisions register still names 18 December 2026 for v2.0.0, which is superseded;'
+    why: an older date for v2.0.0 is not called the final release
+  - page: progress.html
+    in: next
+    old: '<div class="tld num">2026-12-18</div><div><b>rc.2 release decision (conditional)</b> <span class="badge st-rev">open pull request</span><ul class="small"><li>Every gate passes or its feature is explicitly deferred</li>'
+    new: '<div class="tld num">2026-12-28</div><div><b>rc.2 published as a pre-release</b><ul class="small"><li><a href="https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2" target="_blank" rel="noopener">v2.0.0-rc.2 in openamrobot-release</a>; the gate states were not read again for this page</li>'
+    why: rc.2 is published
+  - page: progress.html
+    in: next
+    old: '<li>Final release</li></ul><p class="small mute">Source: Register RELEASE-MILESTONES'
+    new: '<li>The 2.0 release; this date is superseded</li></ul><p class="small mute">Source: Register RELEASE-MILESTONES'
+    why: an older date for v2.0.0 is not called the final release
+  - page: progress.html
+    in: conflicts
+    old: 'and the final release on 18 December 2026. The owner plan of 5 Dec 2026 is newer: rc.2 on 18 Dec 2026 (conditional), v2.0.0 on 22 Jan 2027.'
+    new: 'and v2.0.0 on 18 December 2026 (superseded). The owner plan of 5 Dec 2026 is newer: v2.0.0 on 22 Jan 2027. rc.1 was published on 29 Nov 2026 and rc.2 on 28 December 2026.'
+    why: an older date for v2.0.0 is not called the final release
+  - page: progress.html
+    in: refresh-7dec
+    old: 'and the final release on 18 December 2026. The owner plan'
+    new: 'and v2.0.0 on 18 December 2026 (superseded). The owner plan'
+    why: an older date for v2.0.0 is not called the final release
+  - page: hardware.html
+    old: 'rc.2 on 18 Dec 2026, conditional on its gates; M1, the first drive of a 2.0 robot, on 8 Jan 2027; M2 on 15 Jan 2027; v2.0.0 on 22 Jan 2027, contingency 29 Jan 2027. The decisions register still records the final release on 18 Dec 2026 (conflict listed).'
+    new: 'M1, the first drive of a 2.0 robot, on 8 Jan 2027; M2 on 15 Jan 2027; v2.0.0 on 22 Jan 2027, contingency 29 Jan 2027. The decisions register still names 18 Dec 2026 for v2.0.0, which is superseded (conflict listed). rc.2 was published on 28 December 2026 as a <a href="https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2" target="_blank" rel="noopener">pre-release</a>.'
+    why: rc.2 is published
+  - page: architecture.html
+    in: state-dec
+    old: 'no rc.2 tag, release or release branch exists.</li>'
+    new: 'no rc.2 tag, release or release branch existed on that day (rc.2 was published on 28 December 2026).</li>'
+    why: rc.2 is published
+  - page: progress.html
+    in: conflicts
+    old: 'where 60 x 60 mm is decided (the CAD of 6 Dec 2026 still shows 60 x 120 mm; a changed CAD is requested and none was issued when read on 8 Dec 2026);'
+    new: 'where 60 x 60 mm is decided (hardware rev 4.6 holds it as MEC-003 rev D);'
+    why: hardware rev 4.6 holds the 60 x 60 mm post
+  - page: index.html
+    old: 'with a 60 x 60 mm arm post (the CAD of 6 Dec 2026 still shows 60 x 120 mm; a changed CAD is requested and none was issued when read on 8 Dec 2026);'
+    new: 'with a 60 x 60 mm arm post (MEC-003 rev D in hardware rev 4.6; the CAD of 6 Dec 2026 still shows 60 x 120 mm);'
+    why: hardware rev 4.6 holds the 60 x 60 mm post
+  # ---------------------------------------------------------------- charger voltage: input of the electrical lead of 24 Dec 2026
+  - page: hardware.html
+    in: power-now
+    old: 'stroke="none">28.4 V, 20 A</text>'
+    new: 'stroke="none">27.6 V, 20 A</text>'
+    why: charger voltage 27.6 V (box of the diagram)
+  - page: hardware.html
+    in: power-now
+    old: 'How the arms, the lift and the converter are switched, fused and wired is not in any source and is not drawn here.</p>'
+    new: 'How the arms, the lift and the converter are switched, fused and wired is not in any source and is not drawn here. Charger voltage: the diagram shows the value of now, 27.6 V at the charger, with the BMS overvoltage setting at 3.50 V per cell, 28.0 V for the pack (input of the electrical lead of 24 Dec 2026; source: openamr-platform-hw, <a href="https://github.com/openAMRobot/openamr-platform-hw/blob/main/mechanical/cad/OpenAMRobot_2.0_rev4.6/12_Electrical_drafts/Battery_pack_BMS_and_charger_specification_rev4.6.md" target="_blank" rel="noopener">battery, BMS and charger specification</a>). The voltage on sheet 01 is superseded (conflict listed).</p>'
+    why: charger voltage 27.6 V, with its source
+  - page: hardware.html
+    in: pbom-changes
+    old: 'BMS order suffix open; 28.4 V, 20 A charger</td>'
+    new: 'BMS order suffix open; charger 20 A, its voltage is superseded</td>'
+    why: charger voltage 27.6 V (CHANGES in bom_procurement_2026_12_07.py)
+  - page: hardware.html
+    in: pbom-changes
+    old: 'DALY 1000 W charger, 28.4 V CC/CV, 20 A maximum; two 4-cell compression trays and a protected series link</td><td class="small">BMS code named. Manual charging, as decided on 28 Nov 2026; the list has no wireless charging row</td>'
+    new: 'DALY 1000 W charger, CC/CV, 20 A maximum, its voltage is superseded; two 4-cell compression trays and a protected series link</td><td class="small">BMS code named. Manual charging, as decided on 28 Nov 2026; the list has no wireless charging row. Charger voltage now: 27.6 V (input of the electrical lead of 24 Dec 2026; openamr-platform-hw, 12_Electrical_drafts/Battery_pack_BMS_and_charger_specification_rev4.6.md)</td>'
+    why: charger voltage 27.6 V (CHANGES in bom_procurement_2026_12_07.py)
+  - page: hardware.html
+    in: pbom-a
+    old: 'DALY 1000 W charger, 28.4 V CC/CV, 20 A maximum; two 4-cell compression trays and protected series link</td><td class="small">1 pack + 1 charger</td><td class="small"></td>'
+    new: 'DALY 1000 W charger, CC/CV, 20 A maximum; two 4-cell compression trays and protected series link</td><td class="small">1 pack + 1 charger</td><td class="small">Charger voltage: 27.6 V (input of the electrical lead of 24 Dec 2026; openamr-platform-hw, 12_Electrical_drafts/Battery_pack_BMS_and_charger_specification_rev4.6.md); the voltage that the list names is superseded.</td>'
+    why: charger voltage 27.6 V (PAGE_NOTE and SPEC_TEXT in bom_procurement_2026_12_07.py)
+  - page: hardware.html
+    old: 'offboard charger 28.4 V, 20 A'
+    new: 'offboard charger 27.6 V, 20 A (battery specification of hardware rev 4.6)'
+    count: 2
+    why: charger voltage 27.6 V (edge PWR-005 to SB50-MATE, drawing and data; EDGES in bom717f.py)
+  - page: hardware.html
+    in: changes
+    old: 'Daly 28.4 V / 20 A charger for bench use only, on the SB50 with the E-stop pressed</td>'
+    new: 'Daly charger, 20 A, for bench use only, on the SB50 with the E-stop pressed (the voltage of that issue is superseded, now 27.6 V)</td>'
+    why: charger voltage 27.6 V (record of October 2026)
+
+# Texts of data files that build.py wrote on 14 Dec 2026. build.py needs cadquery and is not run at every hardware issue; the
+# superseded layout stays in these files as a record and says so. A file that build.py writes again holds neither text.
+# path: from the root of the repository.
+files:
+  - path: docs/assets/roadmap/model/cable_list.csv
+    old: ',SN65HVD230 screw,'
+    new: ',superseded: SN65HVD230 screw; now KAmod CAN TJA1051 3-pin plug,'
+    why: new CAN board
+  - path: docs/assets/roadmap/model/harness_routes.json
+    old: "receiver metal-free frame (20 mm on the sides, 15 mm above) (only the receiver's own cables and the rear TF-Luna lead enter it)"
+    new: 'superseded free zone of the layout of 14 Dec 2026 (only the rear TF-Luna lead enters it)'
+    why: no wireless charging now or later (harness.py writes the same text)
+  - path: docs/assets/roadmap/model/harness_routes.json
+    old: 'front bay right side zone (signal: USB hub, USB-CAN-FD, LiDAR UART)'
+    new: 'front bay right side zone of the superseded layout of 14 Dec 2026 (signal: USB hub, USB-CAN-FD, LiDAR UART)'
+    why: the USB hub sits in the lift-top enclosure (harness.py writes the same text)
+  - path: docs/assets/roadmap/model/harness_cad_changes.csv
+    old: '"plate material and height: G10 / FR4 glass-epoxy 3 mm (non-metal inside the receiver metal-free zone)'
+    new: '"superseded, layout of 14 Dec 2026: plate material and height: G10 / FR4 glass-epoxy 3 mm (non-metal inside the receiver metal-free zone)'
+    why: no wireless charging now or later
+  - path: docs/assets/roadmap/model/harness_cad_changes.csv
+    old: '"new mounting part, 5052 aluminium 3 mm (more than 15 mm above the receiver)'
+    new: '"superseded, layout of 14 Dec 2026: new mounting part, 5052 aluminium 3 mm (more than 15 mm above the receiver)'
+    why: no wireless charging now or later
+  - path: docs/assets/roadmap/model/harness_cad_changes.csv
+    old: '"new mounting part, aluminium 3 mm on the base sheet (outside the receiver margin)"'
+    new: '"superseded, layout of 14 Dec 2026: new mounting part, aluminium 3 mm on the base sheet (outside the receiver margin)"'
+    why: no wireless charging now or later
+  - path: docs/assets/roadmap/model/source_snapshot.json
+    old: '"status": "prepared, installed later"'
+    new: '"status": "superseded, not in the design"'
+    why: status of the superseded receiver envelope in facts.yaml
+  - path: scripts/roadmap_model/build_summary.json
+    old: '"status": "prepared, installed later"'
+    new: '"status": "superseded, not in the design"'
+    why: status of the superseded receiver envelope in facts.yaml
+  - path: docs/assets/roadmap/model/exploded.json
+    old: 'Not an assembly instruction; the 2.0 assembly guide is in preparation.'
+    new: 'Not an assembly instruction. The assembly guide rev 4.6 is part of the hardware package in openamr-platform-hw (interim, PRELIMINARY, not for build; step 35 on HOLD).'
+    why: the assembly guide rev 4.6 exists (the same sentence as on exploded.html and in check_roadmap.py)
+  - path: docs/assets/roadmap/model/exploded.json
+    old: 'the 10 mm adapter plate rev G on the lift top (425 x 100 mm, top face 834 mm above the floor) with the junction box'
+    new: 'the 10 mm adapter plate MEC-004 on the lift top (425 x 100 mm, top face 834 mm above the floor; rev L in hardware rev 4.6 issue 7, drawn with the shape of rev G; its joint to the lift is not confirmed until the maker of the lift has answered six questions, OP-503 to OP-508) with the junction box'
+    why: the plate is rev L, released; its joint to the lift is not confirmed
+  - path: docs/assets/roadmap/model/exploded.json
+    old: 'The 60 x 60 arm post on the adapter plate (owner decision of 7 Dec 2026; the CAD of 6 Dec 2026 still shows 60 x 120; a changed CAD is requested and none was issued when read on 8 Dec 2026)'
+    new: 'The 60 x 60 arm post on the adapter plate (MEC-003 rev D in hardware rev 4.6: released by calculation, awaiting physical validation)'
+    why: hardware rev 4.6 holds the 60 x 60 mm post
+  # Two entries of the component registry whose parts the view does not draw any more; their rows of bom_map.yaml stay.
+  - path: docs/assets/roadmap/model/model.js
+    old: '"name": "Battery cell-group envelope", "qty"'
+    new: '"name": "Battery cell-group envelope (superseded outline, not drawn)", "qty"'
+    why: both views draw 4 + 4 cells in two trays; this outline is hidden
+  - path: docs/assets/roadmap/model/model.js
+    old: '"label": "Cell-group envelope, provisional (not the complete battery assembly)"'
+    new: '"label": "Superseded outline of 25 Oct 2026, hidden in both views"'
+    why: the same
+  - path: docs/assets/roadmap/model/model.js
+    old: '"name": "Stop relays, precharge, fuse block FB-A, main fuse and disconnect", "qty"'
+    new: '"name": "Stop relays, precharge, fuse block FB-A, main fuse and disconnect of BOM 7.17-F (record of 8 Dec 2026)", "qty"'
+    why: hardware rev 4.6 issue 7 draws its own parts
+  - path: docs/assets/roadmap/model/model.js
+    old: '"purpose": "Stop and main power parts of BOM 7.17-F (3 Dec 2026'
+    new: '"purpose": "Record of 8 Dec 2026. Hardware rev 4.6 issue 7 draws its own parts in the rear tower: contactors K1 and K2, safety relay, distribution rail and power section. Stop and main power parts of BOM 7.17-F (3 Dec 2026'
+    why: the same
+  - path: docs/assets/roadmap/model/placement.json
+    old: 'manual charging (Daly 28.4 V / 20 A charger)'
+    new: 'manual charging (Daly 27.6 V / 20 A charger)'
+    why: charger voltage 27.6 V (record of a superseded part)

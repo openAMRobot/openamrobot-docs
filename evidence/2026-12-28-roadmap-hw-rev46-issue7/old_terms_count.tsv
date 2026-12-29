@@ -1,0 +1,365 @@
+term	file	hits before	live before	hits after	live after	labelled history after	says not in the design after	information only after
+KCHG	CHANGELOG.md	1	0	1	0	0	0	1
+KCHG	STATE.md	1	0	1	0	0	0	1
+KCHG	docs/assets/roadmap/hardware.html	17	0	19	0	0	0	19
+KCHG	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	0	0	1
+KCHG	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	3	0	0	0	3
+KCHG	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	10	0	0	0	10
+KCHG	scripts/roadmap_model/bom717f.py	0	0	1	0	0	0	1
+KCHG	scripts/roadmap_model/hardware_sections.py	1	0	1	0	0	0	1
+KCHG	scripts/roadmap_model/rear_power.py	1	0	1	0	0	0	1
+KCHG	scripts/tests/test_bom717f.py	1	0	1	0	0	0	1
+Orin NX 16 GB	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	1	0	0
+Orin NX 16 GB	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	1	0	1	0	0
+Orin NX 16 GB	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	5	0	5	0	0
+Orin NX 16 GB	scripts/check_roadmap.py	1	1	1	0	1	0	0
+Orin NX 16 GB	scripts/tests/test_check_roadmap.py	1	1	1	0	1	0	0
+RS485 as a used bus	CHANGELOG.md	0	0	1	0	1	0	0
+RS485 as a used bus	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	1	0	0
+RS485 as a used bus	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	2	0	2	0	0
+RS485 as a used bus	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	4	0	4	0	0
+Robotics 104	CHANGELOG.md	2	0	2	0	2	0	0
+Robotics 104	docs/assets/roadmap/hardware.html	5	4	1	0	1	0	0
+Robotics 104	docs/assets/roadmap/model/bom_coverage.csv	4	4	0	0	0	0	0
+Robotics 104	docs/assets/roadmap/model/geometry_issues.csv	1	1	0	0	0	0	0
+Robotics 104	docs/assets/roadmap/model/parity_report.csv	4	4	0	0	0	0	0
+Robotics 104	evidence/2026-12-14-roadmap-refresh-rev23/logs/parity.txt	1	0	1	0	1	0	0
+Robotics 104	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	1	0	0
+Robotics 104	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	1	0	1	0	0
+Robotics 104	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	19	0	19	0	0
+Robotics 104	scripts/check_roadmap.py	1	1	1	0	1	0	0
+Robotics 104	scripts/roadmap_model/analyse.py	1	1	0	0	0	0	0
+Robotics 104	scripts/roadmap_model/bom_map.yaml	3	3	0	0	0	0	0
+Robotics 104	scripts/roadmap_model/conflicts.yaml	1	0	1	0	1	0	0
+Robotics 104	scripts/roadmap_model/facts.yaml	2	2	0	0	0	0	0
+Robotics 104	scripts/roadmap_model/front_bay.py	2	2	0	0	0	0	0
+Robotics 104	scripts/roadmap_model/issue_ids.yaml	1	1	0	0	0	0	0
+Robotics 104	scripts/roadmap_model/link_map.yaml	1	1	0	0	0	0	0
+Robotics 104	scripts/roadmap_model/parity_summary.json	1	0	0	0	0	0	0
+Robotics 104	scripts/tests/test_check_roadmap.py	1	1	1	0	1	0	0
+SN65HVD230	docs/assets/roadmap/architecture.html	1	1	0	0	0	0	0
+SN65HVD230	docs/assets/roadmap/hardware.html	11	11	2	0	2	0	0
+SN65HVD230	docs/assets/roadmap/model/bom_coverage.csv	3	3	0	0	0	0	0
+SN65HVD230	docs/assets/roadmap/model/cable_list.csv	1	1	1	0	1	0	0
+SN65HVD230	docs/assets/roadmap/model/cable_list_rev46.csv	1	1	0	0	0	0	0
+SN65HVD230	docs/assets/roadmap/model/placement.json	4	1	3	0	3	0	0
+SN65HVD230	evidence/2026-12-07-roadmap-refresh/cad_import/import_facts.json	1	0	1	0	1	0	0
+SN65HVD230	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	1	0	0
+SN65HVD230	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	3	0	3	0	0
+SN65HVD230	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	22	0	22	0	0
+SN65HVD230	scripts/check_roadmap.py	0	0	1	0	1	0	0
+SN65HVD230	scripts/roadmap_model/bom715.py	1	1	1	0	1	0	0
+SN65HVD230	scripts/roadmap_model/build.py	1	1	1	0	1	0	0
+SN65HVD230	scripts/roadmap_model/facts.yaml	2	2	0	0	0	0	0
+SN65HVD230	scripts/roadmap_model/page_fixes.yaml	0	0	7	0	7	0	0
+SN65HVD230	scripts/roadmap_model/parts.yaml	2	2	0	0	0	0	0
+SN65HVD230	scripts/roadmap_model/rev46.py	2	2	0	0	0	0	0
+SN65HVD230	scripts/roadmap_model/rev46/cad/bodies_A1.csv	16	16	0	0	0	0	0
+SN65HVD230	scripts/roadmap_model/rev46/cad/bodies_B1.csv	16	16	0	0	0	0	0
+SN65HVD230	scripts/roadmap_model/rev46/harness/cable_list_PRELIMINARY_A1.csv	1	1	0	0	0	0	0
+SN65HVD230	scripts/roadmap_model/rev46/harness/cable_list_PRELIMINARY_B1.csv	1	1	0	0	0	0	0
+SN65HVD230	scripts/tests/test_check_roadmap.py	0	0	1	0	1	0	0
+SN65HVD230	scripts/tests/test_roadmap_tour.py	0	0	1	0	1	0	0
+TZBOT	CHANGELOG.md	6	0	6	0	6	0	0
+TZBOT	STATE.md	7	6	2	0	2	0	0
+TZBOT	docs/assets/roadmap/hardware.html	30	17	24	0	23	1	0
+TZBOT	docs/assets/roadmap/model/geometry_issues.csv	2	2	0	0	0	0	0
+TZBOT	docs/assets/roadmap/model/harness_cad_changes.csv	1	1	1	0	1	0	0
+TZBOT	docs/assets/roadmap/model/harness_routes.json	2	2	2	0	2	0	0
+TZBOT	docs/assets/roadmap/model/placement.json	8	0	8	0	8	0	0
+TZBOT	docs/assets/roadmap/model/rev46_summary.json	4	0	4	0	4	0	0
+TZBOT	docs/assets/roadmap/progress.html	1	0	1	0	1	0	0
+TZBOT	docs/reference/openamr-platform-hw/concepts.md	1	1	0	0	0	0	0
+TZBOT	evidence/2026-11-02-roadmap-update/README.md	1	0	1	0	1	0	0
+TZBOT	evidence/2026-11-04-media/stills.js	1	0	1	0	1	0	0
+TZBOT	evidence/2026-11-09-media/README.md	1	0	1	0	1	0	0
+TZBOT	evidence/2026-11-09-media/stills.js	1	0	1	0	1	0	0
+TZBOT	evidence/2026-12-07-roadmap-refresh/render/stills.js	1	0	1	0	1	0	0
+TZBOT	evidence/2026-12-14-colour-scheme/render/stills.js	1	0	1	0	1	0	0
+TZBOT	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	1	0	0
+TZBOT	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/withdrawn_proof.txt	0	0	4	0	4	0	0
+TZBOT	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	3	0	3	0	0
+TZBOT	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	45	0	45	0	0
+TZBOT	evidence/2026-12-28-roadmap-hw-rev46-issue7/withdrawn_proof.py	0	0	3	0	3	0	0
+TZBOT	scripts/check_roadmap.py	4	4	2	0	2	0	0
+TZBOT	scripts/roadmap_model/README.md	1	1	0	0	0	0	0
+TZBOT	scripts/roadmap_model/analyse.py	16	16	0	0	0	0	0
+TZBOT	scripts/roadmap_model/analysis_summary.json	12	12	12	0	12	0	0
+TZBOT	scripts/roadmap_model/bom_map.yaml	1	1	0	0	0	0	0
+TZBOT	scripts/roadmap_model/build.py	14	14	14	0	14	0	0
+TZBOT	scripts/roadmap_model/conflicts.yaml	4	0	4	0	4	0	0
+TZBOT	scripts/roadmap_model/design_intent/battery_tray.py	1	1	1	0	1	0	0
+TZBOT	scripts/roadmap_model/export_layout.py	2	2	2	0	2	0	0
+TZBOT	scripts/roadmap_model/facts.yaml	5	5	4	0	4	0	0
+TZBOT	scripts/roadmap_model/frames.py	1	1	1	0	1	0	0
+TZBOT	scripts/roadmap_model/front_bay.py	1	1	1	0	1	0	0
+TZBOT	scripts/roadmap_model/hardware_sections.py	5	5	0	0	0	0	0
+TZBOT	scripts/roadmap_model/harness.py	5	5	4	0	4	0	0
+TZBOT	scripts/roadmap_model/issue_ids.yaml	12	12	12	0	12	0	0
+TZBOT	scripts/roadmap_model/link_map.yaml	4	4	3	0	3	0	0
+TZBOT	scripts/roadmap_model/page_fixes.yaml	0	0	4	0	4	0	0
+TZBOT	scripts/roadmap_model/parts.yaml	1	1	1	0	1	0	0
+TZBOT	scripts/roadmap_model/rear_layout.py	1	1	1	0	1	0	0
+TZBOT	scripts/roadmap_model/rear_power.py	2	2	2	0	2	0	0
+TZBOT	scripts/roadmap_model/rev46.py	1	1	1	0	1	0	0
+TZBOT	scripts/roadmap_model/review/views.json	12	12	0	0	0	0	0
+TZBOT	scripts/roadmap_model/shots.js	7	7	0	0	0	0	0
+TZBOT	scripts/tests/test_check_roadmap.py	4	3	3	0	3	0	0
+TZBOT	scripts/tests/test_roadmap_tour.py	0	0	1	0	1	0	0
+UART host link	CHANGELOG.md	0	0	1	0	1	0	0
+UART host link	STATE.md	1	0	1	0	1	0	0
+UART host link	docs/assets/roadmap/architecture.html	9	8	9	0	9	0	0
+UART host link	docs/assets/roadmap/hardware.html	10	10	11	0	11	0	0
+UART host link	docs/assets/roadmap/index.html	1	1	1	0	1	0	0
+UART host link	docs/assets/roadmap/progress.html	3	3	3	0	3	0	0
+UART host link	docs/reference/openamrobot-2/hardware-architecture.md	1	1	1	0	1	0	0
+UART host link	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	1	0	0
+UART host link	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	3	0	3	0	0
+UART host link	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	14	0	14	0	0
+UART host link	scripts/roadmap_model/bom717f.py	0	0	1	0	1	0	0
+UART host link	scripts/roadmap_model/conflicts.yaml	3	3	4	0	4	0	0
+UART host link	scripts/roadmap_model/facts.yaml	3	3	2	0	2	0	0
+UART host link	scripts/roadmap_model/page_fixes.yaml	0	0	29	0	29	0	0
+UC2-	docs/assets/roadmap/model/cable_list_rev46.csv	2	2	0	0	0	0	0
+UC2-	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	1	0	0
+UC2-	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	2	0	2	0	0
+UC2-	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	4	0	4	0	0
+UC2-	scripts/roadmap_model/rev46/harness/cable_list_PRELIMINARY_B1.csv	2	2	0	0	0	0	0
+USB hub in the front bay	docs/assets/roadmap/model/harness_routes.json	1	1	1	0	1	0	0
+USB hub in the front bay	scripts/roadmap_model/harness.py	1	1	1	0	1	0	0
+USB hub in the front bay	scripts/roadmap_model/page_fixes.yaml	0	0	1	0	1	0	0
+USB hub in the front bay	scripts/tests/test_roadmap_tour.py	0	0	2	0	2	0	0
+WAB-01	docs/assets/roadmap/hardware.html	3	3	1	0	0	1	0
+WAB-01	docs/assets/roadmap/model/cable_list_rev46.csv	2	2	0	0	0	0	0
+WAB-01	docs/assets/roadmap/model/placement.json	4	4	0	0	0	0	0
+WAB-01	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	1	0	0
+WAB-01	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	5	0	5	0	0
+WAB-01	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	10	0	10	0	0
+WAB-01	scripts/roadmap_model/facts.yaml	3	3	1	0	0	1	0
+WAB-01	scripts/roadmap_model/rev46.py	3	3	0	0	0	0	0
+WAB-01	scripts/roadmap_model/rev46/cad/bodies_kit_B1.csv	7	7	0	0	0	0	0
+WAB-01	scripts/roadmap_model/rev46/harness/cable_list_PRELIMINARY_B1.csv	2	2	0	0	0	0	0
+WCM-500	CHANGELOG.md	2	0	2	0	2	0	0
+WCM-500	STATE.md	2	2	1	0	1	0	0
+WCM-500	docs/assets/roadmap/hardware.html	16	2	13	0	13	0	0
+WCM-500	docs/assets/roadmap/index.html	2	0	2	0	2	0	0
+WCM-500	docs/assets/roadmap/model/geometry_issues.csv	2	2	0	0	0	0	0
+WCM-500	docs/assets/roadmap/model/placement.json	1	0	1	0	1	0	0
+WCM-500	docs/assets/roadmap/progress.html	6	0	6	0	6	0	0
+WCM-500	docs/reference/openamr-platform-hw/concepts.md	1	1	0	0	0	0	0
+WCM-500	evidence/2026-11-02-roadmap-update/README.md	1	0	1	0	1	0	0
+WCM-500	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	1	0	0
+WCM-500	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/withdrawn_proof.txt	0	0	1	0	1	0	0
+WCM-500	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	2	0	2	0	0
+WCM-500	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	28	0	28	0	0
+WCM-500	scripts/check_roadmap.py	2	2	0	0	0	0	0
+WCM-500	scripts/roadmap_model/analyse.py	3	3	0	0	0	0	0
+WCM-500	scripts/roadmap_model/analysis_summary.json	1	1	1	0	1	0	0
+WCM-500	scripts/roadmap_model/build.py	2	2	2	0	2	0	0
+WCM-500	scripts/roadmap_model/conflicts.yaml	1	0	1	0	1	0	0
+WCM-500	scripts/roadmap_model/facts.yaml	3	3	3	0	3	0	0
+WCM-500	scripts/roadmap_model/frames.py	1	1	1	0	1	0	0
+WCM-500	scripts/roadmap_model/hardware_sections.py	2	2	0	0	0	0	0
+WCM-500	scripts/roadmap_model/issue_ids.yaml	1	1	1	0	1	0	0
+WCM-500	scripts/roadmap_model/link_map.yaml	1	1	0	0	0	0	0
+WCM-500	scripts/roadmap_model/page_fixes.yaml	0	0	27	0	27	0	0
+WCM-500	scripts/roadmap_model/rear_layout.py	1	1	1	0	1	0	0
+WCM-500	scripts/roadmap_model/shots.js	1	1	0	0	0	0	0
+WCM-500	scripts/tests/test_bom717f.py	1	1	1	0	1	0	0
+WCM-500	scripts/tests/test_check_roadmap.py	1	1	0	0	0	0	0
+Waveshare	docs/assets/roadmap/hardware.html	8	8	2	0	2	0	0
+Waveshare	docs/assets/roadmap/model/bom_coverage.csv	2	2	0	0	0	0	0
+Waveshare	docs/assets/roadmap/model/placement.json	1	0	1	0	1	0	0
+Waveshare	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	1	0	0
+Waveshare	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	3	0	3	0	0
+Waveshare	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	10	0	10	0	0
+Waveshare	scripts/roadmap_model/page_fixes.yaml	0	0	4	0	4	0	0
+Waveshare	scripts/roadmap_model/parts.yaml	1	1	0	0	0	0	0
+Waveshare	scripts/roadmap_model/rev46/cad/bodies_A1.csv	3	3	0	0	0	0	0
+Waveshare	scripts/roadmap_model/rev46/cad/bodies_B1.csv	3	3	0	0	0	0	0
+charging receiver	CHANGELOG.md	12	0	15	0	15	0	0
+charging receiver	STATE.md	14	10	17	0	17	0	0
+charging receiver	docs/assets/roadmap/exploded.html	1	1	3	0	3	0	0
+charging receiver	docs/assets/roadmap/hardware.html	86	62	38	0	36	2	0
+charging receiver	docs/assets/roadmap/model/exploded.json	1	1	0	0	0	0	0
+charging receiver	docs/assets/roadmap/model/geometry_issues.csv	7	7	0	0	0	0	0
+charging receiver	docs/assets/roadmap/model/harness_cad_changes.csv	5	5	5	0	5	0	0
+charging receiver	docs/assets/roadmap/model/harness_routes.json	2	2	0	0	0	0	0
+charging receiver	docs/assets/roadmap/model/model.js	2	2	0	0	0	0	0
+charging receiver	docs/assets/roadmap/model/placement.json	19	0	19	0	19	0	0
+charging receiver	docs/assets/roadmap/model/source_snapshot.json	1	1	1	0	1	0	0
+charging receiver	docs/assets/roadmap/progress.html	2	0	2	0	2	0	0
+charging receiver	docs/assets/roadmap/robot.html	2	2	0	0	0	0	0
+charging receiver	docs/reference/openamr-platform-hw/concepts.md	1	1	0	0	0	0	0
+charging receiver	docs/reference/openamrobot-2/hardware-architecture.md	1	1	0	0	0	0	0
+charging receiver	evidence/2026-11-02-roadmap-update/README.md	3	0	3	0	3	0	0
+charging receiver	evidence/2026-11-04-media/README.md	3	0	3	0	3	0	0
+charging receiver	evidence/2026-11-04-media/tour_play.json	1	0	1	0	1	0	0
+charging receiver	evidence/2026-11-09-media/README.md	4	0	4	0	4	0	0
+charging receiver	evidence/2026-12-07-roadmap-refresh/video/README.md	1	0	1	0	1	0	0
+charging receiver	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	2	0	2	0	0
+charging receiver	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/withdrawn_proof.txt	0	0	6	0	6	0	0
+charging receiver	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	8	0	8	0	0
+charging receiver	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	66	0	66	0	0
+charging receiver	evidence/2026-12-28-roadmap-hw-rev46-issue7/withdrawn_proof.py	0	0	1	0	1	0	0
+charging receiver	scripts/check_roadmap.py	9	8	5	0	5	0	0
+charging receiver	scripts/roadmap_model/README.md	1	1	0	0	0	0	0
+charging receiver	scripts/roadmap_model/analyse.py	24	23	1	0	1	0	0
+charging receiver	scripts/roadmap_model/analysis_summary.json	53	53	15	0	15	0	0
+charging receiver	scripts/roadmap_model/bom717f.py	0	0	1	0	0	1	0
+charging receiver	scripts/roadmap_model/bom_map.yaml	0	0	2	0	0	2	0
+charging receiver	scripts/roadmap_model/build.py	44	44	46	0	46	0	0
+charging receiver	scripts/roadmap_model/build_summary.json	1	1	1	0	1	0	0
+charging receiver	scripts/roadmap_model/conflicts.yaml	5	0	8	0	8	0	0
+charging receiver	scripts/roadmap_model/design_intent/battery_tray.py	1	1	3	0	3	0	0
+charging receiver	scripts/roadmap_model/export_layout.py	0	0	2	0	2	0	0
+charging receiver	scripts/roadmap_model/facts.yaml	11	11	12	0	12	0	0
+charging receiver	scripts/roadmap_model/frames.py	3	3	3	0	3	0	0
+charging receiver	scripts/roadmap_model/front_bay.py	5	3	7	0	5	2	0
+charging receiver	scripts/roadmap_model/hardware_sections.py	16	16	4	0	2	2	0
+charging receiver	scripts/roadmap_model/harness.py	3	3	1	0	1	0	0
+charging receiver	scripts/roadmap_model/issue_ids.yaml	55	55	15	0	15	0	0
+charging receiver	scripts/roadmap_model/link_map.yaml	4	4	3	0	3	0	0
+charging receiver	scripts/roadmap_model/page_fixes.yaml	0	0	20	0	19	1	0
+charging receiver	scripts/roadmap_model/parts.yaml	2	2	1	0	1	0	0
+charging receiver	scripts/roadmap_model/rear_layout.py	11	11	13	0	13	0	0
+charging receiver	scripts/roadmap_model/rear_power.py	14	14	16	0	16	0	0
+charging receiver	scripts/roadmap_model/review/views.json	2	2	0	0	0	0	0
+charging receiver	scripts/roadmap_model/shots.js	2	2	0	0	0	0	0
+charging receiver	scripts/tests/test_check_roadmap.py	4	4	2	0	2	0	0
+charging receiver	scripts/tests/test_roadmap_tour.py	0	0	1	0	1	0	0
+final release next to a date	docs/assets/roadmap/architecture.html	2	2	0	0	0	0	0
+final release next to a date	docs/assets/roadmap/hardware.html	2	2	0	0	0	0	0
+final release next to a date	docs/assets/roadmap/index.html	3	3	0	0	0	0	0
+final release next to a date	docs/assets/roadmap/progress.html	5	4	0	0	0	0	0
+final release next to a date	scripts/roadmap_model/conflicts.yaml	1	1	0	0	0	0	0
+final release next to a date	scripts/roadmap_model/page_fixes.yaml	0	0	11	0	11	0	0
+issue 6 branch note	CHANGELOG.md	1	0	0	0	0	0	0
+issue 6 branch note	STATE.md	2	0	0	0	0	0	0
+issue 6 branch note	docs/assets/roadmap/architecture.html	1	1	0	0	0	0	0
+issue 6 branch note	docs/assets/roadmap/exploded.html	1	1	0	0	0	0	0
+issue 6 branch note	docs/assets/roadmap/hardware.html	20	20	0	0	0	0	0
+issue 6 branch note	docs/assets/roadmap/index.html	1	1	0	0	0	0	0
+issue 6 branch note	docs/assets/roadmap/progress.html	1	1	0	0	0	0	0
+issue 6 branch note	docs/assets/roadmap/robot.html	1	1	0	0	0	0	0
+issue 6 branch note	evidence/2026-12-27-roadmap-hw-rev46/README.md	1	0	1	0	1	0	0
+issue 6 branch note	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	1	0	1	0	0
+issue 6 branch note	scripts/roadmap_model/facts.yaml	4	4	0	0	0	0	0
+issue 6 dated note	docs/assets/roadmap/hardware.html	1	1	0	0	0	0	0
+issue 6 dated note	docs/assets/roadmap/index.html	1	1	0	0	0	0	0
+issue 6 dated note	docs/assets/roadmap/progress.html	2	2	0	0	0	0	0
+issue 6 dated note	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	1	0	1	0	0
+issue 6 dated note	scripts/roadmap_model/facts.yaml	1	1	0	0	0	0	0
+issue 6 friction range	docs/assets/roadmap/hardware.html	1	1	0	0	0	0	0
+issue 6 friction range	scripts/roadmap_model/facts.yaml	1	1	0	0	0	0	0
+issue 6 payload	CHANGELOG.md	1	0	0	0	0	0	0
+issue 6 payload	docs/assets/roadmap/hardware.html	4	4	0	0	0	0	0
+issue 6 payload	docs/assets/roadmap/index.html	1	1	0	0	0	0	0
+issue 6 payload	docs/assets/roadmap/model/rev46_mass.json	1	1	0	0	0	0	0
+issue 6 payload	scripts/roadmap_model/facts.yaml	5	5	0	0	0	0	0
+leads C25, C27, C49	docs/assets/roadmap/model/cable_list_rev46.csv	4	4	0	0	0	0	0
+leads C25, C27, C49	docs/assets/roadmap/model/placement.json	2	2	0	0	0	0	0
+leads C25, C27, C49	scripts/roadmap_model/rev46/cad/bodies_B1.csv	2	2	0	0	0	0	0
+leads C25, C27, C49	scripts/roadmap_model/rev46/harness/cable_list_PRELIMINARY_A1.csv	3	3	0	0	0	0	0
+leads C25, C27, C49	scripts/roadmap_model/rev46/harness/cable_list_PRELIMINARY_B1.csv	3	3	0	0	0	0	0
+leads C25, C27, C49	scripts/roadmap_model/rev46/harness/segment_boxes_ros_B1.json	2	2	0	0	0	0	0
+not placed yet	docs/assets/roadmap/model/exploded.json	3	3	0	0	0	0	0
+not placed yet	evidence/2026-12-07-roadmap-refresh/video/README.md	3	0	3	0	3	0	0
+not placed yet	scripts/tests/test_roadmap_tour.py	0	0	4	0	4	0	0
+rc.2 as not published	STATE.md	1	0	1	0	1	0	0
+rc.2 as not published	docs/assets/roadmap/architecture.html	2	2	0	0	0	0	0
+rc.2 as not published	docs/assets/roadmap/hardware.html	2	2	0	0	0	0	0
+rc.2 as not published	docs/assets/roadmap/index.html	4	4	0	0	0	0	0
+rc.2 as not published	docs/assets/roadmap/progress.html	5	4	1	0	1	0	0
+rc.2 as not published	docs/assets/roadmap/robot.html	1	1	0	0	0	0	0
+rc.2 as not published	docs/reference/openamrobot-2/digital-twin/rc1/roadmap.md	1	1	0	0	0	0	0
+rc.2 as not published	docs/reference/openamrobot-2/roadmap.md	1	1	0	0	0	0	0
+rc.2 as not published	docs/reference/openamrobot-release/concepts.md	1	1	0	0	0	0	0
+rc.2 as not published	docs/reference/use-cases.md	1	1	0	0	0	0	0
+rc.2 as not published	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	1	0	1	0	0
+rc.2 as not published	scripts/roadmap_model/conflicts.yaml	1	1	0	0	0	0	0
+rc.2 as not published	scripts/roadmap_model/page_fixes.yaml	0	0	12	0	12	0	0
+receiver cut-out or frame	CHANGELOG.md	2	0	2	0	2	0	0
+receiver cut-out or frame	STATE.md	2	2	2	0	2	0	0
+receiver cut-out or frame	docs/assets/roadmap/hardware.html	6	0	2	0	2	0	0
+receiver cut-out or frame	docs/assets/roadmap/model/harness_cad_changes.csv	2	2	2	0	2	0	0
+receiver cut-out or frame	docs/assets/roadmap/model/harness_routes.json	1	1	0	0	0	0	0
+receiver cut-out or frame	docs/assets/roadmap/model/placement.json	3	0	3	0	3	0	0
+receiver cut-out or frame	docs/reference/openamrobot-2/hardware-architecture.md	1	1	0	0	0	0	0
+receiver cut-out or frame	scripts/roadmap_model/analyse.py	3	3	0	0	0	0	0
+receiver cut-out or frame	scripts/roadmap_model/build.py	13	13	13	0	13	0	0
+receiver cut-out or frame	scripts/roadmap_model/conflicts.yaml	0	0	1	0	1	0	0
+receiver cut-out or frame	scripts/roadmap_model/facts.yaml	3	3	2	0	2	0	0
+receiver cut-out or frame	scripts/roadmap_model/hardware_sections.py	6	6	1	0	0	1	0
+receiver cut-out or frame	scripts/roadmap_model/harness.py	1	1	0	0	0	0	0
+receiver cut-out or frame	scripts/roadmap_model/link_map.yaml	1	1	0	0	0	0	0
+receiver cut-out or frame	scripts/roadmap_model/page_fixes.yaml	0	0	3	0	3	0	0
+receiver cut-out or frame	scripts/roadmap_model/rear_power.py	2	2	2	0	2	0	0
+space kept for wireless charging	STATE.md	1	0	2	0	2	0	0
+space kept for wireless charging	docs/assets/roadmap/architecture.html	1	1	0	0	0	0	0
+space kept for wireless charging	docs/assets/roadmap/exploded.html	1	1	2	0	2	0	0
+space kept for wireless charging	docs/assets/roadmap/hardware.html	16	14	0	0	0	0	0
+space kept for wireless charging	docs/assets/roadmap/index.html	4	4	0	0	0	0	0
+space kept for wireless charging	docs/assets/roadmap/model/exploded.json	1	1	0	0	0	0	0
+space kept for wireless charging	docs/assets/roadmap/model/model.js	4	4	0	0	0	0	0
+space kept for wireless charging	docs/assets/roadmap/model/placement.json	5	0	5	0	5	0	0
+space kept for wireless charging	docs/assets/roadmap/progress.html	3	1	2	0	2	0	0
+space kept for wireless charging	docs/reference/openamrobot-2/hardware-architecture.md	1	1	0	0	0	0	0
+space kept for wireless charging	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	1	0	1	0	0
+space kept for wireless charging	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	4	0	4	0	0
+space kept for wireless charging	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	24	0	24	0	0
+space kept for wireless charging	scripts/check_roadmap.py	1	0	0	0	0	0	0
+space kept for wireless charging	scripts/roadmap_model/analyse.py	1	0	0	0	0	0	0
+space kept for wireless charging	scripts/roadmap_model/bom717f.py	1	1	1	0	1	0	0
+space kept for wireless charging	scripts/roadmap_model/bom_map.yaml	5	5	0	0	0	0	0
+space kept for wireless charging	scripts/roadmap_model/build.py	6	6	6	0	6	0	0
+space kept for wireless charging	scripts/roadmap_model/conflicts.yaml	2	1	0	0	0	0	0
+space kept for wireless charging	scripts/roadmap_model/facts.yaml	0	0	1	0	1	0	0
+space kept for wireless charging	scripts/roadmap_model/hardware_sections.py	2	2	0	0	0	0	0
+space kept for wireless charging	scripts/roadmap_model/page_fixes.yaml	0	0	14	0	14	0	0
+space kept for wireless charging	scripts/roadmap_model/parts.yaml	1	1	0	0	0	0	0
+space kept for wireless charging	scripts/tests/test_check_roadmap.py	0	0	1	0	1	0	0
+wireless charging	CHANGELOG.md	3	0	5	0	5	0	0
+wireless charging	STATE.md	2	1	12	0	12	0	0
+wireless charging	docs/assets/roadmap/architecture.html	2	2	3	0	0	3	0
+wireless charging	docs/assets/roadmap/exploded.html	1	1	3	0	2	1	0
+wireless charging	docs/assets/roadmap/hardware.html	46	30	65	0	51	14	0
+wireless charging	docs/assets/roadmap/index.html	3	2	6	0	1	5	0
+wireless charging	docs/assets/roadmap/model/exploded.json	1	1	0	0	0	0	0
+wireless charging	docs/assets/roadmap/model/model.js	4	4	0	0	0	0	0
+wireless charging	docs/assets/roadmap/model/placement.json	5	0	5	0	5	0	0
+wireless charging	docs/assets/roadmap/progress.html	8	2	12	0	12	0	0
+wireless charging	docs/assets/roadmap/robot.html	1	1	0	0	0	0	0
+wireless charging	docs/reference/openamr-platform-hw/concepts.md	2	2	1	0	0	1	0
+wireless charging	docs/reference/openamrobot-2/electronics-and-wiring.md	0	0	1	0	0	1	0
+wireless charging	docs/reference/openamrobot-2/hardware-architecture.md	1	1	3	0	1	2	0
+wireless charging	evidence/2026-11-02-roadmap-update/README.md	0	0	1	0	1	0	0
+wireless charging	evidence/2026-11-04-media/tour_play.json	1	0	1	0	1	0	0
+wireless charging	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/old_terms.txt	0	0	2	0	2	0	0
+wireless charging	evidence/2026-12-28-roadmap-hw-rev46-issue7/logs/withdrawn_proof.txt	0	0	5	0	5	0	0
+wireless charging	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms.py	0	0	11	0	11	0	0
+wireless charging	evidence/2026-12-28-roadmap-hw-rev46-issue7/old_terms_count.tsv	0	0	68	0	68	0	0
+wireless charging	evidence/2026-12-28-roadmap-hw-rev46-issue7/withdrawn_proof.py	0	0	1	0	1	0	0
+wireless charging	scripts/check_roadmap.py	0	0	5	0	5	0	0
+wireless charging	scripts/roadmap_model/analyse.py	1	1	1	0	1	0	0
+wireless charging	scripts/roadmap_model/analysis_summary.json	0	0	12	0	12	0	0
+wireless charging	scripts/roadmap_model/bom717f.py	4	4	15	0	10	5	0
+wireless charging	scripts/roadmap_model/bom_map.yaml	9	9	14	0	10	4	0
+wireless charging	scripts/roadmap_model/bom_procurement_2026_12_07.py	1	0	1	0	0	1	0
+wireless charging	scripts/roadmap_model/build.py	6	6	8	0	8	0	0
+wireless charging	scripts/roadmap_model/conflicts.yaml	9	7	9	0	9	0	0
+wireless charging	scripts/roadmap_model/design_intent/battery_tray.py	0	0	2	0	2	0	0
+wireless charging	scripts/roadmap_model/export_layout.py	0	0	2	0	2	0	0
+wireless charging	scripts/roadmap_model/facts.yaml	1	1	6	0	3	3	0
+wireless charging	scripts/roadmap_model/frames.py	0	0	1	0	1	0	0
+wireless charging	scripts/roadmap_model/front_bay.py	0	0	2	0	2	0	0
+wireless charging	scripts/roadmap_model/hardware_sections.py	5	5	3	0	2	1	0
+wireless charging	scripts/roadmap_model/harness.py	1	1	3	0	3	0	0
+wireless charging	scripts/roadmap_model/issue_ids.yaml	0	0	12	0	12	0	0
+wireless charging	scripts/roadmap_model/link_map.yaml	1	1	4	0	4	0	0
+wireless charging	scripts/roadmap_model/page_fixes.yaml	0	0	64	0	42	22	0
+wireless charging	scripts/roadmap_model/parts.yaml	2	2	2	0	2	0	0
+wireless charging	scripts/roadmap_model/rear_layout.py	0	0	2	0	2	0	0
+wireless charging	scripts/roadmap_model/rear_power.py	0	0	2	0	2	0	0
+wireless charging	scripts/roadmap_model/rev46.py	0	0	2	0	2	0	0
+wireless charging	scripts/tests/test_check_roadmap.py	0	0	2	0	1	1	0
