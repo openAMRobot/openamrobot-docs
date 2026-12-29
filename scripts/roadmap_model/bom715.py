@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: MIT
 """Re-import the Hardware BOM sheet of BOM Issue 7.15 (8 Nov 2026) into hardware.html.
 
+Superseded record: BOM Issue 7.15 is history, bom717f.py imports the row record of the page and reuses the helpers of this file. The CAN
+board named below is superseded by the KAmod CAN TJA1051 (change of 27 Dec 2026).
+
 The PARTS records (embedded JSON) take the BOM fields of the Hardware BOM sheet; the page-only fields (purchase package,
 release status, procurement state) are kept. New records are added to their block table. Idempotent.
 The workbook is not in the repository (internal plan-set file); pass its path. Only the Hardware BOM sheet is read: the

@@ -15,7 +15,7 @@ description: Install the OpenAMRobot 2.0 rc.2 Digital Twin on a clean Ubuntu 24.
 contains, and what it does not, is on the [rc.2 release information](release.md) page.
 
 **Before you start:** a machine that matches the [tested environment](../rc1/requirements.md) (Ubuntu 24.04 on
-x86_64, ROS 2 Jazzy), `sudo` rights and network access. Disk use of the installed workspace has not been measured. Apple Silicon and macOS are not
+x86_64; you do not need to install ROS 2 Jazzy first, the script installs it), `sudo` rights and network access. Disk use of the installed workspace has not been measured. Apple Silicon and macOS are not
 supported.
 
 **When you finish:** a built workspace in `~/oamr_rc2_ws` with six pinned repositories and a file `exact.repos` that

@@ -1,0 +1,47 @@
+copy with the scripts of this branch: 208 tests run, 194 pass
+copy with the scripts of origin/main: 179 tests run, 150 pass
+fails without the change | test_bom717f.CommittedPage.test_an_override_without_its_row_stops | error: module 'bom717f' has no attribute 'override_texts'
+fails without the change | test_bom717f.CommittedPage.test_the_page_holds_every_override | error: module 'bom717f' has no attribute 'override_texts'
+fails without the change | test_check_roadmap.AuditChecksOf8Dec.test_committed_pages_pass | fails
+fails without the change | test_check_roadmap.OutOfDateSentences.test_committed_pages_pass | error: module 'check_roadmap' has no attribute 'check_out_of_date'
+fails without the change | test_check_roadmap.OutOfDateSentences.test_dated_sentences_pass | error: module 'check_roadmap' has no attribute 'out_of_date_errors'
+fails without the change | test_check_roadmap.OutOfDateSentences.test_old_sentences_fail | error: module 'check_roadmap' has no attribute 'out_of_date_errors'
+fails without the change | test_check_roadmap.OutOfDateSentences.test_the_record_of_the_stop_chain_names_its_day_and_the_newer_record | error: module 'check_roadmap' has no attribute 'out_of_date_errors'
+fails without the change | test_check_roadmap.ReferencePagesCurrent.test_superseded_values_fail | fails
+fails without the change | test_check_roadmap.Rev23PartialRefresh.test_public_link_admits_only_the_pack_copy | fails
+fails without the change | test_check_roadmap.WithdrawnParts.test_committed_model_passes | error: module 'check_roadmap' has no attribute 'check_withdrawn_parts'
+fails without the change | test_check_roadmap.WithdrawnParts.test_drawn_part_fails | error: module 'check_roadmap' has no attribute 'check_withdrawn_parts'
+fails without the change | test_check_roadmap.WithdrawnParts.test_exploded_view_entry_fails | error: module 'check_roadmap' has no attribute 'check_withdrawn_parts'
+fails without the change | test_check_roadmap.WithdrawnParts.test_open_issue_row_fails | error: module 'check_roadmap' has no attribute 'check_withdrawn_parts'
+fails without the change | test_check_roadmap.WithdrawnParts.test_registry_entry_fails | error: module 'check_roadmap' has no attribute 'check_withdrawn_parts'
+fails without the change | test_rev46_pack.BomRows.test_name_of_a_printed_part | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.BomRows.test_part_line | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.BomRows.test_part_line_without_a_number_of_pieces_stops_the_script | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.BomRows.test_totals_and_remarks_are_no_parts | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.CableRoutes.test_no_column_of_the_route_list_is_named_as_a_cut_length | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.CableRoutes.test_rows_of_both_configurations | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.CableRoutes.test_the_readme_says_that_it_is_no_cut_length | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.CarrierNote.test_no_note_when_no_name_does | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.CarrierNote.test_note_while_a_body_name_asks_to_drill_the_carrier | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.FastenerSheet.test_a_type_without_a_number_of_pieces_stops_the_script | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.FastenerSheet.test_other_totals_than_the_rows_give_stop_the_script | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.FastenerSheet.test_totals_remarks_and_the_second_table_are_no_types | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.KitRows.test_kit_that_would_not_be_drawn_stops_the_script | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.KitRows.test_kit_with_the_expected_names_passes | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.MadeParts.test_bodies_against_pieces | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.MadeParts.test_class | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.MadeParts.test_colour_stands_under_the_name_of_the_step_list | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.MadeParts.test_other_bodies_are_no_made_parts | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.MadeParts.test_part_number_in_front_inside_or_missing | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.MadeParts.test_two_classes_or_a_made_part_without_bom_line_stop_the_script | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.ManifestRows.test_box_with_a_missing_value_stops_the_script | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.ManifestRows.test_row_with_a_box_is_a_body | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.ManifestRows.test_row_without_a_box_is_no_body | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.PackOnDisk.test_bodies_of_the_made_parts | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.PackOnDisk.test_each_part_has_a_name_and_the_state_of_the_revision_table | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.PackOnDisk.test_the_fastener_list_holds_types_with_pieces_only | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.PartStates.test_row_of_the_table_without_its_part_stops_the_script | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.PartStates.test_state_comes_from_the_revision_table | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.PartStates.test_two_states_of_one_part_stop_the_script | not loaded: its script is not on the base
+fails without the change | test_rev46_pack.SourceCommit.test_only_a_full_commit_id_is_taken | not loaded: its script is not on the base
+revert run: 44 tests fail: 2 in test_bom717f.py, 12 in test_check_roadmap.py, 30 in test_rev46_pack.py (its script is not on the base)

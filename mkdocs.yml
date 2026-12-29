@@ -108,6 +108,7 @@ nav:
   - Glossary: foundations/glossary.md
 - Build and operate:
   - Hardware and bill of materials: reference/openamrobot-2/hardware-architecture.md
+  - Electronics and wiring, rev 4.6 issue 7 (PRELIMINARY): reference/openamrobot-2/electronics-and-wiring.md
   - Build:
     - build/index.md
     - Bring-up:

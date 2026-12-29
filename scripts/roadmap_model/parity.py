@@ -11,6 +11,7 @@ sides and the intended pending differences of the 2 Nov 2026 owner decisions. Wr
 Usage:
   python3 parity.py --dump parity_dump.json [--sync-roadmap-only]   full run (needs ../src meshes and a page dump)
   python3 parity.py --ci                                               CI: re-reads the committed report, warns only
+  python3 parity.py --notes                                            notes of link_map.yaml into the committed report; no comparison
 """
 import argparse
 import csv
@@ -307,6 +308,32 @@ def full(args):
     print(json.dumps({k: summ[k] for k in ("mapped_items", "matched", "out_of_tolerance", "pending", "not_compared", "unmapped_urdf", "roadmap_only", "unmapped_roadmap")}))
 
 
+def notes():
+    """Write the notes of link_map.yaml into the committed report and its summary. Positions, sizes, states and counts stay."""
+    with open(os.path.join(HERE, "link_map.yaml"), encoding="utf-8") as f:
+        LM = yaml.safe_load(f)
+    note = {(" + ".join(e["urdf"]), " + ".join(e["roadmap"])): e.get("pending") or e.get("note", "") for e in LM["mapped"]}
+    path, spath = os.path.join(MODEL, "parity_report.csv"), os.path.join(HERE, "parity_summary.json")
+    with open(path, encoding="utf-8", newline="") as f:
+        rd = csv.DictReader(f)
+        keys, rows = rd.fieldnames, list(rd)
+    n = 0
+    for r in rows:
+        new = note.get((r["urdf"], r["roadmap"]), r["note"])
+        n += new != r["note"]
+        r["note"] = new
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=keys)
+        w.writeheader()
+        w.writerows(rows)
+    with open(spath, encoding="utf-8") as f:
+        summ = json.load(f)
+    summ["pending_list"] = sorted({(r["urdf"] if r["mode"] != "roadmap only" else r["roadmap"]) + ": " + r["note"] for r in rows if r["status"] == "pending (intended)"})
+    with open(spath, "w", encoding="utf-8") as f:
+        json.dump(summ, f, indent=1)
+    print("parity notes refreshed from link_map.yaml: %d of %d rows changed, no comparison made" % (n, len(rows)))
+
+
 def ci():
     """Warn-only CI step: report present and made from the committed URDF; one warning per out-of-tolerance item."""
     try:
@@ -332,8 +359,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dump")
     ap.add_argument("--ci", action="store_true")
+    ap.add_argument("--notes", action="store_true")
     ap.add_argument("--sync-roadmap-only", action="store_true")
     a = ap.parse_args()
+    if a.notes:
+        notes()
+        return
     if a.ci or not a.dump:
         ci()
         return

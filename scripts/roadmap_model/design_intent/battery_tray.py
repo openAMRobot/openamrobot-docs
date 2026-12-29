@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: MIT
 """k. Battery pocket trays MEC-007, left and right, design intent only.
 
+Superseded layout: the base interior that this file describes (front bay, rear section, receiver space, harness routes) is replaced by
+hardware rev 4.6 (rev46.py). The wireless charging receiver in it is superseded for good (owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later).
+
 Owner correction A1 (owner, 2 Nov 2026; to be entered in P-03 and M-01): 8 x EVE LF105 (200 h x 130 x 38 mm) upright,
 4 cells in each side pocket beside the reserved TZBOT receiver zone in the middle of the rear section, 8S; replaces the
 single row of 8 cells across the robot (B-02 rev18.10). The pocket positions and the cell arrangement come from
