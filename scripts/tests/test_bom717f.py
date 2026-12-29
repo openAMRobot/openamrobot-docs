@@ -152,8 +152,16 @@ class CommittedPage(unittest.TestCase):
         current = "".join(self.section(sid) for sid in ("config", "power-now", "stop-now", "diagram", "blocks", "parts-a", "parts-off",
                                                         "option-b", "procurement", "tbd"))
         current += self.s[self.s.index('<header class="intro">'):self.s.index("</header>")]
-        for gone in ("PNOZ", "GX11CAC", "DDR-240B", "RSD-100B", "IME12-04", "TPL7407", "ISO1212", "MIKROE-5785", "WCM-500", "KCHG"):
+        for gone in ("PNOZ", "GX11CAC", "DDR-240B", "RSD-100B", "IME12-04", "TPL7407", "ISO1212", "MIKROE-5785", "WCM-500", "KCHG"):   # superseded parts
             self.assertNotIn(gone, current, gone)
+
+    def test_the_page_holds_every_override(self):
+        self.assertEqual(B.override_texts(self.s), self.s)
+
+    def test_an_override_without_its_row_stops(self):
+        for k in ("PWR-005", "B-PWR"):   # a shared row, and a row of Option B only (quantity of Option B in its table)
+            with self.assertRaisesRegex(B.BomError, k):
+                B.override_texts(self.s.replace("<code>%s</code>" % k, "<code>X</code>"))
 
     def test_the_page_says_the_bom_is_not_final(self):
         text = re.sub(r"<[^>]+>", " ", self.s)

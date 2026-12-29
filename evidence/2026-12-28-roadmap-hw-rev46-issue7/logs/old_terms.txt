@@ -1,0 +1,22 @@
+old terms (stage2): 1428 hits in 60 files; live 0, history 1311, gone 78, info 39; 497 files without text skipped
+  TZBOT                             live    0 in  0 files, history  182, gone   1, info   0
+  WCM-500                           live    0 in  0 files, history   96, gone   0, info   0
+  wireless charging                 live    0 in  0 files, history  315, gone  64, info   0
+  charging receiver                 live    0 in  0 files, history  367, gone  10, info   0
+  receiver cut-out or frame         live    0 in  0 files, history   32, gone   1, info   0
+  space kept for wireless charging  live    0 in  0 files, history   63, gone   0, info   0
+  KCHG                              live    0 in  0 files, history    0, gone   0, info  39
+  Waveshare                         live    0 in  0 files, history   21, gone   0, info   0
+  SN65HVD230                        live    0 in  0 files, history   45, gone   0, info   0
+  RS485 as a used bus               live    0 in  0 files, history    8, gone   0, info   0
+  UART host link                    live    0 in  0 files, history   81, gone   0, info   0
+  Robotics 104                      live    0 in  0 files, history   28, gone   0, info   0
+  Orin NX 16 GB                     live    0 in  0 files, history    9, gone   0, info   0
+  WAB-01                            live    0 in  0 files, history   16, gone   2, info   0
+  UC2-                              live    0 in  0 files, history    7, gone   0, info   0
+  issue 6 dated note                live    0 in  0 files, history    1, gone   0, info   0
+  issue 6 branch note               live    0 in  0 files, history    2, gone   0, info   0
+  final release next to a date      live    0 in  0 files, history   11, gone   0, info   0
+  rc.2 as not published             live    0 in  0 files, history   15, gone   0, info   0
+  USB hub in the front bay          live    0 in  0 files, history    5, gone   0, info   0
+  not placed yet                    live    0 in  0 files, history    7, gone   0, info   0

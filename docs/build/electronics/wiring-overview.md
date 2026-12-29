@@ -9,6 +9,8 @@ search:
 !!! info "Documentation framework"
     This page is part of the approved OpenAMRobot knowledge architecture. It is intentionally published before full content is complete so contributors can fill it consistently. Do not treat unfinished guidance as a validated build or deployment instruction.
 
+Working documents for the current hardware: [Electronics and wiring, rev 4.6 issue 7 (PRELIMINARY)](../../reference/openamrobot-2/electronics-and-wiring.md). Not for building or wiring.
+
 ## What this page should contain
 
 - **Audience and outcome:** who uses this page and what verified state they should reach.

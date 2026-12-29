@@ -89,7 +89,8 @@ _TZ = None
 
 
 def tzbot_layout():
-    """TZBOT WCM-500-24 receiver box (base_footprint, m), owner correction A1 (2 Nov 2026): prepared, installed later, in the
+    """Superseded (owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later); read only by the layout code of 14 Dec 2026.
+    TZBOT WCM-500-24 receiver box (base_footprint, m), superseded owner correction A1 (2 Nov 2026), in the
     middle of the rear section, centred in the charger zone (rear_layout.layout()), 170 mm across (y) x 150 mm along (x), bottom
     2 mm below the base-sheet underside. Also writes tzbot_receiver.centre / lo / hi / orientation into FACTS."""
     global _TZ
@@ -98,7 +99,7 @@ def tzbot_layout():
     import rear_layout
     L = rear_layout.layout()
     f = FACTS["tzbot_receiver"]
-    lo, hi = np.array(L["receiver"][0]), np.array(L["receiver"][1])
+    lo, hi = np.array(L["receiver"][0]), np.array(L["receiver"][1])   # superseded outline
     mc = f["metal_clear"]
     cut = L["cutout"]
     f.update({"centre": ((lo + hi) / 2).round(4).tolist(), "lo": lo.tolist(), "hi": hi.tolist(),

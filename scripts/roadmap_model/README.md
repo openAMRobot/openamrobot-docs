@@ -20,7 +20,7 @@ Frame: `base_footprint` (floor under the drive-axle midpoint, x forward, y left,
 | `analyse.py` | Geometry and hardware analysis, writes `geometry_issues.csv` and `analysis_summary.json` |
 | `hardware_sections.py` | Writes the generated sections of `hardware.html` |
 | `export_layout.py` | Writes `export/openamrobot2_layout.step` for SolidWorks |
-| `front_bay.py` | Front bay options A (two-tier) and B (DIN parts in the side pockets) with the TZBOT receiver in place; fit numbers |
+| `front_bay.py` | Superseded layout: front bay of the model before hardware rev 4.6; fit numbers |
 | `estop_positions.py` | Second E-stop positions P1 to P4 against the reach requirement (heights, arm sweep, reach study, ZED view) |
 | `lift_plate_check.py` | Load check of the lift base plate on the centre-frame arch (bolts, rivet nuts, plate, arch top sheet, tilt) |
 | `urdf_expand.py` | Expands the combined robot model (combined_robot.xacro) without ROS: pip xacro and a minimal ament index under `../ament` |

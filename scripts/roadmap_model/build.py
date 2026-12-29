@@ -4,6 +4,9 @@
 # placement.json, harness_routes.json and the lists were edited by hand. Change the upper-body route here before the next build.
 """Build the placement data of the OpenAMRobot 2.0 roadmap model from its sources.
 
+Superseded layout: the base interior that this file describes (front bay, rear section, receiver space, harness routes) is replaced by
+hardware rev 4.6 (rev46.py). The wireless charging receiver in it is superseded for good (owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later).
+
 Reads datums.yaml (openamr-upperbody-sw), sensor_frames.yaml (openamr-platform-sw), facts.yaml (section B
 facts of record), parts.yaml (parts table), bom_map.yaml (BOM line coverage), the PARTS list of hardware.html
 (BOM Issue 7.14), the base GLB (model/base_glb.js) and the design-intent index (model/design_intent/index.json).
