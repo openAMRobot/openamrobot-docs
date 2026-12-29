@@ -1,8 +1,8 @@
 [
 {
 "pn": "MEC-004",
-"rev": "K",
-"title": "adapter plate",
+"rev": "L",
+"title": "Adapter plate",
 "qty": "1",
 "mass_each": "",
 "mass_unit": "",
@@ -12,7 +12,7 @@
 {
 "pn": "MEC-019",
 "rev": "G",
-"title": "lift base plate (two positions of the lift column: BP000 on the holes H3 to H6, BP050 on the holes H9 to H12)",
+"title": "Lift base plate (two positions of the lift column: BP000 on the holes H3 to H6, BP050 on the holes H9 to H12)",
 "qty": "1",
 "mass_each": "",
 "mass_unit": "",
@@ -22,7 +22,7 @@
 {
 "pn": "MEC-022",
 "rev": "E",
-"title": "arch backing plate",
+"title": "Arch backing plate",
 "qty": "1",
 "mass_each": "",
 "mass_unit": "",
@@ -32,7 +32,7 @@
 {
 "pn": "MEC-003",
 "rev": "D",
-"title": "arm post",
+"title": "Arm post",
 "qty": "1",
 "mass_each": "",
 "mass_unit": "",
@@ -42,11 +42,11 @@
 {
 "pn": "PT-01",
 "rev": "E",
-"title": "insulating plate",
+"title": "Insulating plate",
 "qty": "1",
 "mass_each": "",
 "mass_unit": "",
-"state": "released",
+"state": "hold",
 "configuration": "all"
 }
 ]

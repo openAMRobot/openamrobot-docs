@@ -6,8 +6,8 @@ model/placement.json, OpenArm 2.0 kinematics from model/openarm.js), checks it a
 scene (scene_dump.js, same part boxes within 0.5 mm), then analyses:
   interference (all part pairs, lift L1000 / L1175 / L1350, bp000 / bp050, hp15 to hp35, both Getac positions,
   arms in the upstream home pose), arm reach (joint by joint through the URDF limits, 10 deg steps, L1000 and
-  L1350), sensor views (Gemini 336L and ZED Mini frustums, LiDAR scan plane +-5 mm), mass and stability, the
-  TZBOT receiver, service access and the K1/K2 fit.
+  L1350), sensor views (Gemini 336L and ZED Mini frustums, LiDAR scan plane +-5 mm), mass and stability,
+  service access and the K1/K2 fit.
 Writes model/geometry_issues.csv and scripts/roadmap_model/analysis_summary.json.
 Usage: python3 scripts/roadmap_model/analyse.py [--dump scene_dump.json]
 """
@@ -22,7 +22,7 @@ import re
 import numpy as np
 from scipy.spatial import cKDTree
 
-from frames import FACTS, HERE, MODEL, REPO, datums, glb_nodes, lift_rear_layout, load_yaml, sensor_frames, tzbot_layout
+from frames import FACTS, HERE, MODEL, REPO, datums, glb_nodes, lift_rear_layout, load_yaml, sensor_frames
 
 OWN = {"mech": "fridayali", "elec": "evans-kwashie", "lead": "BotshareAI", "nav": "skunal3318", "manip": "Brinex45",
        "perc": "vineethmanthena", "tech": "panthera-momagdii"}
@@ -450,15 +450,15 @@ def main():
                 ("camera_mount", "base_camera"), ("ultrasonic", "ultrasonic"), ("tof", "tof"), ("ultrasonic", "us_locknut"), ("compute", "electronics_bracket"),
                 ("controller_plate", "*"), ("base_controller", "controller_plate"), ("imu", "electronics_bracket"), ("motor_driver", "driver_mount"),
                 ("battery", "battery_tray"), ("hub_motor", "motor_brackets"), ("castor", "shims"), ("getac", "getac_"), ("head_light", "getac_pocket"),
-                ("getac_second_position_ghost", "*"), ("rear_estop_clear_ghost", "*"), ("k1k2_option_b", "*"), ("tz_receiver", "*"), ("tz_receiver_frame", "*"), ("estop", "front_panel"),
+                ("getac_second_position_ghost", "*"), ("rear_estop_clear_ghost", "*"), ("k1k2_option_b", "*"), ("estop", "front_panel"),
                 ("reset_button", "front_panel"), ("feedthru", "side_panel"), ("rz_disc", "rear_panel"), ("rz_sb50", "rear_panel"), ("fasteners", "*"),
                 ("harness_fittings", "*"), ("shims", "*"), ("us_locknut", "*"), ("lift_bolt_keepout", "*"),
                 ("lift_sensor_bracket", "lift_sensor_bracket"), ("flag_rod", "lift_flag"), ("rear_estop_housing", "second_estop"),
                 ("bay_plate", "lidar_support"), ("lift_base_plate", "lift_node"), ("lift_column_stage", "lift_column"), ("lift_column_foot", "lift_column"), ("lift_column_foot", "lift_base_plate"), ("lift_column_head", "lift_column"),
                 ("lift_column_stage", "arm_profile"), ("rear_estop", "lift_column"),
-                # 2 Nov 2026: plate on the arch, E-stop P2 on the post, receiver set, ghosts, raised bay plate (its CAD conflicts are issues below)
+                # 2 Nov 2026: plate on the arch, E-stop P2 on the post, ghosts, raised bay plate (its CAD conflicts are issues below)
                 ("lift_base_plate", "centre_bracket"), ("second_estop", "arm_profile"), ("rear_estop_housing", "arm_profile"), ("rear_estop_housing", "second_estop"),
-                ("estop_p", "*"), ("tz_", "*"), ("base_cutout", "*"), ("rear_estop_housing", "second_estop"), ("rear_estop_housing", "adapter_plate"),
+                ("estop_p", "*"), ("rear_estop_housing", "second_estop"), ("rear_estop_housing", "adapter_plate"),
                 ("second_estop", "adapter_plate"), ("battery_cells", "battery_tray"), ("battery_series_link", "battery_"), ("rear_plate", "rz_"), ("battery_cells", "harness"), ("bay_plate", "lidar_support"), ("bay_plate", "electronics_bracket"),
                 ("bay_plate", "compute"), ("bay_plate", "base_controller"), ("lift_node", "lift_column"),
                 ("bay_", "electronics_bracket"), ("compute", "electronics_bracket"), ("base_controller", "controller_plate"),  # bracket shortening: own issue
@@ -490,7 +490,7 @@ def main():
                 hits.append((a, b, "overlap", depth))
             elif dmin < .005:
                 hits.append((a, b, "clearance", dmin))
-    # receiver and option-B ghosts reported separately
+    # option-B ghosts reported separately
     pairhits = {}
     for a, b, k, val in hits:
         pairhits[(a, b)] = {"kind": k, "val": val, "cfgs": ["L1000 bp000"]}
@@ -683,7 +683,7 @@ def main():
     gm = SF["base_camera_link"]
     pitch = gm["rpy"][1]
     fwd = [math.cos(pitch), 0, -math.sin(pitch)]
-    views["gemini_336L_bt10"] = frustum(np.array(gm["xyz"]) + [.004, 0, 0], fwd, [0, 0, 1], 90, 65, 3.0, ("base_camera", "camera_mount", "keepout", "lift_bolt", "tz_receiver"))
+    views["gemini_336L_bt10"] = frustum(np.array(gm["xyz"]) + [.004, 0, 0], fwd, [0, 0, 1], 90, 65, 3.0, ("base_camera", "camera_mount", "keepout", "lift_bolt"))
     hpp = math.radians(30)
     views["zed_mini_hp30"] = frustum(np.array(up["head_lens"]) + [.002, 0, 0], [math.cos(hpp), 0, -math.sin(hpp)], [0, 0, 1], 90, 60, 3.0,
                                      ("head_camera", "keepout", "lift_bolt", "getac_portrait", "rear_estop_clear", "k1k2_option"))
@@ -901,36 +901,10 @@ def main():
           "decided (owner decision 8 Nov 2026, A7 option of 2 Nov; D-21): through-bolts with a backing plate under the arch top sheet (tapped plate or 5 mm S235 with press-in nuts, the mechanical owner confirms); drawing pending",
           OWN["mech"], "decided fix, CAD pending")
 
-    # ---- TZBOT WCM-500-24 receiver (B4): position, lowest point, floor gap, cut-out, metal-free zone, EMC distances
-    TZ = FACTS["tzbot_receiver"]
-    tzout = {}
-    if True:
-        # owner decision of 2 Nov 2026: wireless charging prepared in 2.0, receiver at the rear panel on the centre line, installed later
-        import rear_layout
-        RLa = rear_layout.layout()
-        if "tz_receiver" in geos:
-            g = geos["tz_receiver"]
-            lo, hi = g.lo, g.hi
-        else:   # hardware rev23: the build.py receiver envelope is superseded (rev23.py); the reserved space is the frames.py layout box
-            TZL = tzbot_layout()
-            lo, hi = np.array(TZL["lo"]), np.array(TZL["hi"])
-        tx_h = FACTS["tzbot_transmitter"]["size"][2]
-        g0, g1 = TZ["air_gap"]
-        gap = lo[2] - tx_h
-        tzout["position"] = {"lo": lo.round(4).tolist(), "hi": hi.round(4).tolist(), "x_m": RLa["receiver_x"], "status": TZ["status"],
-                             "clearance_to_rear_bodies_mm": RLa["receiver_clearance_mm"], "inside_metal_free_margin_mm": RLa["metal_in_margin_mm"]}
-        tzout["floor_gap"] = {"receiver_bottom_mm": round(lo[2] * 1000, 1), "transmitter_height_mm": round(tx_h * 1000, 1), "gap_mm": round(gap * 1000, 1),
-                              "manual_air_gap_mm": [g0 * 1000, g1 * 1000], "source": TZ["source"], "status": "prepared, installed later"}
-        tzout["rear_layout"] = {k: RLa[k] for k in ("measured", "pocket_free", "pockets", "plate", "margin", "cutout")}
-        issue("minor", "TZBOT receiver / floor transmitter WCM-500-24 (charging gap)", "prepared, installed later",
-              "gap %.0f mm: receiver bottom %.0f mm, %.0f mm floor transmitter" % (gap * 1000, lo[2] * 1000, tx_h * 1000), "gap %.0f to %.0f mm (20 +-10 mm)" % (g0 * 1000, g1 * 1000),
-              TZ["source"] + "; owner correction of 2 Nov 2026 (bottom 2 mm below the base sheet)", "to solve before the receiver is installed (receiver higher, recessed transmitter or a low ramp)",
-              OWN["mech"], "to solve before receiver installation")
-        for k, v in sorted(RLa["metal_in_margin_mm"].items()):
-            issue("minor", "TZBOT receiver / %s (inside the 20 mm metal-free frame)" % k, "prepared, installed later",
-                  "%.1f mm from the receiver" % v, ">= 20 mm from the receiver sides (TZBOT manual V2.5, A >= 2 cm; plastic frame, owner decision 8 Nov 2026)", "TZBOT WCM-500-24 manual V2.5; receiver at the rear panel (owner, 2 Nov 2026)",
-                  "to solve before the receiver is installed (the 20 mm plastic frame keeps metal out; TF-Luna and its PETG mount are mostly non-metal)",
-                  OWN["mech"], "to solve before receiver installation")
+    # ---- rear section of the layout of 14 Dec 2026: the measured dimensions and the side pockets (hardware_sections.py reads them). The
+    # receiver checks B4 are gone: no wireless charging now or later (owner ruling of 27 Dec 2026), their issues are closed as superseded.
+    RLa = __import__("rear_layout").layout()
+    rear_out = {k: RLa[k] for k in ("measured", "pocket_free", "pockets", "plate")}
 
     # ---- services and fits from the build summary
     nof = summ["nofit"]
@@ -944,8 +918,8 @@ def main():
         pz = RLb["plate"]
         g80 = summ.get("gi080", {})
         tried = "; ".join("option %d (%s): %s" % (st["option"], st["what"], RLb_step(st)) for st in g80.get("steps", []))
-        issue("major", "Rear layout (A1) / %s" % ", ".join(nof + nof_fb), "power-electronics plate above the receiver and the pocket rear corners",
-              "the automatic packer could not place %s under its rules (single layer plus shelf, 5 mm gaps, nothing above a fuse block, estimated outlines); the free space above the receiver is about %.0f x %.0f x %.0f mm (plate width x plate length x height to the cover; plate underside %.0f mm above the floor, rear flange slope from x -0.315); disconnect and SB50 on the rear panel. Packer attempts (A9 options 1 to 3, independent review options 4 and 5): %s" % (
+        issue("major", "Rear layout (A1) / %s" % ", ".join(nof + nof_fb), "rear power-electronics plate and the pocket rear corners",
+              "the automatic packer could not place %s under its rules (single layer plus shelf, 5 mm gaps, nothing above a fuse block, estimated outlines); the free space on the rear plate is about %.0f x %.0f x %.0f mm (plate width x plate length x height to the cover; plate underside %.0f mm above the floor, rear flange slope from x -0.315); disconnect and SB50 on the rear panel. Packer attempts (A9 options 1 to 3, independent review options 4 and 5): %s" % (
                   ", ".join(nof + nof_fb), (pz[1][1] - pz[0][1]) * 1000, (pz[1][0] - pz[0][0]) * 1000, (FACTS["cover_underside"] - pz[1][2]) * 1000, pz[0][2] * 1000, tried),
               "every onboard part placed with >= 5 mm clearance and fuse access; nothing on the cells; F0 within about 150 mm of the battery positive; BMS close to the cells",
               "parts.yaml estimated outlines (verify); owner corrections A1 and A9 of 2 Nov 2026; build_summary.json gi080",
@@ -955,22 +929,15 @@ def main():
     if g80m.get("manual") and not (nof or nof_fb):   # rear power module laid out by hand (rear_power.py): what is left to verify
         fit_ = g80m.get("fit", {})
         lv = g80m.get("levels", {})
-        issue("minor", "Rear power module layout (rear_power.py) / catalogue outlines", "receiver gap %s mm, plate underside %s mm, main line %s mm, FB-B shelf %s mm" % (
-                  lv.get("gap_mm"), lv.get("plate_underside_mm"), lv.get("main_line_mm"), lv.get("fbb_shelf_mm")),
+        issue("minor", "Rear power module layout (rear_power.py) / catalogue outlines", "plate underside %s mm, main line %s mm, FB-B shelf %s mm" % (
+                  lv.get("plate_underside_mm"), lv.get("main_line_mm"), lv.get("fbb_shelf_mm")),
               "every part placed, no clash below 5 mm; closest: %s; %d adaptations of the owner report: %s" % (
                   ", ".join("%s / %s %.1f mm" % (c_["a"], c_["b"], c_["gap_mm"]) for c_ in fit_.get("closest", [])[:4]), len(g80m.get("adaptations", [])),
                   "; ".join("%s: %s" % (a_["part"], a_["model"]) for a_ in g80m.get("adaptations", []))),
               "every part placed with >= 5 mm clearance, fuses reachable, nothing on the cells, F0 within about 150 mm of battery +",
-              "rear power owner report rev 2 (evans-kwashie, 2 Nov 2026); owner decision of 3 Nov 2026 (15 mm receiver gap); build_summary.json gi080",
+              "rear power owner report rev 2 (electrical owner, 2 Nov 2026); build_summary.json gi080",
               "verify the Daly, 5007100, 6004, 7748, 5046, GX11CAC and busbar outlines and stud positions on drawings; CAD the shelves and busbars (harness_cad_changes.csv)",
               OWN["elec"], "verify")
-        near_ = fit_.get("inside_receiver_metal_free_zone", [])
-        if near_:
-            issue("minor", "TZBOT receiver / parts inside the metal-free zone (non-metal)", "receiver prepared, installed later; 15 mm gap to the power plate (owner decision 3 Nov 2026)",
-                  "inside the zone (20 mm on the sides, 15 mm above): %s; specified non-metallic (G10 plate, POM standoffs, PA66 or PEEK fasteners, plastic part feet)" % ", ".join(
-                      "%s %.1f mm" % (n_["part"], n_["gap_mm"]) for n_ in near_),
-                  "no metal within 20 mm of the receiver sides (TZBOT manual V2.5, A >= 2 cm; 3D-printed plastic frame, design by the mechanical owner) and 15 mm above (owner decision 8 Nov 2026; TZBOT recommends 20 mm)", "TZBOT manual V2.5; rear_power.py",
-                  "warning: confirm with TZBOT that the non-metal parts and the K1/K2 bases at 18 mm are acceptable", OWN["elec"], "verify with supplier")
     fg_ = summ.get("flag_guide")
     if fg_:
         sm_ = fg_["summary"]
@@ -1014,7 +981,7 @@ def main():
     # the Jetson on the front-bay plate (A2), not on the IMU bracket
     fbfit = (fbs.get(fbd) or {}).get("fit", {})
     jz = ((fbs.get(fbd) or {}).get("placed") or {}).get("compute")
-    issue("minor", "Jetson Orin NX on Robotics 104 position (A2)", "front bay, %s" % fbfit.get("layout", ""), "Jetson on the %s, not on bracket MMP.04.00.00.002; nothing heavy or vibrating on the IMU bracket" % (
+    issue("minor", "Jetson on the J401 carrier, position (A2)", "front bay, %s" % fbfit.get("layout", ""), "Jetson on the %s, not on bracket MMP.04.00.00.002; nothing heavy or vibrating on the IMU bracket" % (
               {"A_lower": "lower plate under the shelf (check the fan inlet and outlet)", "A_upper": "upper shelf", "bay": "single plate"}.get(jz[0] if jz else "", "front bay")),
           "nothing heavy or vibrating on the IMU bracket", "front_bay.py", "check the fan airflow at M-09", OWN["mech"], "layout")
     issue("minor", "Battery assembly removal path", "cover off", "each pocket tray lifts out vertically with its 4 cells; the series link over the centre unbolts first",
@@ -1150,7 +1117,7 @@ def main():
         issue("major", "Hub motor wheels / floor", "all", "overlap %.1f mm" % (-wl * 1000), "intended contact <= 2 mm (B1)", "base GLB", "check the wheel model", OWN["mech"], "geometry")
     gpo = getac_check
     out = {"self_check": check, "closed_issues": closed_out, "lift_rear": lift_rear_out, "frames": frames, "heights": heights, "mass": res, "stability": stab, "loads": loads, "views": views,
-           "intended_contacts": intended, "tzbot": tzout, "lift_base_plate": plate, "estop": ep, "getac_check": getac_check, "front_bay": {k: v.get("fit") for k, v in fbs.items()},
+           "intended_contacts": intended, "rear_layout": rear_out, "lift_base_plate": plate, "estop": ep, "getac_check": getac_check, "front_bay": {k: v.get("fit") for k, v in fbs.items()},
            "front_bay_default": fbd, "getac_portrait": gpo, "mass_items": placed_mass,
            "sweep": {"%s|%s|%s" % k: v[:20] for k, v in sweep.items()}, "sweep_stops": {"%s|%s|J%d|%+d" % k: v for k, v in stops.items()}, "sweep_valid_poses": nsteps,
            "counts": {s: sum(1 for r in issues if r["severity"] == s) for s in order}, "steel_chassis_kg": round(steel, 2)}

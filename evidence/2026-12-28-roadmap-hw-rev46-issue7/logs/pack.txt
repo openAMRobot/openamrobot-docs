@@ -1,0 +1,5 @@
+made parts in A1: 90 bodies of 72 parts; several pieces in one body: BMS-C02 rev B (2 pieces, 1 body(ies))
+made parts in B1: 92 bodies of 73 parts; several pieces in one body: BMS-C02 rev B (2 pieces, 1 body(ies))
+entries without a solid, left out: A1 0, B1 0
+rev46 pack: A1 3601 bodies, B1 3604 bodies; harness segments A1 175, B1 167; cables A1 77, B1 83; made parts 73; revision rows 39
+classes A1: {'fastener': 1025, 'harness': 175, 'plate_or_profile': 5, 'printed': 57, 'purchased': 2311, 'sheet': 28, 'total': 3601}

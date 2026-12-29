@@ -14,7 +14,7 @@ python3 analyse.py --dump /tmp/oamr_scene_dump.json
 python3 mass_export.py
 python3 rev46.py --mass   # A1 and B1 totals as the package states them (facts.yaml rev46.mass)
 node parity_dump.js http://localhost:8765/ /tmp/oamr_parity_dump.json
-python3 parity.py --dump /tmp/oamr_parity_dump.json --sync-roadmap-only
+python3 parity.py --dump /tmp/oamr_parity_dump.json --sync-roadmap-only   # without the source meshes: parity.py --notes
 python3 hardware_sections.py
 python3 rev46_pages.py   # rev 4.6 sections of the six pages, snapshot label and footer head
 python3 export_layout.py

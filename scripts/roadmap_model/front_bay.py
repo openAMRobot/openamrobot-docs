@@ -1,5 +1,8 @@
 """Front bay, one layout (owner correction A2, owner, 2 Nov 2026; to be entered in P-03 and M-01).
 
+Superseded layout: the base interior that this file describes (front bay, rear section, receiver space, harness routes) is replaced by
+hardware rev 4.6 (rev46.py). The wireless charging receiver in it is superseded for good (owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later).
+
 The TZBOT receiver is no longer at the front (A1: reserved zone at the rear), so the bay plate MEC-005 lies on the base sheet
 (top 0.057) and every front-bay part uses the full height up to the cover underside (0.290), clear of the LiDAR support MMP.07,
 the S3 and its scan plane 222.05 mm +/-5 mm in the open sector (bearing +/-95 deg from lidar_link), the Gemini 336L and its
@@ -28,8 +31,8 @@ SCAN = (0.22205 - 0.005, 0.22205 + 0.005)
 SECTOR_DEG = 95.0
 # compute and control parts that are drawn by the base GLB today, re-placed by the options (catalogue outlines)
 CATALOGUE = {
-    "compute": {"name": "Jetson Orin NX 8 GB on reComputer Robotics 104 with heatsink and fan (D-01)", "bom": "CMP-001, CMP-002, CMP-003, CMP-005, CMP-007",
-                "dims": [118.1, 115.0, 45.0], "domain": "SIG", "mass": 0.62, "geom": "PROVENANCE.yaml components.compute (earlier J401 outline with the fan kit kept until the Robotics 104 drawing, D-01 hold), CAD v0.2 envelope", "standoff": "M3", "upright": True},
+    "compute": {"name": "Jetson Orin on the J401 carrier with heatsink and fan", "bom": "CMP-001, CMP-002, CMP-003, CMP-005, CMP-007",
+                "dims": [118.1, 115.0, 45.0], "domain": "SIG", "mass": 0.62, "geom": "PROVENANCE.yaml components.compute (outline of the J401 carrier with the fan kit; module and carrier SKU to be confirmed), CAD v0.2 envelope", "standoff": "M3", "upright": True},
     "base_controller": {"name": "NUCLEO-H723ZG base controller on standoffs", "bom": "CTL-001", "dims": [133.34, 70.0, 22.0], "domain": "SIG", "mass": 0.09,
                         "geom": "NUCLEO-144 133.34 x 70 mm (ST UM2407); 12 mm standoffs plus parts", "standoff": "M3", "upright": True},
 }

@@ -23,7 +23,7 @@ mapped:
   - {urdf: ["base_link#1"], mode: aabb, note: "base_covers.stl", roadmap: [cover, cover_flange_front, cover_flange_rear]}
   - {urdf: ["base_link#2"], mode: aabb, note: "base_equipment.stl: component envelopes",
      roadmap: [motor_driver, compute, base_controller, battery, estop, reset_button],
-     pending: "C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position"}
+     pending: "C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin on the J401 carrier off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position"}
   - {urdf: [fl_caster_link], roadmap: [castor_front_left], mode: aabb}
   - {urdf: [fr_caster_link], roadmap: [castor_front_right], mode: aabb}
   - {urdf: [bl_caster_link], roadmap: [castor_rear_left], mode: aabb}
@@ -90,14 +90,14 @@ urdf_only:
 # pending roadmap-only parts of the owner decisions (listed in the parity report with their reason)
 pending_roadmap_only:
   lift_base_plate: "B3 (2 Nov 2026, decided): one 10 mm 6082-T6 plate on the centre-frame arch; the combined model has no plate visual (base_plate_top_z only)"
-  tz_receiver: "A1 (owner, 2 Nov 2026): TZBOT WCM-500-24 receiver prepared at the rear panel on the centre line, installed later (wireless charging prepared in 2.0); not in the base URDF"
+  tz_receiver: "superseded (owner ruling of 27 Dec 2026: no wireless charging now or later); outline of the layout of 14 Dec 2026, not in the base URDF"
   rear_estop_housing: "A5 (owner, 2 Nov 2026): housing of the second E-stop on the adapter plate, button up"
-  tz_metal_free_zone: "owner 8 Nov 2026: no metal within 20 mm of the receiver sides and 15 mm above it (keep-out ghost)"
-  tz_receiver_frame: "owner 8 Nov 2026: 3D-printed plastic frame around the receiver, 20 mm on every side, screwed to the base sheet (design by the mechanical owner); not in the base URDF"
+  tz_metal_free_zone: "superseded with the wireless charging receiver (owner ruling of 27 Dec 2026); keep-out ghost of the layout of 14 Dec 2026"
+  tz_receiver_frame: "superseded with the wireless charging receiver (owner ruling of 27 Dec 2026); not in the base URDF"
   battery_cells: "A1: 8 x LF105 in the two side pockets (the base URDF battery is the single row)"
   battery_tray: "A1: two pocket trays"
   battery_series_link: "A1: series link across the centre"
-  base_cutout: "A1: base-sheet cut-out prepared for the receiver at the rear (ghost; base_chassis.stl has the CAD v0.2 sheet)"
+  base_cutout: "superseded with the wireless charging receiver; the base sheet BASE-01 rev R13 is unchanged"
 
 roadmap_only:
   camera_light_housing: {attach: base_link, offset_m: [0.3327, -0.0017, 0.9707]}
@@ -124,8 +124,8 @@ roadmap_only:
   r46_bms_29: {attach: base_link, offset_m: [-0.197, -0.2605, 0.0285]}
   r46_bms_8: {attach: base_link, offset_m: [-0.197, -0.2575, 0.091]}
   r46_bms_9: {attach: base_link, offset_m: [-0.197, -0.2638, 0.088]}
-  r46_breaker_block_1761: {attach: base_link, offset_m: [0.1965, -0.1504, 0.053]}
-  r46_breaker_block_1762: {attach: base_link, offset_m: [0.1965, -0.0424, 0.053]}
+  r46_breaker_block_1794: {attach: base_link, offset_m: [0.1965, -0.1504, 0.053]}
+  r46_breaker_block_1795: {attach: base_link, offset_m: [0.1965, -0.0424, 0.053]}
   r46_breaker_block_265: {attach: base_link, offset_m: [0.1482, -0.131, -0.0093]}
   r46_breaker_block_803: {attach: base_link, offset_m: [0.205, -0.1954, 0.006]}
   r46_breaker_block_804: {attach: base_link, offset_m: [0.205, -0.1774, 0.006]}
@@ -137,44 +137,50 @@ roadmap_only:
   r46_breaker_block_810: {attach: base_link, offset_m: [0.205, -0.0694, 0.006]}
   r46_breaker_block_811: {attach: base_link, offset_m: [0.205, -0.1054, 0.006]}
   r46_breaker_block_812: {attach: base_link, offset_m: [0.205, -0.0874, 0.006]}
-  r46_breaker_block_819: {attach: base_link, offset_m: [0.2126, -0.2245, 0.006]}
-  r46_breaker_block_820: {attach: base_link, offset_m: [0.2126, -0.2349, 0.006]}
-  r46_breaker_block_821: {attach: base_link, offset_m: [0.2126, -0.2297, 0.006]}
-  r46_breaker_block_823: {attach: base_link, offset_m: [0.1633, -0.1315, 0.006]}
-  r46_breaker_block_824: {attach: base_link, offset_m: [0.1815, -0.2349, 0.006]}
-  r46_breaker_block_825: {attach: base_link, offset_m: [0.1815, -0.2297, 0.006]}
-  r46_breaker_block_826: {attach: base_link, offset_m: [0.1815, -0.2245, 0.006]}
-  r46_breaker_block_831: {attach: base_link, offset_m: [0.1815, -0.2386, 0.006]}
-  r46_cartridges_818: {attach: base_link, offset_m: [0.21, 0.124, -0.0359]}
-  r46_cartridges_828: {attach: base_link, offset_m: [0.2145, -0.128, 0.0857]}
+  r46_breaker_block_822: {attach: base_link, offset_m: [0.2126, -0.2245, 0.006]}
+  r46_breaker_block_823: {attach: base_link, offset_m: [0.2126, -0.2349, 0.006]}
+  r46_breaker_block_824: {attach: base_link, offset_m: [0.2126, -0.2297, 0.006]}
+  r46_breaker_block_826: {attach: base_link, offset_m: [0.1633, -0.1315, 0.006]}
+  r46_breaker_block_827: {attach: base_link, offset_m: [0.1815, -0.2349, 0.006]}
+  r46_breaker_block_828: {attach: base_link, offset_m: [0.1815, -0.2297, 0.006]}
+  r46_breaker_block_829: {attach: base_link, offset_m: [0.1815, -0.2245, 0.006]}
+  r46_breaker_block_834: {attach: base_link, offset_m: [0.1815, -0.2386, 0.006]}
+  r46_can_boards_813: {attach: base_link, offset_m: [0.2145, -0.076, 0.09]}
+  r46_can_boards_814: {attach: base_link, offset_m: [0.265, -0.0855, 0.102]}
+  r46_can_boards_815: {attach: base_link, offset_m: [0.268, -0.0465, 0.09]}
+  r46_can_boards_816: {attach: base_link, offset_m: [0.2145, -0.076, 0.0847]}
+  r46_can_boards_817: {attach: base_link, offset_m: [0.265, -0.0855, 0.0967]}
+  r46_can_boards_818: {attach: base_link, offset_m: [0.268, -0.0465, 0.0847]}
+  r46_cartridges_821: {attach: base_link, offset_m: [0.21, 0.124, -0.0359]}
+  r46_cartridges_831: {attach: base_link, offset_m: [0.2145, -0.128, 0.0857]}
   r46_chest_cover: {attach: lift_carriage_link, offset_m: [0.2273, 0, 0.063]}
-  r46_compute_1802: {attach: base_link, offset_m: [0.205, 0.135, 0.0025]}
-  r46_compute_b1758: {attach: base_link, offset_m: [0.2112, 0.1364, -0.002]}
+  r46_compute_1859: {attach: base_link, offset_m: [0.205, 0.135, 0.0025]}
+  r46_compute_b1785: {attach: base_link, offset_m: [0.2112, 0.1364, -0.002]}
   r46_compute_converter: {attach: base_link, offset_m: [0.1922, 0.128, 0.0886]}
   r46_contactors_46: {attach: base_link, offset_m: [-0.197, 0.0461, 0.056]}
   r46_contactors_47: {attach: base_link, offset_m: [-0.203, 0.0011, 0.056]}
-  r46_deck_boards_1777: {attach: base_link, offset_m: [0.254, -0.0645, 0.0895]}
-  r46_deck_boards_1805: {attach: base_link, offset_m: [0.2275, -0.21, 0.0822]}
-  r46_deck_boards_1806: {attach: base_link, offset_m: [0.2275, -0.12, 0.0822]}
-  r46_deck_boards_1807: {attach: base_link, offset_m: [0.2275, -0.174, 0.0822]}
-  r46_deck_boards_3446: {attach: base_link, offset_m: [-0.0721, 0.03, 0.3432]}
-  r46_deck_boards_3447: {attach: base_link, offset_m: [-0.0721, 0.03, 0.3528]}
+  r46_deck_boards_1816: {attach: base_link, offset_m: [0.254, -0.0645, 0.0895]}
+  r46_deck_boards_1862: {attach: base_link, offset_m: [0.2275, -0.21, 0.0822]}
+  r46_deck_boards_1863: {attach: base_link, offset_m: [0.2275, -0.12, 0.0822]}
+  r46_deck_boards_1864: {attach: base_link, offset_m: [0.2275, -0.174, 0.0822]}
+  r46_deck_boards_3519: {attach: base_link, offset_m: [-0.0721, 0.03, 0.3432]}
+  r46_deck_boards_3520: {attach: base_link, offset_m: [-0.0721, 0.03, 0.3528]}
   r46_deck_boards_802: {attach: base_link, offset_m: [0.27, -0.164, 0.0847]}
-  r46_deck_boards_822: {attach: base_link, offset_m: [0.1943, -0.2132, 0.006]}
-  r46_deck_boards_857: {attach: base_link, offset_m: [0.275, 0.06, 0.0784]}
-  r46_deck_boards_858: {attach: base_link, offset_m: [0.275, 0.06, 0.0697]}
-  r46_deck_connectors_845: {attach: base_link, offset_m: [0.231, -0.0882, 0.0797]}
-  r46_deck_connectors_846: {attach: base_link, offset_m: [0.22, -0.044, 0.1177]}
-  r46_deck_connectors_847: {attach: base_link, offset_m: [0.22, -0.044, 0.1042]}
-  r46_deck_connectors_848: {attach: base_link, offset_m: [0.1647, -0.044, 0.1177]}
-  r46_deck_connectors_849: {attach: base_link, offset_m: [0.1647, -0.044, 0.1042]}
-  r46_deck_connectors_850: {attach: base_link, offset_m: [0.1827, -0.06, 0.1297]}
-  r46_deck_connectors_851: {attach: base_link, offset_m: [0.1826, -0.06, 0.1162]}
-  r46_deck_connectors_852: {attach: base_link, offset_m: [0.231, -0.0621, 0.0797]}
-  r46_deck_connectors_853: {attach: base_link, offset_m: [0.22, -0.028, 0.1057]}
-  r46_deck_connectors_854: {attach: base_link, offset_m: [0.22, -0.028, 0.0922]}
-  r46_deck_connectors_855: {attach: base_link, offset_m: [0.1647, -0.028, 0.1057]}
-  r46_deck_connectors_856: {attach: base_link, offset_m: [0.1647, -0.028, 0.0922]}
+  r46_deck_boards_825: {attach: base_link, offset_m: [0.1943, -0.2132, 0.006]}
+  r46_deck_boards_884: {attach: base_link, offset_m: [0.275, 0.06, 0.0784]}
+  r46_deck_boards_885: {attach: base_link, offset_m: [0.275, 0.06, 0.0697]}
+  r46_deck_connectors_872: {attach: base_link, offset_m: [0.231, -0.0882, 0.0797]}
+  r46_deck_connectors_873: {attach: base_link, offset_m: [0.22, -0.044, 0.1177]}
+  r46_deck_connectors_874: {attach: base_link, offset_m: [0.22, -0.044, 0.1042]}
+  r46_deck_connectors_875: {attach: base_link, offset_m: [0.1647, -0.044, 0.1177]}
+  r46_deck_connectors_876: {attach: base_link, offset_m: [0.1647, -0.044, 0.1042]}
+  r46_deck_connectors_877: {attach: base_link, offset_m: [0.1827, -0.06, 0.1297]}
+  r46_deck_connectors_878: {attach: base_link, offset_m: [0.1826, -0.06, 0.1162]}
+  r46_deck_connectors_879: {attach: base_link, offset_m: [0.231, -0.0621, 0.0797]}
+  r46_deck_connectors_880: {attach: base_link, offset_m: [0.22, -0.028, 0.1057]}
+  r46_deck_connectors_881: {attach: base_link, offset_m: [0.22, -0.028, 0.0922]}
+  r46_deck_connectors_882: {attach: base_link, offset_m: [0.1647, -0.028, 0.1057]}
+  r46_deck_connectors_883: {attach: base_link, offset_m: [0.1647, -0.028, 0.0922]}
   r46_distribution_rail_26: {attach: base_link, offset_m: [0.018, 0, 0.05]}
   r46_distribution_rail_267: {attach: base_link, offset_m: [-0.2706, -0.0322, 0.044]}
   r46_distribution_rail_30: {attach: base_link, offset_m: [0.0462, 0, 0.05]}
@@ -193,37 +199,38 @@ roadmap_only:
   r46_distribution_rail_534: {attach: base_link, offset_m: [-0.2831, 0.0297, 0.042]}
   r46_distribution_rail_535: {attach: base_link, offset_m: [-0.2831, 0.0235, 0.042]}
   r46_distribution_rail_623: {attach: base_link, offset_m: [-0.0299, 0, 0.047]}
-  r46_drive_bridge_1822: {attach: base_link, offset_m: [-0.0541, 0, 0.029]}
+  r46_drive_bridge_1885: {attach: base_link, offset_m: [-0.0541, 0, 0.029]}
   r46_drive_bridge_235: {attach: base_link, offset_m: [-0.029, 0, 0.0345]}
   r46_electronics_bridge: {attach: base_link, offset_m: [0.246, 0, 0.0116]}
   r46_harness_a: {attach: base_link, offset_m: [-0.0008, -0.0201, 0.3798]}
   r46_harness_b: {attach: base_link, offset_m: [0.0005, -0.0084, 0.3798]}
-  r46_lane_parts_2013: {attach: base_link, offset_m: [-0.12, 0, -0.03]}
-  r46_lane_parts_2014: {attach: base_link, offset_m: [-0.005, 0, -0.03]}
-  r46_lane_parts_2015: {attach: base_link, offset_m: [0.1, 0, -0.03]}
-  r46_lane_parts_2021: {attach: base_link, offset_m: [-0.1303, -0.039, 0.0885]}
-  r46_lane_parts_816: {attach: base_link, offset_m: [0.272, -0.138, -0.0385]}
-  r46_lane_parts_817: {attach: base_link, offset_m: [0.272, -0.175, -0.0385]}
+  r46_lane_parts_2073: {attach: base_link, offset_m: [-0.12, 0, -0.03]}
+  r46_lane_parts_2074: {attach: base_link, offset_m: [-0.005, 0, -0.03]}
+  r46_lane_parts_2075: {attach: base_link, offset_m: [0.1, 0, -0.03]}
+  r46_lane_parts_2081: {attach: base_link, offset_m: [-0.1303, -0.039, 0.0885]}
+  r46_lane_parts_819: {attach: base_link, offset_m: [0.272, -0.138, -0.0385]}
+  r46_lane_parts_820: {attach: base_link, offset_m: [0.272, -0.175, -0.0385]}
   r46_lidar_plate: {attach: base_link, offset_m: [0.3234, -0.0001, 0.0932]}
   r46_lift_backing_plate: {attach: base_link, offset_m: [0, 0, 0.189]}
-  r46_lift_foot_cover_2147: {attach: lift_column_base_link, offset_m: [-0.114, 0.039, 0.0311]}
-  r46_lift_foot_cover_2148: {attach: lift_column_base_link, offset_m: [0.114, -0.039, 0.0311]}
-  r46_lift_foot_cover_2149: {attach: lift_column_base_link, offset_m: [0.118, 0.043, 0.0311]}
-  r46_lift_foot_cover_2150: {attach: lift_column_base_link, offset_m: [-0.118, -0.043, 0.0311]}
-  r46_lift_foot_cover_2151: {attach: lift_column_base_link, offset_m: [0.2382, 0, 0.0123]}
-  r46_lift_foot_cover_2152: {attach: lift_column_base_link, offset_m: [0, 0.0882, 0.0123]}
-  r46_lift_foot_cover_2153: {attach: lift_column_base_link, offset_m: [-0.2382, 0, 0.0123]}
-  r46_lift_foot_cover_2154: {attach: lift_column_base_link, offset_m: [0, -0.0882, 0.0123]}
-  r46_lift_foot_cover_2155: {attach: lift_column_base_link, offset_m: [0.1479, 0, 0.0638]}
-  r46_lift_node_2160: {attach: lift_column_base_link, offset_m: [-0.159, 0.0113, 0.3317]}
-  r46_lift_node_2161: {attach: lift_column_base_link, offset_m: [-0.1673, 0.012, 0.3304]}
-  r46_lift_node_2163: {attach: lift_column_base_link, offset_m: [-0.145, 0, 0.1325]}
-  r46_lift_node_2164: {attach: lift_column_base_link, offset_m: [-0.1685, 0.0017, 0.1325]}
-  r46_lift_node_2165: {attach: lift_column_base_link, offset_m: [-0.145, 0.008, 0.3075]}
-  r46_lift_node_2166: {attach: lift_column_base_link, offset_m: [-0.1755, 0.0097, 0.3075]}
-  r46_lift_node_2167: {attach: lift_column_base_link, offset_m: [-0.163, 0.0093, 0.338]}
-  r46_lift_node_2168: {attach: lift_column_base_link, offset_m: [-0.1425, 0.023, 0.267]}
-  r46_lift_node_ab1: {attach: lift_column_base_link, offset_m: [-0.1398, -0.005, 0.168]}
+  r46_lift_foot_cover_2208: {attach: lift_column_base_link, offset_m: [-0.114, 0.039, 0.0311]}
+  r46_lift_foot_cover_2209: {attach: lift_column_base_link, offset_m: [0.114, -0.039, 0.0311]}
+  r46_lift_foot_cover_2210: {attach: lift_column_base_link, offset_m: [0.118, 0.043, 0.0311]}
+  r46_lift_foot_cover_2211: {attach: lift_column_base_link, offset_m: [-0.118, -0.043, 0.0311]}
+  r46_lift_foot_cover_2212: {attach: lift_column_base_link, offset_m: [0.2382, 0, 0.0123]}
+  r46_lift_foot_cover_2213: {attach: lift_column_base_link, offset_m: [0, 0.0882, 0.0123]}
+  r46_lift_foot_cover_2214: {attach: lift_column_base_link, offset_m: [-0.2382, 0, 0.0123]}
+  r46_lift_foot_cover_2215: {attach: lift_column_base_link, offset_m: [0, -0.0882, 0.0123]}
+  r46_lift_foot_cover_2216: {attach: lift_column_base_link, offset_m: [0.1479, 0, 0.0638]}
+  r46_lift_node_2149: {attach: lift_column_base_link, offset_m: [-0.1375, -0.005, 0.174]}
+  r46_lift_node_2221: {attach: lift_column_base_link, offset_m: [-0.159, 0.0113, 0.3317]}
+  r46_lift_node_2222: {attach: lift_column_base_link, offset_m: [-0.1673, 0.012, 0.3304]}
+  r46_lift_node_2224: {attach: lift_column_base_link, offset_m: [-0.145, 0, 0.1325]}
+  r46_lift_node_2225: {attach: lift_column_base_link, offset_m: [-0.1685, 0.0017, 0.1325]}
+  r46_lift_node_2226: {attach: lift_column_base_link, offset_m: [-0.145, 0.008, 0.3075]}
+  r46_lift_node_2227: {attach: lift_column_base_link, offset_m: [-0.1755, 0.0097, 0.3075]}
+  r46_lift_node_2228: {attach: lift_column_base_link, offset_m: [-0.163, 0.0093, 0.338]}
+  r46_lift_node_2229: {attach: lift_column_base_link, offset_m: [-0.1425, 0.023, 0.267]}
+  r46_lift_node_ab1: {attach: lift_column_base_link, offset_m: [-0.1428, -0.005, 0.174]}
   r46_lift_node_ab2: {attach: lift_column_base_link, offset_m: [-0.1338, 0.011, 0.3373]}
   r46_panel_inserts_680: {attach: base_link, offset_m: [0.3619, 0, 0.0414]}
   r46_panel_inserts_737: {attach: base_link, offset_m: [0.3759, 0.13, -0.0075]}
@@ -250,13 +257,13 @@ roadmap_only:
   r46_panel_parts_761: {attach: base_link, offset_m: [-0.3865, -0.13, 0.0956]}
   r46_panel_parts_762: {attach: base_link, offset_m: [-0.379, 0.026, 0.0651]}
   r46_panel_parts_800: {attach: base_link, offset_m: [-0.391, 0.1, 0.0215]}
-  r46_rear_tower_2056: {attach: base_link, offset_m: [-0.2255, 0, 0.121]}
-  r46_rear_tower_2075: {attach: base_link, offset_m: [-0.2325, 0, 0.0375]}
-  r46_rear_tower_2076: {attach: base_link, offset_m: [-0.2485, 0, 0.067]}
-  r46_rear_tower_parts_2046: {attach: base_link, offset_m: [-0.323, -0.0505, 0.0368]}
-  r46_rear_tower_parts_2047: {attach: base_link, offset_m: [-0.3365, -0.0505, 0.0367]}
-  r46_rear_tower_parts_2048: {attach: base_link, offset_m: [-0.323, -0.0695, 0.0114]}
-  r46_rear_tower_parts_2049: {attach: base_link, offset_m: [-0.3365, -0.0695, 0.0112]}
+  r46_rear_tower_2116: {attach: base_link, offset_m: [-0.2255, 0, 0.121]}
+  r46_rear_tower_2135: {attach: base_link, offset_m: [-0.2325, 0, 0.0375]}
+  r46_rear_tower_2136: {attach: base_link, offset_m: [-0.2485, 0, 0.067]}
+  r46_rear_tower_parts_2106: {attach: base_link, offset_m: [-0.323, -0.0505, 0.0368]}
+  r46_rear_tower_parts_2107: {attach: base_link, offset_m: [-0.3365, -0.0505, 0.0367]}
+  r46_rear_tower_parts_2108: {attach: base_link, offset_m: [-0.323, -0.0695, 0.0114]}
+  r46_rear_tower_parts_2109: {attach: base_link, offset_m: [-0.3365, -0.0695, 0.0112]}
   r46_rear_tower_parts_268: {attach: base_link, offset_m: [-0.2831, 0.0121, 0.053]}
   r46_rear_tower_parts_27: {attach: base_link, offset_m: [-0.2, 0.0175, -0.0075]}
   r46_rear_tower_parts_28: {attach: base_link, offset_m: [-0.3105, 0, 0.042]}
@@ -266,20 +273,20 @@ roadmap_only:
   r46_regen_resistor_41: {attach: base_link, offset_m: [-0.3163, -0.1464, 0.058]}
   r46_safety_relay_355: {attach: base_link, offset_m: [-0.2468, -0.0542, 0.042]}
   r46_safety_relay_39: {attach: base_link, offset_m: [-0.2768, -0.0158, 0.042]}
-  r46_thor_clamp_b1808: {attach: base_link, offset_m: [0.2112, 0.229, 0.0029]}
-  r46_thor_clamp_b1809: {attach: base_link, offset_m: [0.2112, 0.041, 0.0029]}
+  r46_thor_clamp_b1865: {attach: base_link, offset_m: [0.2112, 0.229, 0.0029]}
+  r46_thor_clamp_b1866: {attach: base_link, offset_m: [0.2112, 0.041, 0.0029]}
   r46_thor_option_kit_b90000: {attach: lift_column_base_link, offset_m: [-0.088, -0.08, 0.1985]}
-  r46_thor_option_kit_b90001: {attach: lift_column_base_link, offset_m: [-0.08, -0.0735, 0.356]}
-  r46_thor_option_kit_b90002: {attach: lift_column_base_link, offset_m: [-0.0955, -0.106, 0.096]}
-  r46_thor_option_kit_b90003: {attach: lift_column_base_link, offset_m: [-0.0955, -0.106, 0.136]}
-  r46_thor_option_kit_b90004: {attach: lift_column_base_link, offset_m: [-0.0996, -0.106, 0.176]}
-  r46_thor_option_kit_b90005: {attach: lift_column_base_link, offset_m: [-0.0948, -0.106, 0.216]}
-  r46_thor_option_kit_b90006: {attach: lift_column_base_link, offset_m: [-0.117, -0.106, 0.256]}
-  r46_thor_option_kit_b90007: {attach: lift_column_base_link, offset_m: [-0.117, -0.106, 0.296]}
-  r46_thor_option_kit_b90008: {attach: lift_column_base_link, offset_m: [-0.122, -0.104, 0.4539]}
-  r46_thor_option_kit_b90009: {attach: lift_column_base_link, offset_m: [-0.122, -0.104, 0.374]}
-  r46_thor_option_kit_b90010: {attach: lift_column_base_link, offset_m: [-0.038, -0.104, 0.4539]}
-  r46_thor_option_kit_b90011: {attach: lift_column_base_link, offset_m: [-0.0379, -0.104, 0.374]}
+  r46_thor_option_kit_b90001: {attach: lift_column_base_link, offset_m: [-0.0955, -0.106, 0.096]}
+  r46_thor_option_kit_b90002: {attach: lift_column_base_link, offset_m: [-0.0955, -0.106, 0.136]}
+  r46_thor_option_kit_b90003: {attach: lift_column_base_link, offset_m: [-0.0996, -0.106, 0.176]}
+  r46_thor_option_kit_b90004: {attach: lift_column_base_link, offset_m: [-0.0948, -0.106, 0.216]}
+  r46_thor_option_kit_b90005: {attach: lift_column_base_link, offset_m: [-0.117, -0.106, 0.256]}
+  r46_thor_option_kit_b90006: {attach: lift_column_base_link, offset_m: [-0.117, -0.106, 0.296]}
+  r46_thor_option_kit_b90007: {attach: lift_column_base_link, offset_m: [-0.094, 0.108, 0.0912]}
+  r46_thor_option_kit_b90008: {attach: lift_column_base_link, offset_m: [-0.109, 0.122, 0.094]}
+  r46_thor_option_kit_b90009: {attach: lift_column_base_link, offset_m: [-0.189, 0.122, 0.094]}
+  r46_thor_option_kit_b90010: {attach: lift_column_base_link, offset_m: [-0.109, 0.172, 0.094]}
+  r46_thor_option_kit_b90011: {attach: lift_column_base_link, offset_m: [-0.189, 0.172, 0.094]}
   r46_wheel_brackets_259: {attach: base_link, offset_m: [0, 0.1303, 0.0071]}
   r46_wheel_brackets_260: {attach: base_link, offset_m: [0, -0.1303, 0.0071]}
   r46_wheel_brackets_261: {attach: base_link, offset_m: [0, 0.2038, 0.0484]}

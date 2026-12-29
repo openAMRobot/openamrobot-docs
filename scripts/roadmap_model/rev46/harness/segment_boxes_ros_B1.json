@@ -96,22 +96,14 @@
 0.24
 ],
 "Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 30) (d 25)": [
--0.1345,
+-0.135,
 -0.047,
 0.272,
--0.0696,
-0.0225,
-0.349
+-0.0697,
+0.0226,
+0.353
 ],
-"Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 31) (d 5)": [
--0.0828,
--0.0415,
-0.349,
--0.0688,
--0.0345,
-0.3535
-],
-"Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 36) (d 25)": [
+"Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 35) (d 25)": [
 -0.2002,
 -0.0804,
 0.752,
@@ -119,7 +111,7 @@
 -0.0291,
 0.8076
 ],
-"Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 37) (d 15)": [
+"Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 36) (d 15)": [
 -0.1993,
 -0.0838,
 0.3822,
@@ -127,7 +119,7 @@
 0.0958,
 0.842
 ],
-"Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 38) (d 14)": [
+"Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 37) (d 14)": [
 -0.1983,
 0.0785,
 0.842,
@@ -135,7 +127,7 @@
 0.0925,
 0.8804
 ],
-"Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 39) (d 7)": [
+"Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 38) (d 7)": [
 -0.1604,
 0.082,
 0.867,
@@ -143,7 +135,7 @@
 0.089,
 0.881
 ],
-"Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 47) (d 25)": [
+"Cable C07 power arm L pair K2 terminal 4 to J-ARM-L, 2 x igus CF300.UL.60.01.D (segment 46) (d 25)": [
 0.0935,
 -0.0295,
 0.8469,
@@ -151,7 +143,7 @@
 0.0351,
 0.895
 ],
-"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 50) (d 24)": [
+"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 49) (d 24)": [
 -0.1469,
 0.0221,
 0.1415,
@@ -159,7 +151,7 @@
 0.0656,
 0.232
 ],
-"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 51) (d 25)": [
+"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 50) (d 25)": [
 -0.1479,
 -0.0053,
 0.264,
@@ -167,15 +159,15 @@
 0.04,
 0.3257
 ],
-"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 53) (d 25)": [
--0.1849,
--0.0803,
+"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 52) (d 25)": [
+-0.1863,
+-0.0778,
 0.752,
--0.075,
--0.029,
-0.8077
+-0.0722,
+-0.0301,
+0.8099
 ],
-"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 54) (d 15)": [
+"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 53) (d 15)": [
 -0.1839,
 -0.0838,
 0.3822,
@@ -183,15 +175,15 @@
 0.0958,
 0.842
 ],
-"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 55) (d 14)": [
--0.1829,
-0.0785,
+"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 54) (d 7)": [
+-0.1867,
+0.082,
 0.842,
 -0.1451,
-0.0925,
-0.8804
+0.089,
+0.8842
 ],
-"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 56) (d 25)": [
+"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, 2 x igus CF300.UL.60.01.D (segment 55) (d 25)": [
 0.0935,
 -0.0295,
 0.8469,
@@ -199,7 +191,7 @@
 0.0351,
 0.895
 ],
-"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, igus CF300.UL.60.01.D (segment 48) (d 7)": [
+"Cable C09 power arm R pair Q19 breaker 13 A to J-ARM-R, igus CF300.UL.60.01.D (segment 47) (d 7)": [
 0.2435,
 -0.056,
 0.069,
@@ -207,7 +199,7 @@
 -0.0409,
 0.076
 ],
-"Cable C11 power charge pair Q17 breaker 32 A to charge inlet, HOLD charge path to confirm by the electrical lead (segment 57) (d 5)": [
+"Cable C11 power charge pair Q17 breaker 32 A to charge inlet, HOLD charge path to confirm by the electrical lead (segment 56) (d 5)": [
 -0.3265,
 0.1,
 0.1444,
@@ -215,7 +207,7 @@
 0.1155,
 0.1496
 ],
-"Cable C14 power compute feed pair Q14 breaker 10 A to J-CMP-F, 2 x 12 AWG UL 1015 style single wire (segment 58) (d 4)": [
+"Cable C14 power compute feed pair Q14 breaker 10 A to J-CMP-F, 2 x 12 AWG UL 1015 style single wire (segment 57) (d 4)": [
 0.2435,
 -0.1467,
 0.0705,
@@ -223,7 +215,7 @@
 -0.1309,
 0.0745
 ],
-"Cable C14 power compute feed pair Q14 breaker 10 A to J-CMP-F, 2 x 12 AWG UL 1015 style single wire (segment 61) (d 8)": [
+"Cable C14 power compute feed pair Q14 breaker 10 A to J-CMP-F, 2 x 12 AWG UL 1015 style single wire (segment 60) (d 8)": [
 0.112,
 0.0265,
 0.0688,
@@ -231,7 +223,7 @@
 0.0487,
 0.096
 ],
-"Cable C16 power lift pair Q20 breaker 16 A to lift driver, 2 x 2.5 mm2 single wire (segment 62) (d 4)": [
+"Cable C16 power lift pair Q20 breaker 16 A to lift driver, 2 x 2.5 mm2 single wire (segment 61) (d 4)": [
 0.2435,
 -0.0383,
 0.0707,
@@ -239,7 +231,7 @@
 -0.0229,
 0.0743
 ],
-"Cable C16 power lift pair Q20 breaker 16 A to lift driver, 2 x 2.5 mm2 single wire (segment 64) (d 8)": [
+"Cable C16 power lift pair Q20 breaker 16 A to lift driver, 2 x 2.5 mm2 single wire (segment 63) (d 8)": [
 -0.081,
 -0.0415,
 0.625,
@@ -247,7 +239,7 @@
 -0.027,
 0.6395
 ],
-"Cable C18 emergency stop front stop to J-STOP-F, 4 x 0.5 shielded (segment 65) (d 25)": [
+"Cable C18 emergency stop front stop to J-STOP-F, 4 x 0.5 shielded (segment 64) (d 25)": [
 0.1442,
 -0.017,
 0.1272,
@@ -255,7 +247,7 @@
 0.1353,
 0.1556
 ],
-"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 69) (d 22)": [
+"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 68) (d 22)": [
 0.0476,
 0.0155,
 0.8593,
@@ -263,7 +255,7 @@
 0.0444,
 0.8815
 ],
-"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 70) (d 8)": [
+"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 69) (d 8)": [
 -0.0594,
 0.0272,
 0.8495,
@@ -271,7 +263,7 @@
 0.0348,
 0.8659
 ],
-"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 71) (d 25)": [
+"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 70) (d 25)": [
 -0.1664,
 0.025,
 0.842,
@@ -279,7 +271,7 @@
 0.0823,
 0.8704
 ],
-"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 72) (d 7)": [
+"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 71) (d 7)": [
 -0.1642,
 -0.0744,
 0.3916,
@@ -287,7 +279,7 @@
 0.0864,
 0.842
 ],
-"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 73) (d 25)": [
+"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 72) (d 25)": [
 -0.1659,
 -0.0691,
 0.6894,
@@ -295,7 +287,7 @@
 -0.0289,
 0.7849
 ],
-"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 74) (d 8)": [
+"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 73) (d 8)": [
 -0.106,
 -0.0377,
 0.6504,
@@ -303,7 +295,7 @@
 -0.0298,
 0.6896
 ],
-"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 75) (d 8)": [
+"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 74) (d 8)": [
 -0.1048,
 -0.0463,
 0.349,
@@ -311,7 +303,7 @@
 -0.0302,
 0.6495
 ],
-"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 76) (d 25)": [
+"Cable C19 emergency stop lid stop to J-STOP-R, igus CF10.UL.05.04 (segment 75) (d 25)": [
 -0.3398,
 -0.0756,
 0.0646,
@@ -319,7 +311,7 @@
 -0.0349,
 0.349
 ],
-"Cable C20 safety RESET RESET push button to J-STOP-F, 6 x 0.5 shielded (segment 77) (d 25)": [
+"Cable C20 safety RESET RESET push button to J-STOP-F, 6 x 0.5 shielded (segment 76) (d 25)": [
 0.1465,
 -0.1342,
 0.1275,
@@ -327,7 +319,7 @@
 -0.0028,
 0.1535
 ],
-"Cable C22 CAN 1 J-CAN1 to motor driver, CAN cable shielded (segment 78) (d 25)": [
+"Cable C22 CAN 1 J-CAN1 to motor driver, CAN cable shielded (segment 77) (d 25)": [
 0.1957,
 -0.0483,
 0.1972,
@@ -335,7 +327,7 @@
 0.0097,
 0.2509
 ],
-"Cable C22 CAN 1 J-CAN1 to motor driver, CAN cable shielded (segment 83) (d 8)": [
+"Cable C22 CAN 1 J-CAN1 to motor driver, CAN cable shielded (segment 82) (d 8)": [
 -0.1048,
 -0.0598,
 0.0662,
@@ -343,7 +335,7 @@
 -0.0518,
 0.2328
 ],
-"Cable C24 CAN 3 and lift logic supply J-LIFT to lift controller, CAN shielded with 2 x 0.5 (segment 84) (d 11)": [
+"Cable C24 CAN 3 and lift logic supply J-LIFT to lift controller, CAN shielded with 2 x 0.5 (segment 83) (d 11)": [
 0.1954,
 -0.0216,
 0.1972,
@@ -351,23 +343,7 @@
 0.0086,
 0.2078
 ],
-"Cable C25 signal robot link computer J8 to controller CN7, 3-core lead (segment 89) (d 6)": [
-0.262,
-0.0964,
-0.095,
-0.2891,
-0.1024,
-0.1551
-],
-"Cable C25 signal robot link computer J8 to controller CN7, 3-core lead (segment 95) (d 6)": [
-0.179,
--0.2462,
-0.1864,
-0.185,
--0.015,
-0.2514
-],
-"Cable C26 USB base camera computer to base camera, USB 3 lead (segment 96) (d 21)": [
+"Cable C26 USB base camera computer to base camera, USB 3 lead (segment 86) (d 21)": [
 0.2674,
 0.1379,
 0.0907,
@@ -375,7 +351,7 @@
 0.1826,
 0.1562
 ],
-"Cable C26 USB base camera computer to base camera, USB 3 lead (segment 98) (d 25)": [
+"Cable C26 USB base camera computer to base camera, USB 3 lead (segment 88) (d 25)": [
 0.2802,
 -0.0413,
 0.0891,
@@ -383,15 +359,7 @@
 0.1199,
 0.1545
 ],
-"Cable C29f sensor front insert J-FI to J-FS, 14 x 0.25 shielded (segment 100) (d 25)": [
-0.1604,
--0.0486,
-0.2242,
-0.1884,
--0.015,
-0.2502
-],
-"Cable C29f sensor front insert J-FI to J-FS, 14 x 0.25 shielded (segment 99) (d 25)": [
+"Cable C29f sensor front insert J-FI to J-FS, 14 x 0.25 shielded (segment 89) (d 25)": [
 0.1949,
 0.023,
 0.0871,
@@ -399,7 +367,23 @@
 0.0672,
 0.1578
 ],
-"Cable C29r sensor rear insert J-RI to J-RS, 14 x 0.25 shielded (segment 101) (d 19)": [
+"Cable C29f sensor front insert J-FI to J-FS, 14 x 0.25 shielded (segment 91) (d 8)": [
+0.1772,
+0.0002,
+0.1452,
+0.191,
+0.0078,
+0.166
+],
+"Cable C29f sensor front insert J-FI to J-FS, 14 x 0.25 shielded (segment 93) (d 25)": [
+0.1604,
+-0.0486,
+0.1947,
+0.1884,
+0.0096,
+0.2508
+],
+"Cable C29r sensor rear insert J-RI to J-RS, 14 x 0.25 shielded (segment 94) (d 19)": [
 -0.3372,
 -0.1172,
 0.0666,
@@ -407,7 +391,7 @@
 -0.0514,
 0.0856
 ],
-"Cable C29r sensor rear insert J-RI to J-RS, 14 x 0.25 shielded (segment 102) (d 7)": [
+"Cable C29r sensor rear insert J-RI to J-RS, 14 x 0.25 shielded (segment 95) (d 7)": [
 -0.1325,
 -0.0602,
 0.0668,
@@ -415,7 +399,7 @@
 -0.0528,
 0.0742
 ],
-"Cable C29r sensor rear insert J-RI to J-RS, 14 x 0.25 shielded (segment 103) (d 8)": [
+"Cable C29r sensor rear insert J-RI to J-RS, 14 x 0.25 shielded (segment 96) (d 8)": [
 0.166,
 0.0002,
 0.1446,
@@ -423,7 +407,7 @@
 0.0078,
 0.166
 ],
-"Cable C29r sensor rear insert J-RI to J-RS, 14 x 0.25 shielded (segment 104) (d 13)": [
+"Cable C29r sensor rear insert J-RI to J-RS, 14 x 0.25 shielded (segment 97) (d 13)": [
 0.1602,
 -0.0216,
 0.1947,
@@ -431,15 +415,7 @@
 0.0088,
 0.208
 ],
-"Cable C31 power screen supply pair Q13 breaker 6 A to screen switch, 2 x 1.5 mm2 cable for the chain (segment 105) (d 6)": [
-0.2435,
--0.1635,
-0.0695,
-0.2581,
--0.1489,
-0.0755
-],
-"Cable C31 power screen supply pair Q13 breaker 6 A to screen switch, 2 x 1.5 mm2 cable for the chain (segment 107) (d 25)": [
+"Cable C31 power screen supply pair Q13 breaker 6 A to screen switch, 2 x 1.5 mm2 cable for the chain (segment 100) (d 25)": [
 -0.1662,
 -0.0771,
 0.752,
@@ -447,7 +423,7 @@
 -0.0326,
 0.8062
 ],
-"Cable C31 power screen supply pair Q13 breaker 6 A to screen switch, 2 x 1.5 mm2 cable for the chain (segment 108) (d 6)": [
+"Cable C31 power screen supply pair Q13 breaker 6 A to screen switch, 2 x 1.5 mm2 cable for the chain (segment 101) (d 6)": [
 -0.1635,
 -0.0828,
 0.3832,
@@ -455,7 +431,7 @@
 0.0948,
 0.825
 ],
-"Cable C31 power screen supply pair Q13 breaker 6 A to screen switch, 2 x 1.5 mm2 cable for the chain (segment 109) (d 6)": [
+"Cable C31 power screen supply pair Q13 breaker 6 A to screen switch, 2 x 1.5 mm2 cable for the chain (segment 102) (d 6)": [
 -0.1664,
 0.082,
 0.825,
@@ -463,7 +439,7 @@
 0.088,
 0.8629
 ],
-"Cable C31 power screen supply pair Q13 breaker 6 A to screen switch, 2 x 1.5 mm2 cable for the chain (segment 112) (d 6)": [
+"Cable C31 power screen supply pair Q13 breaker 6 A to screen switch, 2 x 1.5 mm2 cable for the chain (segment 105) (d 6)": [
 0.082,
 -0.0235,
 0.85,
@@ -471,7 +447,15 @@
 0.0266,
 0.856
 ],
-"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 113) (d 6)": [
+"Cable C31 power screen supply pair Q13 breaker 6 A to screen switch, 2 x 1.5 mm2 cable for the chain (segment 98) (d 6)": [
+0.2435,
+-0.1635,
+0.0695,
+0.2581,
+-0.1489,
+0.0755
+],
+"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 106) (d 6)": [
 0.2435,
 -0.1815,
 0.0695,
@@ -479,7 +463,7 @@
 -0.1669,
 0.0755
 ],
-"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 115) (d 25)": [
+"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 108) (d 25)": [
 -0.1549,
 -0.0773,
 0.752,
@@ -487,7 +471,7 @@
 -0.0324,
 0.8062
 ],
-"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 116) (d 6)": [
+"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 109) (d 6)": [
 -0.1522,
 -0.0828,
 0.3832,
@@ -495,7 +479,7 @@
 0.0948,
 0.8365
 ],
-"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 117) (d 6)": [
+"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 110) (d 6)": [
 -0.1542,
 0.082,
 0.8365,
@@ -503,7 +487,7 @@
 0.088,
 0.8619
 ],
-"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 118) (d 7)": [
+"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 111) (d 7)": [
 0.0075,
 0.0045,
 0.841,
@@ -511,7 +495,7 @@
 0.0261,
 0.848
 ],
-"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 119) (d 6)": [
+"Cable C32 power hub supply pair Q12 breaker 6 A to USB hub, 2 x 1.5 mm2 cable for the chain (segment 112) (d 6)": [
 0.015,
 -0.001,
 0.848,
@@ -519,7 +503,7 @@
 0.0116,
 0.8556
 ],
-"Cable C34 power 5 V supply input pair Q12 breaker 6 A to 5 V supply, 2 x 1.5 mm2 single wire (segment 120) (d 25)": [
+"Cable C34 power 5 V supply input pair Q12 breaker 6 A to 5 V supply, 2 x 1.5 mm2 single wire (segment 113) (d 25)": [
 0.2435,
 -0.2511,
 0.0539,
@@ -527,15 +511,15 @@
 -0.1728,
 0.1961
 ],
-"Cable C37 power 5 V rail 5 V supply to J-5V, 2 x 1.5 mm2 single wire (segment 121) (d 25)": [
-0.2279,
--0.2361,
+"Cable C37 power 5 V rail 5 V supply to J-5V, 2 x 1.5 mm2 single wire (segment 114) (d 25)": [
+0.226,
+-0.238,
 0.1862,
-0.267,
+0.2651,
 -0.083,
 0.2202
 ],
-"Cable C38 signal 5 V for the LiDAR adapter J-LID to LiDAR adapter, 2 x 0.75 mm2 single wire (segment 122) (d 25)": [
+"Cable C38 signal 5 V for the LiDAR adapter J-LID to LiDAR adapter, 2 x 0.75 mm2 single wire (segment 115) (d 25)": [
 0.2287,
 -0.0659,
 0.185,
@@ -543,7 +527,7 @@
 0.0636,
 0.2116
 ],
-"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 123) (d 21)": [
+"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 116) (d 21)": [
 0.2674,
 0.1379,
 0.0907,
@@ -551,7 +535,7 @@
 0.2226,
 0.1562
 ],
-"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 127) (d 8)": [
+"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 120) (d 8)": [
 -0.1056,
 -0.0438,
 0.6465,
@@ -559,7 +543,7 @@
 -0.0357,
 0.762
 ],
-"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 128) (d 24)": [
+"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 121) (d 24)": [
 -0.1531,
 -0.0685,
 0.752,
@@ -567,7 +551,7 @@
 -0.0379,
 0.7762
 ],
-"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 129) (d 6)": [
+"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 122) (d 6)": [
 -0.152,
 -0.0741,
 0.3919,
@@ -575,7 +559,7 @@
 0.0861,
 0.842
 ],
-"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 130) (d 20)": [
+"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 123) (d 20)": [
 -0.1532,
 0.0344,
 0.842,
@@ -583,7 +567,7 @@
 0.0823,
 0.862
 ],
-"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 132) (d 9)": [
+"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 125) (d 9)": [
 0.0025,
 0.0103,
 0.8524,
@@ -591,7 +575,7 @@
 0.0197,
 0.8611
 ],
-"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 133) (d 6)": [
+"Cable C40 USB hub uplink computer to USB hub, USB 3 lead (segment 126) (d 6)": [
 0.0052,
 -0.001,
 0.8568,
@@ -599,7 +583,7 @@
 0.0145,
 0.8662
 ],
-"Cable C41 signal LiDAR lead LiDAR to J-LDR, supplied lead (segment 134) (d 16)": [
+"Cable C41 signal LiDAR lead LiDAR to J-LDR, supplied lead (segment 127) (d 16)": [
 0.2757,
 0.0207,
 0.1767,
@@ -607,7 +591,7 @@
 0.047,
 0.2033
 ],
-"Cable C42 USB LiDAR adapter LiDAR adapter to computer, USB 2 lead (segment 135) (d 25)": [
+"Cable C42 USB LiDAR adapter LiDAR adapter to computer, USB 2 lead (segment 128) (d 25)": [
 0.2507,
 0.0745,
 0.0753,
@@ -615,7 +599,7 @@
 0.2507,
 0.1795
 ],
-"Cable C43 power computer supply input J-CMP to converter, 2 x 2.5 mm2 single wire (segment 136) (d 25)": [
+"Cable C43 power computer supply input J-CMP to converter, 2 x 2.5 mm2 single wire (segment 129) (d 25)": [
 0.1109,
 0.0066,
 0.1226,
@@ -623,7 +607,7 @@
 0.045,
 0.1952
 ],
-"Cable C44 power computer supply output converter to computer, 4 x 0.75 mm2 (segment 137) (d 25)": [
+"Cable C44 power computer supply output converter to computer, 4 x 0.75 mm2 (segment 130) (d 25)": [
 0.2274,
 -0.0066,
 0.0904,
@@ -631,7 +615,7 @@
 0.0616,
 0.1941
 ],
-"Cable C45 CAN arm L computer to arm L, CAN cable shielded (segment 141) (d 25)": [
+"Cable C45 CAN arm L computer to arm L, CAN cable shielded (segment 134) (d 25)": [
 -0.1842,
 -0.0685,
 0.752,
@@ -639,7 +623,7 @@
 -0.0325,
 0.7957
 ],
-"Cable C45 CAN arm L computer to arm L, CAN cable shielded (segment 142) (d 7)": [
+"Cable C45 CAN arm L computer to arm L, CAN cable shielded (segment 135) (d 7)": [
 -0.1821,
 -0.0741,
 0.3919,
@@ -647,7 +631,7 @@
 0.0861,
 0.842
 ],
-"Cable C45 CAN arm L computer to arm L, CAN cable shielded (segment 143) (d 7)": [
+"Cable C45 CAN arm L computer to arm L, CAN cable shielded (segment 136) (d 7)": [
 -0.1845,
 0.0735,
 0.842,
@@ -655,7 +639,7 @@
 0.08,
 0.8817
 ],
-"Cable C46 CAN arm R computer to arm R, CAN cable shielded (segment 146) (d 25)": [
+"Cable C46 CAN arm R computer to arm R, CAN cable shielded (segment 139) (d 25)": [
 -0.177,
 -0.0685,
 0.752,
@@ -663,7 +647,7 @@
 -0.0325,
 0.7957
 ],
-"Cable C46 CAN arm R computer to arm R, CAN cable shielded (segment 147) (d 7)": [
+"Cable C46 CAN arm R computer to arm R, CAN cable shielded (segment 140) (d 7)": [
 -0.1749,
 -0.0741,
 0.3919,
@@ -671,7 +655,7 @@
 0.0861,
 0.842
 ],
-"Cable C46 CAN arm R computer to arm R, CAN cable shielded (segment 148) (d 7)": [
+"Cable C46 CAN arm R computer to arm R, CAN cable shielded (segment 141) (d 7)": [
 -0.1774,
 0.0735,
 0.842,
@@ -679,7 +663,7 @@
 0.08,
 0.8817
 ],
-"Cable C53 power head light lift driver to head light, SICK DOL-0804-G02MRN (segment 149) (d 5)": [
+"Cable C53 power head light lift driver to head light, SICK DOL-0804-G02MRN (segment 142) (d 5)": [
 -0.0795,
 -0.0416,
 0.6414,
@@ -687,7 +671,7 @@
 -0.027,
 0.6525
 ],
-"Cable C53 power head light lift driver to head light, SICK DOL-0804-G02MRN (segment 150) (d 25)": [
+"Cable C53 power head light lift driver to head light, SICK DOL-0804-G02MRN (segment 143) (d 25)": [
 -0.1417,
 -0.0756,
 0.752,
@@ -695,7 +679,7 @@
 -0.0334,
 0.8044
 ],
-"Cable C53 power head light lift driver to head light, SICK DOL-0804-G02MRN (segment 151) (d 5)": [
+"Cable C53 power head light lift driver to head light, SICK DOL-0804-G02MRN (segment 144) (d 5)": [
 -0.1401,
 -0.0812,
 0.3848,
@@ -703,7 +687,7 @@
 0.0932,
 0.841
 ],
-"Cable C53 power head light lift driver to head light, SICK DOL-0804-G02MRN (segment 152) (d 5)": [
+"Cable C53 power head light lift driver to head light, SICK DOL-0804-G02MRN (segment 145) (d 5)": [
 -0.141,
 0.082,
 0.841,
@@ -711,7 +695,7 @@
 0.0873,
 0.8602
 ],
-"Cable C61 power feed of the pin busbar of the breaker row (node P1) feed block X1 to feed terminal of the pin busbar, single wire cross-section not given (segment 153) (d 25)": [
+"Cable C61 power feed of the pin busbar of the breaker row (node P1) feed block X1 to feed terminal of the pin busbar, single wire cross-section not given (segment 146) (d 25)": [
 0.0385,
 -0.007,
 0.0649,
@@ -719,7 +703,7 @@
 0.0653,
 0.1203
 ],
-"Cable C61 power feed of the pin busbar of the breaker row (node P1) feed block X1 to feed terminal of the pin busbar, single wire cross-section not given (segment 156) (d 10)": [
+"Cable C61 power feed of the pin busbar of the breaker row (node P1) feed block X1 to feed terminal of the pin busbar, single wire cross-section not given (segment 149) (d 10)": [
 0.2489,
 -0.0874,
 0.1504,
@@ -727,7 +711,7 @@
 -0.0424,
 0.1606
 ],
-"Cable C62 power zone 2 Q15 breaker 13 A to K1 terminal 3, 6 mm2 single wire (segment 157) (d 5)": [
+"Cable C62 power zone 2 Q15 breaker 13 A to K1 terminal 3, 6 mm2 single wire (segment 150) (d 5)": [
 0.2435,
 -0.127,
 0.07,
@@ -735,7 +719,7 @@
 -0.1129,
 0.075
 ],
-"Cable C62 power zone 2 Q15 breaker 13 A to K1 terminal 3, 6 mm2 single wire (segment 158) (d 16)": [
+"Cable C62 power zone 2 Q15 breaker 13 A to K1 terminal 3, 6 mm2 single wire (segment 151) (d 16)": [
 -0.16,
 0.0432,
 0.144,
@@ -743,7 +727,7 @@
 0.0589,
 0.179
 ],
-"Cable C63 power zone 3 Q18 breaker 25 A to K1 terminal 5, 6 mm2 single wire (segment 159) (d 5)": [
+"Cable C63 power zone 3 Q18 breaker 25 A to K1 terminal 5, 6 mm2 single wire (segment 152) (d 5)": [
 0.2435,
 -0.073,
 0.07,
@@ -751,7 +735,7 @@
 -0.0589,
 0.075
 ],
-"Cable C63 power zone 3 Q18 breaker 25 A to K1 terminal 5, 6 mm2 single wire (segment 160) (d 22)": [
+"Cable C63 power zone 3 Q18 breaker 25 A to K1 terminal 5, 6 mm2 single wire (segment 153) (d 22)": [
 -0.16,
 0.0274,
 0.14,
@@ -759,7 +743,7 @@
 0.0605,
 0.1788
 ],
-"Cable C64 power zone 3 return K2 terminal 6 to feed terminal of the pin busbar of Q19 and Q20, single wire gauge not printed (segment 161) (d 22)": [
+"Cable C64 power zone 3 return K2 terminal 6 to feed terminal of the pin busbar of Q19 and Q20, single wire gauge not printed (segment 154) (d 22)": [
 -0.16,
 0.0122,
 0.1315,
@@ -767,7 +751,7 @@
 0.0613,
 0.1784
 ],
-"Cable C68 power control supply Q11 breaker 6 A to supply T1 and relay K10, 2 x 1.5 mm2 single wire (segment 162) (d 3)": [
+"Cable C68 power control supply Q11 breaker 6 A to supply T1 and relay K10, 2 x 1.5 mm2 single wire (segment 155) (d 3)": [
 0.2435,
 -0.1999,
 0.0708,
@@ -775,7 +759,7 @@
 -0.1669,
 0.0742
 ],
-"Cable C68 power control supply Q11 breaker 6 A to supply T1 and relay K10, 2 x 1.5 mm2 single wire (segment 163) (d 25)": [
+"Cable C68 power control supply Q11 breaker 6 A to supply T1 and relay K10, 2 x 1.5 mm2 single wire (segment 156) (d 25)": [
 -0.0353,
 -0.0314,
 0.0695,
@@ -783,7 +767,7 @@
 0.0673,
 0.1939
 ],
-"Cable C69 power 24 V regulated supply T1 to rail R1, 1.5 mm2 single wire (segment 164) (d 3)": [
+"Cable C69 power 24 V regulated supply T1 to rail R1, 1.5 mm2 single wire (segment 157) (d 3)": [
 -0.16,
 -0.0156,
 0.1815,
@@ -791,7 +775,7 @@
 -0.0122,
 0.216
 ],
-"Cable C70 power brake supply K1 auxiliary contact to motor driver J3, 2 x 2 single wires gauge not printed (segment 165) (d 7)": [
+"Cable C70 power brake supply K1 auxiliary contact to motor driver J3, 2 x 2 single wires gauge not printed (segment 158) (d 7)": [
 -0.154,
 0.0566,
 0.183,
@@ -799,7 +783,7 @@
 0.0634,
 0.2247
 ],
-"Cable C77 power feed of breaker Q18 feed block X1 to Q18 breaker 25 A, single wire gauge not printed (segment 166) (d 25)": [
+"Cable C77 power feed of breaker Q18 feed block X1 to Q18 breaker 25 A, single wire gauge not printed (segment 159) (d 25)": [
 0.0261,
 -0.0052,
 0.0672,
@@ -807,7 +791,7 @@
 0.0613,
 0.1203
 ],
-"Cable C77 power feed of breaker Q18 feed block X1 to Q18 breaker 25 A, single wire gauge not printed (segment 167) (d 9)": [
+"Cable C77 power feed of breaker Q18 feed block X1 to Q18 breaker 25 A, single wire gauge not printed (segment 160) (d 9)": [
 0.1932,
 -0.0747,
 0.1495,
@@ -815,7 +799,7 @@
 -0.0384,
 0.1588
 ],
-"Cable C78 safety control loom rail R2 to rail R1, 3 single wires gauge not printed (segment 168) (d 5)": [
+"Cable C78 safety control loom rail R2 to rail R1, 3 single wires gauge not printed (segment 161) (d 5)": [
 -0.2275,
 -0.0585,
 0.1895,
@@ -823,7 +807,7 @@
 -0.0214,
 0.2122
 ],
-"Cable C86 signal status of the stop relay K10 terminal Y32 to Finder relay A1, 1 core drawn size not printed (segment 169) (d 4)": [
+"Cable C86 signal status of the stop relay K10 terminal Y32 to Finder relay A1, 1 core drawn size not printed (segment 162) (d 4)": [
 -0.2522,
 -0.0576,
 0.1893,
@@ -831,29 +815,29 @@
 -0.0289,
 0.2113
 ],
-"Harness bundle: C03 C05 C09 C16 C31 C32 C62 C63 C64 (segment 8, H5 power spine and front power, power lane, flat 21 x 17) (d 17)": [
+"Harness bundle: C03 C05 C09 C16 C31 C32 C62 C63 C64 (segment 8, H5 power spine and front power, power lane, flat 24 x 15) (d 15)": [
 -0.092,
-0.0455,
-0.064,
+0.0414,
+0.065,
 0.015,
-0.0665,
-0.081
+0.068,
+0.08
 ],
-"Harness bundle: C03 C05 C62 C63 C64 (segment 6, H5 power spine and front power, power lane, flat 12.5 x 17) (d 3)": [
+"Harness bundle: C03 C05 C62 C63 C64 (segment 6, H5 power spine and front power, power lane, flat 14 x 15) (d 3)": [
 -0.111,
-0.0498,
-0.064,
+0.049,
+0.065,
 -0.108,
-0.0622,
-0.081
+0.063,
+0.08
 ],
-"Harness bundle: C03 C05 C62 C63 C64 (segment 7, H5 power spine and front power, power lane, flat 12.5 x 17) (d 12)": [
+"Harness bundle: C03 C05 C62 C63 C64 (segment 7, H5 power spine and front power, power lane, flat 14 x 15) (d 14)": [
 -0.108,
-0.0498,
-0.064,
+0.049,
+0.065,
 -0.092,
-0.0622,
-0.081
+0.063,
+0.08
 ],
 "Harness bundle: C05 C09 C14 C16 C31 C32 C61 C62 C63 C64 C68 C77 (segment 18, H5 power spine and front power, corridor of the front bay, flat 31.5 x 14) (d 25)": [
 0.109,
@@ -903,29 +887,29 @@
 0.0676,
 0.0841
 ],
-"Harness bundle: C05 C09 C16 C31 C32 C62 C63 C64 (segment 23, H5 power spine and front power, power lane, flat 15 x 17) (d 15)": [
+"Harness bundle: C05 C09 C16 C31 C32 C62 C63 C64 (segment 23, H5 power spine and front power, power lane, flat 17 x 15) (d 15)": [
 0.015,
-0.0485,
-0.064,
-0.0615,
-0.0635,
-0.081
-],
-"Harness bundle: C05 C09 C16 C31 C32 C62 C63 C64 C68 (segment 22, H5 power spine and front power, power lane, flat 16.5 x 17) (d 16)": [
-0.0615,
-0.0478,
-0.064,
-0.0862,
-0.0642,
-0.081
-],
-"Harness bundle: C05 C09 C16 C31 C32 C62 C63 C64 C68 C77 (segment 21, H5 power spine and front power, power lane, flat 18 x 17) (d 17)": [
-0.0862,
-0.047,
-0.064,
-0.109,
+0.0475,
 0.065,
-0.081
+0.0615,
+0.0645,
+0.08
+],
+"Harness bundle: C05 C09 C16 C31 C32 C62 C63 C64 C68 (segment 22, H5 power spine and front power, power lane, flat 18.5 x 15) (d 15)": [
+0.0615,
+0.0468,
+0.065,
+0.0862,
+0.0652,
+0.08
+],
+"Harness bundle: C05 C09 C16 C31 C32 C62 C63 C64 C68 C77 (segment 21, H5 power spine and front power, power lane, flat 20.5 x 15) (d 15)": [
+0.0862,
+0.0458,
+0.065,
+0.109,
+0.0662,
+0.08
 ],
 "Harness bundle: C05 C14 C31 C32 C62 C63 C68 (segment 14, H5 power spine and front power, d 16) (d 16)": [
 0.2458,
@@ -967,7 +951,7 @@
 0.0619,
 0.1315
 ],
-"Harness bundle: C07 C09 (segment 40, H7 upper harness, d 16) (d 25)": [
+"Harness bundle: C07 C09 (segment 39, H7 upper harness, d 16) (d 25)": [
 -0.1445,
 0.0681,
 0.8576,
@@ -975,7 +959,7 @@
 0.0958,
 0.884
 ],
-"Harness bundle: C07 C09 (segment 41, H7 upper harness, descent of the arm supplies into the chain end duct, flat 18 x 11) (d 25)": [
+"Harness bundle: C07 C09 (segment 40, H7 upper harness, descent of the arm supplies into the chain end duct, flat 18 x 11) (d 25)": [
 -0.1255,
 0.0432,
 0.8437,
@@ -983,7 +967,7 @@
 0.0814,
 0.8697
 ],
-"Harness bundle: C07 C09 (segment 42, H7 upper harness, lift-top enclosure, flat 18 x 11) (d 11)": [
+"Harness bundle: C07 C09 (segment 41, H7 upper harness, lift-top enclosure, flat 18 x 11) (d 11)": [
 -0.1034,
 0.041,
 0.8443,
@@ -991,7 +975,7 @@
 0.0569,
 0.8556
 ],
-"Harness bundle: C07 C09 (segment 46, H7 upper harness, d 16) (d 4)": [
+"Harness bundle: C07 C09 (segment 45, H7 upper harness, d 16) (d 4)": [
 0.09,
 0.0139,
 0.845,
@@ -999,7 +983,7 @@
 0.0301,
 0.861
 ],
-"Harness bundle: C07 C09 C16 C31 C32 (segment 32, H7 upper harness, lift box channel, flat 18 x 16.5) (d 17)": [
+"Harness bundle: C07 C09 C16 C31 C32 (segment 31, H7 upper harness, lift box channel, flat 18 x 16.5) (d 17)": [
 -0.0862,
 -0.0467,
 0.3535,
@@ -1007,7 +991,7 @@
 -0.0298,
 0.625
 ],
-"Harness bundle: C07 C09 C31 C32 (segment 33, H7 upper harness, lift box channel, flat 16.5 x 16.5) (d 16)": [
+"Harness bundle: C07 C09 C31 C32 (segment 32, H7 upper harness, lift box channel, flat 16.5 x 16.5) (d 16)": [
 -0.0855,
 -0.0468,
 0.625,
@@ -1015,7 +999,7 @@
 -0.0302,
 0.65
 ],
-"Harness bundle: C07 C09 C31 C32 C53 (segment 34, H7 upper harness, lift box channel, flat 21 x 14) (d 16)": [
+"Harness bundle: C07 C09 C31 C32 C53 (segment 33, H7 upper harness, lift box channel, flat 21 x 14) (d 16)": [
 -0.0915,
 -0.0455,
 0.6525,
@@ -1023,7 +1007,7 @@
 -0.0298,
 0.764
 ],
-"Harness bundle: C07 C09 C31 C32 C53 (segment 43, H7 upper harness, lift-top enclosure, flat 26.5 x 11) (d 17)": [
+"Harness bundle: C07 C09 C31 C32 C53 (segment 42, H7 upper harness, lift-top enclosure, flat 26.5 x 11) (d 17)": [
 -0.1032,
 0.0087,
 0.8388,
@@ -1031,7 +1015,7 @@
 0.0567,
 0.8556
 ],
-"Harness bundle: C07 C09 C31 C53 (segment 44, H7 upper harness, lift-top enclosure, flat 23.5 x 11) (d 20)": [
+"Harness bundle: C07 C09 C31 C53 (segment 43, H7 upper harness, lift-top enclosure, flat 23.5 x 11) (d 20)": [
 0.0075,
 0.0102,
 0.839,
@@ -1039,7 +1023,7 @@
 0.0338,
 0.8585
 ],
-"Harness bundle: C07 C09 C53 (segment 35, H7 upper harness, lift box channel, flat 16 x 14) (d 4)": [
+"Harness bundle: C07 C09 C53 (segment 34, H7 upper harness, lift box channel, flat 16 x 14) (d 4)": [
 -0.089,
 -0.0438,
 0.764,
@@ -1047,7 +1031,7 @@
 -0.0298,
 0.7685
 ],
-"Harness bundle: C07 C09 C53 (segment 45, H7 upper harness, lift-top enclosure, flat 20 x 11) (d 8)": [
+"Harness bundle: C07 C09 C53 (segment 44, H7 upper harness, lift-top enclosure, flat 20 x 11) (d 8)": [
 0.082,
 0.012,
 0.8475,
@@ -1055,7 +1039,7 @@
 0.032,
 0.8585
 ],
-"Harness bundle: C09 C16 C31 C32 (segment 49, H5 power spine and front power, d 16) (d 16)": [
+"Harness bundle: C09 C16 C31 C32 (segment 48, H5 power spine and front power, d 16) (d 16)": [
 -0.1397,
 0.0479,
 0.0608,
@@ -1063,7 +1047,7 @@
 0.0641,
 0.1415
 ],
-"Harness bundle: C09 C16 C31 C32 (segment 52, H7 upper harness, d 16) (d 25)": [
+"Harness bundle: C09 C16 C31 C32 (segment 51, H7 upper harness, d 16) (d 25)": [
 -0.0995,
 -0.0487,
 0.3058,
@@ -1071,7 +1055,7 @@
 0.0009,
 0.3535
 ],
-"Harness bundle: C14 C31 C32 C62 C68 (segment 60, H5 power spine and front power, d 14) (d 14)": [
+"Harness bundle: C14 C31 C32 C62 C68 (segment 59, H5 power spine and front power, d 14) (d 14)": [
 0.2468,
 -0.1129,
 0.0653,
@@ -1079,7 +1063,7 @@
 -0.0949,
 0.0797
 ],
-"Harness bundle: C14 C31 C32 C68 (segment 59, H5 power spine and front power, d 13) (d 13)": [
+"Harness bundle: C14 C31 C32 C68 (segment 58, H5 power spine and front power, d 13) (d 13)": [
 0.2475,
 -0.1309,
 0.066,
@@ -1087,7 +1071,7 @@
 -0.1129,
 0.079
 ],
-"Harness bundle: C16 C31 C32 (segment 63, H7 upper harness, d 12) (d 25)": [
+"Harness bundle: C16 C31 C32 (segment 62, H7 upper harness, d 12) (d 25)": [
 -0.1401,
 -0.0049,
 0.1415,
@@ -1095,7 +1079,7 @@
 0.0646,
 0.3275
 ],
-"Harness bundle: C18 C20 (segment 66, H3 safety circuit run, d 12) (d 12)": [
+"Harness bundle: C18 C20 (segment 65, H3 safety circuit run, d 12) (d 12)": [
 0.076,
 -0.0289,
 0.0606,
@@ -1103,7 +1087,7 @@
 -0.017,
 0.1389
 ],
-"Harness bundle: C18 C20 (segment 67, H3 safety circuit run, lane, flat 7.5 x 17) (d 17)": [
+"Harness bundle: C18 C20 (segment 66, H3 safety circuit run, lane, flat 7.5 x 17) (d 17)": [
 -0.1465,
 -0.0468,
 0.062,
@@ -1111,7 +1095,7 @@
 -0.0192,
 0.079
 ],
-"Harness bundle: C18 C20 (segment 68, H3 safety circuit run, d 12) (d 25)": [
+"Harness bundle: C18 C20 (segment 67, H3 safety circuit run, d 12) (d 25)": [
 -0.3435,
 -0.0585,
 0.0604,
@@ -1119,7 +1103,7 @@
 -0.0131,
 0.0856
 ],
-"Harness bundle: C22 C24 (segment 79, H2 signal spine and front signal, d 11) (d 11)": [
+"Harness bundle: C22 C24 (segment 78, H2 signal spine and front signal, d 11) (d 11)": [
 0.166,
 -0.0017,
 0.141,
@@ -1127,7 +1111,7 @@
 0.0097,
 0.1972
 ],
-"Harness bundle: C22 C24 C29r C40 C45 C46 (segment 80, H2 signal spine and front signal, d 19) (d 25)": [
+"Harness bundle: C22 C24 C29r C40 C45 C46 (segment 79, H2 signal spine and front signal, d 19) (d 25)": [
 0.0765,
 -0.066,
 0.0569,
@@ -1135,15 +1119,15 @@
 0.0156,
 0.1594
 ],
-"Harness bundle: C22 C24 C29r C40 C45 C46 (segment 81, H2 signal spine and front signal, lane, flat 16 x 17) (d 16)": [
+"Harness bundle: C22 C24 C29r C40 C45 C46 (segment 80, H2 signal spine and front signal, lane, flat 16 x 17) (d 17)": [
 -0.0775,
--0.0645,
+-0.0708,
 0.062,
 0.0765,
 -0.0485,
 0.079
 ],
-"Harness bundle: C22 C29r (segment 82, H2 signal spine and front signal, lane, flat 7.5 x 17) (d 7)": [
+"Harness bundle: C22 C29r (segment 81, H2 signal spine and front signal, lane, flat 7.5 x 17) (d 7)": [
 -0.09,
 -0.0602,
 0.062,
@@ -1151,31 +1135,15 @@
 -0.0528,
 0.079
 ],
-"Harness bundle: C24 C40 C45 C46 (segment 85, H2 signal spine and front signal, d 15) (d 25)": [
+"Harness bundle: C24 C40 C45 C46 (segment 84, H7 upper harness, d 15) (d 25)": [
 -0.1452,
 -0.0679,
 0.0579,
 -0.0775,
 -0.0191,
-0.2725
-],
-"Harness bundle: C24 C40 C45 C46 (segment 86, H2 signal spine and front signal, throat of the riser duct, flat 13.5 x 13) (d 13)": [
--0.1405,
--0.0372,
-0.2725,
--0.1275,
--0.0238,
-0.2888
-],
-"Harness bundle: C24 C40 C45 C46 (segment 87, H7 upper harness, d 15) (d 19)": [
--0.1447,
--0.0417,
-0.2888,
--0.081,
--0.0228,
 0.349
 ],
-"Harness bundle: C24 C40 C45 C46 (segment 88, H7 upper harness, lift box channel, flat 10.5 x 16.5) (d 11)": [
+"Harness bundle: C24 C40 C45 C46 (segment 85, H7 upper harness, lift box channel, flat 10.5 x 16.5) (d 11)": [
 -0.097,
 -0.0468,
 0.349,
@@ -1183,47 +1151,7 @@
 -0.0258,
 0.636
 ],
-"Harness bundle: C25 C29f (segment 92, H2 signal spine and front signal, d 11) (d 11)": [
-0.1753,
--0.0015,
-0.1433,
-0.191,
-0.0095,
-0.166
-],
-"Harness bundle: C25 C29f (segment 94, H2 signal spine and front signal, d 11) (d 11)": [
-0.1765,
--0.015,
-0.1947,
-0.1875,
-0.0115,
-0.2527
-],
-"Harness bundle: C25 C29f C29r (segment 93, H2 signal spine and front signal, d 14) (d 14)": [
-0.175,
--0.003,
-0.166,
-0.189,
-0.011,
-0.1947
-],
-"Harness bundle: C25 C29f C40 C45 C46 (segment 91, H2 signal spine and front signal, d 16) (d 16)": [
-0.191,
--0.0057,
-0.1418,
-0.2097,
-0.023,
-0.1582
-],
-"Harness bundle: C25 C40 C45 C46 (segment 90, H2 signal spine and front signal, d 14) (d 14)": [
-0.1878,
-0.023,
-0.1429,
-0.262,
-0.1104,
-0.1571
-],
-"Harness bundle: C26 C40 (segment 97, H2 signal spine and front signal, d 9) (d 9)": [
+"Harness bundle: C26 C40 (segment 87, H2 signal spine and front signal, d 9) (d 9)": [
 0.2796,
 0.12,
 0.1456,
@@ -1231,7 +1159,23 @@
 0.1379,
 0.1544
 ],
-"Harness bundle: C31 C32 C53 (segment 110, H7 upper harness, d 11) (d 13)": [
+"Harness bundle: C29f C29r (segment 92, H2 signal spine and front signal, d 12) (d 12)": [
+0.1759,
+-0.0021,
+0.166,
+0.1881,
+0.0101,
+0.1947
+],
+"Harness bundle: C29f C40 C45 C46 (segment 90, H2 signal spine and front signal, d 15) (d 15)": [
+0.191,
+-0.0049,
+0.1425,
+0.2089,
+0.023,
+0.1575
+],
+"Harness bundle: C31 C32 C53 (segment 103, H7 upper harness, d 11) (d 13)": [
 -0.1285,
 0.0748,
 0.8501,
@@ -1239,7 +1183,7 @@
 0.0922,
 0.8627
 ],
-"Harness bundle: C31 C32 C53 (segment 111, H7 upper harness, lift-top enclosure, flat 8.5 x 11) (d 17)": [
+"Harness bundle: C31 C32 C53 (segment 104, H7 upper harness, lift-top enclosure, flat 8.5 x 11) (d 17)": [
 -0.1197,
 0.0439,
 0.8441,
@@ -1247,7 +1191,7 @@
 0.0805,
 0.8613
 ],
-"Harness bundle: C31 C32 C68 (segment 106, H5 power spine and front power, d 11) (d 11)": [
+"Harness bundle: C31 C32 C68 (segment 99, H5 power spine and front power, d 11) (d 11)": [
 0.2484,
 -0.1489,
 0.0669,
@@ -1255,7 +1199,7 @@
 -0.1309,
 0.0781
 ],
-"Harness bundle: C32 C68 (segment 114, H5 power spine and front power, d 9) (d 9)": [
+"Harness bundle: C32 C68 (segment 107, H5 power spine and front power, d 9) (d 9)": [
 0.2496,
 -0.1669,
 0.0681,
@@ -1263,15 +1207,15 @@
 -0.1489,
 0.0769
 ],
-"Harness bundle: C40 C45 C46 (segment 124, H2 signal spine and front signal, d 12) (d 12)": [
-0.262,
-0.091,
+"Harness bundle: C40 C45 C46 (segment 117, H2 signal spine and front signal, d 12) (d 12)": [
+0.1888,
+0.023,
 0.1438,
 0.2924,
 0.1199,
 0.1562
 ],
-"Harness bundle: C40 C45 C46 (segment 125, H2 signal spine and front signal, d 12) (d 12)": [
+"Harness bundle: C40 C45 C46 (segment 118, H2 signal spine and front signal, d 12) (d 12)": [
 0.166,
 -0.0021,
 0.1438,
@@ -1279,7 +1223,7 @@
 0.0102,
 0.1562
 ],
-"Harness bundle: C40 C45 C46 (segment 126, H7 upper harness, lift box channel, flat 7 x 16.5) (d 7)": [
+"Harness bundle: C40 C45 C46 (segment 119, H7 upper harness, lift box channel, flat 7 x 16.5) (d 7)": [
 -0.0952,
 -0.0468,
 0.636,
@@ -1287,7 +1231,7 @@
 -0.0302,
 0.6465
 ],
-"Harness bundle: C40 C45 C46 (segment 131, H7 upper harness, lift-top enclosure, flat 18 x 6.5) (d 10)": [
+"Harness bundle: C40 C45 C46 (segment 124, H7 upper harness, lift-top enclosure, flat 18 x 6.5) (d 10)": [
 -0.0938,
 0.0075,
 0.8522,
@@ -1295,7 +1239,7 @@
 0.0418,
 0.8626
 ],
-"Harness bundle: C45 C46 (segment 138, H2 signal spine and front signal, d 11) (d 24)": [
+"Harness bundle: C45 C46 (segment 131, H2 signal spine and front signal, d 11) (d 24)": [
 0.2674,
 0.12,
 0.1029,
@@ -1303,7 +1247,7 @@
 0.1474,
 0.1574
 ],
-"Harness bundle: C45 C46 (segment 139, H7 upper harness, lift box channel, flat 6.5 x 16.5) (d 4)": [
+"Harness bundle: C45 C46 (segment 132, H7 upper harness, lift box channel, flat 6.5 x 16.5) (d 4)": [
 -0.095,
 -0.0468,
 0.6465,
@@ -1311,7 +1255,7 @@
 -0.0302,
 0.65
 ],
-"Harness bundle: C45 C46 (segment 140, H7 upper harness, lift box channel, flat 6.5 x 14) (d 10)": [
+"Harness bundle: C45 C46 (segment 133, H7 upper harness, lift box channel, flat 6.5 x 14) (d 10)": [
 -0.0982,
 -0.0455,
 0.65,
@@ -1319,7 +1263,7 @@
 -0.0293,
 0.764
 ],
-"Harness bundle: C45 C46 (segment 144, H7 upper harness, d 11) (d 25)": [
+"Harness bundle: C45 C46 (segment 137, H7 upper harness, d 11) (d 25)": [
 -0.1457,
 0.0319,
 0.8535,
@@ -1327,7 +1271,7 @@
 0.084,
 0.8819
 ],
-"Harness bundle: C45 C46 (segment 145, H7 upper harness, lift-top enclosure, flat 13 x 6.5) (d 13)": [
+"Harness bundle: C45 C46 (segment 138, H7 upper harness, lift-top enclosure, flat 13 x 6.5) (d 13)": [
 0.0025,
 0.01,
 0.8522,
@@ -1335,7 +1279,7 @@
 0.023,
 0.8672
 ],
-"Harness bundle: C61 C64 (segment 155, H5 power spine and front power, d 13) (d 4)": [
+"Harness bundle: C61 C64 (segment 148, H5 power spine and front power, d 13) (d 4)": [
 0.2474,
 -0.0424,
 0.1489,
@@ -1343,7 +1287,7 @@
 -0.0384,
 0.1621
 ],
-"Harness bundle: C61 C64 C77 (segment 154, H5 power spine and front power, d 14) (d 25)": [
+"Harness bundle: C61 C64 C77 (segment 147, H5 power spine and front power, d 14) (d 25)": [
 0.1925,
 -0.0384,
 0.0596,

@@ -5,8 +5,9 @@ Writes one generated block per page between <!--REV23:name--> and <!--/REV23:nam
   scripts/roadmap_model/facts.yaml (block rev46), rev46/ (the data pack built by rev46_pack.py),
   model/rev46_summary.json, model/rev46_mass.json, model/cable_list_rev46.csv, media/hardware/ (the CAD stills)
   and the capability tables of progress.html (for the system map on index.html).
-It also sets the snapshot label and the first sentences of the footer of every page, and the hardware row of the gate
-table on progress.html.
+It also sets the snapshot label and the first sentences of the footer of every page, the hardware row of the gate
+table on progress.html, the sentences outside the blocks that a later owner decision makes false (page_fixes.yaml) and the
+texts of the BOM rows that an owner decision supersedes (override_texts in bom717f.py).
 
 The marker name REV23 is the key of the hardware layer in placement.json and check_roadmap.py. It names the layer, not the
 hardware revision, and stays as it is.
@@ -22,7 +23,8 @@ import re
 
 import yaml
 
-from frames import MODEL, HERE
+from bom717f import override_texts
+from frames import MODEL, HERE, REPO
 
 ROOT = os.path.normpath(os.path.join(MODEL, ".."))
 PACK = os.path.join(HERE, "rev46")
@@ -34,8 +36,13 @@ SNAP = R["snapshot"]                             # date of this hardware update 
 KEPT = F["snapshot"]                             # snapshot of all text that this update does not replace
 STATUS = R["status"]
 HW = R["hw"]
+SW = R.get("software") or {}                     # release state of the software, read on its own date
+PF = yaml.safe_load(open(os.path.join(HERE, "page_fixes.yaml"), encoding="utf-8"))
+FIXES, FILE_FIXES = PF["fixes"], PF.get("files") or []
 PACK_LINK = "https://github.com/openAMRobot/openamrobot-docs/blob/main/scripts/roadmap_model/rev46/README.md"
 PAGES = ["index.html", "robot.html", "exploded.html", "hardware.html", "architecture.html", "progress.html"]
+# The letters A and B name two things on these pages. Said once wherever a configuration is shown.
+OPTION_NAMES = "A1 and B1 are the two computers of Option A. B1 is not Option B, the lab robot."
 # names that no page may carry (parts removed in hardware rev23): check_roadmap.py REV23_GONE holds the same list
 GONE = ["LDR-01", "LDR-02", "LDR-03", "THB-01", "THB-02", "DDH-01"]
 
@@ -89,6 +96,28 @@ def ul(items):
     return "<ul>%s</ul>" % "".join("<li>%s</li>" % E(i) for i in items)
 
 
+def rulings():
+    """Owner rulings that the hardware issue carries out."""
+    k = R.get("rulings")
+    if not k:
+        return ""
+    links = ("<p>%s</p>" % " · ".join('<a href="%s">%s</a>' % (E(x["url"], quote=True), E(x["label"])) for x in k["links"])) if k.get("links") else ""
+    return "<h3>Owner rulings of %s</h3>%s%s" % (E(k["date"]), ul(k["items"]), links)
+
+
+def software():
+    """Release state of the software and the milestones of the owner plan."""
+    if not SW:
+        return ('<h3>Software and release</h3><p>Not read again on %s. The state of %s stands: see '
+                '<a href="progress.html#changes-14dec">what changed up to %s</a> and <a href="progress.html#next">what is next</a>.</p>'
+                % (E(SNAP), E(KEPT), E(KEPT)))
+    m = R.get("milestones") or {}
+    return ('<h3>Software and release</h3><p>%s %s</p><p class="small">Release state read on %s. All other software rows of these pages are as of %s: see '
+            '<a href="progress.html#changes-14dec">what changed up to %s</a>.</p>'
+            % (E(SW["text"]), " · ".join(ext(x["url"], x["label"]) for x in SW.get("links") or []), E(SW["read"]), E(KEPT), E(KEPT)) +
+            ("<h3>Milestones (%s)</h3>%s" % (E(m["source"]), ul(m["items"])) if m else ""))
+
+
 # ---------------------------------------------------------------- hardware.html
 def pictures():
     out = []
@@ -111,18 +140,26 @@ def configurations(summary, mass, counts):
     pay = R["payload"]
 
     def kg(x):
-        return "%.2f kg (design value, not weighed)" % x if isinstance(x, (int, float)) else "not stated in the package summary"
+        return "%.2f kg" % x if isinstance(x, (int, float)) else "not stated in the package summary"
+    total = [((mass.get("variants") or {}).get(k) or {}).get("total_kg") for k in ("A", "B")]
+    basis = ""
+    if all(isinstance(x, (int, float)) for x in total):
+        basis = ('<p>Design values of the mass budget, not weighed: %.2f kg (A1), %.2f kg (B1). Source: %s. The other mass figures on this page '
+                 'have other sources, which stand beside each figure. Every mass figure is an estimate until the robot is weighed (D-26).</p>'
+                 % (*total, ext(hw_url(mass["source"], "blob"), mass["source"])))
     rows = []
     for key, cfg, title in (("A", "A1", "Configuration A1 (standard, default in every view)"), ("B", "B1", "Configuration B1 (Jetson AGX Thor)")):
         m = (mass.get("variants") or {}).get(key) or {}
-        rows.append([E(title), E(v[key]), "%d" % counts[cfg]["total"], E(kg(m.get("total_kg"))),
-                     "%.1f kg" % pay[cfg + "_kg"]])
+        limit = "%.1f kg" % pay[cfg + "_kg"]
+        if cfg == "B1" and pay.get("B1_kit_kg"):
+            limit += "; %.1f kg with the Thor option kit (on hold)" % pay["B1_kit_kg"]
+        rows.append([E(title), E(v[key]), "%d" % counts[cfg]["total"], E(kg(m.get("total_kg"))), limit])
     return ('<h3>Configurations</h3>' +
-            table(["Configuration", "Compute", "Bodies in the CAD model", "Mass", "Payload limit, both arms together"], rows) +
+            table(["Configuration", "Compute", "Bodies in the CAD model", "Mass", "Payload limit, both arms together"], rows) + basis +
             '<p class="small">The two configurations are never fitted together: no view, table row or mass total of these pages combines them. '
             'The 3D views show configuration A1; <a href="robot.html?variant=B">robot.html?variant=B</a> and '
             '<a href="exploded.html?variant=B">exploded.html?variant=B</a> show configuration B1 and draw the Thor option kit '
-            '(a proposal on hold, not part of B1) as envelopes. %s</p>' % E(pay.get("note", "")))
+            '(a proposal on hold, not part of B1) as envelopes. %s %s</p>' % (E(OPTION_NAMES), E(pay.get("note", ""))))
 
 
 def thor_kit():
@@ -135,6 +172,11 @@ def bom_summary(counts):
     labels = [("sheet", "Sheet metal bodies"), ("printed", "Printed bodies"), ("plate_or_profile", "Plates and profile bodies"),
               ("purchased", "Purchased part bodies"), ("fastener", "Fasteners"), ("harness", "Harness segments (PRELIMINARY)"), ("total", "All bodies")]
     rows = [[E(lab), "%d" % counts["A1"].get(k, 0), "%d" % counts["B1"].get(k, 0)] for k, lab in labels]
+    sched = rows_csv(os.path.join(PACK, "assembly", "fastener_schedule.csv"))
+    listed = [sum(int(r["qty_" + c]) for r in sched) for c in ("A1", "B1")]
+    fasteners = ('<p class="small">The fastener list of the BOM has %d types with %d pieces (A1) and %d pieces (B1). The row "Fasteners" also counts %d (A1) and '
+                 '%d (B1) small bodies that this list leaves out: hex keys, cable tie mounts and screws inside purchased parts.</p>'
+                 % (len(sched), *listed, counts["A1"]["fastener"] - listed[0], counts["B1"]["fastener"] - listed[1]))
 
     def made(parts):
         return table(["Part", "Name", "Revision", "Quantity", "Configuration", "State"],
@@ -143,9 +185,9 @@ def bom_summary(counts):
     files = R.get("bom_files") or []
     links = ("<p>Files: %s.</p>" % ", ".join(ext(hw_url(f["path"], "blob"), f["label"]) for f in files)) if files else ""
     return ('<h3>Parts and BOM summary</h3><p>Mechanical BOM %s: %d rows of sheet metal parts, %d rows of printed parts, %d rows of plates and profile. '
-            'The public BOM carries part number, maker, description, quantity and a link to the maker or distributor page; it carries no prices.</p>'
+            'The BOM tables of the package carry part number, maker, description, quantity and a link to the maker or distributor page; they carry no prices.</p>'
             % (E(R["rev"]), len(sheet), len(printed), len(plates)) + links +
-            table(["Bodies in the full assembly", "A1", "B1"], rows) +
+            table(["Bodies in the full assembly", "A1", "B1"], rows) + fasteners +
             '<p><b>Sheet metal parts</b></p>' + made(sheet) + '<p><b>Printed parts</b></p>' + made(printed) +
             '<p><b>Plates and profile</b></p>' + made(plates))
 
@@ -157,10 +199,12 @@ def release_status():
         n[r["state"]] = n.get(r["state"], 0) + 1
     rows = [[E(r["kind"]), E(r["part"]), E(r["revision"]), state_cell(r["state"]), E(r["change"])] for r in rev]
     extra = [[E(x["item"]), state_cell(x["state"]), E(x["why"])] for x in R.get("not_released") or []]
-    return ('<h3>Release status</h3><p>Revision table of %s: %s. States: released, preliminary (drawn, input still open) and hold '
-            '(not to be made before the named check).</p>' % (E(NAME), E(", ".join("%d %s" % (n[k], k) for k in sorted(n)))) +
-            table(["Group", "Part", "Revision", "State", "Change in this issue"], rows) +
-            ('<p><b>Preliminary or on hold, outside the revision table</b></p>' + table(["Item", "State", "Why"], extra) if extra else "") +
+    return ('<h3>Release status</h3><p>Revision table of %s: %s. States: released (this single part passed the digital checks; the release as a '
+            'whole stays interim, PRELIMINARY, not for build), preliminary (drawn, input still open) and hold (not to be made before the named '
+            'check). A made part without a row in this table is released and keeps its revision of package rev 4.5.</p>'
+            % (E(NAME), E(", ".join("%d %s" % (n[k], k) for k in sorted(n)))) +
+            table(["Group", "Part", "Revision", "State", "Change against package rev 4.5"], rows) +
+            ('<p><b>Preliminary or on hold, with the reason</b></p>' + table(["Item", "State", "Why"], extra) if extra else "") +
             '<p><b>Arm post MEC-003.</b> %s</p>' % E(R["mec003"]))
 
 
@@ -176,7 +220,8 @@ def payload():
 
 def hw_files():
     rows = [[ext(hw_url(f["path"], f.get("kind", "tree")), f["label"]), E(f.get("status", "")), E(f.get("note", ""))] for f in R.get("files") or []]
-    return ('<h3>Files in openamr-platform-hw</h3><p>%s</p>' % E(HW["note"]) + table(["File or folder", "Status", "Note"], rows))
+    return ('<h3>Files in openamr-platform-hw</h3><p>%s</p>' % E(HW["note"]) + table(["File or folder", "Status", "Note"], rows) +
+            '<p class="small">%s</p>' % E(R["role_names"]))
 
 
 def open_items():
@@ -189,7 +234,7 @@ def hardware_block():
     counts = pack_json("cad", "body_counts.json")
     verdict = ('<p><b>Verdict of the issue summary:</b> %s</p>' % E(R["verdict"])) if R.get("verdict") else ""
     body = (status_banner() +
-            '<p>%s</p>' % E(R["intro"]) + verdict + pictures() + configurations(summary, mass, counts) + thor_kit() + payload() +
+            '<p>%s</p>' % E(R["intro"]) + verdict + rulings() + pictures() + configurations(summary, mass, counts) + thor_kit() + payload() +
             bom_summary(counts) + release_status() + hw_files() + open_items())
     return block("hardware", "rev46", "Hardware %s (%s)" % (NAME, R["date"]), body)
 
@@ -258,23 +303,27 @@ def index_block():
             'Nothing has run on 2.0 hardware.</p>' % E(KEPT) +
             '<h3>What changed in the hardware since %s</h3>%s' % (E(KEPT), ul(R["changes"])) +
             '<p>Details, pictures, the release status table and the files: <a href="hardware.html#rev46">Hardware page</a>.</p>' +
-            '<h3>Hardware: open items</h3>' + ul(R["open_items"]) +
-            '<h3>Software and release</h3><p>Not read again on %s. The state of %s stands: see '
-            '<a href="progress.html#changes-14dec">what changed up to %s</a> and <a href="progress.html#next">what is next</a>.</p>'
-            % (E(SNAP), E(KEPT), E(KEPT)))
+            '<h3>Hardware: open items</h3>' + ul(R["open_items"]) + software())
     return block("index", "rev46-status", "Status: hardware %s (%s); repository audit of %s" % (NAME, R["date"], KEPT), body)
 
 
 # ---------------------------------------------------------------- robot.html, exploded.html
 def model_block(page):
     s = load_json("rev46_summary.json")
-    notes = {"robot.html": "The store video and the store pictures on this page were rendered from an earlier model and are not rendered again.",
-             "exploded.html": "The two tour videos on this page were rendered on %s from the earlier model and are not rendered again; "
-                              "the interactive view and its static picture show %s." % (KEPT, NAME)}
+    notes = R.get("media_notes") or {
+        "robot.html": "The store video and the store pictures on this page were rendered from an earlier model and are not rendered again.",
+        "exploded.html": "The two tour videos on this page were rendered on %s from the earlier model and are not rendered again; "
+                         "the interactive view and its static picture show %s." % (KEPT, NAME)}
+    limits = ""
+    if page == "robot.html":   # its readout shows the rating of one arm; the limits of the robot stand on the Hardware page
+        k = R["payload"]
+        limits = ('<p>Payload limits, both arms together: %.1f kg (A1), %.1f kg (B1), %.1f kg (B1 with the Thor option kit), see '
+                  '<a href="hardware.html#rev46">Hardware</a>.</p>' % (k["A1_kg"], k["B1_kg"], k["B1_kit_kg"]))
     body = (status_banner() +
-            '<p>The 3D model is built from the hardware %s CAD: %d components from the CAD boxes of the data pack. It shows configuration A1. '
-            '<a href="%s?variant=B">Show configuration B1 (Jetson AGX Thor)</a> · <a href="%s">show configuration A1</a>. The two are never shown together.</p>'
-            % (E(NAME), len(s["components"]), page, page) +
+            '<p>The 3D model is built from the hardware %s CAD: %d components from the CAD boxes of the data pack. The default view shows '
+            'configuration A1. With ?variant=B the view shows configuration B1 and the Thor option kit (proposal, HOLD). '
+            '<a href="%s?variant=B">Show configuration B1 (Jetson AGX Thor)</a> · <a href="%s">show configuration A1</a>. The two are never shown together. %s</p>'
+            % (E(NAME), len(s["components"]), page, page, E(OPTION_NAMES)) + limits +
             ul(["The harness is PRELIMINARY: %s" % R["harness"],
                 "Parts are boxes or shapes built from the boxes where the pack has no mesh; the platform chassis stays one mesh.",
                 "Colours follow the scheme of 14 Dec 2026; a made part without a colour rule takes its colour from the CAD.",
@@ -286,16 +335,18 @@ def model_block(page):
 def progress_block():
     body = (status_banner() +
             '<p>%s</p>' % E(R["intro"]) +
-            '<h3>Open items</h3>' + ul(R["open_items"]) +
+            '<h3>Open items</h3>' + ul(R["open_items"]) + (software() if SW else "") +
             '<p>Release status table, payload limits and files: <a href="hardware.html#rev46">Hardware page</a>. '
-            'All software rows of this page are as of %s and were not read again.</p>' % E(KEPT))
+            'All software rows of this page%s are as of %s and were not read again.</p>'
+            % (" other than the rows on %s" % E(SW["release"]) if SW else "", E(KEPT)))
     return block("progress", "rev46-progress", "Hardware: %s%s (%s)" % (NAME, ", interim" if R.get("interim") else "", R["date"]), body)
 
 
 def progress_row(s):
     """The hardware row of the gate table: date, state and gate stay, the last cell states the hardware issue."""
-    cell = ("Hardware %s of %s%s: CAD and documents. Nothing is cut, printed, assembled, powered or measured. Open: %s See the "
-            % (NAME, R["date"], ", an interim issue" if R.get("interim") else "", " ".join(x.rstrip(".") + "." for x in R["open_items"])))
+    cell = ("Hardware %s of %s%s: CAD and documents. Nothing was cut, printed, built, wired, powered or measured by the design team. The BOM tables of the package carry no prices.%s Open: %s See the "
+            % (NAME, R["date"], ", an interim issue" if R.get("interim") else "", " Next: %s." % R["next"].rstrip(".") if R.get("next") else "",
+               " ".join(x.rstrip(".") + "." for x in R["open_items"])))
     rx = re.compile(r"(<tr><td>Hardware design</td>(?:<td[^>]*>(?:(?!</td>).)*</td>){3}<td>)(?:(?!</td>).)*(</td></tr>)", re.S)
     if not rx.search(s):
         raise SystemExit("rev46_pages.py: no hardware row in the gate table of progress.html")
@@ -306,17 +357,64 @@ def progress_row(s):
 def stamp(s, page):
     """Snapshot label and the first sentences of the footer. The rest of the footer is the text of the kept snapshot."""
     s, n = re.subn(r'<span class="snap">Snapshot [^<]*</span>', '<span class="snap">Snapshot %s</span>' % SNAP, s)
-    head = ('Snapshot %s. Hardware: %s of %s (%s). Only the sections marked %s were updated on %s; all other text, the software state '
-            'included, is as of the snapshot of %s.' % (SNAP, NAME, R["date"], STATUS.rstrip("."), R["rev"], SNAP, KEPT))
+    if SW:
+        head = ('Snapshot %s. Hardware: %s of %s (%s). The sections marked %s, the rows on %s and the sentences on the owner rulings of %s were '
+                'updated on %s; all other text, the rest of the software state included, is as of the snapshot of %s.'
+                % (SNAP, NAME, R["date"], STATUS.rstrip("."), R["rev"], SW["release"], (R.get("rulings") or {}).get("date", R["date"]), SNAP, KEPT))
+    else:
+        head = ('Snapshot %s. Hardware: %s of %s (%s). Only the sections marked %s were updated on %s; all other text, the software state '
+                'included, is as of the snapshot of %s.' % (SNAP, NAME, R["date"], STATUS.rstrip("."), R["rev"], SNAP, KEPT))
     s, m = re.subn(r'(<footer class="rm-foot"><p>)Snapshot .*?(?= Software: repositories read on )', lambda x: x.group(1) + E(head), s, count=1, flags=re.S)
     if n != 1 or m != 1:
         raise SystemExit("rev46_pages.py: snapshot label or footer head not found in %s" % page)
     return s.replace("is not marked rev23 or %s is as of" % KEPT, "is not marked %s, %s or %s is as of" % (R["rev"], SNAP, KEPT))
 
 
+def section_span(s, sid, page):
+    m = re.search(r'<section\b[^>]*\bid="%s"' % re.escape(sid), s)
+    if not m:
+        raise SystemExit("rev46_pages.py: page_fixes.yaml names the section %s, which %s does not hold" % (sid, page))
+    return m.start(), s.index("</section>", m.start())
+
+
+def text_fixes(s, page):
+    """Apply page_fixes.yaml: exact old and new texts. A text that stands on the page neither as old nor as new stops the run."""
+    for f in FIXES:
+        if f["page"] != page:
+            continue
+        a, b = section_span(s, f["in"], page) if f.get("in") else (0, len(s))
+        t, old, new, want = s[a:b], f["old"], f["new"], f.get("count", 1)
+        if t.count(old) == want * new.count(old) and t.count(new) == want:
+            continue                                                       # done in an earlier run
+        if t.count(old) != want:
+            raise SystemExit("rev46_pages.py: page_fixes.yaml, %s%s: the old text stands %d times (expected %d), the new text %d times: %.90s"
+                             % (page, " #" + f["in"] if f.get("in") else "", t.count(old), want, t.count(new), old))
+        s = s[:a] + t.replace(old, new) + s[b:]
+    return s
+
+
+def file_fixes():
+    """Apply the list "files" of page_fixes.yaml to data files that build.py wrote. A file that build.py wrote again holds
+    neither text: nothing to do."""
+    n = 0
+    for f in FILE_FIXES:
+        p = os.path.join(REPO, *f["path"].split("/"))
+        with open(p, encoding="utf-8", newline="") as h:
+            t = h.read()
+        if t.count(f["old"]) == t.count(f["new"]) * f["new"].count(f["old"]):
+            continue
+        with open(p, "w", encoding="utf-8", newline="") as h:
+            h.write(t.replace(f["old"], f["new"]))
+        n += 1
+    return n
+
+
 def fixes(s, page):
-    """Sentences outside the blocks that name the hardware of the pages: the header line and the compute line of the system
-    map on index.html, and the note under the tour videos on exploded.html (the videos stay those of the earlier model)."""
+    """Sentences outside the blocks: page_fixes.yaml, the BOM rows of hardware.html that an owner decision supersedes, the
+    header line and the compute line of the system map on index.html, and the note under the tour videos on exploded.html."""
+    s = text_fixes(s, page)
+    if page == "hardware.html":
+        s = override_texts(s)
     if page == "index.html":
         line = ('<li>Hardware %s (%s%s) and the repository audit of %s are in the section <a href="#rev46-status">Status: hardware %s</a>; '
                 'the rest of this page is as of the snapshot of 8 Dec 2026.' % (E(NAME), "interim, " if R.get("interim") else "", E(R["date"]), E(KEPT), E(NAME)))
@@ -363,7 +461,8 @@ def main():
     for page in PAGES:
         with open(os.path.join(ROOT, page), "w", encoding="utf-8", newline="") as f:
             f.write(out[page])
-    print("rev46 page sections written (%s, snapshot %s): %s" % (NAME, SNAP, ", ".join(blocks[p][0] for p in PAGES)))
+    n = file_fixes()
+    print("rev46 page sections written (%s, snapshot %s): %s; %d data texts changed" % (NAME, SNAP, ", ".join(blocks[p][0] for p in PAGES), n))
 
 
 if __name__ == "__main__":

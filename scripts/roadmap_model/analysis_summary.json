@@ -1,6 +1,6 @@
 {
  "self_check": {
-  "compared": 223,
+  "compared": 230,
   "max_dev_mm": 1.675,
   "worst": [
    [
@@ -79,42 +79,42 @@
   {
    "id": "GI-012",
    "key": "interference|battery_tray / bay_can3",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-013",
    "key": "interference|battery_tray / bay_usbcan_2",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-014",
    "key": "interference|battery_tray / rear_plate",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-015",
    "key": "interference|battery_tray / rz_batcon",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-016",
    "key": "interference|battery_tray / rz_disc",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-017",
    "key": "interference|battery_tray / rz_fba",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-018",
    "key": "interference|battery_tray / rz_fbb",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-019",
    "key": "interference|battery_tray / rz_pwr017_2",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-020",
@@ -174,22 +174,27 @@
   {
    "id": "GI-032",
    "key": "tzbot|TZBOT receiver / base_plate (metal within 20 mm)",
-   "reason": "closed: receiver at the rear (owner, 2 Nov 2026)"
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
   },
   {
    "id": "GI-033",
    "key": "tzbot|TZBOT receiver / bay_plate (metal within 20 mm)",
-   "reason": "closed: receiver at the rear (owner, 2 Nov 2026)"
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
   },
   {
    "id": "GI-034",
    "key": "tzbot|TZBOT receiver / front_panel (metal within 20 mm)",
-   "reason": "closed: receiver at the rear (owner, 2 Nov 2026)"
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
   },
   {
    "id": "GI-035",
    "key": "tzbot|TZBOT receiver / lidar_support (metal within 20 mm)",
-   "reason": "closed: receiver at the rear (owner, 2 Nov 2026)"
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
+  },
+  {
+   "id": "GI-036",
+   "key": "to solve before receiver installation|TZBOT receiver / floor transmitter WCM-500-24 (charging gap)",
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
   },
   {
    "id": "GI-038",
@@ -199,47 +204,47 @@
   {
    "id": "GI-041",
    "key": "interference|battery / bay_can3",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-042",
    "key": "interference|battery / bay_usbcan_2",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-043",
    "key": "interference|battery / rear_plate",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-044",
    "key": "interference|battery / rz_batcon",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-045",
    "key": "interference|battery / rz_fba",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-046",
    "key": "interference|battery / rz_fbb",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-047",
    "key": "interference|battery / rz_pre",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-048",
    "key": "interference|battery / rz_pwr017_2",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-049",
    "key": "interference|battery_tray / rz_pre",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-050",
@@ -269,7 +274,7 @@
   {
    "id": "GI-055",
    "key": "interference|bay_usbcan_2 / rz_f0",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-056",
@@ -324,17 +329,17 @@
   {
    "id": "GI-067",
    "key": "interference|rz_f0 / rz_k1k2_1",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-068",
    "key": "interference|rz_f0 / rz_k1k2_2",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-069",
    "key": "interference|rz_f0 / rz_pre",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-075",
@@ -359,22 +364,22 @@
   {
    "id": "GI-083",
    "key": "tzbot|TZBOT receiver / electronics_bracket (metal within 20 mm)",
-   "reason": "closed: receiver at the rear (owner, 2 Nov 2026)"
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
   },
   {
    "id": "GI-084",
    "key": "tzbot|TZBOT receiver / fasteners_base (metal within 20 mm)",
-   "reason": "closed: receiver at the rear (owner, 2 Nov 2026)"
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
   },
   {
    "id": "GI-085",
    "key": "interference|base_controller / rz_k1k2_1",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-086",
    "key": "interference|base_controller / rz_k1k2_2",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-087",
@@ -384,22 +389,22 @@
   {
    "id": "GI-088",
    "key": "interference|rz_batcon / rz_f0",
-   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"
+   "reason": "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"
   },
   {
    "id": "GI-093",
    "key": "tzbot|TZBOT 2.4 GHz data link / J401 Wi-Fi (CMP-007) coexistence",
-   "reason": "closed: receiver at the rear (owner, 2 Nov 2026)"
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
   },
   {
    "id": "GI-105",
    "key": "interference|battery_cells_left / rear_plate",
-   "reason": "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"
+   "reason": "closed: the trays were moved clear of the rear plate (8 Nov 2026)"
   },
   {
    "id": "GI-106",
    "key": "interference|battery_cells_right / rear_plate",
-   "reason": "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"
+   "reason": "closed: the trays were moved clear of the rear plate (8 Nov 2026)"
   },
   {
    "id": "GI-107",
@@ -409,7 +414,7 @@
   {
    "id": "GI-108",
    "key": "interference|battery_tray_left / rear_plate",
-   "reason": "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"
+   "reason": "closed: the trays were moved clear of the rear plate (8 Nov 2026)"
   },
   {
    "id": "GI-109",
@@ -419,7 +424,7 @@
   {
    "id": "GI-110",
    "key": "interference|battery_tray_right / rear_plate",
-   "reason": "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"
+   "reason": "closed: the trays were moved clear of the rear plate (8 Nov 2026)"
   },
   {
    "id": "GI-111",
@@ -464,17 +469,17 @@
   {
    "id": "GI-121",
    "key": "to solve before receiver installation|TZBOT receiver / rear_panel (inside the 15 mm offset (metal-free margin))",
-   "reason": "closed: the receiver sits 20 mm in front of the rear panel in its 3D-printed plastic frame, so no metal is within 20 mm of its sides (owner decision 8 Nov 2026, P-03 rev20.5 item 29)"
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
   },
   {
    "id": "GI-122",
    "key": "to solve before receiver installation|TZBOT receiver / tof_mount_rear (inside the 15 mm offset (metal-free margin))",
-   "reason": "closed: the receiver sits 20 mm in front of the rear panel in its 3D-printed plastic frame, so no metal is within 20 mm of its sides (owner decision 8 Nov 2026, P-03 rev20.5 item 29)"
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
   },
   {
    "id": "GI-123",
    "key": "to solve before receiver installation|TZBOT receiver / tof_rear (inside the 15 mm offset (metal-free margin))",
-   "reason": "closed: the receiver sits 20 mm in front of the rear panel in its 3D-printed plastic frame, so no metal is within 20 mm of its sides (owner decision 8 Nov 2026, P-03 rev20.5 item 29)"
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
   },
   {
    "id": "GI-125",
@@ -539,7 +544,7 @@
   {
    "id": "GI-166",
    "key": "verify with supplier|TZBOT receiver / parts within 20 mm (non-metal)",
-   "reason": "closed: no metal within 20 mm of the receiver sides, held by a 3D-printed plastic frame (mechanical owner), and 15 mm above the receiver top (D-02, D-03, P-03 rev20.5 item 29); no part needs a supplier check"
+   "reason": "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
   },
   {
    "id": "GI-174",
@@ -646,7 +651,6 @@
     "CMP-006",
     "CMP-009",
     "CTL-009",
-    "CTL-015",
     "F-ARM-L",
     "F-ARM-R",
     "F-TRAC",
@@ -675,7 +679,6 @@
     "CMP-006",
     "CMP-009",
     "CTL-009",
-    "CTL-015",
     "F-ARM-L",
     "F-ARM-R",
     "F-TRAC",
@@ -731,14 +734,14 @@
   "lidar_plane": [
    [
     "r46_harness_a",
-    54,
+    53,
     "-180",
     "180",
     0.10753645893370305
    ],
    [
     "centre_bracket",
-    24,
+    25,
     "141",
     "181",
     0.23294294536666024
@@ -758,7 +761,7 @@
     0.26650236865739113
    ],
    [
-    "r46_deck_connectors_846",
+    "r46_deck_connectors_873",
     9,
     "-161",
     "-152",
@@ -805,119 +808,53 @@
    "within_limit": true
   }
  ],
- "tzbot": {
-  "position": {
-   "lo": [
-    -0.306,
-    -0.075,
-    0.05
+ "rear_layout": {
+  "measured": {
+   "between_supports_mm": 337.6,
+   "between_side_walls_mm": 552.1,
+   "rear_panel_to_arch_mm": 235.0,
+   "support_depth_from_rear_panel_mm": 86.3,
+   "flange_line_y": 0.193,
+   "flanges_z": [
+    [
+     0.051,
+     0.074
+    ],
+    [
+     0.191,
+     0.214
+    ]
    ],
-   "hi": [
-    -0.136,
-    0.075,
-    0.102
-   ],
-   "x_m": [
-    -0.306,
-    -0.136
-   ],
-   "status": "prepared, installed later",
-   "clearance_to_rear_bodies_mm": {
-    "rear_panel": 64.0,
-    "tof_rear": 76.7,
-    "tof_mount_rear": 20.0,
-    "ultrasonic_rear_left": 62.8,
-    "ultrasonic_rear_right": 62.9,
-    "ultrasonic_mount_rear_left": 28.3,
-    "ultrasonic_mount_rear_right": 53.9,
-    "support_rear_left": 93.8,
-    "support_rear_right": 93.8
-   },
-   "inside_metal_free_margin_mm": {}
+   "side_wall_inner_y": 0.276
   },
-  "floor_gap": {
-   "receiver_bottom_mm": 50.0,
-   "transmitter_height_mm": 52.0,
-   "gap_mm": -2.0,
-   "manual_air_gap_mm": [
-    10.0,
-    30.0
-   ],
-   "source": "TZBOT WCM-500-24 Wireless Charger Instruction Manual V2.5 (2021-09-23)",
-   "status": "prepared, installed later"
+  "pocket_free": {
+   "y_mm": 181.0,
+   "y_formula_mm": 201.0,
+   "x_mm": 235.0,
+   "x_beside_support_mm": 148.7,
+   "y_inside_flanges_mm": 98.0
   },
-  "rear_layout": {
-   "measured": {
-    "between_supports_mm": 337.6,
-    "between_side_walls_mm": 552.1,
-    "rear_panel_to_arch_mm": 235.0,
-    "support_depth_from_rear_panel_mm": 86.3,
-    "flange_line_y": 0.193,
-    "flanges_z": [
-     [
-      0.051,
-      0.074
-     ],
-     [
-      0.191,
-      0.214
-     ]
-    ],
-    "side_wall_inner_y": 0.276
-   },
-   "pocket_free": {
-    "y_mm": 181.0,
-    "y_formula_mm": 201.0,
-    "x_mm": 235.0,
-    "x_beside_support_mm": 148.7,
-    "y_inside_flanges_mm": 98.0
-   },
-   "pockets": {
-    "arrangement": "4 across (y), 130 along x",
-    "clears_flanges": false,
-    "tray_mm": [
-     136.0,
-     164.0,
-     206.0
-    ]
-   },
-   "plate": [
-    [
-     -0.366,
-     -0.09,
-     0.117
-    ],
-    [
-     -0.137,
-     0.09,
-     0.12
-    ]
-   ],
-   "margin": [
-    [
-     -0.326,
-     -0.095,
-     0.05
-    ],
-    [
-     -0.116,
-     0.095,
-     0.117
-    ]
-   ],
-   "cutout": [
-    [
-     -0.326,
-     -0.095,
-     0.052
-    ],
-    [
-     -0.116,
-     0.095,
-     0.054
-    ]
+  "pockets": {
+   "arrangement": "4 across (y), 130 along x",
+   "clears_flanges": false,
+   "tray_mm": [
+    136.0,
+    164.0,
+    206.0
    ]
-  }
+  },
+  "plate": [
+   [
+    -0.366,
+    -0.09,
+    0.117
+   ],
+   [
+    -0.137,
+    0.09,
+    0.12
+   ]
+  ]
  },
  "lift_base_plate": {
   "cases": [
@@ -936,7 +873,7 @@
      "front": -294.0
     },
     "bolt_tension_per_bolt_N": {
-     "x -0.060": 98.6,
+     "x -0.060": 98.7,
      "x +0.060": 33.3
     },
     "bolt_shear_per_bolt_N": 0.0,
@@ -1128,7 +1065,7 @@
    "arch_sheet_utilisation": 1.403
   },
   "max_column_tilt_deg": 0.283,
-  "shoulder_height_ref_m": 0.8939457748611452,
+  "shoulder_height_ref_m": 0.8939293153632669,
   "overhang": {
    "bp000": {
     "column_axis_ahead_of_front_arch_bolts_m": 0.0,
@@ -1163,7 +1100,7 @@
    "mass_kg": 36.27,
    "com_m": [
     0.4138,
-    0.0006,
+    0.0005,
     1.0793
    ],
    "arm_mass_kg_both": 12.26,
@@ -1484,11 +1421,11 @@
     "CTL-003",
     0.006,
     [
-     0.1807,
-     -0.0766,
-     0.2251
+     0.2064,
+     -0.0739,
+     0.2117
     ],
-    "deck_boards"
+    "deck_boards, can_boards"
    ],
    [
     "CTL-009",
@@ -1514,11 +1451,11 @@
     "CTL-015",
     0.006,
     [
-     0.0,
-     0.0,
-     0.2
+     0.2492,
+     -0.0693,
+     0.1894
     ],
-    ""
+    "can_boards"
    ],
    [
     "CTL-016",
@@ -1534,9 +1471,9 @@
     "CTL-017",
     0.06,
     [
-     -0.0939,
-     0.0081,
-     0.5692
+     -0.0927,
+     0.0069,
+     0.5615
     ],
     "lift_node"
    ],
@@ -2256,11 +2193,11 @@
     "CTL-003",
     0.006,
     [
-     0.1807,
-     -0.0766,
-     0.2251
+     0.2064,
+     -0.0739,
+     0.2117
     ],
-    "deck_boards"
+    "deck_boards, can_boards"
    ],
    [
     "CTL-009",
@@ -2286,11 +2223,11 @@
     "CTL-015",
     0.006,
     [
-     0.0,
-     0.0,
-     0.2
+     0.2492,
+     -0.0693,
+     0.1894
     ],
-    ""
+    "can_boards"
    ],
    [
     "CTL-016",
@@ -2306,9 +2243,9 @@
     "CTL-017",
     0.06,
     [
-     -0.0939,
-     0.0081,
-     0.5692
+     -0.0927,
+     0.0069,
+     0.5615
     ],
     "lift_node"
    ],
@@ -2946,7 +2883,7 @@
  "counts": {
   "blocker": 0,
   "major": 14,
-  "minor": 27
+  "minor": 26
  },
  "steel_chassis_kg": 21.43
 }

@@ -19,11 +19,11 @@ Run by run_all.sh after build.py. Usage: python3 scripts/roadmap_model/rev46.py 
 
 The layer keeps the internal key "rev23" in placement.json (flag of a component, the superseded block) and the page
 markers REV23: model.js, check_roadmap.py and the tests read them. Only the importer and the pack follow the revision.
-For the next issue: rebuild the pack with rev46_pack.py, update the block rev46 of facts.yaml, run run_all.sh.
+For a new package: rebuild the pack with rev46_pack.py, update the block rev46 of facts.yaml, run run_all.sh.
 
 Rules (decisions of the import, listed in the docs pull request):
 - Every imported body is drawn as its box from bodies_A1.csv and bodies_B1.csv; purchased sub-assemblies that the
-  STEP details to the solder joint (the two NUCLEO boards, the CAN transceiver) as one box.
+  STEP details to the solder joint (the two NUCLEO boards, the CAN board at the lift end) as one box.
 - Bridge ELB-01 is built from its box (deck, side legs, two front legs, flat tongue), not from a mesh.
 - A body is in A1, in B1 or in both by its name and box in the two files; configuration A1 is the default view.
   The model keeps the variant keys A and B for them.
@@ -67,21 +67,29 @@ COMPONENTS = [
      "24 V supply of the Thor in configuration B1 (envelope)."),
     ("thor_clamp", "Thor clamp bars STR-02 (configuration B1)", 4, "base", r"^Thor clamp bar STR-02", None, "STR-02",
      "Printed clamp bars that hold the Thor on the carrier CAR-01. Configuration B1 only."),
-    ("thor_option_kit", "Thor option kit: rear I/O panel RIO-01 and Wi-Fi antenna bracket WAB-01 (proposal, HOLD)", 7, "col",
-     r"^Thor option kit: (?!LFS-01-C)", None, "RIO-01, WAB-01",
-     "An option on configuration B1, a proposal on HOLD and not part of B1: rear I/O panel RIO-01 on the T-slot of the lift column with two USB-C, "
-     "one Ethernet and one DisplayPort feed-through, and the bracket WAB-01 with two external Wi-Fi antennas. Envelopes from the kit model. "
-     "The interference check of the kit is not finished: the right arm can touch the antennas."),
+    ("thor_option_kit", "Thor option kit: rear I/O panel RIO-01 and Wi-Fi antenna bracket ABB-01 (proposed, not released, HOLD)", 7, "col",
+     r"^Thor option kit: (?!LFS-01-C)", None, "RIO-01, ABB-01",
+     "An option on configuration B1, proposed, not released, on HOLD and not part of B1: rear I/O panel RIO-01 on the T-slot of the lift column with two USB-C, "
+     "one Ethernet and one DisplayPort feed-through, and the bracket ABB-01 rev A with two external Wi-Fi antennas on the left side of the column. "
+     "Envelopes from the kit model. On HOLD for four reasons: in the model the right arm touches the panel RIO-01 (OP-497); the antennas have no cable route "
+     "and no lead that fits; the kit cables do not fit the trunk, lane and riser that they share with the standard harness, so the kit cannot be built as "
+     "modelled; no second person has checked the drawing of ABB-01."),
     ("imu", "IMU", 4, "base", r"^IMU EV_ICM-42688-P", None, "IMU-001", "TDK EV_ICM-42688-P board on the control cartridge (Gate B)."),
-    ("deck_boards", "Deck boards (5 V converter, 3.3 V supply, CAN stack, LiDAR adapter, shield block, WAGO carriers)", 4, "base",
-     r"^(5 V converter RSD-60G-5|3V3 regulator|DC/DC converter Mean Well DDR-15G|CAN stack|LiDAR USB-UART|NAV-003 holder|SH shield block|WAGO 221)", None,
-     "PWR-007, PWR-032, CTL-003, NAV-003", "Boards and terminals on the control cartridge."),
+    ("can_boards", "CAN boards KAmod CAN TJA1051 on carriers CBC-01, PRELIMINARY (CAN1, CAN3 base end, CAN2)", 4, "base",
+     r"^(CAN board KAmod CAN TJA1051|CBC-01 )", None, "CTL-003, CTL-015, CTL-CAN2",
+     "Three CAN boards on the control cartridge: CAN1 to the motor driver, the base end of CAN3 to the lift, CAN2 to the battery management. Each sits on a "
+     "carrier CBC-01 rev A (printed part, PRELIMINARY), not printed before the delivered board is measured; the design team then confirms the files or issues a "
+     "new revision (OP-502)."),
+    ("deck_boards", "Deck boards (5 V converter, 3.3 V supply, LiDAR adapter, shield block, WAGO carriers)", 4, "base",
+     r"^(5 V converter RSD-60G-5|3V3 regulator|DC/DC converter Mean Well DDR-15G|LiDAR USB-UART|NAV-003 holder|SH shield block|WAGO 221)", None,
+     "PWR-007, PWR-032, NAV-003", "Boards and terminals on the control cartridge."),
     ("deck_connectors", "Deck connectors (J-PWR-L, J-RS, J-LIFT, J-FS, J-CAN1, J-IO, J-LID, J-5V, J-LDR, J-CMP)", 4, "base",
      r"^J-(PWR-L|RS|LIFT|FS|CAN1|IO|LID|5V|LDR|CMP)\b", None, "WIR-001",
      "Pluggable terminal blocks of the cartridge, the LiDAR junction and the compute feed connector (envelopes)."),
     ("breaker_block", "Breaker block -Q11 to -Q20 on bracket QB-01, PRELIMINARY", 4, "base",
      r"^(Breaker 5SY|Pin busbar|DIN rail 35 x 7\.5, 231|Component plug|Disconnect terminal block|End cover Phoenix|QB-01 )", None, "QB-01",
-     "Miniature circuit breakers of the branch circuits on their DIN rail with bracket QB-01. PRELIMINARY: drawn, waits for the input of the electrical lead."),
+     "Miniature circuit breakers of the branch circuits on their DIN rail with bracket QB-01. PRELIMINARY: drawn, waits for the input of the electrical lead. "
+     "WARNING: the charge inlet and breaker -Q17 can be live with key switch -QS1 off."),
     ("lidar_plate", "LiDAR adapter plate LDR-04", 5, "base", r"^OAMR2-LDR-04", None, "OAMR2-LDR-04",
      "Steel plate of the LiDAR on four standoffs on the tongue of the bridge."),
     ("drive_bridge", "Drive bridge ZB-01 with F-TRAC holder and brake supply", 2, "base",
@@ -112,7 +120,8 @@ COMPONENTS = [
      "Printed trays of the two 4S groups."),
     ("panel_parts", "Panel parts (key switch, charge inlet, battery switch, stop and reset buttons, LED modules, panel connectors)", 1, "base",
      r"^(Key switch|Anderson SB50|Cover of the charge inlet|3 LED RGB Module|J-FI |J-FP |J-RI |Sticker|Warning label|Battery switch -QS1|Emergency stop Schneider|RESET push button)",
-     None, "PWR-004, PWR-019", "Parts in the front and rear panels that the base CAD of 6 Dec 2026 does not carry."),
+     None, "PWR-004, PWR-019", "Parts in the front and rear panels that the base CAD of 6 Dec 2026 does not carry. "
+     "WARNING: the charge inlet and breaker -Q17 can be live with key switch -QS1 off."),
     ("panel_inserts", "Panel inserts SNS-F01 and SNS-R01 with the ToF and ultrasonic sensors", 5, "base",
      r"^(SNS-[FR]01-[AB] |TF-Luna|MaxBotix|MEC-009 )", None, "SNS-F01, SNS-R01",
      "Printed inserts of the front and rear panel with the ToF modules and ultrasonic sensors, and the base camera bracket."),
@@ -120,8 +129,10 @@ COMPONENTS = [
      "Backing plate under the arch top sheet; the lift base joint screws into it."),
     ("lift_foot_cover", "Lift foot cover LFS-01, LFS-02, LFS-03", 7, "col", r"^LFS-0[123]\b", None, "LFS-01-A, LFS-01-B, LFS-02, LFS-03",
      "Printed cover around the lift foot."),
-    ("lift_node", "Lift boxes MEC-024 with the lift controller NUCLEO-G491RE", 7, "col", r"^(MEC-024-[ABCD] |IFX007T shield)", None, "CTL-017",
-     "Printed lift boxes on the lift column with the lift controller board NUCLEO-G491RE (CAN3 node) and its shield. MEC-024-B and MEC-024-D are PRELIMINARY."),
+    ("lift_node", "Lift boxes MEC-024 with the lift controller NUCLEO-G491RE", 7, "col", r"^(MEC-024-[ABCD] |IFX007T shield|CBC-01 )", None, "CTL-017",
+     "Printed lift boxes on the lift column with the lift controller board NUCLEO-G491RE (CAN3 node), its shield and the CAN board of the lift end of CAN3 on the "
+     "carrier CBC-01. MEC-024-B, MEC-024-C, MEC-024-D and CBC-01 are PRELIMINARY. CBC-01 is not printed before the delivered board is measured; the design team "
+      "then confirms the files or issues a new revision (OP-502)."),
     ("chest_cover", "Chest cover UPR-F01 with the logo", 8, "mov", r"^UPR-F01 ", None, "UPR-F01",
      "Printed chest cover on the arm post, black, with the orange logo of the Product Owner (word above the two lower screws, emblem below)."),
 ]
@@ -131,10 +142,10 @@ PATH_UNITS = [
     ("base_controller", "Base controller NUCLEO-H723ZG", 4, "base", r"NUCLEO-H723ZG", "CTL-001", "Drive, sensors and IMU (Gate B), on the control cartridge ELP-R.",
      "NUCLEO-H723ZG (one box over its bodies)"),
     ("lift_node", None, 7, "col", r"NUCLEO-G491RE", None, None, "NUCLEO-G491RE lift controller (one box over its bodies)"),
-    ("lift_node", None, 7, "col", r"CAN transceiver SN65HVD230", None, None, "CAN transceiver SN65HVD230, CAN3 lift end (one box over its bodies)"),
+    ("lift_node", None, 7, "col", r"CAN board KAmod CAN TJA1051", None, None, "CAN board KAmod CAN TJA1051, CAN3 lift end (one box over its bodies)"),
 ]
 # a name regex that holds only inside these modules (the same purchased part sits in the chest as well)
-ONLY_IN = {"panel_parts": r"^MMP\.(01|10|11) ", "panel_inserts": r"^MMP\.(10|11) "}
+ONLY_IN = {"panel_parts": r"^MMP\.(01|10|11) ", "panel_inserts": r"^MMP\.(10|11) ", "can_boards": r"^MMP\.12 "}
 # components that an issue may not carry: no body, no component
 OPTIONAL = {"thor_option_kit", "compute_converter", "thor_clamp", "regen_resistor"}
 HARNESS_ID = "harness_prelim"
@@ -148,28 +159,46 @@ REPLACE_COMPONENTS = {"lift_node"}
 HIDE_GLB = ["lidar_support", "lidar_spacer", "compute", "base_controller", "controller_plate", "electronics_bracket",
             "driver_mount", "imu"]
 # registry components (model.js) whose geometry is gone; ids reused by imported components are replaced instead
-DROP_REGISTRY = ["lidar_support", "lidar_spacer", "controller_plate", "electronics_bracket", "driver_mount"]
+DROP_REGISTRY = ["lidar_support", "lidar_spacer", "controller_plate", "electronics_bracket", "driver_mount",
+                 "wireless_charging_receiver"]   # superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)
 # the LiDAR GLB node moves to the box of the LiDAR (frames_A1.json lidar_S3)
 GLB_PLACE = {"lidar": "lidar_S3"}
 STAGE_OFFSET = {1: [0, 0, 0.30], 2: [0, 0, -0.12], 3: [-0.25, 0, 0.30], 4: [0.10, 0, 0.42], 5: [0.18, 0, 0.36],
                 7: [0, 0, 0.12], 8: [0.18, 0, 0.10], 9: [0, 0, 0.20]}
+HARNESS_TEXT = "Harness, PRELIMINARY: cable numbers and routes of the cable route list of the package, not confirmed by the electrical lead"
 STAGE_TEXT = {
     1: "Steel deck (base), front, rear and side panels, four corner supports and the centre bracket, with the panel parts (key switch, charge inlet, battery switch, stop and reset buttons, LED modules).",
     2: "Two hub motor wheels with brakes on the wheel brackets WHB-01 and WHB-02 with the tyre guards WHB-03, four swivel castors, the motor driver under the drive bridge ZB-01.",
     3: "Rear tower TW-01 and TW-02 with the contactors K1 and K2, the safety relay with its contact fuse, the distribution rail on XB-01 (PRELIMINARY), 4 + 4 cells in two printed trays and the battery management. The stop circuit is not approved: no powered work.",
     4: "Bridge ELB-01 with the control cartridge ELP-R, the base controller and the breaker block on QB-01 (PRELIMINARY); the compute unit on the carrier CAR-01 under the deck. Configuration A1 (default): reComputer Robotics J4011. Configuration B1: Jetson AGX Thor with its converter. Never both.",
     5: "Sensors: LiDAR on the flat tongue of the bridge on its plate LDR-04, base camera, ultrasonic and ToF sensors in the panel inserts SNS-F01 and SNS-R01.",
+    9: HARNESS_TEXT + ". Lane yokes LS-01, riser duct RD-01, saddles CS-01 and the cable chain behind the lift hold them. The drawn cables stay in the place for the retracted lift.",
 }
 TOUR_MAP = {"rear_plate": "rear_tower", "rz_f0": "rear_tower_parts", "rz_fbb": "rear_tower_parts", "rz_bms": "bms",
-            "rz_pwr017": "rear_tower_parts", "rz_disc": "panel_parts", "tz_receiver": None, "battery_series_link": None,
+            "rz_pwr017": "rear_tower_parts", "rz_disc": "panel_parts", "battery_series_link": None,
+            "tz_receiver": None,   # superseded: outline of the layout of 14 Dec 2026, no wireless charging now or later
             "rz_batcon": None, "side_plates": "cartridges", "bay_usbpd": "deck_boards", "bay_pwr032": "deck_boards",
             "bay_usbhub": "deck_boards", "bay_usbcan": "deck_boards", "bay_lidar_uart": "deck_boards",
             "wheel_guards": "wheel_brackets", "ch_central": HARNESS_ID, "harness_fittings": HARNESS_ID,
             "harness_rev23": HARNESS_ID, "lower_panel": "cartridges"}
+# Captions of the tour for the model that is drawn now, by the time of their key in seconds; the other captions stay as they are.
+# A time without a key stops the script. test_roadmap_tour.py checks that no caption names a superseded component.
+TOUR_CAPTION = {
+    28.5: "Battery: 4 + 4 EVE LF105 cells (8S LiFePO4) upright in two printed side trays, joined by the series link C00 (its connector PWR-018 is on HOLD)",
+    33.5: "Compute unit (A1: Jetson Orin on the J401 carrier; B1: Jetson AGX Thor Developer Kit), base controller NUCLEO-H723ZG and IMU",
+    46: "Lift boxes on the static column: lift controller NUCLEO-G491RE in box B, one CAN board in box A",
+    50: "Rear tower, cover off: contactors K1 and K2, safety relay PNOZ s3, main fuse, distribution rail (PRELIMINARY) and braking resistor; battery switch in the rear panel",
+    54: "Rear section: manual charging only, through the SB50 inlet in the rear panel; the battery management unit on edge in its holder at the right battery tray",
+    58.5: HARNESS_TEXT,
+    65: "Front bay: control cartridge with base controller, IMU and three CAN boards, breaker block, computer. The USB hub sits in the lift-top enclosure",
+    71.5: "All lift and upper-body cables enter from the rear: one cable chain behind the lift (lift retracted). " + HARNESS_TEXT,
+    73.5: "Lift moving up to the top of its 350 mm stroke: the chain rolls over its 75 mm radius. The drawn cables stay in the place for the retracted lift",
+    79.5: "Lift extended: the second E-stop, button up, in the lid of the box on the moving adapter plate (in hardware rev 4.6 the lift-top enclosure; drawn from the CAD of 6 Dec 2026)",
+}
 LABELS = {"electronics_bridge": "Bridge ELB-01", "cartridges": "Cartridge ELP-R, carrier CAR-01",
           "compute": "Compute (A1: J4011; B1: Thor)", "compute_converter": "RSD-300B-24 (configuration B1)",
           "thor_clamp": "Thor clamp bars (configuration B1)", "thor_option_kit": "Thor option kit (proposal, HOLD)",
-          "deck_boards": "Deck boards", "deck_connectors": "Deck connectors", "breaker_block": "Breaker block, PRELIMINARY",
+          "can_boards": "CAN boards, PRELIMINARY", "deck_boards": "Deck boards", "deck_connectors": "Deck connectors", "breaker_block": "Breaker block, PRELIMINARY",
           "lidar_plate": "LiDAR plate LDR-04", "drive_bridge": "Drive bridge ZB-01", "lane_parts": "Lane yokes, riser duct",
           "wheel_brackets": "Wheel brackets", "rear_tower": "Rear tower", "contactors": "Contactors K1, K2",
           "safety_relay": "Safety relay PNOZ s3", "distribution_rail": "Distribution rail, PRELIMINARY",
@@ -235,7 +264,7 @@ def colour_of(r, rules):
         if re.match(r"^#[0-9a-f]{6}$", r.get("colour") or ""):
             return r["colour"], "step colour"
         return PLATE, "plate"
-    if re.search(r"NUCLEO|J401|IMU|RSD-60|regulator|CAN stack|USB-UART|IFX007T|transceiver", name):
+    if re.search(r"NUCLEO|J401|IMU|RSD-60|regulator|CAN board|USB-UART|IFX007T", name):
         return BOARD, "purchased"
     return PURCHASED, "purchased"
 
@@ -417,12 +446,14 @@ def logo():
 
 
 def write_lists():
-    """cable_list_rev46.csv: the PRELIMINARY cables of both configurations (harness.py over the pack lists)."""
+    """cable_list_rev46.csv: the PRELIMINARY cables of both configurations (harness.py over the pack lists). Route lengths, no
+    cut lengths (rev46_pack.py, ROUTE_COLUMN)."""
     from harness import preliminary_cables
+    from rev46_pack import CABLE_HEAD
     rows = preliminary_cables(PACK, configs=(CFG["A"], CFG["B"]))
     for r in rows:
         r["variant"] = {"A and B": "A1 and B1", "A": "A1", "B": "B1"}[r["variant"]]
-    cols = ["cable", "variant", "status", "description", "cable_type", "od_mm", "class", "from", "to", "route_mm", "cut_mm"]
+    cols = ["cable", "variant", "status"] + CABLE_HEAD[1:]
     with open(os.path.join(MODEL, "cable_list_rev46.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
@@ -434,6 +465,33 @@ def write_lists():
         with open(os.path.join(MODEL, "fastener_schedule.csv"), "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerows(data)
     return rows
+
+
+BOM_TEXT = {"part": "Component / assembly", "part_number": "Model / order code"}   # columns of bom_coverage.csv: keys of the page rows
+
+
+def refresh_bom_text(rows):
+    """Text columns of bom_coverage.csv from their sources: the PARTS rows of hardware.html (component, part number) with the
+    texts that an owner decision supersedes (PAGE_OVERRIDE in bom717f.py, which rev46_pages.py writes on the page later in the
+    same run) and bom_map.yaml (geometry source and the reason of a line that is not drawn). build.py writes the file; this
+    step keeps its texts true between two runs of build.py."""
+    import yaml
+    from bom717f import PAGE_OVERRIDE
+    from frames import REPO
+    with open(os.path.join(REPO, "docs", "assets", "roadmap", "hardware.html"), encoding="utf-8") as f:
+        page = f.read()
+    parts = json.JSONDecoder().raw_decode(page, page.index("var PARTS=") + 10)[0]
+    with open(os.path.join(HERE, "bom_map.yaml"), encoding="utf-8") as f:
+        bmap = yaml.safe_load(f)
+    for r in rows:
+        p, m = dict(parts.get(r["id"]) or {}, **PAGE_OVERRIDE.get(r["id"], {})), bmap.get(r["id"]) or {}
+        for col, key in BOM_TEXT.items():
+            if p.get(key) is not None:
+                r[col] = p[key][:90] if col == "part_number" else p[key]
+        if r["geometry_source"] and m.get("geo"):
+            r["geometry_source"] = m["geo"]
+        if r["reason_not_drawn"] and m.get("reason"):
+            r["reason_not_drawn"] = m["reason"]
 
 
 def patch_bom_coverage(comps, gone, rel):
@@ -449,6 +507,8 @@ def patch_bom_coverage(comps, gone, rel):
             by_bom.setdefault(b, []).append(c["id"])
     changed = 0
     src = "%s %s CAD (%s)" % (rel["rev"], rel["issue"], rel["date"])
+    base = {c["id"] for c in comps if "Configuration B1 only" not in c.get("label", "")}
+    refresh_bom_text(rows)
     for r in rows:
         mc = [x.strip() for x in r["model_component"].split(",") if x.strip()]
         new = [x for x in mc if x not in gone]
@@ -457,10 +517,14 @@ def patch_bom_coverage(comps, gone, rel):
         if new != mc:
             changed += 1
             r["model_component"] = ", ".join(new)
-            r["position_source"] = src if new else r["position_source"]
-            if not new:
-                r["drawn"] = "n"
-                r["reason_not_drawn"] = "its drawn part was replaced by the hardware import; no imported body carries this BOM row"
+        placed = r["class"] != "not drawn"   # bom_map.yaml: a row that names another part than the drawn one stays "not drawn"
+        if placed and set(new) & {c["id"] for c in comps}:   # the sources of an imported row follow the issue at every run
+            r["position_source"], r["geometry_source"] = src, "box of the body in the full assembly STEP"
+        if placed and r["id"] in by_bom and set(by_bom[r["id"]]) & base:
+            r["drawn"], r["reason_not_drawn"] = "y", ""
+        elif not new and (mc or r["reason_not_drawn"].startswith("its drawn part was replaced")):
+            r["drawn"] = "n"
+            r["reason_not_drawn"] = "its drawn part was replaced by the hardware import; no imported body carries this BOM row"
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
@@ -576,7 +640,13 @@ def main():
                 out.append(h)
         return list(dict.fromkeys(out))
 
+    times = [k["t"] for k in E["tour"]["keys"]]
+    lost = [t for t in TOUR_CAPTION if times.count(t) != 1]
+    if lost:
+        raise SystemExit("rev46.py: TOUR_CAPTION names times without one key of the tour: %s" % lost)
     for k in E["tour"]["keys"]:
+        if k["t"] in TOUR_CAPTION:
+            k["caption"] = TOUR_CAPTION[k["t"]]
         for w in ("hide", "labels", "focus"):   # tour keys of earlier layouts point at the imported component that replaces the part
             if w in k:
                 k[w] = remap(k[w])

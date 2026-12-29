@@ -9,18 +9,17 @@ const BASE = process.argv[2] || 'http://localhost:8765/';
 const OUT = process.argv[3] || path.join(__dirname, '..', '..', 'evidence', '2026-11-02-roadmap-update');
 const ONLY = process.argv[4] || '';
 const BAY = ['bay_plate', 'compute', 'base_controller', 'bay_din', 'bay_ddr240', 'bay_rsd60', 'bay_rsd100', 'bay_fbc', 'bay_usbhub', 'lidar_support', 'lidar'];
-const REAR = ['battery_cells', 'battery_tray', 'rear_plate', 'rz_f0', 'rz_k1k2', 'rz_pre', 'rz_kchg', 'rz_fchg', 'rz_fba', 'rz_pwr017', 'rz_disc', 'rz_sb50', 'tz_receiver', 'battery_series_link', 'rz_batcon'];
+const REAR = ['battery_cells', 'battery_tray', 'rear_plate', 'rz_f0', 'rz_k1k2', 'rz_pre', 'rz_kchg', 'rz_fchg', 'rz_fba', 'rz_pwr017', 'rz_disc', 'rz_sb50', 'battery_series_link', 'rz_batcon'];
 const LIFT = ['lift_stop_sensors', 'lift_sensor_brackets', 'flag_rod', 'rod_corner_bracket', 'lift_flag'];
 const SHOTS = [
   // front bay, one layout (A2)
   {name: 'front_bay_top', hideUpper: 2, k: {frame: BAY, az: -90, el: 89, zoom: 1.55, c: 1, labels: ['compute', 'bay_ddr240', 'bay_din', 'bay_rsd100', 'bay_fbc', 'bay_usbhub'], caption: 'Front bay, one layout (A2): top view, cover off'}},
   {name: 'front_bay_side_section', hideUpper: true, k: {frame: ['bay_plate', 'compute', 'bay_ddr240', 'lidar'], az: -90, el: 0, zoom: 0.95, c: 1, labels: ['bay_ddr240', 'compute', 'lidar', 'bay_rsd100'], caption: 'Front bay: side view (cutaway), plate on the base sheet, second tier'}},
   {name: 'front_bay_opened', k: {frame: 'base', az: -35, el: 32, zoom: 0.95, b: 1, labels: ['compute', 'bay_ddr240', 'bay_din', 'battery_cells', 'rear_plate'], caption: 'Opened base: front bay and rear section'}},
-  // rear section (A1): receiver prepared at the rear panel, cells in the side pockets, power plate above
+  // rear section (A1), layout of 14 Dec 2026 and earlier: cells in the side pockets, power plate
   {name: 'rear_section_top', hideUpper: 2, k: {frame: REAR, az: 90, el: 89, zoom: 1.4, c: 1, names: true, labels: ['battery_cells', 'battery_tray', 'rz_batcon', 'rz_fba', 'rz_f0', 'rz_k1k2', 'rz_disc'], caption: 'Rear section (A9): two trays, PWR-018 on the 8S link, power plate; FB-B and the BMS not placed (GI-080)'}},
-  {name: 'rear_section_side', hideUpper: 2, hideParts: ['battery_cells_right', 'battery_tray_right', 'side_panel_right', 'hub_motor_wheel_right', 'support_rear_right', 'ultrasonic_rear_right', 'ultrasonic_mount_rear_right'], k: {frame: REAR, az: -90, el: 4, zoom: 1.3, c: 1, names: true, labels: ['battery_cells', 'battery_series_link', 'rz_batcon', 'rear_plate', 'tz_receiver'], caption: 'Rear section, side section from the right, right tray hidden (A9): trays, 8S link with PWR-018 above the power plate; FB-B and the BMS not placed (GI-080)'}},
+  {name: 'rear_section_side', hideUpper: 2, hideParts: ['battery_cells_right', 'battery_tray_right', 'side_panel_right', 'hub_motor_wheel_right', 'support_rear_right', 'ultrasonic_rear_right', 'ultrasonic_mount_rear_right'], k: {frame: REAR, az: -90, el: 4, zoom: 1.3, c: 1, names: true, labels: ['battery_cells', 'battery_series_link', 'rz_batcon', 'rear_plate'], caption: 'Rear section, side section from the right, right tray hidden (A9): trays, 8S link with PWR-018 above the power plate; FB-B and the BMS not placed (GI-080)'}},
   {name: 'rear_section_3d', hideUpper: true, k: {frame: REAR, az: 150, el: 35, zoom: 1.15, c: 1, labels: ['battery_cells', 'battery_tray', 'rear_plate', 'battery_series_link', 'rz_batcon'], caption: 'Rear section (A9): two removable trays joined by PWR-018 on the 8S series link'}},
-  {name: 'tzbot_receiver_below', k: {frame: ['tz_receiver', 'tz_metal_free_zone', 'base_cutout', 'tof_rear'], az: 120, el: -25, zoom: 1.6, labels: ['tz_receiver', 'base_cutout', 'tz_metal_free_zone', 'tof_rear'], caption: 'TZBOT WCM-500-24 receiver prepared at the rear panel (installed later): from below, with the 20 mm margin'}},
   // second E-stop on the adapter plate (A5), Getac portrait and light (A3), ZED (A4)
   // lift stop sensors on the column rear face, flag rod under the adapter-plate rear extension (A6)
   {name: 'lift_rear_L1000', k: {frame: LIFT, az: 230, el: 12, zoom: 1.2, names: true, labels: ['lift_stop_sensors', 'lift_flag', 'flag_rod', 'adapter_plate', 'rod_corner_bracket'], caption: 'Lift rear face at L1000 (A6): sensors, flag, rod, plate rear extension'}},

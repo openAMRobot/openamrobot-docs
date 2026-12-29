@@ -1,5 +1,5 @@
 {
- "pack": "Hardware rev 4.6 issue 6 (26 Dec 2026)",
+ "pack": "Hardware rev 4.6 issue 7 (28 Dec 2026)",
  "components": {
   "electronics_bridge": {
    "parts": 1,
@@ -40,6 +40,12 @@
   },
   "imu": {
    "parts": 1,
+   "variants": [
+    "AB"
+   ]
+  },
+  "can_boards": {
+   "parts": 6,
    "variants": [
     "AB"
    ]
@@ -165,7 +171,7 @@
    ]
   },
   "lift_node": {
-   "parts": 10,
+   "parts": 11,
    "variants": [
     "AB"
    ]
@@ -323,27 +329,35 @@
   "lidar_spacer",
   "controller_plate",
   "electronics_bracket",
-  "driver_mount"
+  "driver_mount",
+  "wireless_charging_receiver"
  ],
  "own_parts_without_finish_rule": [
+  "BMS cap clips rev B, pair (printed PETG orange, finger tabs)",
+  "BMS front cap rev C (printed PETG orange, rim 8 mm, ears 5 mm with gussets)",
+  "CBC-01 rev A CAN board carrier (printed PETG black, PRELIMINARY: deck 50 x 19 x 3, four column holes dia 4.3, two NOMINAL board holes dia 2.6, drill at the positions measured on the delivered unit)",
+  "Cable saddle CS-01 rev C (printed PETG orange, 22 x 12 x 11, heat-set insert M4, tunnel for one cable tie)",
+  "Carrier CAR-01 rev D, compute (printed PETG orange, one flat piece 140 x 244; reComputer fixed from below with 4 x M3 into its own nuts; Thor against a stop rim under two clamp bars; 2 tie eyes for C34)",
   "HSB-01 rev C resistor bracket (steel 2.0, inside radius 1.5, two bends; carries and spreads the heat of the regen resistor HS100; 3 holes 3.4 for screws M3 through the existing holes dia 4.0 of the front flange of the right rear support; 4 rivet nuts M4)",
   "MEC-009 base camera bracket rev C (printed PETG, Orbbec Gemini 336L on its back pattern 2 x M4 on 95.0, between the lugs of SNS-F01-A and SNS-F01-B)",
   "MEC-024-C shield retainer rev A (frame 106 x 53.6 x 3 on two posts of lift box B; two rails over the header rows of the IFX007T shield with stops 50 long, 0.3 above the assumed board face; 2 countersinks dia 6.6 x 90 deg for ISO 10642 M3; key hole dia 6 over the upper fixing screw of the box)",
   "MEC-024-D terminal frame rev A (plate 80 x 34 x 3 over the row of five PTFIX blocks of lift box B; window 60 x 19 over the wire entries; label rail 9.5 wide; 2 countersinks dia 6.6 x 90 deg for ISO 10642 M3)",
+  "NAV-003 holder rev D (printed PETG orange, 2 x M4 countersunk into the deck rivet nuts, 2 cable-tie slots for the adapter)",
   "QB-01 rev B bracket for the breaker rail, PRELIMINARY with the breaker block, decision E-5 (steel 1.2, inside radius 1.5, one bend, blank 226.0 x 89.8; foot on the BASE-01 floor on three existing holes dia 4.5 at X 150 Z 122, X 142 Z 165.6 and X 150 Z 232, screws ISO 7380-1 M4 x 10 from below with nuts; flange X 158.3..159.5 with 2 holes dia 4.5 for the rail screws)",
+  "Thor clamp bar STR-02 rev C (printed PETG orange, one piece, band 20 x 10, two legs 12.1 x 20 with a foot each, all edges R2, 2 x M4 x 20 into the carrier inserts; foam strip under the band)",
   "XB-01 rev D bracket for the DIN rail of the distribution block -X1 (steel 2.0, inside radius 1.5, two bends, blank 350.1 x 162.0; plate X 12.2..14.2 with 4 holes dia 6.15, the middle of the band 6.1 +0.1/0, countersunk 90 degrees to dia 7.5 on the front face, for 4 rivet nuts M4 set from the front: DIN rail at Y 148, Z -50 and Z 50, cable tie mounts at Y 208, Z -45 and Z 45; two cheeks on the outer faces of the ZB-01 legs, 4 holes dia 7.7 over the M4 rivet nut heads; fitted from the front before the front electronics module and before the rail is screwed on: in at fitted height, 44 up, 90 back, 44 down)"
  ],
  "bom_rows_repointed": 0,
  "a_only": [
-  "r46_compute_1802",
+  "r46_compute_1859",
   "r46_harness_a"
  ],
  "b_only": [
-  "r46_compute_b1758",
+  "r46_compute_b1785",
   "r46_compute_converter",
   "r46_harness_b",
-  "r46_thor_clamp_b1808",
-  "r46_thor_clamp_b1809",
+  "r46_thor_clamp_b1865",
+  "r46_thor_clamp_b1866",
   "r46_thor_option_kit_b90000",
   "r46_thor_option_kit_b90001",
   "r46_thor_option_kit_b90002",

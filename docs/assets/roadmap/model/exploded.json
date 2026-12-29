@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "about": "Exploded and opened-base offsets (metres, robot frame: x forward, y left, z up), build-stage membership, short labels, view settings and the guided-tour keyframes for docs/assets/roadmap/exploded.html, keyed by the component ids of model/model.js and their GLB node or part ids. offsets: Explode robot; open: Open the base. Offsets move whole parts; no geometry changes. Checked by scripts/check_roadmap.py.",
- "stages_note": "Subsystem grouping for orientation. Not an assembly instruction; the 2.0 assembly guide is in preparation.",
+ "stages_note": "Subsystem grouping for orientation. Not an assembly instruction. The assembly guide rev 4.6 is part of the hardware package in openamr-platform-hw (interim, PRELIMINARY, not for build; step 35 on HOLD).",
  "stages": [
   {
    "n": 1,
@@ -42,7 +42,7 @@
   {
    "n": 7,
    "title": "Lift column and adapter plate",
-   "text": "The lift base plate on the centre-frame arch, the DOLD Hexalift V4 column (a primitive with the dimensions of the CAD of 6 Dec 2026: 520 mm retracted, 350 mm stroke) with the two printed lift electronics boxes on its rear face, and the 10 mm adapter plate rev G on the lift top (425 x 100 mm, top face 834 mm above the floor) with the junction box, lengthened by 60 mm to the arm post (owner decision of 8 Dec 2026; the CAD of 6 Dec 2026 shows the shorter box). The second E-stop sits in the junction box lid, button up. Adapter plate, junction box, boxes and chain supports are meshes from the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026). All lift and upper-body cables enter from the rear, through the cable chain behind the lift; the cable channels beside the lift of the 9 Nov 2026 snapshot are cancelled (owner decision of 7 Dec 2026). The lift stop sensors and the flag rod of the 9 Nov 2026 snapshot are removed. The lift has no fixed stop points: its position comes from the Hall sensors, and limit switches sit at the top and bottom end positions (owner decision of 8 Dec 2026). The wiring of the Hall inputs is on hold until the supplier confirms the interface.",
+   "text": "The lift base plate on the centre-frame arch, the DOLD Hexalift V4 column (a primitive with the dimensions of the CAD of 6 Dec 2026: 520 mm retracted, 350 mm stroke) with the two printed lift electronics boxes on its rear face, and the 10 mm adapter plate MEC-004 on the lift top (425 x 100 mm, top face 834 mm above the floor; rev L in hardware rev 4.6 issue 7, drawn with the shape of rev G; its joint to the lift is not confirmed until the maker of the lift has answered six questions, OP-503 to OP-508) with the junction box, lengthened by 60 mm to the arm post (owner decision of 8 Dec 2026; the CAD of 6 Dec 2026 shows the shorter box). The second E-stop sits in the junction box lid, button up. Adapter plate, junction box, boxes and chain supports are meshes from the CAD of 6 Dec 2026 (owner decision of 7 Dec 2026). All lift and upper-body cables enter from the rear, through the cable chain behind the lift; the cable channels beside the lift of the 9 Nov 2026 snapshot are cancelled (owner decision of 7 Dec 2026). The lift stop sensors and the flag rod of the 9 Nov 2026 snapshot are removed. The lift has no fixed stop points: its position comes from the Hall sensors, and limit switches sit at the top and bottom end positions (owner decision of 8 Dec 2026). The wiring of the Hall inputs is on hold until the supplier confirms the interface.",
    "frame": [
     "lift_base_plate",
     "lift_column",
@@ -54,7 +54,7 @@
   {
    "n": 8,
    "title": "Arm post and arms",
-   "text": "The 60 x 60 arm post on the adapter plate (owner decision of 7 Dec 2026; the CAD of 6 Dec 2026 still shows 60 x 120; a changed CAD is requested and none was issued when read on 8 Dec 2026), the two OpenArm 2.0 arms on its side faces with the arm axis 990 mm above the floor when the lift is retracted, the camera yoke and cradle on the post top with the head camera envelope 30 degrees down, and the camera and light housing on the post front face. On the rear face of the post: the cable duct, with the two screen pockets and the tablet envelope on it. The duct is fixed to the rear face of the post (owner decision of 7 Dec 2026), so these parts are drawn 60 mm ahead of their place in the CAD of 6 Dec 2026.",
+   "text": "The 60 x 60 arm post on the adapter plate (MEC-003 rev D in hardware rev 4.6: released by calculation, awaiting physical validation), the two OpenArm 2.0 arms on its side faces with the arm axis 990 mm above the floor when the lift is retracted, the camera yoke and cradle on the post top with the head camera envelope 30 degrees down, and the camera and light housing on the post front face. On the rear face of the post: the cable duct, with the two screen pockets and the tablet envelope on it. The duct is fixed to the rear face of the post (owner decision of 7 Dec 2026), so these parts are drawn 60 mm ahead of their place in the CAD of 6 Dec 2026.",
    "frame": [
     "arm_profile",
     "openarm",
@@ -66,7 +66,7 @@
   {
    "n": 9,
    "title": "Harness",
-   "text": "The routed cables of the base harness, coloured by domain, with the tie bases, grommets, CAN terminations, the lift cable chain and the drawn fasteners. The lift and upper-body cables are not drawn: cable route at the rear as in the CAD; not routed in this model. Proposed by the roadmap model; cable_list.csv gives each route. Cables to parts that are not placed yet (FB-A, the stop relays) are listed there and not drawn.",
+   "text": "Harness, PRELIMINARY: cable numbers and routes of the cable route list of the package, not confirmed by the electrical lead. Lane yokes LS-01, riser duct RD-01, saddles CS-01 and the cable chain behind the lift hold them. The drawn cables stay in the place for the retracted lift.",
    "frame": "base"
   }
  ],
@@ -288,10 +288,6 @@
      0
     ]
    }
-  },
-  "wireless_charging_receiver": {
-   "stage": 3,
-   "offsets": {}
   },
   "lidar": {
    "stage": 5,
@@ -708,42 +704,47 @@
   "lift_node": {
    "stage": 7,
    "offsets": {
-    "r46_lift_node_2160": [
+    "r46_lift_node_2149": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2161": [
+    "r46_lift_node_2221": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2163": [
+    "r46_lift_node_2222": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2164": [
+    "r46_lift_node_2224": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2165": [
+    "r46_lift_node_2225": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2166": [
+    "r46_lift_node_2226": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2167": [
+    "r46_lift_node_2227": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2168": [
+    "r46_lift_node_2228": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_lift_node_2229": [
      0,
      0,
      0.12
@@ -938,24 +939,24 @@
   "cartridges": {
    "stage": 4,
    "offsets": {
-    "r46_cartridges_818": [
+    "r46_cartridges_821": [
      0.1,
      0,
      0.42
     ],
-    "r46_cartridges_828": [
+    "r46_cartridges_831": [
      0.1,
      0,
      0.42
     ]
    },
    "open": {
-    "r46_cartridges_818": [
+    "r46_cartridges_821": [
      0,
      0,
      0.1
     ],
-    "r46_cartridges_828": [
+    "r46_cartridges_831": [
      0,
      0,
      0.1
@@ -965,24 +966,24 @@
   "compute": {
    "stage": 4,
    "offsets": {
-    "r46_compute_1802": [
+    "r46_compute_1859": [
      0.1,
      0,
      0.42
     ],
-    "r46_compute_b1758": [
+    "r46_compute_b1785": [
      0.1,
      0,
      0.42
     ]
    },
    "open": {
-    "r46_compute_1802": [
+    "r46_compute_1859": [
      0,
      0,
      0.1
     ],
-    "r46_compute_b1758": [
+    "r46_compute_b1785": [
      0,
      0,
      0.1
@@ -1048,47 +1049,47 @@
      0,
      0.42
     ],
-    "r46_deck_boards_822": [
+    "r46_deck_boards_825": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_857": [
+    "r46_deck_boards_884": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_858": [
+    "r46_deck_boards_885": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_1777": [
+    "r46_deck_boards_1816": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_1805": [
+    "r46_deck_boards_1862": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_1806": [
+    "r46_deck_boards_1863": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_1807": [
+    "r46_deck_boards_1864": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_3446": [
+    "r46_deck_boards_3519": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_3447": [
+    "r46_deck_boards_3520": [
      0.1,
      0,
      0.42
@@ -1100,47 +1101,47 @@
      0,
      0.1
     ],
-    "r46_deck_boards_822": [
+    "r46_deck_boards_825": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_857": [
+    "r46_deck_boards_884": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_858": [
+    "r46_deck_boards_885": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_1777": [
+    "r46_deck_boards_1816": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_1805": [
+    "r46_deck_boards_1862": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_1806": [
+    "r46_deck_boards_1863": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_1807": [
+    "r46_deck_boards_1864": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_3446": [
+    "r46_deck_boards_3519": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_3447": [
+    "r46_deck_boards_3520": [
      0,
      0,
      0.1
@@ -1150,124 +1151,124 @@
   "deck_connectors": {
    "stage": 4,
    "offsets": {
-    "r46_deck_connectors_845": [
+    "r46_deck_connectors_872": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_connectors_846": [
+    "r46_deck_connectors_873": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_connectors_847": [
+    "r46_deck_connectors_874": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_connectors_848": [
+    "r46_deck_connectors_875": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_connectors_849": [
+    "r46_deck_connectors_876": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_connectors_850": [
+    "r46_deck_connectors_877": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_connectors_851": [
+    "r46_deck_connectors_878": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_connectors_852": [
+    "r46_deck_connectors_879": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_connectors_853": [
+    "r46_deck_connectors_880": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_connectors_854": [
+    "r46_deck_connectors_881": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_connectors_855": [
+    "r46_deck_connectors_882": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_connectors_856": [
+    "r46_deck_connectors_883": [
      0.1,
      0,
      0.42
     ]
    },
    "open": {
-    "r46_deck_connectors_845": [
+    "r46_deck_connectors_872": [
      0,
      0,
      0.1
     ],
-    "r46_deck_connectors_846": [
+    "r46_deck_connectors_873": [
      0,
      0,
      0.1
     ],
-    "r46_deck_connectors_847": [
+    "r46_deck_connectors_874": [
      0,
      0,
      0.1
     ],
-    "r46_deck_connectors_848": [
+    "r46_deck_connectors_875": [
      0,
      0,
      0.1
     ],
-    "r46_deck_connectors_849": [
+    "r46_deck_connectors_876": [
      0,
      0,
      0.1
     ],
-    "r46_deck_connectors_850": [
+    "r46_deck_connectors_877": [
      0,
      0,
      0.1
     ],
-    "r46_deck_connectors_851": [
+    "r46_deck_connectors_878": [
      0,
      0,
      0.1
     ],
-    "r46_deck_connectors_852": [
+    "r46_deck_connectors_879": [
      0,
      0,
      0.1
     ],
-    "r46_deck_connectors_853": [
+    "r46_deck_connectors_880": [
      0,
      0,
      0.1
     ],
-    "r46_deck_connectors_854": [
+    "r46_deck_connectors_881": [
      0,
      0,
      0.1
     ],
-    "r46_deck_connectors_855": [
+    "r46_deck_connectors_882": [
      0,
      0,
      0.1
     ],
-    "r46_deck_connectors_856": [
+    "r46_deck_connectors_883": [
      0,
      0,
      0.1
@@ -1299,7 +1300,7 @@
      0,
      -0.12
     ],
-    "r46_drive_bridge_1822": [
+    "r46_drive_bridge_1885": [
      0,
      0,
      -0.12
@@ -1311,7 +1312,7 @@
      0,
      0.1
     ],
-    "r46_drive_bridge_1822": [
+    "r46_drive_bridge_1885": [
      0,
      0,
      0.1
@@ -1321,32 +1322,32 @@
   "lane_parts": {
    "stage": 9,
    "offsets": {
-    "r46_lane_parts_816": [
+    "r46_lane_parts_819": [
      0,
      0,
      0.2
     ],
-    "r46_lane_parts_817": [
+    "r46_lane_parts_820": [
      0,
      0,
      0.2
     ],
-    "r46_lane_parts_2013": [
+    "r46_lane_parts_2073": [
      0,
      0,
      0.2
     ],
-    "r46_lane_parts_2014": [
+    "r46_lane_parts_2074": [
      0,
      0,
      0.2
     ],
-    "r46_lane_parts_2015": [
+    "r46_lane_parts_2075": [
      0,
      0,
      0.2
     ],
-    "r46_lane_parts_2021": [
+    "r46_lane_parts_2081": [
      0,
      0,
      0.2
@@ -1423,34 +1424,34 @@
   "rear_tower": {
    "stage": 3,
    "offsets": {
-    "r46_rear_tower_2056": [
+    "r46_rear_tower_2116": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_2075": [
+    "r46_rear_tower_2135": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_2076": [
+    "r46_rear_tower_2136": [
      -0.25,
      0,
      0.3
     ]
    },
    "open": {
-    "r46_rear_tower_2056": [
+    "r46_rear_tower_2116": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_2075": [
+    "r46_rear_tower_2135": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_2076": [
+    "r46_rear_tower_2136": [
      0,
      0,
      0.1
@@ -1485,22 +1486,22 @@
      0,
      0.3
     ],
-    "r46_rear_tower_parts_2046": [
+    "r46_rear_tower_parts_2106": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_parts_2047": [
+    "r46_rear_tower_parts_2107": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_parts_2048": [
+    "r46_rear_tower_parts_2108": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_parts_2049": [
+    "r46_rear_tower_parts_2109": [
      -0.25,
      0,
      0.3
@@ -1532,22 +1533,22 @@
      0,
      0.1
     ],
-    "r46_rear_tower_parts_2046": [
+    "r46_rear_tower_parts_2106": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_parts_2047": [
+    "r46_rear_tower_parts_2107": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_parts_2048": [
+    "r46_rear_tower_parts_2108": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_parts_2049": [
+    "r46_rear_tower_parts_2109": [
      0,
      0,
      0.1
@@ -1758,47 +1759,47 @@
   "lift_foot_cover": {
    "stage": 7,
    "offsets": {
-    "r46_lift_foot_cover_2147": [
+    "r46_lift_foot_cover_2208": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2148": [
+    "r46_lift_foot_cover_2209": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2149": [
+    "r46_lift_foot_cover_2210": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2150": [
+    "r46_lift_foot_cover_2211": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2151": [
+    "r46_lift_foot_cover_2212": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2152": [
+    "r46_lift_foot_cover_2213": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2153": [
+    "r46_lift_foot_cover_2214": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2154": [
+    "r46_lift_foot_cover_2215": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2155": [
+    "r46_lift_foot_cover_2216": [
      0,
      0,
      0.12
@@ -1818,24 +1819,24 @@
   "thor_clamp": {
    "stage": 4,
    "offsets": {
-    "r46_thor_clamp_b1808": [
+    "r46_thor_clamp_b1865": [
      0.1,
      0,
      0.42
     ],
-    "r46_thor_clamp_b1809": [
+    "r46_thor_clamp_b1866": [
      0.1,
      0,
      0.42
     ]
    },
    "open": {
-    "r46_thor_clamp_b1808": [
+    "r46_thor_clamp_b1865": [
      0,
      0,
      0.1
     ],
-    "r46_thor_clamp_b1809": [
+    "r46_thor_clamp_b1866": [
      0,
      0,
      0.1
@@ -1900,17 +1901,7 @@
      0,
      0.42
     ],
-    "r46_breaker_block_819": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_breaker_block_820": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_breaker_block_821": [
+    "r46_breaker_block_822": [
      0.1,
      0,
      0.42
@@ -1925,27 +1916,37 @@
      0,
      0.42
     ],
-    "r46_breaker_block_825": [
-     0.1,
-     0,
-     0.42
-    ],
     "r46_breaker_block_826": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_831": [
+    "r46_breaker_block_827": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_1761": [
+    "r46_breaker_block_828": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_1762": [
+    "r46_breaker_block_829": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_breaker_block_834": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_breaker_block_1794": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_breaker_block_1795": [
      0.1,
      0,
      0.42
@@ -2007,17 +2008,7 @@
      0,
      0.1
     ],
-    "r46_breaker_block_819": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_breaker_block_820": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_breaker_block_821": [
+    "r46_breaker_block_822": [
      0,
      0,
      0.1
@@ -2032,27 +2023,37 @@
      0,
      0.1
     ],
-    "r46_breaker_block_825": [
-     0,
-     0,
-     0.1
-    ],
     "r46_breaker_block_826": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_831": [
+    "r46_breaker_block_827": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_1761": [
+    "r46_breaker_block_828": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_1762": [
+    "r46_breaker_block_829": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_breaker_block_834": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_breaker_block_1794": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_breaker_block_1795": [
      0,
      0,
      0.1
@@ -2523,6 +2524,73 @@
      0.12
     ]
    }
+  },
+  "can_boards": {
+   "stage": 4,
+   "offsets": {
+    "r46_can_boards_813": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_can_boards_814": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_can_boards_815": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_can_boards_816": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_can_boards_817": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_can_boards_818": [
+     0.1,
+     0,
+     0.42
+    ]
+   },
+   "open": {
+    "r46_can_boards_813": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_can_boards_814": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_can_boards_815": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_can_boards_816": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_can_boards_817": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_can_boards_818": [
+     0,
+     0,
+     0.1
+    ]
+   }
   }
  },
  "labels": {
@@ -2571,7 +2639,8 @@
   "regen_resistor": "Regen resistor",
   "panel_inserts": "Panel inserts, sensors",
   "harness_prelim": "Harness, PRELIMINARY",
-  "thor_option_kit": "Thor option kit (proposal, HOLD)"
+  "thor_option_kit": "Thor option kit (proposal, HOLD)",
+  "can_boards": "CAN boards, PRELIMINARY"
  },
  "views": {
   "about": "open_base: the opened base (cover and flanges lifted and faded, panels out, internal components raised for reading; not assembly positions; the upper body is hidden). cutaway: opacity of the closing parts.",
@@ -2736,7 +2805,7 @@
      "battery_cells",
      "battery_tray"
     ],
-    "caption": "Battery: 4 + 4 EVE LF105 cells (8S LiFePO4) upright in two removable side trays, joined by the keyed connector PWR-018"
+    "caption": "Battery: 4 + 4 EVE LF105 cells (8S LiFePO4) upright in two printed side trays, joined by the series link C00 (its connector PWR-018 is on HOLD)"
    },
    {
     "t": 31,
@@ -2784,7 +2853,7 @@
      "base_controller",
      "imu"
     ],
-    "caption": "Jetson Orin NX 8 GB compute unit, NUCLEO-H723ZG base controller and IMU"
+    "caption": "Compute unit (A1: Jetson Orin on the J401 carrier; B1: Jetson AGX Thor Developer Kit), base controller NUCLEO-H723ZG and IMU"
    },
    {
     "t": 36,
@@ -2899,7 +2968,7 @@
    },
    {
     "az": 70,
-    "caption": "Lift controller CTL-017 on the static column (position not confirmed). The lift stop sensors and the flag rod of the 9 Nov snapshot are removed; lift referencing is not released",
+    "caption": "Lift boxes on the static column: lift controller NUCLEO-G491RE in box B, one CAN board in box A",
     "frame": [
      "lift_column",
      "lift_node"
@@ -2935,7 +3004,7 @@
    {
     "az": 145,
     "el": 42,
-    "caption": "Rear power bay, cover off: F0 at the plate front and FB-B on its shelf, as proposed on 2 Nov 2026; the on/off switch (lockable disconnect) at the centre of the rear panel. FB-A, the stop relays K1 and K2 and the precharge parts of BOM 7.17-F are not placed yet",
+    "caption": "Rear tower, cover off: contactors K1 and K2, safety relay PNOZ s3, main fuse, distribution rail (PRELIMINARY) and braking resistor; battery switch in the rear panel",
     "frame": [
      "rear_tower",
      "rear_tower_parts",
@@ -2992,7 +3061,7 @@
    {
     "az": -125,
     "el": 16,
-    "caption": "Space reserved at the rear panel for a later wireless charging receiver (none fitted on the current robots; manual charging through the SB50 connector); the battery management unit on edge in the right side gap",
+    "caption": "Rear section: manual charging only, through the SB50 inlet in the rear panel; the battery management unit on edge in its holder at the right battery tray",
     "frame": [
      "rear_tower",
      "rear_tower_parts",
@@ -3054,7 +3123,7 @@
     "az": -38,
     "el": 55,
     "zoom": 0.95,
-    "caption": "Base harness, cover off: power corridor on the robot's left, signal corridor on its right, covered central channels over the drive section. Cables to parts that are not placed yet are listed, not drawn",
+    "caption": "Harness, PRELIMINARY: cable numbers and routes of the cable route list of the package, not confirmed by the electrical lead",
     "frame": "base",
     "hide": [
      "cover",
@@ -3102,7 +3171,7 @@
    {
     "az": -15,
     "el": 58,
-    "caption": "Front bay side zones: on the robot's left the USB-PD supply and the 3.3 V regulator, on its right the USB hub, the USB-CAN-FD adapters and the LiDAR UART adapter",
+    "caption": "Front bay: control cartridge with base controller, IMU and three CAN boards, breaker block, computer. The USB hub sits in the lift-top enclosure",
     "frame": [
      "cartridges",
      "deck_boards"
@@ -3148,7 +3217,7 @@
    },
    {
     "az": 205,
-    "caption": "All lift and upper-body cables enter from the rear: one cable chain behind the lift, on the chain supports of the CAD of 6 Dec 2026 (lift retracted). The cables are not routed in this model",
+    "caption": "All lift and upper-body cables enter from the rear: one cable chain behind the lift (lift retracted). Harness, PRELIMINARY: cable numbers and routes of the cable route list of the package, not confirmed by the electrical lead",
     "frame": [
      "lift_column",
      "lift_energy_chain",
@@ -3169,7 +3238,7 @@
    },
    {
     "az": 210,
-    "caption": "Lift moving up to the top of its 350 mm stroke: the chain rolls over its 75 mm radius",
+    "caption": "Lift moving up to the top of its 350 mm stroke: the chain rolls over its 75 mm radius. The drawn cables stay in the place for the retracted lift",
     "frame": [
      "lift_column",
      "lift_energy_chain",
@@ -3233,7 +3302,7 @@
    {
     "az": 100,
     "lift": 0.35,
-    "caption": "Lift extended: the second E-stop in the lid of the junction box on the moving adapter plate, button up (its site is marked pending in BOM 7.17-F)",
+    "caption": "Lift extended: the second E-stop, button up, in the lid of the box on the moving adapter plate (in hardware rev 4.6 the lift-top enclosure; drawn from the CAD of 6 Dec 2026)",
     "frame": [
      "second_estop",
      "adapter_plate"
@@ -3299,6 +3368,7 @@
   "battery_tray",
   "bms",
   "breaker_block",
+  "can_boards",
   "cartridges",
   "chest_cover",
   "compute",

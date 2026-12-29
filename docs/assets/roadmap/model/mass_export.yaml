@@ -221,7 +221,7 @@ groups:
           - 0.0
           source: estimate
         - bom: CMP-001
-          component: r46_compute_1802
+          component: r46_compute_1859
           mass_kg: 0.1
           com_m:
           - 0.205
@@ -233,7 +233,7 @@ groups:
           - 0.066
           source: estimate
         - bom: CMP-001
-          component: r46_compute_b1758
+          component: r46_compute_b1785
           mass_kg: 0.15
           com_m:
           - 0.2112
@@ -245,7 +245,7 @@ groups:
           - 0.057
           source: estimate
         - bom: CMP-002
-          component: r46_compute_1802
+          component: r46_compute_1859
           mass_kg: 0.08
           com_m:
           - 0.205
@@ -257,7 +257,7 @@ groups:
           - 0.066
           source: estimate
         - bom: CMP-002
-          component: r46_compute_b1758
+          component: r46_compute_b1785
           mass_kg: 0.12
           com_m:
           - 0.2112
@@ -269,7 +269,7 @@ groups:
           - 0.057
           source: estimate
         - bom: CMP-003
-          component: r46_compute_1802
+          component: r46_compute_1859
           mass_kg: 0.003
           com_m:
           - 0.205
@@ -281,7 +281,7 @@ groups:
           - 0.066
           source: estimate
         - bom: CMP-003
-          component: r46_compute_b1758
+          component: r46_compute_b1785
           mass_kg: 0.005
           com_m:
           - 0.2112
@@ -293,7 +293,7 @@ groups:
           - 0.057
           source: estimate
         - bom: CMP-005
-          component: r46_compute_1802
+          component: r46_compute_1859
           mass_kg: 0.06
           com_m:
           - 0.205
@@ -305,7 +305,7 @@ groups:
           - 0.066
           source: estimate
         - bom: CMP-005
-          component: r46_compute_b1758
+          component: r46_compute_b1785
           mass_kg: 0.09
           com_m:
           - 0.2112
@@ -329,7 +329,7 @@ groups:
           - 0.0
           source: estimate
         - bom: CMP-007
-          component: r46_compute_1802
+          component: r46_compute_1859
           mass_kg: 0.008
           com_m:
           - 0.205
@@ -341,7 +341,7 @@ groups:
           - 0.066
           source: estimate
         - bom: CMP-007
-          component: r46_compute_b1758
+          component: r46_compute_b1785
           mass_kg: 0.012
           com_m:
           - 0.2112
@@ -389,8 +389,8 @@ groups:
           - 0.025
           source: estimate from the catalogue class
         - bom: CTL-003
-          component: r46_deck_boards_822
-          mass_kg: 0.002
+          component: r46_deck_boards_825
+          mass_kg: 0.001
           com_m:
           - 0.1943
           - -0.2132
@@ -401,7 +401,7 @@ groups:
           - 0.09
           source: estimate from the catalogue class
         - bom: CTL-003
-          component: r46_deck_boards_857
+          component: r46_deck_boards_884
           mass_kg: 0.0
           com_m:
           - 0.275
@@ -413,7 +413,7 @@ groups:
           - 0.012
           source: estimate from the catalogue class
         - bom: CTL-003
-          component: r46_deck_boards_858
+          component: r46_deck_boards_885
           mass_kg: 0.0
           com_m:
           - 0.275
@@ -425,7 +425,7 @@ groups:
           - 0.005
           source: estimate from the catalogue class
         - bom: CTL-003
-          component: r46_deck_boards_1777
+          component: r46_deck_boards_1816
           mass_kg: 0.0
           com_m:
           - 0.254
@@ -437,7 +437,7 @@ groups:
           - 0.029
           source: estimate from the catalogue class
         - bom: CTL-003
-          component: r46_deck_boards_1805
+          component: r46_deck_boards_1862
           mass_kg: 0.0
           com_m:
           - 0.2275
@@ -449,7 +449,7 @@ groups:
           - 0.014
           source: estimate from the catalogue class
         - bom: CTL-003
-          component: r46_deck_boards_1806
+          component: r46_deck_boards_1863
           mass_kg: 0.0
           com_m:
           - 0.2275
@@ -461,7 +461,7 @@ groups:
           - 0.014
           source: estimate from the catalogue class
         - bom: CTL-003
-          component: r46_deck_boards_1807
+          component: r46_deck_boards_1864
           mass_kg: 0.0
           com_m:
           - 0.2275
@@ -473,7 +473,7 @@ groups:
           - 0.014
           source: estimate from the catalogue class
         - bom: CTL-003
-          component: r46_deck_boards_3446
+          component: r46_deck_boards_3519
           mass_kg: 0.0
           com_m:
           - -0.0721
@@ -485,7 +485,7 @@ groups:
           - 0.008
           source: estimate from the catalogue class
         - bom: CTL-003
-          component: r46_deck_boards_3447
+          component: r46_deck_boards_3520
           mass_kg: 0.0
           com_m:
           - -0.0721
@@ -495,6 +495,78 @@ groups:
           - 0.018
           - 0.03
           - 0.008
+          source: estimate from the catalogue class
+        - bom: CTL-003
+          component: r46_can_boards_813
+          mass_kg: 0.0
+          com_m:
+          - 0.2145
+          - -0.076
+          - 0.188
+          size_m:
+          - 0.019
+          - 0.032
+          - 0.002
+          source: estimate from the catalogue class
+        - bom: CTL-003
+          component: r46_can_boards_814
+          mass_kg: 0.0
+          com_m:
+          - 0.265
+          - -0.0855
+          - 0.2
+          size_m:
+          - 0.032
+          - 0.019
+          - 0.002
+          source: estimate from the catalogue class
+        - bom: CTL-003
+          component: r46_can_boards_815
+          mass_kg: 0.0
+          com_m:
+          - 0.268
+          - -0.0465
+          - 0.188
+          size_m:
+          - 0.032
+          - 0.019
+          - 0.002
+          source: estimate from the catalogue class
+        - bom: CTL-003
+          component: r46_can_boards_816
+          mass_kg: 0.0
+          com_m:
+          - 0.2145
+          - -0.076
+          - 0.1827
+          size_m:
+          - 0.019
+          - 0.05
+          - 0.003
+          source: estimate from the catalogue class
+        - bom: CTL-003
+          component: r46_can_boards_817
+          mass_kg: 0.0
+          com_m:
+          - 0.265
+          - -0.0855
+          - 0.1947
+          size_m:
+          - 0.05
+          - 0.019
+          - 0.003
+          source: estimate from the catalogue class
+        - bom: CTL-003
+          component: r46_can_boards_818
+          mass_kg: 0.0
+          com_m:
+          - 0.268
+          - -0.0465
+          - 0.1827
+          size_m:
+          - 0.05
+          - 0.019
+          - 0.003
           source: estimate from the catalogue class
         - bom: CTL-009
           component: ''
@@ -521,16 +593,76 @@ groups:
           - 0.0
           source: estimate
         - bom: CTL-015
-          component: ''
-          mass_kg: 0.006
+          component: r46_can_boards_813
+          mass_kg: 0.001
           com_m:
-          - 0.0
-          - 0.0
+          - 0.2145
+          - -0.076
+          - 0.188
+          size_m:
+          - 0.019
+          - 0.032
+          - 0.002
+          source: estimate
+        - bom: CTL-015
+          component: r46_can_boards_814
+          mass_kg: 0.001
+          com_m:
+          - 0.265
+          - -0.0855
           - 0.2
           size_m:
-          - 0.0
-          - 0.0
-          - 0.0
+          - 0.032
+          - 0.019
+          - 0.002
+          source: estimate
+        - bom: CTL-015
+          component: r46_can_boards_815
+          mass_kg: 0.001
+          com_m:
+          - 0.268
+          - -0.0465
+          - 0.188
+          size_m:
+          - 0.032
+          - 0.019
+          - 0.002
+          source: estimate
+        - bom: CTL-015
+          component: r46_can_boards_816
+          mass_kg: 0.001
+          com_m:
+          - 0.2145
+          - -0.076
+          - 0.1827
+          size_m:
+          - 0.019
+          - 0.05
+          - 0.003
+          source: estimate
+        - bom: CTL-015
+          component: r46_can_boards_817
+          mass_kg: 0.001
+          com_m:
+          - 0.265
+          - -0.0855
+          - 0.1947
+          size_m:
+          - 0.05
+          - 0.019
+          - 0.003
+          source: estimate
+        - bom: CTL-015
+          component: r46_can_boards_818
+          mass_kg: 0.001
+          com_m:
+          - 0.268
+          - -0.0465
+          - 0.1827
+          size_m:
+          - 0.05
+          - 0.019
+          - 0.003
           source: estimate
         - bom: CTL-016
           component: harness
@@ -799,7 +931,7 @@ groups:
           - 0.025
           source: estimate
         - bom: NAV-003
-          component: r46_deck_boards_822
+          component: r46_deck_boards_825
           mass_kg: 0.003
           com_m:
           - 0.1943
@@ -811,7 +943,7 @@ groups:
           - 0.09
           source: estimate
         - bom: NAV-003
-          component: r46_deck_boards_857
+          component: r46_deck_boards_884
           mass_kg: 0.0
           com_m:
           - 0.275
@@ -823,7 +955,7 @@ groups:
           - 0.012
           source: estimate
         - bom: NAV-003
-          component: r46_deck_boards_858
+          component: r46_deck_boards_885
           mass_kg: 0.0
           com_m:
           - 0.275
@@ -835,7 +967,7 @@ groups:
           - 0.005
           source: estimate
         - bom: NAV-003
-          component: r46_deck_boards_1777
+          component: r46_deck_boards_1816
           mass_kg: 0.0
           com_m:
           - 0.254
@@ -847,7 +979,7 @@ groups:
           - 0.029
           source: estimate
         - bom: NAV-003
-          component: r46_deck_boards_1805
+          component: r46_deck_boards_1862
           mass_kg: 0.0
           com_m:
           - 0.2275
@@ -859,7 +991,7 @@ groups:
           - 0.014
           source: estimate
         - bom: NAV-003
-          component: r46_deck_boards_1806
+          component: r46_deck_boards_1863
           mass_kg: 0.0
           com_m:
           - 0.2275
@@ -871,7 +1003,7 @@ groups:
           - 0.014
           source: estimate
         - bom: NAV-003
-          component: r46_deck_boards_1807
+          component: r46_deck_boards_1864
           mass_kg: 0.0
           com_m:
           - 0.2275
@@ -883,7 +1015,7 @@ groups:
           - 0.014
           source: estimate
         - bom: NAV-003
-          component: r46_deck_boards_3446
+          component: r46_deck_boards_3519
           mass_kg: 0.0
           com_m:
           - -0.0721
@@ -895,7 +1027,7 @@ groups:
           - 0.008
           source: estimate
         - bom: NAV-003
-          component: r46_deck_boards_3447
+          component: r46_deck_boards_3520
           mass_kg: 0.0
           com_m:
           - -0.0721
@@ -1003,7 +1135,7 @@ groups:
           - 0.048
           source: estimate from the catalogue class
         - bom: PWR-003
-          component: r46_rear_tower_parts_2046
+          component: r46_rear_tower_parts_2106
           mass_kg: 0.005
           com_m:
           - -0.323
@@ -1015,7 +1147,7 @@ groups:
           - 0.102
           source: estimate from the catalogue class
         - bom: PWR-003
-          component: r46_rear_tower_parts_2047
+          component: r46_rear_tower_parts_2107
           mass_kg: 0.006
           com_m:
           - -0.3365
@@ -1027,7 +1159,7 @@ groups:
           - 0.097
           source: estimate from the catalogue class
         - bom: PWR-003
-          component: r46_rear_tower_parts_2048
+          component: r46_rear_tower_parts_2108
           mass_kg: 0.003
           com_m:
           - -0.323
@@ -1039,7 +1171,7 @@ groups:
           - 0.051
           source: estimate from the catalogue class
         - bom: PWR-003
-          component: r46_rear_tower_parts_2049
+          component: r46_rear_tower_parts_2109
           mass_kg: 0.003
           com_m:
           - -0.3365
@@ -1231,7 +1363,7 @@ groups:
           - 0.025
           source: estimate from the catalogue class
         - bom: PWR-007
-          component: r46_deck_boards_822
+          component: r46_deck_boards_825
           mass_kg: 0.08
           com_m:
           - 0.1943
@@ -1243,7 +1375,7 @@ groups:
           - 0.09
           source: estimate from the catalogue class
         - bom: PWR-007
-          component: r46_deck_boards_857
+          component: r46_deck_boards_884
           mass_kg: 0.01
           com_m:
           - 0.275
@@ -1255,7 +1387,7 @@ groups:
           - 0.012
           source: estimate from the catalogue class
         - bom: PWR-007
-          component: r46_deck_boards_858
+          component: r46_deck_boards_885
           mass_kg: 0.007
           com_m:
           - 0.275
@@ -1267,7 +1399,7 @@ groups:
           - 0.005
           source: estimate from the catalogue class
         - bom: PWR-007
-          component: r46_deck_boards_1777
+          component: r46_deck_boards_1816
           mass_kg: 0.008
           com_m:
           - 0.254
@@ -1279,7 +1411,7 @@ groups:
           - 0.029
           source: estimate from the catalogue class
         - bom: PWR-007
-          component: r46_deck_boards_1805
+          component: r46_deck_boards_1862
           mass_kg: 0.009
           com_m:
           - 0.2275
@@ -1291,7 +1423,7 @@ groups:
           - 0.014
           source: estimate from the catalogue class
         - bom: PWR-007
-          component: r46_deck_boards_1806
+          component: r46_deck_boards_1863
           mass_kg: 0.009
           com_m:
           - 0.2275
@@ -1303,7 +1435,7 @@ groups:
           - 0.014
           source: estimate from the catalogue class
         - bom: PWR-007
-          component: r46_deck_boards_1807
+          component: r46_deck_boards_1864
           mass_kg: 0.009
           com_m:
           - 0.2275
@@ -1315,7 +1447,7 @@ groups:
           - 0.014
           source: estimate from the catalogue class
         - bom: PWR-007
-          component: r46_deck_boards_3446
+          component: r46_deck_boards_3519
           mass_kg: 0.004
           com_m:
           - -0.0721
@@ -1327,7 +1459,7 @@ groups:
           - 0.008
           source: estimate from the catalogue class
         - bom: PWR-007
-          component: r46_deck_boards_3447
+          component: r46_deck_boards_3520
           mass_kg: 0.004
           com_m:
           - -0.0721
@@ -1411,7 +1543,7 @@ groups:
           - 0.048
           source: estimate
         - bom: PWR-017
-          component: r46_rear_tower_parts_2046
+          component: r46_rear_tower_parts_2106
           mass_kg: 0.007
           com_m:
           - -0.323
@@ -1423,7 +1555,7 @@ groups:
           - 0.102
           source: estimate
         - bom: PWR-017
-          component: r46_rear_tower_parts_2047
+          component: r46_rear_tower_parts_2107
           mass_kg: 0.008
           com_m:
           - -0.3365
@@ -1435,7 +1567,7 @@ groups:
           - 0.097
           source: estimate
         - bom: PWR-017
-          component: r46_rear_tower_parts_2048
+          component: r46_rear_tower_parts_2108
           mass_kg: 0.004
           com_m:
           - -0.323
@@ -1447,7 +1579,7 @@ groups:
           - 0.051
           source: estimate
         - bom: PWR-017
-          component: r46_rear_tower_parts_2049
+          component: r46_rear_tower_parts_2109
           mass_kg: 0.004
           com_m:
           - -0.3365
@@ -1699,7 +1831,7 @@ groups:
           - 0.048
           source: estimate from the catalogue class
         - bom: PWR-022
-          component: r46_rear_tower_parts_2046
+          component: r46_rear_tower_parts_2106
           mass_kg: 0.001
           com_m:
           - -0.323
@@ -1711,7 +1843,7 @@ groups:
           - 0.102
           source: estimate from the catalogue class
         - bom: PWR-022
-          component: r46_rear_tower_parts_2047
+          component: r46_rear_tower_parts_2107
           mass_kg: 0.001
           com_m:
           - -0.3365
@@ -1723,7 +1855,7 @@ groups:
           - 0.097
           source: estimate from the catalogue class
         - bom: PWR-022
-          component: r46_rear_tower_parts_2048
+          component: r46_rear_tower_parts_2108
           mass_kg: 0.0
           com_m:
           - -0.323
@@ -1735,7 +1867,7 @@ groups:
           - 0.051
           source: estimate from the catalogue class
         - bom: PWR-022
-          component: r46_rear_tower_parts_2049
+          component: r46_rear_tower_parts_2109
           mass_kg: 0.0
           com_m:
           - -0.3365
@@ -2239,7 +2371,7 @@ groups:
           - 0.025
           source: estimate from the catalogue class
         - bom: PWR-032
-          component: r46_deck_boards_822
+          component: r46_deck_boards_825
           mass_kg: 0.001
           com_m:
           - 0.1943
@@ -2251,7 +2383,7 @@ groups:
           - 0.09
           source: estimate from the catalogue class
         - bom: PWR-032
-          component: r46_deck_boards_857
+          component: r46_deck_boards_884
           mass_kg: 0.0
           com_m:
           - 0.275
@@ -2263,7 +2395,7 @@ groups:
           - 0.012
           source: estimate from the catalogue class
         - bom: PWR-032
-          component: r46_deck_boards_858
+          component: r46_deck_boards_885
           mass_kg: 0.0
           com_m:
           - 0.275
@@ -2275,7 +2407,7 @@ groups:
           - 0.005
           source: estimate from the catalogue class
         - bom: PWR-032
-          component: r46_deck_boards_1777
+          component: r46_deck_boards_1816
           mass_kg: 0.0
           com_m:
           - 0.254
@@ -2287,7 +2419,7 @@ groups:
           - 0.029
           source: estimate from the catalogue class
         - bom: PWR-032
-          component: r46_deck_boards_1805
+          component: r46_deck_boards_1862
           mass_kg: 0.0
           com_m:
           - 0.2275
@@ -2299,7 +2431,7 @@ groups:
           - 0.014
           source: estimate from the catalogue class
         - bom: PWR-032
-          component: r46_deck_boards_1806
+          component: r46_deck_boards_1863
           mass_kg: 0.0
           com_m:
           - 0.2275
@@ -2311,7 +2443,7 @@ groups:
           - 0.014
           source: estimate from the catalogue class
         - bom: PWR-032
-          component: r46_deck_boards_1807
+          component: r46_deck_boards_1864
           mass_kg: 0.0
           com_m:
           - 0.2275
@@ -2323,7 +2455,7 @@ groups:
           - 0.014
           source: estimate from the catalogue class
         - bom: PWR-032
-          component: r46_deck_boards_3446
+          component: r46_deck_boards_3519
           mass_kg: 0.0
           com_m:
           - -0.0721
@@ -2335,7 +2467,7 @@ groups:
           - 0.008
           source: estimate from the catalogue class
         - bom: PWR-032
-          component: r46_deck_boards_3447
+          component: r46_deck_boards_3520
           mass_kg: 0.0
           com_m:
           - -0.0721
@@ -2442,15 +2574,15 @@ groups:
           - 0.582
           - 0.165
           source: chassis volume x 7850 (CAD)
-        mass_kg: 51.994
+        mass_kg: 51.993
         com_m:
         - -0.0639
         - -0.0052
         - 0.0705
         inertia_kgm2:
-          ixx: 1.423407
-          iyy: 2.217394
-          izz: 3.280325
+          ixx: 1.423383
+          iyy: 2.217887
+          izz: 3.280809
         inertia_note: sum of the component boxes (uniform density) about the link centre of mass, by the parallel-axis theorem; products of inertia not given
         link_origin_m:
         - 0.0
@@ -2837,13 +2969,13 @@ groups:
           component: lift_node
           mass_kg: 0.06
           com_m:
-          - -0.0939
-          - 0.0081
-          - 0.5692
+          - -0.0927
+          - 0.0069
+          - 0.5615
           size_m:
-          - 0.002
-          - 0.053
-          - 0.069
+          - 0.003
+          - 0.019
+          - 0.05
           source: estimate
         - bom: LFT-008
           component: lift_foot_screws
@@ -2874,12 +3006,12 @@ groups:
         mass_kg: 8.982
         com_m:
         - -0.001
-        - 0.0001
-        - 0.1287
+        - 0.0
+        - 0.1286
         inertia_kgm2:
-          ixx: 0.185863
-          iyy: 0.227456
-          izz: 0.046972
+          ixx: 0.185716
+          iyy: 0.2273
+          izz: 0.046937
         inertia_note: sum of the component boxes (uniform density) about the link centre of mass, by the parallel-axis theorem; products of inertia not given
         link_origin_m:
         - 0.06

@@ -92,7 +92,7 @@ owner accepts it in the issue. No dates are given.
 | Item | Issue | Owner | Acceptance criterion |
 |---|---|---|---|
 | Jetson Orin NX, arm64 build | [upperbody 38](https://github.com/openAMRobot/openamr-upperbody-sw/issues/38) | to assign | the supported profile builds on arm64; the benchmark in the issue is recorded |
-| STM32H723 firmware and the bench towards v2.0.0 | none yet | to assign | the bench gates are recorded with wheels off the ground first and the hardwired stop chain tested on its own record. v2.0.0 is planned for 18 December 2026, only if this evidence exists |
+| STM32H723 firmware and the bench towards v2.0.0 | none yet | to assign | the bench gates are recorded with wheels off the ground first and the hardwired stop chain tested on its own record. v2.0.0 target: 22 January 2027 (at the latest 29 January 2027), only if this evidence exists |
 
 ## Hardware integration
 

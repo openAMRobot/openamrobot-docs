@@ -1,21 +1,21 @@
 {
  "A1": {
-  "fastener": 943,
-  "purchased": 2325,
+  "fastener": 1025,
+  "printed": 57,
+  "purchased": 2311,
   "sheet": 28,
-  "printed": 47,
-  "harness": 178,
+  "harness": 175,
   "plate_or_profile": 5,
-  "total": 3526
+  "total": 3601
  },
  "B1": {
-  "fastener": 951,
-  "purchased": 2328,
+  "fastener": 1033,
+  "printed": 59,
+  "purchased": 2312,
   "sheet": 28,
-  "printed": 47,
-  "harness": 174,
+  "harness": 167,
   "plate_or_profile": 5,
-  "total": 3533
+  "total": 3604
  },
  "Thor option kit (proposal, HOLD)": {
   "total": 36,

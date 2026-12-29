@@ -20,12 +20,14 @@ Sheet metal parts,TW-01 Tower frame (sheet metal),J,released,drawing only
 Sheet metal parts,TW-02 Rear wall with deck (sheet metal),K,released,drawing only
 Sheet metal parts,XB-01 Distribution block bracket (sheet metal),D,preliminary,flat pattern changed
 Sheet metal parts,ZB-01 Drive bridge (sheet metal),K,released,drawing only
+Plates,MEC-004 Adapter plate (plate),L,released,cut or printed part changed
 Plates,MEC-019 Lift base plate (plate),G,released,cut or printed part changed
 Printed parts,ARM-011-2 camera cradle (printed),F,released,cut or printed part changed
+Printed parts,CBC-01 CAN board carrier (printed),A,preliminary,new
 Printed parts,CS-01 Cable saddle (printed),C,released,cut or printed part changed
-Printed parts,ELP-R control cartridge (printed),9,released,cut or printed part changed
+Printed parts,ELP-R control cartridge (printed),10,released,cut or printed part changed
 Printed parts,MEC-009 base camera bracket (printed),C,released,cut or printed part changed
-Printed parts,MEC-024-A lift box body (printed),S,released,cut or printed part changed
+Printed parts,MEC-024-A lift box body (printed),T,released,cut or printed part changed
 Printed parts,MEC-024-B lift box body (printed),S,preliminary,cut or printed part changed
 Printed parts,MEC-024-B lift box lid (printed),N,preliminary,cut or printed part changed
 Printed parts,MEC-024-C shield retainer (printed),A,preliminary,new

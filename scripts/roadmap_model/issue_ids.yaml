@@ -3,7 +3,6 @@
 ids:
   "arm reach|Getac ZX80 at shoulder height / arms": GI-002
   "decided fix, CAD pending|Rear side pockets / side panel return flanges": GI-025
-  "to solve before receiver installation|TZBOT receiver / floor transmitter WCM-500-24 (charging gap)": GI-036
   "fit|K1/K2 option A GX11CAC fit": GI-037
   "harness|Lift energy chain over the stroke": GI-039
   "interference|Left tote wall / sensors S1, S2": GI-040
@@ -22,7 +21,7 @@ ids:
   "services|Front bay plates removal with the cover off": GI-091
   "services|Lift base plate removal and cover opening": GI-092
   "arm reach|Second E-stop on the adapter plate (A5)": GI-104
-  "layout|Jetson Orin NX on Robotics 104 position (A2)": GI-119
+  "layout|Jetson on the J401 carrier, position (A2)": GI-119
   "services|Disconnect handle and SB50 access": GI-124
   "verify|Rear power module layout (rear_power.py) / catalogue outlines": GI-165
   "harness|No compliant harness route: CBL-P41": GI-167
@@ -53,14 +52,14 @@ closed:
   GI-009: {key: "fit|K1/K2 option B Siemens 3RT2 size S3 fit", reason: "closed: K1/K2 are GX11CAC only (P-03 rev20.4; electrical owner, docs #68, 3 Nov 2026); the Siemens fallback is dropped for this layout"}
   GI-010: {key: "interference|Flag rod LFT-004 / adapter plate MEC-004 footprint", reason: "closed: the flag rod sits under the rear extension of the one-piece adapter plate (A6)"}
   GI-011: {key: "interference|MEC-019 bp050 front bolts / LiDAR support MMP.07", reason: "no longer reported by the analysis"}
-  GI-012: {key: "interference|battery_tray / bay_can3", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-013: {key: "interference|battery_tray / bay_usbcan_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-014: {key: "interference|battery_tray / rear_plate", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-015: {key: "interference|battery_tray / rz_batcon", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-016: {key: "interference|battery_tray / rz_disc", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-017: {key: "interference|battery_tray / rz_fba", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-018: {key: "interference|battery_tray / rz_fbb", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-019: {key: "interference|battery_tray / rz_pwr017_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
+  GI-012: {key: "interference|battery_tray / bay_can3", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-013: {key: "interference|battery_tray / bay_usbcan_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-014: {key: "interference|battery_tray / rear_plate", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-015: {key: "interference|battery_tray / rz_batcon", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-016: {key: "interference|battery_tray / rz_disc", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-017: {key: "interference|battery_tray / rz_fba", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-018: {key: "interference|battery_tray / rz_fbb", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-019: {key: "interference|battery_tray / rz_pwr017_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
   GI-020: {key: "interference|getac pocket portrait / arm_profile", reason: "closed: the landscape position and the portrait ghost are removed; Getac portrait is the default (A3)"}
   GI-021: {key: "interference|getac pocket portrait / head_light", reason: "closed: the landscape position and the portrait ghost are removed; Getac portrait is the default (A3)"}
   GI-022: {key: "layout|Front bay overflow", reason: "closed: one front bay layout on the base sheet (A2)"}
@@ -72,26 +71,27 @@ closed:
   GI-029: {key: "sensor view|LiDAR scan plane +-5 mm / harness_sig_base", reason: "no longer reported by the analysis"}
   GI-030: {key: "sensor view|zed view / getac_pocket", reason: "closed: Getac portrait lower and the ZED lens moved forward (A3, A4, 2 Nov 2026): the pocket is outside the ZED Mini view"}
   GI-031: {key: "sensor view|zed view / getac_second_position_ghost", reason: "closed: the portrait ghost is removed (A3)"}
-  GI-032: {key: "tzbot|TZBOT receiver / base_plate (metal within 20 mm)", reason: "closed: receiver at the rear (owner, 2 Nov 2026)"}
-  GI-033: {key: "tzbot|TZBOT receiver / bay_plate (metal within 20 mm)", reason: "closed: receiver at the rear (owner, 2 Nov 2026)"}
-  GI-034: {key: "tzbot|TZBOT receiver / front_panel (metal within 20 mm)", reason: "closed: receiver at the rear (owner, 2 Nov 2026)"}
-  GI-035: {key: "tzbot|TZBOT receiver / lidar_support (metal within 20 mm)", reason: "closed: receiver at the rear (owner, 2 Nov 2026)"}
+  GI-032: {key: "tzbot|TZBOT receiver / base_plate (metal within 20 mm)", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
+  GI-033: {key: "tzbot|TZBOT receiver / bay_plate (metal within 20 mm)", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
+  GI-034: {key: "tzbot|TZBOT receiver / front_panel (metal within 20 mm)", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
+  GI-035: {key: "tzbot|TZBOT receiver / lidar_support (metal within 20 mm)", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
+  GI-036: {key: "to solve before receiver installation|TZBOT receiver / floor transmitter WCM-500-24 (charging gap)", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
   GI-038: {key: "geometry|Hub motor wheel radius 0.100 vs base_link 0.098", reason: "no longer reported by the analysis"}
-  GI-041: {key: "interference|battery / bay_can3", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-042: {key: "interference|battery / bay_usbcan_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-043: {key: "interference|battery / rear_plate", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-044: {key: "interference|battery / rz_batcon", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-045: {key: "interference|battery / rz_fba", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-046: {key: "interference|battery / rz_fbb", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-047: {key: "interference|battery / rz_pre", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-048: {key: "interference|battery / rz_pwr017_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-049: {key: "interference|battery_tray / rz_pre", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
+  GI-041: {key: "interference|battery / bay_can3", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-042: {key: "interference|battery / bay_usbcan_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-043: {key: "interference|battery / rear_plate", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-044: {key: "interference|battery / rz_batcon", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-045: {key: "interference|battery / rz_fba", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-046: {key: "interference|battery / rz_fbb", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-047: {key: "interference|battery / rz_pre", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-048: {key: "interference|battery / rz_pwr017_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-049: {key: "interference|battery_tray / rz_pre", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
   GI-050: {key: "interference|bay_can3 / rear_plate", reason: "closed: one front bay layout on the base sheet (A2)"}
   GI-051: {key: "interference|bay_fbc / bay_usbpd", reason: "closed: one front bay layout on the base sheet (A2)"}
   GI-052: {key: "interference|bay_ina228 / bay_pwr009", reason: "closed: one front bay layout on the base sheet (A2)"}
   GI-053: {key: "interference|bay_plate / electronics_bracket", reason: "closed: one front bay layout on the base sheet (A2)"}
   GI-054: {key: "interference|bay_tpl7407 / bay_usbhub", reason: "closed: one front bay layout on the base sheet (A2)"}
-  GI-055: {key: "interference|bay_usbcan_2 / rz_f0", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
+  GI-055: {key: "interference|bay_usbcan_2 / rz_f0", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
   GI-056: {key: "interference|camera_mount / lidar_support", reason: "no longer reported by the analysis"}
   GI-057: {key: "interference|electronics_bracket / motor_brackets_1", reason: "no longer reported by the analysis"}
   GI-058: {key: "interference|electronics_bracket / motor_brackets_3", reason: "no longer reported by the analysis"}
@@ -102,26 +102,26 @@ closed:
   GI-064: {key: "interference|lift_flag / lift_stop_sensor_1", reason: "no longer reported by the analysis"}
   GI-065: {key: "interference|lift_flag / lift_stop_sensor_2", reason: "no longer reported by the analysis"}
   GI-066: {key: "interference|lift_flag / lift_stop_sensor_3", reason: "no longer reported by the analysis"}
-  GI-067: {key: "interference|rz_f0 / rz_k1k2_1", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-068: {key: "interference|rz_f0 / rz_k1k2_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-069: {key: "interference|rz_f0 / rz_pre", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
+  GI-067: {key: "interference|rz_f0 / rz_k1k2_1", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-068: {key: "interference|rz_f0 / rz_k1k2_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-069: {key: "interference|rz_f0 / rz_pre", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
   GI-075: {key: "services|Disconnect handle access", reason: "closed: replaced by the A1 service check (disconnect and SB50 on the rear panel)"}
   GI-076: {key: "services|Front bay plate removal with the cover off", reason: "closed: replaced by the A2 service check"}
   GI-080: {key: "manual layout pending|Rear layout (A1) / rz_fbb, rz_bms", reason: "closed 3 Nov 2026: explicit rear power module layout (rear_power.py, owner report rev 2 with measured adaptations): every part placed, no clash below 5 mm"}
   GI-081: {key: "arm reach|Second E-stop P2 (proposed) / arm reach envelope", reason: "closed: positions P1 to P4 removed; the E-stop on the adapter plate is checked with valid poses only (A5)"}
-  GI-083: {key: "tzbot|TZBOT receiver / electronics_bracket (metal within 20 mm)", reason: "closed: receiver at the rear (owner, 2 Nov 2026)"}
-  GI-084: {key: "tzbot|TZBOT receiver / fasteners_base (metal within 20 mm)", reason: "closed: receiver at the rear (owner, 2 Nov 2026)"}
-  GI-085: {key: "interference|base_controller / rz_k1k2_1", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-086: {key: "interference|base_controller / rz_k1k2_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
+  GI-083: {key: "tzbot|TZBOT receiver / electronics_bracket (metal within 20 mm)", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
+  GI-084: {key: "tzbot|TZBOT receiver / fasteners_base (metal within 20 mm)", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
+  GI-085: {key: "interference|base_controller / rz_k1k2_1", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-086: {key: "interference|base_controller / rz_k1k2_2", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
   GI-087: {key: "interference|bay_plate / lidar_spacer", reason: "closed: one front bay layout on the base sheet (A2)"}
-  GI-088: {key: "interference|rz_batcon / rz_f0", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the plate above the receiver"}
-  GI-093: {key: "tzbot|TZBOT 2.4 GHz data link / J401 Wi-Fi (CMP-007) coexistence", reason: "closed: receiver at the rear (owner, 2 Nov 2026)"}
-  GI-105: {key: "interference|battery_cells_left / rear_plate", reason: "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"}
-  GI-106: {key: "interference|battery_cells_right / rear_plate", reason: "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"}
+  GI-088: {key: "interference|rz_batcon / rz_f0", reason: "closed: old battery tray and B5 rear zone replaced (A1, owner 2 Nov 2026): cells in the side pockets, power electronics on the rear plate"}
+  GI-093: {key: "tzbot|TZBOT 2.4 GHz data link / J401 Wi-Fi (CMP-007) coexistence", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
+  GI-105: {key: "interference|battery_cells_left / rear_plate", reason: "closed: the trays were moved clear of the rear plate (8 Nov 2026)"}
+  GI-106: {key: "interference|battery_cells_right / rear_plate", reason: "closed: the trays were moved clear of the rear plate (8 Nov 2026)"}
   GI-107: {key: "interference|battery_tray_left / castor_rear_left", reason: "no longer reported by the analysis"}
-  GI-108: {key: "interference|battery_tray_left / rear_plate", reason: "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"}
+  GI-108: {key: "interference|battery_tray_left / rear_plate", reason: "closed: the trays were moved clear of the rear plate (8 Nov 2026)"}
   GI-109: {key: "interference|battery_tray_right / castor_rear_right", reason: "no longer reported by the analysis"}
-  GI-110: {key: "interference|battery_tray_right / rear_plate", reason: "closed: the trays sit 20 mm from the receiver (tray_from_receiver, 8 Nov 2026), clear of the rear plate"}
+  GI-110: {key: "interference|battery_tray_right / rear_plate", reason: "closed: the trays were moved clear of the rear plate (8 Nov 2026)"}
   GI-111: {key: "interference|bay_can1 / bay_usbhub", reason: "closed 3 Nov 2026: front bay side zones (front_bay.py) moved the USB hub, USB-CAN-FD, USB-PD and 3.3 V parts"}
   GI-112: {key: "interference|bay_can3 / bay_usbhub", reason: "closed 3 Nov 2026: front bay side zones (front_bay.py) moved the USB hub, USB-CAN-FD, USB-PD and 3.3 V parts"}
   GI-113: {key: "interference|bay_ina228 / compute", reason: "closed 3 Nov 2026: front bay side zones (front_bay.py) moved the USB hub, USB-CAN-FD, USB-PD and 3.3 V parts"}
@@ -130,9 +130,9 @@ closed:
   GI-116: {key: "interference|bay_usbcan_1 / bay_usbhub", reason: "no longer reported by the analysis"}
   GI-117: {key: "interference|bay_usbcan_2 / bay_usbhub", reason: "closed 3 Nov 2026: front bay side zones (front_bay.py) moved the USB hub, USB-CAN-FD, USB-PD and 3.3 V parts"}
   GI-118: {key: "interference|rz_fba / rz_pwr017_1", reason: "no longer reported by the analysis"}
-  GI-121: {key: "to solve before receiver installation|TZBOT receiver / rear_panel (inside the 15 mm offset (metal-free margin))", reason: "closed: the receiver sits 20 mm in front of the rear panel in its 3D-printed plastic frame, so no metal is within 20 mm of its sides (owner decision 8 Nov 2026, P-03 rev20.5 item 29)"}
-  GI-122: {key: "to solve before receiver installation|TZBOT receiver / tof_mount_rear (inside the 15 mm offset (metal-free margin))", reason: "closed: the receiver sits 20 mm in front of the rear panel in its 3D-printed plastic frame, so no metal is within 20 mm of its sides (owner decision 8 Nov 2026, P-03 rev20.5 item 29)"}
-  GI-123: {key: "to solve before receiver installation|TZBOT receiver / tof_rear (inside the 15 mm offset (metal-free margin))", reason: "closed: the receiver sits 20 mm in front of the rear panel in its 3D-printed plastic frame, so no metal is within 20 mm of its sides (owner decision 8 Nov 2026, P-03 rev20.5 item 29)"}
+  GI-121: {key: "to solve before receiver installation|TZBOT receiver / rear_panel (inside the 15 mm offset (metal-free margin))", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
+  GI-122: {key: "to solve before receiver installation|TZBOT receiver / tof_mount_rear (inside the 15 mm offset (metal-free margin))", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
+  GI-123: {key: "to solve before receiver installation|TZBOT receiver / tof_rear (inside the 15 mm offset (metal-free margin))", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
   GI-125: {key: "interference|battery_series_link / rz_batcon", reason: "closed: PWR-018 sits on the 8S series link by design (declared contact, A9)"}
   GI-126: {key: "layout|Rear layout (A9) / 25 mm\u00b2 cable rules", reason: "closed 3 Nov 2026: F0 across the plate front edge, CBL-P01 153 mm polyline (126 mm on the R 63 bend), one 90 degree bend, legs 68 / 85 mm; CBL-P02 150 mm straight"}
   GI-127: {key: "interference|rz_brake / rz_fba", reason: "closed 3 Nov 2026: brake suppression moved in the rear power module layout (rear_power.py)"}
@@ -145,7 +145,7 @@ closed:
   GI-140: {key: "interference|bay_usbcan_1 / bay_usbcan_2", reason: "no longer reported by the analysis"}
   GI-163: {key: "interference|rz_pre / rz_pwr017_2", reason: "no longer reported by the analysis"}
   GI-164: {key: "verify|Flag rod guide / band between the flag and the corner bracket", reason: "no longer reported by the analysis"}
-  GI-166: {key: "verify with supplier|TZBOT receiver / parts within 20 mm (non-metal)", reason: "closed: no metal within 20 mm of the receiver sides, held by a 3D-printed plastic frame (mechanical owner), and 15 mm above the receiver top (D-02, D-03, P-03 rev20.5 item 29); no part needs a supplier check"}
+  GI-166: {key: "verify with supplier|TZBOT receiver / parts within 20 mm (non-metal)", reason: "superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"}
   GI-174: {key: "interference|rz_sb50 / tof_mount_rear", reason: "no longer reported by the analysis"}
   GI-175: {key: "interference|rz_sb50 / ultrasonic_mount_rear_left", reason: "no longer reported by the analysis"}
   GI-176: {key: "interference|bay_can1 / bay_can3", reason: "no longer reported by the analysis"}

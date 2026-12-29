@@ -4,8 +4,8 @@
 Sensor pose check (review of ef90d7f, 2 Nov 2026): the committed model passes; a drawn sensor moved by +20 mm in x,
 +2 mm in y or +2 mm in z, or pitched by +1 deg about its own frame, fails. Chest retired-term check (review of
 419e1c6): the labelled portrait second-position ghost passes, a portrait default fails. STATE.md figures: a stale
-figure fails. Known contacts (TZBOT charging gap, 2 Nov 2026): the committed model passes; a receiver raised by 1 mm
-(overlap 1 mm instead of the declared 2 mm) fails, and so does a missing issue row.
+figure fails. Withdrawn parts (owner ruling of 27 Dec 2026): the committed model passes; a part that is taken out of the
+design and is drawn, listed in the registry or in the exploded view, or keeps an open issue row, fails.
 """
 import copy
 import json
@@ -168,20 +168,63 @@ class ReferencePagesCurrent(unittest.TestCase):
         C.check_reference_pages(os.path.join(ROOT, "docs", "assets", "roadmap"), lambda p, m: errs.append(p + ": " + m))
         self.assertEqual(errs, [])
 
+    # superseded begin: old values that the check must find
     def test_superseded_values_fail(self):
         for text in ("second E-stop on the rear face of the static lift column", "head light, a 30 mm gap, Getac",
                      "lens 42 mm ahead of and 223 mm above", "eight upright cells in one row across the robot",
                      "wired outside the lift cable chain", "light flat on a cooling plate, 30 mm below the Getac",
                      "second E-stop on the rear face of the arm post", "Jetson Orin NX 16 GB on J401",
-                     "no metal within 15 mm from any side of the receiver", "no cable in the slot or within 50 mm inside it"):
+                     "no metal within 15 mm from any side of the receiver", "no cable in the slot or within 50 mm inside it",
+                     "Jetson Orin NX 8 GB on the reComputer Robotics 104", "wireless charging is not fitted on the current robots",
+                     "manual charging through the connector, the space is reserved for later", "CAN1 with the SN65HVD230 board",
+                     "Daly 28.4 V / 20 A through rear SB50 and F-CHG"):
             self.assertTrue(C.superseded_reference_hits(text), text)
+    # superseded end
 
     def test_current_values_pass(self):
-        for text in ("second E-stop on top of the moving adapter plate", "a 10 mm gap", "lens 57 mm ahead of",
+        for text in ("battery space reserved in the side pockets", "second E-stop on top of the moving adapter plate", "a 10 mm gap", "lens 57 mm ahead of",
                      "supersedes the static-column position of the E-stop", "lift stop sensors on the rear face of the static DOLD column",
                      "Battery (25 to 29 Oct): cells in one row; superseded 2 Nov 2026 by two trays",
-                     "Jetson Orin NX 8 GB on the reComputer Robotics 104", "no metal within 20 mm of the receiver sides"):
+                     "Jetson Orin on the J401 carrier; module and carrier SKU to be confirmed",
+                     "manual charging only, through the SB50 inlet; no wireless charging now or later",
+                     "CAN boards KAmod CAN TJA1051", "offboard charger 27.6 V, 20 A", "BOM 7.17-F PWR-005: 28.4 V / 20 A, superseded in hardware rev 4.6"):
             self.assertEqual(C.superseded_reference_hits(text), [], text)
+
+
+class OutOfDateSentences(unittest.TestCase):
+    """A sentence of an earlier snapshot that reads like a statement of today fails; the same record with its day passes."""
+    # superseded begin: sentences that the check must find
+    OLD = ("This section is the current statement of the page.", "The newest BOM document is the procurement BOM of 7 Dec 2026",
+           "The procurement BOM of 7 Dec 2026 is the newest BOM document, a purchasing list.",
+           "No fasteners, cables or wiring routes are shown; none are documented for 2.0.",
+           "Not an assembly instruction; the 2.0 assembly guide is in preparation.", "and the check becomes blocking after rc.2.")
+    NOTE = "the Pilz safety relay and the K1/K2 contactors are removed (now two normally open relays in series)"
+    # superseded end
+    NEWER = "Hardware rev 4.6 issue 7 lists a safety relay PNOZ s3 and the contactors K1 and K2; the electrical lead decides the open points (OP-478)."
+
+    def test_old_sentences_fail(self):
+        for text in self.OLD:
+            self.assertEqual(len(C.out_of_date_errors("<p>%s</p>" % text)), 1, text)
+
+    def test_dated_sentences_pass(self):
+        for text in ("This section is the statement of 8 December 2026; for the hardware the rev 4.6 table above holds.",
+                     "As of 8 Dec 2026 the newest BOM document was the procurement BOM of 7 Dec 2026",
+                     "the newest BOM document as of 8 Dec 2026", "The cables drawn are the PRELIMINARY routes of hardware rev 4.6 issue 7",
+                     "The check still only warns (29 December 2026); it was planned to become blocking after rc.2.", C.STAGES_NOTE):
+            self.assertEqual(C.out_of_date_errors(text), [], text)
+
+    def test_the_record_of_the_stop_chain_names_its_day_and_the_newer_record(self):
+        self.assertEqual(len(C.out_of_date_errors(self.NOTE)), 3)
+        self.assertEqual(len(C.out_of_date_errors("State of 8 December 2026: " + self.NOTE)), 2)
+        self.assertEqual(C.out_of_date_errors("State of 8 December 2026: %s %s" % (self.NEWER, self.NOTE)), [])
+
+    def test_committed_pages_pass(self):
+        html, errs = {}, []
+        for p in C.PAGES:
+            with open(os.path.join(ROOT, p), encoding="utf-8") as f:
+                html[p] = f.read()
+        C.check_out_of_date(ROOT, html, lambda page, msg: errs.append("%s: %s" % (page, msg)))
+        self.assertEqual(errs, [])
 
 
 class SelfCheck(unittest.TestCase):
@@ -257,21 +300,26 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class KnownContacts(unittest.TestCase):
-    def run_check(self, edit_place=None, edit_rows=None):
+# superseded begin: names of the withdrawn parts
+class WithdrawnParts(unittest.TestCase):
+    """A part that an owner ruling takes out of the design is not drawn, not listed and has no open issue."""
+    FILES = ("placement.json", "exploded.json", "geometry_issues.csv", "model.js")
+
+    def run_check(self, name=None, edit=None):
         d = tempfile.mkdtemp()
         try:
             os.makedirs(os.path.join(d, "model"))
-            P = json.load(open(os.path.join(MODEL, "placement.json"), encoding="utf-8"))
-            rows = open(os.path.join(MODEL, "geometry_issues.csv"), encoding="utf-8").read()
-            if edit_place:
-                edit_place(P)
-            if edit_rows:
-                rows = edit_rows(rows)
-            json.dump(P, open(os.path.join(d, "model", "placement.json"), "w", encoding="utf-8"))
-            open(os.path.join(d, "model", "geometry_issues.csv"), "w", encoding="utf-8").write(rows)
+            for f in self.FILES:
+                with open(os.path.join(MODEL, f), encoding="utf-8", newline="") as h:
+                    t = h.read()
+                if f == name:
+                    new = edit(t)
+                    self.assertNotEqual(new, t, "the test must change %s" % f)
+                    t = new
+                with open(os.path.join(d, "model", f), "w", encoding="utf-8", newline="") as h:
+                    h.write(t)
             out = []
-            C.check_known_contacts(d, lambda page, msg: out.append(msg))
+            C.check_withdrawn_parts(d, lambda page, msg: out.append(msg))
             return out
         finally:
             shutil.rmtree(d)
@@ -279,15 +327,29 @@ class KnownContacts(unittest.TestCase):
     def test_committed_model_passes(self):
         self.assertEqual(self.run_check(), [])
 
-    def test_changed_overlap_fails(self):
-        def raise_rx(P):
-            G = P["geometry"] if "tz_receiver" in P["geometry"] else P["rev23"]["superseded"]["geometry"]   # hardware rev23
-            G["tz_receiver"]["prims"][0]["p"][2] += 0.001
-        self.assertTrue(any("overlap 1.0 mm" in e for e in self.run_check(raise_rx)))
+    def test_drawn_part_fails(self):
+        def draw(t):
+            P = json.loads(t)
+            P["geometry"]["tz_receiver"] = {"group": "base", "prims": []}
+            return json.dumps(P)
+        self.assertTrue(any("tz_receiver is drawn" in e for e in self.run_check("placement.json", draw)))
 
-    def test_missing_issue_row_fails(self):
-        drop = lambda rows = "": "\n".join(l for l in rows.splitlines() if "TZBOT receiver / floor transmitter WCM-500-24" not in l) + "\n"
-        self.assertTrue(any("row missing" in e for e in self.run_check(edit_rows=drop)))
+    def test_registry_entry_fails(self):
+        add = lambda t: t.replace("/*COMPONENTS-JSON*/[", '/*COMPONENTS-JSON*/[{"id": "wireless_charging_receiver", "name": "x", "qty": 1},', 1)   # noqa: E731
+        self.assertTrue(any("the component registry" in e for e in self.run_check("model.js", add)))
+
+    def test_exploded_view_entry_fails(self):
+        def add(t):
+            X = json.loads(t)
+            X["components"]["wireless_charging_receiver"] = {"stage": 3, "offsets": {}}
+            return json.dumps(X)
+        self.assertTrue(any("exploded.json" in e for e in self.run_check("exploded.json", add)))
+
+    def test_open_issue_row_fails(self):
+        add = lambda t: t.rstrip("\r\n") + "\r\nGI-999,minor,layout,TZBOT receiver / floor transmitter (charging gap),rear,gap -2 mm,gap 10 to 30 mm,test,none,test\r\n"   # noqa: E731
+        self.assertTrue(any("open issue row GI-999" in e for e in self.run_check("geometry_issues.csv", add)))
+# superseded end
+
 
 # ---------------------------------------------------------------- harness rules (harness_routes.json)
 def _h(**kw):

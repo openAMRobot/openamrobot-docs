@@ -208,55 +208,5 @@
 "mass_unit": "kg",
 "state": "preliminary",
 "configuration": "all"
-},
-{
-"pn": "Total",
-"rev": "",
-"title": "of the sheet parts, kg (steel and aluminium)",
-"qty": "",
-"mass_each": "",
-"mass_unit": "kg",
-"state": "released",
-"configuration": "all"
-},
-{
-"pn": "Rivet",
-"rev": "",
-"title": "nuts: M4 GESIPA 1433711, M5 GESIPA 1433712, M6 GESIPA 1433713, M8 GESIPA 1433714. Type: GESIPA blind rivet nut, steel zinc plated, splined round body, small head, open end. Hole dia 6.1 / 7.1 / 9.1 / 11.1, tolerance +0.1/0. Set by the sheet metal shop before coating, threads masked with plugs before coating; a thread is chased only if powder got in. Caveats: sheet Rivet nuts and inserts.",
-"qty": "",
-"mass_each": "",
-"mass_unit": "kg",
-"state": "released",
-"configuration": "all"
-},
-{
-"pn": "HSP-01",
-"rev": "B",
-"title": "(hub plate): HOLD: do not make this part before the written release of the sender: the hole pattern of the delivered USB hub is to confirm first (open points register OP-17). The hold is marked on the drawing and in the sheet metal request. A part that is on hold or preliminary has its own line below; the other parts of this sheet are not on hold.",
-"qty": "",
-"mass_each": "",
-"mass_unit": "kg",
-"state": "released",
-"configuration": "all"
-},
-{
-"pn": "XB-01",
-"rev": "D",
-"title": "(Distribution block bracket): PRELIMINARY: the places of the DIN rail of the distribution block -X1 and of the two cable tie mounts on this bracket are not final: the tool access to the clamp screws of the block is not measured, the routing of its conductors into the clamps of the block is not final and the cable tie mount is a candidate type (to confirm by the electrical lead). The four rivet nut holes of the main face follow these places. Do not make this bracket before the written release of the sender for this drawing and revision.",
-"qty": "",
-"mass_each": "",
-"mass_unit": "kg",
-"state": "released",
-"configuration": "all"
-},
-{
-"pn": "QB-01",
-"rev": "B",
-"title": "(Breaker rail bracket): PRELIMINARY: the placement of the breaker block is not final (to confirm by the electrical lead). The bracket follows the place of the breaker rail. Do not make this bracket before the written release of the sender for this drawing and revision.",
-"qty": "",
-"mass_each": "",
-"mass_unit": "kg",
-"state": "released",
-"configuration": "all"
 }
 ]

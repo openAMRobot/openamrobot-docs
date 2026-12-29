@@ -49,6 +49,7 @@ import csv
 import datetime as dt
 import hashlib
 import math
+import io
 import json
 import os
 import re
@@ -59,7 +60,7 @@ from html.parser import HTMLParser
 PAGES = ["index.html", "robot.html", "exploded.html", "hardware.html", "architecture.html", "progress.html"]
 NAV = [("index.html", "Overview"), ("robot.html", "Robot"), ("exploded.html", "Exploded view"), ("hardware.html", "Hardware"),
        ("architecture.html", "Architecture"), ("progress.html", "Progress")]
-STAGES_NOTE = "Subsystem grouping for orientation. Not an assembly instruction; the 2.0 assembly guide is in preparation."
+STAGES_NOTE = "Subsystem grouping for orientation. Not an assembly instruction. The assembly guide rev 4.6 is part of the hardware package in openamr-platform-hw (interim, PRELIMINARY, not for build; step 35 on HOLD)."
 GEOMETRY = {"cad", "envelope", "primitive", "none"}
 GLB_CLASSES = {"chassis", "component", "envelope"}
 PUBLIC_LINK = re.compile(r"^https://github\.com/openAMRobot/(?:(?:openamr-platform-hw|openamr-platform-sw|openamr-upperbody-hw)/(?:blob|tree)/main/\S+"
@@ -846,49 +847,43 @@ def check_sync_audit(root, err, comps):
         err("sync_audit.json", "page errors during the audit: %s" % a["errors"])
 
 
-# Known contacts: overlaps in the model that are recorded as issues and accepted for now (warn only). Each entry
-# names the two parts, the overlap the model must show (mm, within 0.1 mm), the geometry_issues.csv row that records
-# it (by its parts text; IDs are assigned by analyse.py) and the marker drawn in the model. When the overlap changes (fixed or worse) the check fails until the entry
-# and the issue row are updated.
-KNOWN_CONTACTS = [
-    {"a": "tz_receiver", "b": "floor transmitter (52 mm, not drawn)", "transmitter_h_mm": 52.0, "overlap_mm": 2.0,
-     "issue": "TZBOT receiver / floor transmitter WCM-500-24 (charging gap)", "kind": "to solve before receiver installation", "severity": "minor",
-     "owner": "fridayali", "limit": "gap 10 to 30 mm",
-     "note": "receiver prepared at the rear panel, installed later; charging gap to solve before the receiver is installed (TZBOT WCM-500-24 manual V2.5: air gap 20 +-10 mm)"},
+# Parts that an owner ruling takes out of the design for good. The model may keep them only as a record (placement.json
+# rev23.superseded). They may not be drawn, stand in the component registry or in the exploded view, or keep an open issue row.
+# This check takes the place of the known contact between the charging receiver and its floor transmitter, which demanded
+# that the receiver stands in the model and has an open issue.
+# superseded begin: names of the withdrawn parts
+WITHDRAWN_PARTS = [
+    {"name": "charging receiver", "geometry": ("tz_receiver",), "registry": ("wireless_charging_receiver",),
+     "issue": r"(?i)wireless|TZBOT|\breceiver\b", "why": "no wireless charging now or later (owner ruling of 27 Dec 2026)"},
 ]
+# superseded end
 
 
-def check_known_contacts(root, err):
-    """Each declared known contact: the receiver bottom (first primitive of tz_receiver) against the 52 mm floor transmitter
-    gives the declared overlap, and its geometry_issues.csv row is present with the declared kind, severity, owner and limit."""
+def check_withdrawn_parts(root, err):
+    """No part of WITHDRAWN_PARTS is drawn, listed or open in the model files."""
+    def load(*rel):
+        with open(os.path.join(root, *rel), encoding="utf-8", newline="") as f:
+            return f.read()
     try:
-        P = json.load(open(os.path.join(root, "model", "placement.json"), encoding="utf-8"))
-        rows = {r["parts"]: r for r in csv.DictReader(open(os.path.join(root, "model", "geometry_issues.csv"), encoding="utf-8"))}
-    except OSError as e:
-        err("known contacts", "cannot read the model files: %s" % e)
+        P, X = json.loads(load("model", "placement.json")), json.loads(load("model", "exploded.json"))
+        rows = list(csv.DictReader(io.StringIO(load("model", "geometry_issues.csv"))))
+        m = re.search(r"/\*COMPONENTS-JSON\*/(.*?)/\*COMPONENTS-JSON-END\*/", load("model", "model.js"), flags=re.S)
+        registry = {c.get("id") for c in json.loads(m.group(1))} | {c.get("id") for c in P.get("components", [])}
+    except (OSError, ValueError, AttributeError) as e:
+        err("withdrawn parts", "cannot read the model files: %s" % e)
         return
-    # hardware rev23 supersedes the receiver envelope of the build.py layout; the reserved space and its issue row stay,
-    # so the check reads the envelope from placement.json rev23.superseded
-    G = dict(((P.get("rev23") or {}).get("superseded") or {}).get("geometry") or {})
-    G.update(P.get("geometry", {}))
-    for kc in KNOWN_CONTACTS:
-        if kc["a"] not in G:
-            err("known contacts", "%s: part missing in placement.json" % kc["a"])
-            continue
-        q = G[kc["a"]]["prims"][0]
-        bottom = (float(q["p"][2]) - float(q["s"][2]) / 2) * 1000
-        ov = kc["transmitter_h_mm"] - bottom
-        if abs(ov - kc["overlap_mm"]) > 0.1:
-            err("known contacts", "%s / %s overlap %.1f mm, declared %.1f mm: update KNOWN_CONTACTS and %s" % (kc["a"], kc["b"], ov, kc["overlap_mm"], kc["issue"]))
-        r = rows.get(kc["issue"])
-        if not r:
-            err("known contacts", "%s: row missing in geometry_issues.csv" % kc["issue"])
-            continue
-        for key in ("kind", "severity", "owner"):
-            if r[key] != kc[key]:
-                err("known contacts", "%s: %s is %r, declared %r" % (kc["issue"], key, r[key], kc[key]))
-        if ("gap -%g mm" % kc["overlap_mm"]) not in r["measured"] or kc["limit"] not in r["limit"] or "before the receiver is installed" not in r["suggested_fix"]:
-            err("known contacts", "%s: the row does not state gap -%g mm, the limit %r and the note to solve it before the receiver is installed" % (kc["issue"], kc["overlap_mm"], kc["limit"]))
+    drawn = set(P.get("geometry", {})) | {g for c in P.get("components", []) for g in c.get("parts", [])}
+    for w in WITHDRAWN_PARTS:
+        for g in w["geometry"]:
+            if any(d == g or d.startswith(g + "_") for d in drawn):
+                err("withdrawn parts", "%s: %s is drawn (placement.json): %s" % (w["name"], g, w["why"]))
+        for cid in w["registry"]:
+            for where, ids in (("the component registry", registry), ("placement.json meta", P.get("meta") or {}), ("exploded.json", X.get("components") or {})):
+                if cid in ids:
+                    err("withdrawn parts", "%s: %s stands in %s: %s" % (w["name"], cid, where, w["why"]))
+        for r in rows:
+            if re.search(w["issue"], r["parts"]):
+                err("withdrawn parts", "%s: open issue row %s (%s): %s" % (w["name"], r["id"], r["parts"], w["why"]))
 
 
 def check_hardware_conflicts(root, page, err):
@@ -1687,6 +1682,7 @@ def check_model_sources(root, html, err):
 # Superseded values that must not appear in the current reference pages (owner decisions of
 # 2 Nov 2026, register openAMRobot/.github#84: SAFETY-PROCUREMENT, TABLET-MOUNT, head camera, battery trays).
 REFERENCE_PAGES = ["general-arrangement.md", "index.md", "hardware-architecture.md", "mass-and-stability.md"]
+# superseded begin: patterns of superseded values
 SUPERSEDED_REFERENCE = [
     (r"static (lift )?column", "second E-stop is on top of the moving adapter plate (SAFETY-PROCUREMENT)", r"E-stop"),
     (r"\b30 mm (gap|below the Getac)\b", "light-to-Getac gap is 10 mm (TABLET-MOUNT)", None),
@@ -1694,10 +1690,17 @@ SUPERSEDED_REFERENCE = [
     (r"rear face of the arm post", "second E-stop is on top of the moving adapter plate", r"E-stop"),
     (r"\b42 mm ahead of\b", "ZED Mini lens is 57 mm ahead of the arm mount point", None),
     (r"\bin one row\b", "battery is proposed as 4 + 4 cells in two trays", None),
-    (r"Orin NX 16 GB", "compute is the Jetson Orin NX 8 GB on the reComputer Robotics 104 (D-01, P-03 rev20.5 item 29)", None),
-    (r"\b15 mm (offset )?from any side\b", "receiver: no metal within 20 mm of its sides (plastic frame), 15 mm above (D-02, D-03)", None),
+    (r"Orin NX 16 GB", "compute is the Jetson Orin on the J401 carrier (D-01 names the Orin NX 8 GB); module and carrier SKU to be confirmed", None),
+    (r"\b15 mm (offset )?from any side\b", "there is no receiver: no wireless charging now or later (owner ruling of 27 Dec 2026)", None),
     (r"\bwithin 50 mm inside\b", "no inward band beside the cover slot (D-06)", None),
+    # hardware rev 4.6 issue 7, owner rulings of 27 Dec 2026
+    (r"Robotics 104", "the compute carrier is the J401 carrier; module and carrier SKU to be confirmed", None),
+    (r"(?i)\bspace (?:is |stays )?(?:reserved|kept)\b", "no wireless charging now or later", r"(?i)wireless|receiver|charging"),
+    (r"(?i)\bwireless charging is not fitted\b", "no wireless charging now or later", None),
+    (r"SN65HVD230", "the CAN boards are KAmod CAN TJA1051 boards", None),
+    (r"\b28[.,]4 ?V\b", "the charger voltage is 27.6 V (input of the electrical lead of 24 Dec 2026)", None),
 ]
+# superseded end
 
 
 def superseded_reference_hits(text):
@@ -1731,6 +1734,49 @@ def check_reference_pages(root, err):
             continue
         for h in sorted(set(superseded_reference_hits(text.replace("<", "\n<")))):
             err(name, "superseded value: " + h)
+
+
+# Sentences that read like a statement of today although hardware rev 4.6 issue 7 (28 Dec 2026) made them false. They may not
+# come back on the six pages and the reference pages: (pattern, why).
+# superseded begin: sentences of the earlier snapshots
+OUT_OF_DATE = [
+    (r"current statement of the page", "the section State at 8 Dec 2026 is a dated statement; for the hardware the rev 4.6 table holds"),
+    (r"(?:The newest BOM document is\b|\bis the newest BOM document\b)", "the package of hardware rev 4.6 issue 7 holds newer BOM tables; say as of which day"),
+    (r"No fasteners, cables or wiring routes are shown", "the exploded view draws the PRELIMINARY cable routes"),
+    (r"assembly guide is in preparation", "the assembly guide rev 4.6 is in the hardware package"),
+    (r"check becomes blocking after", "rc.2 is published and the check still only warns"),
+]
+# A paragraph of a reference page that repeats a decision of the 8 Dec 2026 snapshot names its day and the newer record:
+# (pattern, texts that must stand in the same paragraph).
+DATED_RECORD = [
+    (r"Pilz safety relay and the K1/K2 contactors are removed",
+     ("State of 8 December 2026:", "Hardware rev 4.6 issue 7 lists a safety relay PNOZ s3 and the contactors K1 and K2", "(OP-478)")),
+]
+# superseded end
+
+
+def out_of_date_errors(text):
+    """Sentences of OUT_OF_DATE in a text, and paragraphs of DATED_RECORD without their day or the newer record."""
+    out = ["out of date: \"%s\": %s" % (m.group(0), why) for pat, why in OUT_OF_DATE for m in [re.search(pat, text)] if m]
+    for line in text.splitlines():
+        for pat, need in DATED_RECORD:
+            m = re.search(pat, line)
+            out += ["dated record \"%s\" without \"%s\"" % (m.group(0), n) for n in need if m and n not in line]
+    return out
+
+
+def check_out_of_date(root, html, err):
+    texts = dict(html)
+    ref = os.path.join(root, "..", "..", "reference", "openamrobot-2")
+    for name in REFERENCE_PAGES + ["roadmap.md", "electronics-and-wiring.md"]:
+        try:
+            with open(os.path.join(ref, name), encoding="utf-8") as f:
+                texts["reference/openamrobot-2/" + name] = f.read()
+        except OSError:
+            continue
+    for name, text in texts.items():
+        for e in out_of_date_errors(text):
+            err(name, e)
 
 
 # ---------------------------------------------------------------- harness rules (model/harness_routes.json)
@@ -2216,7 +2262,7 @@ def check_capability_view(html, err):
 
 # Hardware rev23 (14 Dec 2026): parts removed in rev23 that no page names, and the PRELIMINARY label of the rev23 harness.
 REV23_GONE = re.compile(r"\b(?:OAMR2-)?(?:LDR-0[123]|THB-0[12]|DDH-01)\b")
-REV23_STATUS = "Nothing is cut, printed, assembled, powered or measured."
+REV23_STATUS = "Nothing was cut, printed, built, wired, powered or measured by the design team."
 
 
 def rev23_page_errors(name, text):
@@ -2424,9 +2470,10 @@ def main():
                 err(p, "external link without target=\"_blank\" rel=\"noopener\": %s" % a_[:120])
                 break
 
-    # 6. known contacts (declared overlaps, warn only in the model, recorded as issues)
-    check_known_contacts(args.dir, err)
+    # 6. parts that an owner ruling takes out of the design for good
+    check_withdrawn_parts(args.dir, err)
     check_reference_pages(args.dir, err)
+    check_out_of_date(args.dir, html, err)
     check_self_check(args.dir, err)
     # 6b. hardware rev23: removed parts, status words, PRELIMINARY harness
     if (PLACEMENT or {}).get("rev23"):
