@@ -22,6 +22,12 @@ All notable changes to the OpenAMRobot documentation site are recorded here. The
 - Software row of the progress page, `reference/openamrobot-2/roadmap.md` and `hardware-architecture.md`: v2.0.0-rc.2, published on 28 December 2026. Milestones of the owner plan of 30 November 2026. All other software text is as of 14 December 2026.
 - `scripts/roadmap_model/`: `rev46.py`, `rev46_pages.py` and `rev46_pack.py` replace `rev23.py` and `rev23_pages.py`; the data pack is `rev46/`, built from the public package files (`rev46/SOURCE.txt`).
 
+## 2026-12-28
+
+### Changed
+
+- rc.2 is published (pre-release, 28 December 2026). The Home page and the Start here page offer the rc.2 installation first and keep the rc.1 quick start for the first demonstration. The rc.2 release information names the release page.
+
 ## 2026-12-27
 
 ### Added
