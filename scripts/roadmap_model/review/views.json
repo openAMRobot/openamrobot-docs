@@ -181,7 +181,6 @@
    "lift_energy_chain",
    "harness_sleeve",
    "rear_estop_housing",
-   "tz_receiver",
    "rear_plate"
   ]
  },
@@ -222,7 +221,6 @@
    "battery_series_link",
    "battery_cells_left",
    "battery_cells_right",
-   "tz_receiver",
    "rear_plate",
    "rear_panel",
    "motor_driver",
@@ -245,7 +243,7 @@
  {
   "name": "B2_rear_bay_3d",
   "title": "Rear bay, 3D from rear left, cover and upper body hidden",
-  "sub": "Rear power plate, trays, receiver zone",
+  "sub": "Rear power plate, trays",
   "target": [
    -0.24,
    0,
@@ -279,7 +277,6 @@
    "battery_series_link",
    "battery_cells_left",
    "battery_cells_right",
-   "tz_receiver",
    "rear_plate",
    "rear_panel",
    "motor_driver",
@@ -449,7 +446,6 @@
    "battery_cells_left",
    "battery_cells_right",
    "rear_plate",
-   "tz_receiver",
    "centre_bracket",
    "motor_driver",
    "hub_motor_wheel_left",
@@ -792,8 +788,6 @@
    "rp_busn_bracket",
    "rp_corner_plate_l",
    "rear_plate",
-   "tz_receiver",
-   "tz_metal_free_zone",
    "battery_cells_left",
    "battery_cells_right",
    "battery_series_link"
@@ -812,7 +806,7 @@
  {
   "name": "R2_rear_module_top_l3_hidden",
   "title": "Rear power module, top view with the FB-B shelf and FB-B hidden",
-  "sub": "Level L1/L2: 25 mm\u00b2 main path P01, P02 and busbars BB-01 to BB-04 on the stud plane z 202 mm.",
+  "sub": "Level L1/L2: 25 mm² main path P01, P02 and busbars BB-01 to BB-04 on the stud plane z 202 mm.",
   "target": [
    -0.24,
    0,
@@ -856,8 +850,6 @@
    "rp_busn_bracket",
    "rp_corner_plate_l",
    "rear_plate",
-   "tz_receiver",
-   "tz_metal_free_zone",
    "battery_cells_left",
    "battery_cells_right",
    "battery_series_link"
@@ -876,7 +868,7 @@
  {
   "name": "R3_rear_module_side_section",
   "title": "Rear power module, side section from -y (right side panel and right tray hidden)",
-  "sub": "Levels: receiver 50 to 102, 15 mm gap, G10 plate 117 to 120, L1 parts, main line 202, FB-B shelf 231, FB-B to 282, cover 290 (slope to the rear).",
+  "sub": "Levels: G10 plate 117 to 120, L1 parts, main line 202, FB-B shelf 231, FB-B to 282, cover 290 (slope to the rear).",
   "target": [
    -0.24,
    0,
@@ -924,8 +916,6 @@
    "rp_busn_bracket",
    "rp_corner_plate_l",
    "rear_plate",
-   "tz_receiver",
-   "tz_metal_free_zone",
    "battery_cells_left",
    "battery_cells_right",
    "battery_series_link"
@@ -985,8 +975,6 @@
    "rp_busn_bracket",
    "rp_corner_plate_l",
    "rear_plate",
-   "tz_receiver",
-   "tz_metal_free_zone",
    "battery_cells_left",
    "battery_cells_right",
    "battery_series_link"

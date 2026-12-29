@@ -2,6 +2,9 @@
 """Export one positioned layout STEP of the whole robot for the CAD owner (SolidWorks):
 docs/assets/roadmap/model/export/openamrobot2_layout.step, base_footprint coordinates (metres in the scene,
 millimetres in the STEP), lift L1000, bp000, hp30, arms in the page pose.
+
+Superseded layout: the base interior that this file describes (front bay, rear section, receiver space, harness routes) is replaced by
+hardware rev 4.6 (rev46.py). The wireless charging receiver in it is superseded for good (owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later).
 Contents: the design-intent parts (their own solids, placed) plus one box envelope per other drawn part
 (world bounding box), one solid per part, named <BOM id>__<part id>. No meshes.
 Usage: python3 scripts/roadmap_model/export_layout.py

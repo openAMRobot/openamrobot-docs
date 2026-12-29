@@ -15,7 +15,7 @@
  "pending_roadmap_only": 1,
  "pending_list": [
   "adapter_plate_link: A6 (owner, 2 Nov 2026): one-piece adapter plate with a 65 mm rear extension behind the column rear face (425 x 100 x 10 mm) that carries the flag rod; the combined model keeps the plate flush with the column rear face (P-03 rev20.1 item 25 D2) until the P-03 and M-01 entry",
-  "base_link#2: C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin NX (now 8 GB on Robotics 104, D-01) off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position",
+  "base_link#2: C1 (2 Nov 2026, proposed): front bay option A moves the Jetson Orin on the J401 carrier off the IMU bracket to the upper shelf; base_equipment.stl keeps the CAD v0.2 position",
   "getac_tablet_link: A3 (owner, 2 Nov 2026): Getac portrait, centre 40 mm lower, fixed mount (combined model has the superseded landscape tablet until the P-03 entry)",
   "head_camera_link: owner 8 Nov 2026: lens 60 mm ahead of J1_A (P-03 rev20.4; combined model follows in openamr-upperbody-sw #48)",
   "lift_base_plate: B3 (2 Nov 2026, decided): one 10 mm 6082-T6 plate on the centre-frame arch; the combined model has no plate visual (base_plate_top_z only)",
@@ -25,7 +25,7 @@
   "arm_profile_link / arm_profile",
   "base_link#0 / front_panel + rear_panel + side_panel_left + side_panel_right + base_plate + centre_bracket + electronics_bracket + support_front_left + support_front_right + support_rear_left + support_rear_right + lidar_support + lidar_spacer + camera_mount + ultrasonic_mount_front_left + ultrasonic_mount_front_right + ultrasonic_mount_rear_left + ultrasonic_mount_rear_right + tof_mount_front + tof_mount_rear + driver_mount + controller_plate",
   "head_camera_bracket_link / head_camera_bracket",
-  "imu_link / r23_imu_2060",
+  "imu_link / r46_imu",
   "lidar_link / lidar",
   "lift_carriage_link / lift_column#1",
   "lift_column_base_link / lift_column#0",
@@ -54,7 +54,7 @@
  ],
  "not_compared": 4,
  "unmapped_urdf": 3,
- "roadmap_only": 133,
+ "roadmap_only": 195,
  "unmapped_roadmap": 0,
  "comparisons": 200,
  "comparisons_out": 116,
@@ -89,30 +89,30 @@
   },
   {
    "urdf": "imu_link",
-   "roadmap": "r23_imu_2060",
+   "roadmap": "r46_imu",
    "configuration": "bp000 L1000",
-   "dpos_mm": 131.31,
+   "dpos_mm": 137.26,
    "dsize_mm": 12.9
   },
   {
    "urdf": "imu_link",
-   "roadmap": "r23_imu_2060",
+   "roadmap": "r46_imu",
    "configuration": "bp000 L1175",
-   "dpos_mm": 131.31,
+   "dpos_mm": 137.26,
    "dsize_mm": 12.9
   },
   {
    "urdf": "imu_link",
-   "roadmap": "r23_imu_2060",
+   "roadmap": "r46_imu",
    "configuration": "bp000 L1350",
-   "dpos_mm": 131.31,
+   "dpos_mm": 137.26,
    "dsize_mm": 12.9
   },
   {
    "urdf": "imu_link",
-   "roadmap": "r23_imu_2060",
+   "roadmap": "r46_imu",
    "configuration": "bp050 L1000",
-   "dpos_mm": 131.31,
+   "dpos_mm": 137.26,
    "dsize_mm": 12.9
   },
   {
