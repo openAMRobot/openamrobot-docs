@@ -55,7 +55,7 @@ A function is listed at the highest level that has a receipt. "Pending" means no
 
 ## Archive
 
-- File name: `OpenAMRobot-v2.0.0-rc.2-source.zip`, 273,753,290 bytes, 3,457 files. Tag: `v2.0.0-rc.2`, set at publication.
+- File name: `OpenAMRobot-v2.0.0-rc.2-source.zip`, 273,753,290 bytes, 3,457 files. Published on 28 December 2026 as a pre-release: [`v2.0.0-rc.2` in openamrobot-release](https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2).
 - SHA-256: `201c9bb1ced1e1f5e718e9c730ee542c7cee7133b3a723834ad1df0f1b421b0f` ([packaging pull request 28](https://github.com/openAMRobot/openamrobot-release/pull/28) at `259b93f`). [Accepted by the independent reviewer](https://github.com/openAMRobot/openamrobot-release/pull/26#issuecomment-8103676929).
 - Left out on purpose: supplier datasheets and drawings, and the old CAD assemblies of the mobile platform that contain models of bought parts (36 files in openamr-platform-hw), plus one unused UI image without a stated licence.
 - Nine internal Drive links in the pinned sources were accepted for rc.2. They will be removed on main.
