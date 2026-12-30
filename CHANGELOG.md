@@ -39,6 +39,12 @@ All notable changes to the OpenAMRobot documentation site are recorded here. The
 - rc.2 installation page: the prerequisites say that ROS 2 Jazzy does not have to be installed first (the script installs it), as the reviewer noted.
 - Menu: the rc.2 release information and installation pages are listed under "Try the Digital Twin" (the section was named "(rc.1)").
 
+## 2026-12-24
+
+### Fixed
+
+- rc.1 Digital Twin, installation and requirements pages: the three pinned Gazebo builds are no longer on packages.ros.org, so the manual command stops. The pages say so and give the command that installs the current builds. The installation page also says that this fallback does not hold the builds, and it points to Install rc.2, where the script takes the tested builds from the dated ROS snapshot (#152).
+
 ## 2026-12-08
 
 ### Changed
