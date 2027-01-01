@@ -3,8 +3,19 @@ import os
 import sys
 import unittest
 
+import types
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "roadmap_model"))
+MODEL_DIR = os.path.join(HERE, "..", "roadmap_model")
+sys.path.insert(0, MODEL_DIR)
+
+# frames.py needs numpy, which the CI job of the tests does not install; the page fixes need only its three paths
+if "frames" not in sys.modules:
+    _f = types.ModuleType("frames")
+    _f.HERE = os.path.normpath(MODEL_DIR)
+    _f.REPO = os.path.normpath(os.path.join(MODEL_DIR, "..", ".."))
+    _f.MODEL = os.path.join(_f.REPO, "docs", "assets", "roadmap", "model")
+    sys.modules["frames"] = _f
 
 import rev46_pages as P  # noqa: E402
 
