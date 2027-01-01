@@ -1,0 +1,1 @@
+{"parts":253,"mismatches":0,"robot_state":{"lift":0.99,"bp":"bp000","hp":30},"exploded_home_offset_m":0,"errors":0}

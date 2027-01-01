@@ -1,0 +1,4 @@
+ERROR: test_second_run_changes_nothing (test_rev46_page_fixes.PageFixes.test_second_run_changes_nothing)
+ERROR: test_text_of_an_earlier_issue_is_replaced (test_rev46_page_fixes.PageFixes.test_text_of_an_earlier_issue_is_replaced)
+Ran 4 tests in 0.002s
+FAILED (errors=2)

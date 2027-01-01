@@ -1,9 +1,9 @@
 {
  "fingerprint": {
-  "model/model.js": "6088afb1c34383434b06cce05181290535f8fea9319a763dd45d4f738940e02f",
-  "model/exploded.json": "5a1e3d590bc2947143c2132338d448ad096962761d6e6c857e40e6b2058f3371",
-  "robot.html": "ff98facf58d738465fdb47075e99b8d082ea758565e25dee3b437ba4b8a8bf49",
-  "exploded.html": "7c7a8da41bfeeee6298897bd47063004ae5155c401f3191ae4e03271f082c396"
+  "model/model.js": "c24f97f6623cbbb6ce58e2aa715a1d4891a9609f9e6910a6b4f608e5804f1e73",
+  "model/exploded.json": "b1c496b7e674356684f8ef2882a9f287ba5b0b00a3f5b9ef26c88b21592f8dcd",
+  "robot.html": "ff32b402e07071bf586df1e1d30be98f7c36ecdd1397cecbfe38eca5c92de97d",
+  "exploded.html": "67dc82d665fcfcdfcc3ca9a357b47576993c47661888b12c919f4e57f1bc407d"
  },
  "robot_state": {
   "lift": 0.99,

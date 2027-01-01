@@ -31,6 +31,15 @@ As of 9 November 2026 (owner decisions of 2, 3 and 8 Nov 2026; decision baseline
 
 The figures above are checked by `scripts/check_roadmap.py` against the generated files (`scripts/sync_audit.json`, `bom_coverage.csv`, `geometry_issues.csv`, `scripts/roadmap_model/parity_summary.json`); it fails when they disagree.
 
+## Follow-up of 1 January 2027: sentences outside the blocks moved to issue 8
+
+Branch `roadmap/hw-rev4.6-issue8-page-fixes`, base `7fc6211` (#165). Evidence: `evidence/2027-01-01-roadmap-hw-rev46-issue8/logs/followup/`.
+
+- `page_fixes.yaml`: 19 rows that named issue 7 as the current hardware now name issue 8 (banner and description of hardware.html, descriptions of index, architecture and progress, the model sentences of robot.html and exploded.html, the CAN board rows, the MEC-004 text of `exploded.json`); each keeps its issue 7 text under the new field `was`. Three new file rows for the texts of the adapter plate and the arm post in `model.js`.
+- `rev46_pages.py`: a row also replaces the texts under `was` (tests in `scripts/tests/test_rev46_page_fixes.py`; with the old function 2 of the 4 tests fail).
+- Sources moved to issue 8 where the sentence states the current hardware: `conflicts.yaml` (compute: J4011 with Jetson Orin NX 8 GB; mass 111.75 kg A1 and 114.11 kg B1; no receiver; serial link removed), `hardware_sections.py`, `bom717f.py`, `bom_map.yaml`, `bom_procurement_2026_12_07.py`.
+- The remaining mentions of issue 7 on the pages are history or picture labels (the stills show issue 7).
+
 ## Roadmap update of 1 January 2027: hardware rev 4.6 issue 8 (interim)
 
 Branch `roadmap/hw-rev4.6-issue8`, base `1d0cb43`. Evidence: `evidence/2027-01-01-roadmap-hw-rev46-issue8/` (logs of the generator and the checks).
