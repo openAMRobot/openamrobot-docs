@@ -123,6 +123,25 @@ class PartStates(unittest.TestCase):
             P.join_states(self.own(None), self.TABLE + [{"part": "CBC-01 carrier", "revision": "A", "state": "preliminary"}])
         self.assertIn("CBC-01 rev A", str(stop.exception))
 
+    def test_removed_part_needs_no_bom_line(self):
+        # issue 8: HSP-01 left the model; its row of the revision table reads "removed" and has no BOM line
+        own = self.own(None)
+        P.join_states(own, self.TABLE + [{"part": "HSP-01 hub plate (sheet metal)", "revision": "removed", "state": "removed"}])
+        self.assertEqual([p["state"] for p in own["plate_or_profile"]], ["hold", "released"])
+
+    def test_revision_table_reads_removed_rows(self):
+        import tempfile
+        text = ("## Sheet metal\n\n| Part | Rev 4.5 | Rev 4.6 | Kind of change | Change (one line) | Item of the fabricator | State |\n"
+                "|---|---|---|---|---|---|---|\n"
+                "| HSP-01 hub plate (sheet metal) | B | removed | removed | Removed from the model. | - | removed |\n"
+                "| QB-01 breaker rail bracket (sheet metal) | A | C | flat pattern changed | new rail | - | PRELIMINARY |\n")
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as f:
+            f.write(text)
+        rows = P.revision_table(f.name)
+        os.unlink(f.name)
+        self.assertEqual([(r["part"].split()[0], r["revision"], r["state"]) for r in rows],
+                         [("HSP-01", "removed", "removed"), ("QB-01", "C", "preliminary")])
+
 
 class MadeParts(unittest.TestCase):
     """The body manifest names some made parts in other words than the STEP lists. They were counted and coloured as purchased parts."""

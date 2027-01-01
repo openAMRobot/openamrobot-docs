@@ -1,0 +1,44 @@
+{
+ "totals": {
+  "L1000": {
+   "mass_kg": 88.29,
+   "com_m": [
+    0.0283,
+    -0.003,
+    0.317
+   ],
+   "frame": "base_footprint, bp000"
+  },
+  "L1350": {
+   "mass_kg": 88.29,
+   "com_m": [
+    0.0283,
+    -0.003,
+    0.3922
+   ],
+   "frame": "base_footprint, bp000"
+  }
+ },
+ "comparison": {
+  "combined_model_urdf_kg": {
+   "base": 58.163,
+   "equipment": 0.7,
+   "lift": 9.132,
+   "lift_carriage": 6.721,
+   "openarm": 12.26,
+   "sensors": 0.133
+  },
+  "combined_model_total_kg": 87.11,
+  "roadmap_kg": {
+   "openarm": 12.26,
+   "sensors": 0.13,
+   "base": 60.21,
+   "equipment": 0.7,
+   "lift": 8.98,
+   "lift_carriage": 6.01
+  },
+  "roadmap_total_kg": 88.29,
+  "base_urdf_kg": 58.16,
+  "note": "Each part is counted once, on the URDF link where it sits (mass_ledger.yaml). The platform-sw and upper-body URDFs read every listed link from this file and test the expanded URDF against it. The combined model at the PLATFORM-PIN still carries 58.2 kg on the base links; this export gives 60.2 kg."
+ }
+}

@@ -704,47 +704,47 @@
   "lift_node": {
    "stage": 7,
    "offsets": {
-    "r46_lift_node_2149": [
+    "r46_lift_node_2166": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2221": [
+    "r46_lift_node_2239": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2222": [
+    "r46_lift_node_2240": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2224": [
+    "r46_lift_node_2242": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2225": [
+    "r46_lift_node_2243": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2226": [
+    "r46_lift_node_2244": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2227": [
+    "r46_lift_node_2245": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2228": [
+    "r46_lift_node_2246": [
      0,
      0,
      0.12
     ],
-    "r46_lift_node_2229": [
+    "r46_lift_node_2247": [
      0,
      0,
      0.12
@@ -939,24 +939,24 @@
   "cartridges": {
    "stage": 4,
    "offsets": {
-    "r46_cartridges_821": [
+    "r46_cartridges_829": [
      0.1,
      0,
      0.42
     ],
-    "r46_cartridges_831": [
+    "r46_cartridges_840": [
      0.1,
      0,
      0.42
     ]
    },
    "open": {
-    "r46_cartridges_821": [
+    "r46_cartridges_829": [
      0,
      0,
      0.1
     ],
-    "r46_cartridges_831": [
+    "r46_cartridges_840": [
      0,
      0,
      0.1
@@ -966,24 +966,24 @@
   "compute": {
    "stage": 4,
    "offsets": {
-    "r46_compute_1859": [
+    "r46_compute_1870": [
      0.1,
      0,
      0.42
     ],
-    "r46_compute_b1785": [
+    "r46_compute_b1796": [
      0.1,
      0,
      0.42
     ]
    },
    "open": {
-    "r46_compute_1859": [
+    "r46_compute_1870": [
      0,
      0,
      0.1
     ],
-    "r46_compute_b1785": [
+    "r46_compute_b1796": [
      0,
      0,
      0.1
@@ -1044,104 +1044,104 @@
   "deck_boards": {
    "stage": 4,
    "offsets": {
-    "r46_deck_boards_802": [
+    "r46_deck_boards_810": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_825": [
+    "r46_deck_boards_833": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_884": [
+    "r46_deck_boards_895": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_885": [
+    "r46_deck_boards_896": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_1816": [
+    "r46_deck_boards_1827": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_1862": [
+    "r46_deck_boards_1873": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_1863": [
+    "r46_deck_boards_1874": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_1864": [
+    "r46_deck_boards_1875": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_3519": [
+    "r46_deck_boards_3534": [
      0.1,
      0,
      0.42
     ],
-    "r46_deck_boards_3520": [
+    "r46_deck_boards_3535": [
      0.1,
      0,
      0.42
     ]
    },
    "open": {
-    "r46_deck_boards_802": [
+    "r46_deck_boards_810": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_825": [
+    "r46_deck_boards_833": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_884": [
+    "r46_deck_boards_895": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_885": [
+    "r46_deck_boards_896": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_1816": [
+    "r46_deck_boards_1827": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_1862": [
+    "r46_deck_boards_1873": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_1863": [
+    "r46_deck_boards_1874": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_1864": [
+    "r46_deck_boards_1875": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_3519": [
+    "r46_deck_boards_3534": [
      0,
      0,
      0.1
     ],
-    "r46_deck_boards_3520": [
+    "r46_deck_boards_3535": [
      0,
      0,
      0.1
@@ -1151,124 +1151,124 @@
   "deck_connectors": {
    "stage": 4,
    "offsets": {
-    "r46_deck_connectors_872": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_deck_connectors_873": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_deck_connectors_874": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_deck_connectors_875": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_deck_connectors_876": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_deck_connectors_877": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_deck_connectors_878": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_deck_connectors_879": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_deck_connectors_880": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_deck_connectors_881": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_deck_connectors_882": [
-     0.1,
-     0,
-     0.42
-    ],
     "r46_deck_connectors_883": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_deck_connectors_884": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_deck_connectors_885": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_deck_connectors_886": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_deck_connectors_887": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_deck_connectors_888": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_deck_connectors_889": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_deck_connectors_890": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_deck_connectors_891": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_deck_connectors_892": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_deck_connectors_893": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_deck_connectors_894": [
      0.1,
      0,
      0.42
     ]
    },
    "open": {
-    "r46_deck_connectors_872": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_deck_connectors_873": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_deck_connectors_874": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_deck_connectors_875": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_deck_connectors_876": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_deck_connectors_877": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_deck_connectors_878": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_deck_connectors_879": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_deck_connectors_880": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_deck_connectors_881": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_deck_connectors_882": [
-     0,
-     0,
-     0.1
-    ],
     "r46_deck_connectors_883": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_deck_connectors_884": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_deck_connectors_885": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_deck_connectors_886": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_deck_connectors_887": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_deck_connectors_888": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_deck_connectors_889": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_deck_connectors_890": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_deck_connectors_891": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_deck_connectors_892": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_deck_connectors_893": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_deck_connectors_894": [
      0,
      0,
      0.1
@@ -1295,24 +1295,24 @@
   "drive_bridge": {
    "stage": 2,
    "offsets": {
-    "r46_drive_bridge_235": [
+    "r46_drive_bridge_237": [
      0,
      0,
      -0.12
     ],
-    "r46_drive_bridge_1885": [
+    "r46_drive_bridge_1896": [
      0,
      0,
      -0.12
     ]
    },
    "open": {
-    "r46_drive_bridge_235": [
+    "r46_drive_bridge_237": [
      0,
      0,
      0.1
     ],
-    "r46_drive_bridge_1885": [
+    "r46_drive_bridge_1896": [
      0,
      0,
      0.1
@@ -1322,32 +1322,32 @@
   "lane_parts": {
    "stage": 9,
    "offsets": {
-    "r46_lane_parts_819": [
+    "r46_lane_parts_827": [
      0,
      0,
      0.2
     ],
-    "r46_lane_parts_820": [
+    "r46_lane_parts_828": [
      0,
      0,
      0.2
     ],
-    "r46_lane_parts_2073": [
+    "r46_lane_parts_2090": [
      0,
      0,
      0.2
     ],
-    "r46_lane_parts_2074": [
+    "r46_lane_parts_2091": [
      0,
      0,
      0.2
     ],
-    "r46_lane_parts_2075": [
+    "r46_lane_parts_2092": [
      0,
      0,
      0.2
     ],
-    "r46_lane_parts_2081": [
+    "r46_lane_parts_2098": [
      0,
      0,
      0.2
@@ -1357,64 +1357,64 @@
   "wheel_brackets": {
    "stage": 2,
    "offsets": {
-    "r46_wheel_brackets_259": [
-     0,
-     0,
-     -0.12
-    ],
-    "r46_wheel_brackets_260": [
-     0,
-     0,
-     -0.12
-    ],
-    "r46_wheel_brackets_261": [
-     0,
-     0,
-     -0.12
-    ],
-    "r46_wheel_brackets_262": [
-     0,
-     0,
-     -0.12
-    ],
     "r46_wheel_brackets_263": [
      0,
      0,
      -0.12
     ],
     "r46_wheel_brackets_264": [
+     0,
+     0,
+     -0.12
+    ],
+    "r46_wheel_brackets_265": [
+     0,
+     0,
+     -0.12
+    ],
+    "r46_wheel_brackets_266": [
+     0,
+     0,
+     -0.12
+    ],
+    "r46_wheel_brackets_267": [
+     0,
+     0,
+     -0.12
+    ],
+    "r46_wheel_brackets_268": [
      0,
      0,
      -0.12
     ]
    },
    "open": {
-    "r46_wheel_brackets_259": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_wheel_brackets_260": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_wheel_brackets_261": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_wheel_brackets_262": [
-     0,
-     0,
-     0.1
-    ],
     "r46_wheel_brackets_263": [
      0,
      0,
      0.1
     ],
     "r46_wheel_brackets_264": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_wheel_brackets_265": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_wheel_brackets_266": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_wheel_brackets_267": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_wheel_brackets_268": [
      0,
      0,
      0.1
@@ -1424,34 +1424,34 @@
   "rear_tower": {
    "stage": 3,
    "offsets": {
-    "r46_rear_tower_2116": [
+    "r46_rear_tower_2133": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_2135": [
+    "r46_rear_tower_2152": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_2136": [
+    "r46_rear_tower_2153": [
      -0.25,
      0,
      0.3
     ]
    },
    "open": {
-    "r46_rear_tower_2116": [
+    "r46_rear_tower_2133": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_2135": [
+    "r46_rear_tower_2152": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_2136": [
+    "r46_rear_tower_2153": [
      0,
      0,
      0.1
@@ -1471,37 +1471,37 @@
      0,
      0.3
     ],
-    "r46_rear_tower_parts_38": [
+    "r46_rear_tower_parts_40": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_parts_268": [
+    "r46_rear_tower_parts_272": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_parts_672": [
+    "r46_rear_tower_parts_680": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_parts_2106": [
+    "r46_rear_tower_parts_2123": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_parts_2107": [
+    "r46_rear_tower_parts_2124": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_parts_2108": [
+    "r46_rear_tower_parts_2125": [
      -0.25,
      0,
      0.3
     ],
-    "r46_rear_tower_parts_2109": [
+    "r46_rear_tower_parts_2126": [
      -0.25,
      0,
      0.3
@@ -1518,37 +1518,37 @@
      0,
      0.1
     ],
-    "r46_rear_tower_parts_38": [
+    "r46_rear_tower_parts_40": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_parts_268": [
+    "r46_rear_tower_parts_272": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_parts_672": [
+    "r46_rear_tower_parts_680": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_parts_2106": [
+    "r46_rear_tower_parts_2123": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_parts_2107": [
+    "r46_rear_tower_parts_2124": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_parts_2108": [
+    "r46_rear_tower_parts_2125": [
      0,
      0,
      0.1
     ],
-    "r46_rear_tower_parts_2109": [
+    "r46_rear_tower_parts_2126": [
      0,
      0,
      0.1
@@ -1600,67 +1600,67 @@
      0,
      0.3
     ],
-    "r46_panel_parts_536": [
+    "r46_panel_parts_542": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_673": [
+    "r46_panel_parts_681": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_674": [
+    "r46_panel_parts_682": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_675": [
+    "r46_panel_parts_683": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_734": [
+    "r46_panel_parts_742": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_735": [
+    "r46_panel_parts_743": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_739": [
+    "r46_panel_parts_747": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_751": [
+    "r46_panel_parts_759": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_756": [
+    "r46_panel_parts_764": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_760": [
+    "r46_panel_parts_768": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_761": [
+    "r46_panel_parts_769": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_762": [
+    "r46_panel_parts_770": [
      0,
      0,
      0.3
     ],
-    "r46_panel_parts_800": [
+    "r46_panel_parts_808": [
      0,
      0,
      0.3
@@ -1672,67 +1672,67 @@
      0,
      0.1
     ],
-    "r46_panel_parts_536": [
+    "r46_panel_parts_542": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_673": [
+    "r46_panel_parts_681": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_674": [
+    "r46_panel_parts_682": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_675": [
+    "r46_panel_parts_683": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_734": [
+    "r46_panel_parts_742": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_735": [
+    "r46_panel_parts_743": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_739": [
+    "r46_panel_parts_747": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_751": [
+    "r46_panel_parts_759": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_756": [
+    "r46_panel_parts_764": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_760": [
+    "r46_panel_parts_768": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_761": [
+    "r46_panel_parts_769": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_762": [
+    "r46_panel_parts_770": [
      0,
      0,
      0.1
     ],
-    "r46_panel_parts_800": [
+    "r46_panel_parts_808": [
      0,
      0,
      0.1
@@ -1759,47 +1759,47 @@
   "lift_foot_cover": {
    "stage": 7,
    "offsets": {
-    "r46_lift_foot_cover_2208": [
+    "r46_lift_foot_cover_2220": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2209": [
+    "r46_lift_foot_cover_2221": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2210": [
+    "r46_lift_foot_cover_2222": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2211": [
+    "r46_lift_foot_cover_2223": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2212": [
+    "r46_lift_foot_cover_2224": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2213": [
+    "r46_lift_foot_cover_2225": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2214": [
+    "r46_lift_foot_cover_2226": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2215": [
+    "r46_lift_foot_cover_2227": [
      0,
      0,
      0.12
     ],
-    "r46_lift_foot_cover_2216": [
+    "r46_lift_foot_cover_2228": [
      0,
      0,
      0.12
@@ -1819,24 +1819,24 @@
   "thor_clamp": {
    "stage": 4,
    "offsets": {
-    "r46_thor_clamp_b1865": [
+    "r46_thor_clamp_b1876": [
      0.1,
      0,
      0.42
     ],
-    "r46_thor_clamp_b1866": [
+    "r46_thor_clamp_b1877": [
      0.1,
      0,
      0.42
     ]
    },
    "open": {
-    "r46_thor_clamp_b1865": [
+    "r46_thor_clamp_b1876": [
      0,
      0,
      0.1
     ],
-    "r46_thor_clamp_b1866": [
+    "r46_thor_clamp_b1877": [
      0,
      0,
      0.1
@@ -1846,47 +1846,7 @@
   "breaker_block": {
    "stage": 4,
    "offsets": {
-    "r46_breaker_block_265": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_breaker_block_803": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_breaker_block_804": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_breaker_block_805": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_breaker_block_806": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_breaker_block_807": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_breaker_block_808": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_breaker_block_809": [
-     0.1,
-     0,
-     0.42
-    ],
-    "r46_breaker_block_810": [
+    "r46_breaker_block_269": [
      0.1,
      0,
      0.42
@@ -1901,99 +1861,94 @@
      0,
      0.42
     ],
-    "r46_breaker_block_822": [
+    "r46_breaker_block_813": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_823": [
+    "r46_breaker_block_814": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_824": [
+    "r46_breaker_block_815": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_826": [
+    "r46_breaker_block_816": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_827": [
+    "r46_breaker_block_817": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_828": [
+    "r46_breaker_block_818": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_829": [
+    "r46_breaker_block_819": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_834": [
+    "r46_breaker_block_820": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_1794": [
+    "r46_breaker_block_830": [
      0.1,
      0,
      0.42
     ],
-    "r46_breaker_block_1795": [
+    "r46_breaker_block_831": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_breaker_block_832": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_breaker_block_836": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_breaker_block_837": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_breaker_block_838": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_breaker_block_845": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_breaker_block_1805": [
+     0.1,
+     0,
+     0.42
+    ],
+    "r46_breaker_block_1806": [
      0.1,
      0,
      0.42
     ]
    },
    "open": {
-    "r46_breaker_block_265": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_breaker_block_803": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_breaker_block_804": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_breaker_block_805": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_breaker_block_806": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_breaker_block_807": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_breaker_block_808": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_breaker_block_809": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_breaker_block_810": [
+    "r46_breaker_block_269": [
      0,
      0,
      0.1
@@ -2008,52 +1963,87 @@
      0,
      0.1
     ],
-    "r46_breaker_block_822": [
+    "r46_breaker_block_813": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_823": [
+    "r46_breaker_block_814": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_824": [
+    "r46_breaker_block_815": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_826": [
+    "r46_breaker_block_816": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_827": [
+    "r46_breaker_block_817": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_828": [
+    "r46_breaker_block_818": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_829": [
+    "r46_breaker_block_819": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_834": [
+    "r46_breaker_block_820": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_1794": [
+    "r46_breaker_block_830": [
      0,
      0,
      0.1
     ],
-    "r46_breaker_block_1795": [
+    "r46_breaker_block_831": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_breaker_block_832": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_breaker_block_836": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_breaker_block_837": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_breaker_block_838": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_breaker_block_845": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_breaker_block_1805": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_breaker_block_1806": [
      0,
      0,
      0.1
@@ -2063,24 +2053,24 @@
   "contactors": {
    "stage": 3,
    "offsets": {
-    "r46_contactors_46": [
+    "r46_contactors_48": [
      -0.25,
      0,
      0.3
     ],
-    "r46_contactors_47": [
+    "r46_contactors_49": [
      -0.25,
      0,
      0.3
     ]
    },
    "open": {
-    "r46_contactors_46": [
+    "r46_contactors_48": [
      0,
      0,
      0.1
     ],
-    "r46_contactors_47": [
+    "r46_contactors_49": [
      0,
      0,
      0.1
@@ -2090,24 +2080,24 @@
   "safety_relay": {
    "stage": 3,
    "offsets": {
-    "r46_safety_relay_39": [
+    "r46_safety_relay_41": [
      -0.25,
      0,
      0.3
     ],
-    "r46_safety_relay_355": [
+    "r46_safety_relay_359": [
      -0.25,
      0,
      0.3
     ]
    },
    "open": {
-    "r46_safety_relay_39": [
+    "r46_safety_relay_41": [
      0,
      0,
      0.1
     ],
-    "r46_safety_relay_355": [
+    "r46_safety_relay_359": [
      0,
      0,
      0.1
@@ -2152,57 +2142,57 @@
      0,
      0.3
     ],
-    "r46_distribution_rail_40": [
+    "r46_distribution_rail_42": [
      -0.25,
      0,
      0.3
     ],
-    "r46_distribution_rail_267": [
+    "r46_distribution_rail_271": [
      -0.25,
      0,
      0.3
     ],
-    "r46_distribution_rail_500": [
+    "r46_distribution_rail_506": [
      -0.25,
      0,
      0.3
     ],
-    "r46_distribution_rail_501": [
+    "r46_distribution_rail_507": [
      -0.25,
      0,
      0.3
     ],
-    "r46_distribution_rail_530": [
+    "r46_distribution_rail_536": [
      -0.25,
      0,
      0.3
     ],
-    "r46_distribution_rail_531": [
+    "r46_distribution_rail_537": [
      -0.25,
      0,
      0.3
     ],
-    "r46_distribution_rail_532": [
+    "r46_distribution_rail_538": [
      -0.25,
      0,
      0.3
     ],
-    "r46_distribution_rail_533": [
+    "r46_distribution_rail_539": [
      -0.25,
      0,
      0.3
     ],
-    "r46_distribution_rail_534": [
+    "r46_distribution_rail_540": [
      -0.25,
      0,
      0.3
     ],
-    "r46_distribution_rail_535": [
+    "r46_distribution_rail_541": [
      -0.25,
      0,
      0.3
     ],
-    "r46_distribution_rail_623": [
+    "r46_distribution_rail_631": [
      -0.25,
      0,
      0.3
@@ -2244,57 +2234,57 @@
      0,
      0.1
     ],
-    "r46_distribution_rail_40": [
+    "r46_distribution_rail_42": [
      0,
      0,
      0.1
     ],
-    "r46_distribution_rail_267": [
+    "r46_distribution_rail_271": [
      0,
      0,
      0.1
     ],
-    "r46_distribution_rail_500": [
+    "r46_distribution_rail_506": [
      0,
      0,
      0.1
     ],
-    "r46_distribution_rail_501": [
+    "r46_distribution_rail_507": [
      0,
      0,
      0.1
     ],
-    "r46_distribution_rail_530": [
+    "r46_distribution_rail_536": [
      0,
      0,
      0.1
     ],
-    "r46_distribution_rail_531": [
+    "r46_distribution_rail_537": [
      0,
      0,
      0.1
     ],
-    "r46_distribution_rail_532": [
+    "r46_distribution_rail_538": [
      0,
      0,
      0.1
     ],
-    "r46_distribution_rail_533": [
+    "r46_distribution_rail_539": [
      0,
      0,
      0.1
     ],
-    "r46_distribution_rail_534": [
+    "r46_distribution_rail_540": [
      0,
      0,
      0.1
     ],
-    "r46_distribution_rail_535": [
+    "r46_distribution_rail_541": [
      0,
      0,
      0.1
     ],
-    "r46_distribution_rail_623": [
+    "r46_distribution_rail_631": [
      0,
      0,
      0.1
@@ -2304,24 +2294,24 @@
   "regen_resistor": {
    "stage": 3,
    "offsets": {
-    "r46_regen_resistor_41": [
+    "r46_regen_resistor_43": [
      -0.25,
      0,
      0.3
     ],
-    "r46_regen_resistor_266": [
+    "r46_regen_resistor_270": [
      -0.25,
      0,
      0.3
     ]
    },
    "open": {
-    "r46_regen_resistor_41": [
+    "r46_regen_resistor_43": [
      0,
      0,
      0.1
     ],
-    "r46_regen_resistor_266": [
+    "r46_regen_resistor_270": [
      0,
      0,
      0.1
@@ -2331,32 +2321,27 @@
   "panel_inserts": {
    "stage": 5,
    "offsets": {
-    "r46_panel_inserts_680": [
+    "r46_panel_inserts_688": [
      0.18,
      0,
      0.36
     ],
-    "r46_panel_inserts_737": [
+    "r46_panel_inserts_745": [
      0.18,
      0,
      0.36
     ],
-    "r46_panel_inserts_738": [
+    "r46_panel_inserts_746": [
      0.18,
      0,
      0.36
     ],
-    "r46_panel_inserts_740": [
+    "r46_panel_inserts_748": [
      0.18,
      0,
      0.36
     ],
-    "r46_panel_inserts_741": [
-     0.18,
-     0,
-     0.36
-    ],
-    "r46_panel_inserts_750": [
+    "r46_panel_inserts_749": [
      0.18,
      0,
      0.36
@@ -2366,54 +2351,54 @@
      0,
      0.36
     ],
-    "r46_panel_inserts_759": [
+    "r46_panel_inserts_766": [
      0.18,
      0,
      0.36
     ],
-    "r46_panel_inserts_788": [
+    "r46_panel_inserts_767": [
      0.18,
      0,
      0.36
     ],
-    "r46_panel_inserts_789": [
+    "r46_panel_inserts_796": [
      0.18,
      0,
      0.36
     ],
-    "r46_panel_inserts_801": [
+    "r46_panel_inserts_797": [
+     0.18,
+     0,
+     0.36
+    ],
+    "r46_panel_inserts_809": [
      0.18,
      0,
      0.36
     ]
    },
    "open": {
-    "r46_panel_inserts_680": [
+    "r46_panel_inserts_688": [
      0,
      0,
      0.1
     ],
-    "r46_panel_inserts_737": [
+    "r46_panel_inserts_745": [
      0,
      0,
      0.1
     ],
-    "r46_panel_inserts_738": [
+    "r46_panel_inserts_746": [
      0,
      0,
      0.1
     ],
-    "r46_panel_inserts_740": [
+    "r46_panel_inserts_748": [
      0,
      0,
      0.1
     ],
-    "r46_panel_inserts_741": [
-     0,
-     0,
-     0.1
-    ],
-    "r46_panel_inserts_750": [
+    "r46_panel_inserts_749": [
      0,
      0,
      0.1
@@ -2423,22 +2408,27 @@
      0,
      0.1
     ],
-    "r46_panel_inserts_759": [
+    "r46_panel_inserts_766": [
      0,
      0,
      0.1
     ],
-    "r46_panel_inserts_788": [
+    "r46_panel_inserts_767": [
      0,
      0,
      0.1
     ],
-    "r46_panel_inserts_789": [
+    "r46_panel_inserts_796": [
      0,
      0,
      0.1
     ],
-    "r46_panel_inserts_801": [
+    "r46_panel_inserts_797": [
+     0,
+     0,
+     0.1
+    ],
+    "r46_panel_inserts_809": [
      0,
      0,
      0.1
@@ -2522,70 +2512,130 @@
      0,
      0,
      0.12
+    ],
+    "r46_thor_option_kit_b90012": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_thor_option_kit_b90013": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_thor_option_kit_b90014": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_thor_option_kit_b90015": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_thor_option_kit_b90016": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_thor_option_kit_b90017": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_thor_option_kit_b90018": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_thor_option_kit_b90019": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_thor_option_kit_b90020": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_thor_option_kit_b90021": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_thor_option_kit_b90022": [
+     0,
+     0,
+     0.12
+    ],
+    "r46_thor_option_kit_b90023": [
+     0,
+     0,
+     0.12
     ]
    }
   },
   "can_boards": {
    "stage": 4,
    "offsets": {
-    "r46_can_boards_813": [
+    "r46_can_boards_821": [
      0.1,
      0,
      0.42
     ],
-    "r46_can_boards_814": [
+    "r46_can_boards_822": [
      0.1,
      0,
      0.42
     ],
-    "r46_can_boards_815": [
+    "r46_can_boards_823": [
      0.1,
      0,
      0.42
     ],
-    "r46_can_boards_816": [
+    "r46_can_boards_824": [
      0.1,
      0,
      0.42
     ],
-    "r46_can_boards_817": [
+    "r46_can_boards_825": [
      0.1,
      0,
      0.42
     ],
-    "r46_can_boards_818": [
+    "r46_can_boards_826": [
      0.1,
      0,
      0.42
     ]
    },
    "open": {
-    "r46_can_boards_813": [
+    "r46_can_boards_821": [
      0,
      0,
      0.1
     ],
-    "r46_can_boards_814": [
+    "r46_can_boards_822": [
      0,
      0,
      0.1
     ],
-    "r46_can_boards_815": [
+    "r46_can_boards_823": [
      0,
      0,
      0.1
     ],
-    "r46_can_boards_816": [
+    "r46_can_boards_824": [
      0,
      0,
      0.1
     ],
-    "r46_can_boards_817": [
+    "r46_can_boards_825": [
      0,
      0,
      0.1
     ],
-    "r46_can_boards_818": [
+    "r46_can_boards_826": [
      0,
      0,
      0.1

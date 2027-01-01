@@ -1,17 +1,17 @@
 {
- "method": "Figures of the mass budget of the hardware package (rev 4.6 issue 7), copied with their source. Design values, nothing weighed.",
- "source": "13_Calculations/MEC-003_arm_post_fixing_addendum_issue7.md",
+ "method": "Figures of the mass budget of the hardware package (rev 4.6 issue 8), copied with their source. Design values, nothing weighed.",
+ "source": "13_Calculations/Calculation_addendum_issue8.md",
  "variants": {
   "A": {
    "configuration": "A1",
-   "total_kg": 111.41,
+   "total_kg": 111.75,
    "payload_limit_kg": 8.2,
    "note": "payload limit for both arms together"
   },
   "B": {
    "configuration": "B1",
-   "total_kg": 113.76,
-   "payload_limit_kg": 6.2,
+   "total_kg": 114.11,
+   "payload_limit_kg": 5.8,
    "note": "payload limit for both arms together"
   }
  }

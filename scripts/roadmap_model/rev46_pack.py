@@ -255,7 +255,9 @@ def join_states(own, table):
 
     A BOM line with another state, or a row of the table whose part and revision no BOM line has, stops the script. So one
     part cannot stand on a page with two states."""
-    rows = {(r["part"].split()[0].replace("OAMR2-", ""), r["revision"]): r["state"] for r in table}
+    # a row whose new revision is "removed" names a part that left the model (rule of the revision table since issue 8): it has
+    # no BOM line and no state on the pages other than "removed"
+    rows = {(r["part"].split()[0].replace("OAMR2-", ""), r["revision"]): r["state"] for r in table if r["state"] != "removed"}
     seen = set()
     for p in (p for parts in own.values() for p in parts):
         key = (p["pn"].replace("OAMR2-", ""), p["rev"])
@@ -289,8 +291,9 @@ def revision_table(path):
             row = dict(zip(head, cells))
             rev = next((row[k] for k in head if k.startswith("rev") and k != "rev 4.5"), "")
             state = (row.get("state") or "").upper()
+            gone = rev.lower() == "removed" or state == "REMOVED"
             rows.append({"kind": kind, "part": row.get("part", ""), "revision": rev,
-                         "state": "hold" if "HOLD" in state else "preliminary" if "PRELIM" in state else "released",
+                         "state": "removed" if gone else "hold" if "HOLD" in state else "preliminary" if "PRELIM" in state else "released",
                          "change": row.get("kind of change", "")})
     return rows
 

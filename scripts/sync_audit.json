@@ -1,9 +1,9 @@
 {
  "fingerprint": {
   "model/model.js": "6088afb1c34383434b06cce05181290535f8fea9319a763dd45d4f738940e02f",
-  "model/exploded.json": "59965c88c8e2502985cb0ecc2feb1fddbe9c38e796a7b06d4ed9c95dbad5f95b",
-  "robot.html": "6802efc7d6e750bf06385b6c47eea2f9131cd80574a9747ef215029234df72ad",
-  "exploded.html": "58d5868f0382ee09bb6d1e57ad4028778263659f72ecf2e2f441307459d79b00"
+  "model/exploded.json": "5a1e3d590bc2947143c2132338d448ad096962761d6e6c857e40e6b2058f3371",
+  "robot.html": "ff98facf58d738465fdb47075e99b8d082ea758565e25dee3b437ba4b8a8bf49",
+  "exploded.html": "7c7a8da41bfeeee6298897bd47063004ae5155c401f3191ae4e03271f082c396"
  },
  "robot_state": {
   "lift": 0.99,
@@ -31,7 +31,7 @@
   ]
  },
  "exploded_home_offset_m": 0,
- "parts": 242,
+ "parts": 253,
  "mismatches": [],
  "errors": [],
  "rows": [
@@ -1040,7 +1040,7 @@
   },
   {
    "comp": "cartridges",
-   "part": "r46_cartridges_821",
+   "part": "r46_cartridges_829",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1057,7 +1057,7 @@
   },
   {
    "comp": "cartridges",
-   "part": "r46_cartridges_831",
+   "part": "r46_cartridges_840",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1074,7 +1074,7 @@
   },
   {
    "comp": "compute",
-   "part": "r46_compute_1859",
+   "part": "r46_compute_1870",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1091,7 +1091,7 @@
   },
   {
    "comp": "compute",
-   "part": "r46_compute_b1785",
+   "part": "r46_compute_b1796",
    "robot_drawn": false,
    "exploded_drawn": false,
    "stage": 4,
@@ -1125,7 +1125,7 @@
   },
   {
    "comp": "thor_clamp",
-   "part": "r46_thor_clamp_b1865",
+   "part": "r46_thor_clamp_b1876",
    "robot_drawn": false,
    "exploded_drawn": false,
    "stage": 4,
@@ -1142,7 +1142,7 @@
   },
   {
    "comp": "thor_clamp",
-   "part": "r46_thor_clamp_b1866",
+   "part": "r46_thor_clamp_b1877",
    "robot_drawn": false,
    "exploded_drawn": false,
    "stage": 4,
@@ -1362,6 +1362,210 @@
    "mismatch": []
   },
   {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90012",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90013",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90014",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90015",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90016",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90017",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90018",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90019",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90020",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90021",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90022",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
+   "comp": "thor_option_kit",
+   "part": "r46_thor_option_kit_b90023",
+   "robot_drawn": false,
+   "exploded_drawn": false,
+   "stage": 7,
+   "offset": [
+    0,
+    0,
+    0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": true,
+   "mismatch": []
+  },
+  {
    "comp": "imu",
    "part": "r46_imu",
    "robot_drawn": true,
@@ -1380,7 +1584,7 @@
   },
   {
    "comp": "can_boards",
-   "part": "r46_can_boards_813",
+   "part": "r46_can_boards_821",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1397,7 +1601,7 @@
   },
   {
    "comp": "can_boards",
-   "part": "r46_can_boards_814",
+   "part": "r46_can_boards_822",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1414,7 +1618,7 @@
   },
   {
    "comp": "can_boards",
-   "part": "r46_can_boards_815",
+   "part": "r46_can_boards_823",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1431,7 +1635,7 @@
   },
   {
    "comp": "can_boards",
-   "part": "r46_can_boards_816",
+   "part": "r46_can_boards_824",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1448,7 +1652,7 @@
   },
   {
    "comp": "can_boards",
-   "part": "r46_can_boards_817",
+   "part": "r46_can_boards_825",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1465,7 +1669,7 @@
   },
   {
    "comp": "can_boards",
-   "part": "r46_can_boards_818",
+   "part": "r46_can_boards_826",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1482,7 +1686,7 @@
   },
   {
    "comp": "deck_boards",
-   "part": "r46_deck_boards_802",
+   "part": "r46_deck_boards_810",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1499,7 +1703,7 @@
   },
   {
    "comp": "deck_boards",
-   "part": "r46_deck_boards_825",
+   "part": "r46_deck_boards_833",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1516,7 +1720,7 @@
   },
   {
    "comp": "deck_boards",
-   "part": "r46_deck_boards_884",
+   "part": "r46_deck_boards_895",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1533,7 +1737,7 @@
   },
   {
    "comp": "deck_boards",
-   "part": "r46_deck_boards_885",
+   "part": "r46_deck_boards_896",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1550,7 +1754,7 @@
   },
   {
    "comp": "deck_boards",
-   "part": "r46_deck_boards_1816",
+   "part": "r46_deck_boards_1827",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1567,7 +1771,7 @@
   },
   {
    "comp": "deck_boards",
-   "part": "r46_deck_boards_1862",
+   "part": "r46_deck_boards_1873",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1584,7 +1788,7 @@
   },
   {
    "comp": "deck_boards",
-   "part": "r46_deck_boards_1863",
+   "part": "r46_deck_boards_1874",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1601,7 +1805,7 @@
   },
   {
    "comp": "deck_boards",
-   "part": "r46_deck_boards_1864",
+   "part": "r46_deck_boards_1875",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1618,7 +1822,7 @@
   },
   {
    "comp": "deck_boards",
-   "part": "r46_deck_boards_3519",
+   "part": "r46_deck_boards_3534",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1635,194 +1839,7 @@
   },
   {
    "comp": "deck_boards",
-   "part": "r46_deck_boards_3520",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "deck_connectors",
-   "part": "r46_deck_connectors_872",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "deck_connectors",
-   "part": "r46_deck_connectors_873",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "deck_connectors",
-   "part": "r46_deck_connectors_874",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "deck_connectors",
-   "part": "r46_deck_connectors_875",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "deck_connectors",
-   "part": "r46_deck_connectors_876",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "deck_connectors",
-   "part": "r46_deck_connectors_877",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "deck_connectors",
-   "part": "r46_deck_connectors_878",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "deck_connectors",
-   "part": "r46_deck_connectors_879",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "deck_connectors",
-   "part": "r46_deck_connectors_880",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "deck_connectors",
-   "part": "r46_deck_connectors_881",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "deck_connectors",
-   "part": "r46_deck_connectors_882",
+   "part": "r46_deck_boards_3535",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1855,8 +1872,178 @@
    "mismatch": []
   },
   {
-   "comp": "breaker_block",
-   "part": "r46_breaker_block_265",
+   "comp": "deck_connectors",
+   "part": "r46_deck_connectors_884",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r46_deck_connectors_885",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r46_deck_connectors_886",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r46_deck_connectors_887",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r46_deck_connectors_888",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r46_deck_connectors_889",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r46_deck_connectors_890",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r46_deck_connectors_891",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r46_deck_connectors_892",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r46_deck_connectors_893",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "deck_connectors",
+   "part": "r46_deck_connectors_894",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -1873,126 +2060,7 @@
   },
   {
    "comp": "breaker_block",
-   "part": "r46_breaker_block_803",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "breaker_block",
-   "part": "r46_breaker_block_804",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "breaker_block",
-   "part": "r46_breaker_block_805",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "breaker_block",
-   "part": "r46_breaker_block_806",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "breaker_block",
-   "part": "r46_breaker_block_807",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "breaker_block",
-   "part": "r46_breaker_block_808",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "breaker_block",
-   "part": "r46_breaker_block_809",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 4,
-   "offset": [
-    0.1,
-    0,
-    0.42
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "breaker_block",
-   "part": "r46_breaker_block_810",
+   "part": "r46_breaker_block_269",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -2043,7 +2111,7 @@
   },
   {
    "comp": "breaker_block",
-   "part": "r46_breaker_block_822",
+   "part": "r46_breaker_block_813",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -2060,7 +2128,7 @@
   },
   {
    "comp": "breaker_block",
-   "part": "r46_breaker_block_823",
+   "part": "r46_breaker_block_814",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -2077,7 +2145,7 @@
   },
   {
    "comp": "breaker_block",
-   "part": "r46_breaker_block_824",
+   "part": "r46_breaker_block_815",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -2094,7 +2162,7 @@
   },
   {
    "comp": "breaker_block",
-   "part": "r46_breaker_block_826",
+   "part": "r46_breaker_block_816",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -2111,7 +2179,7 @@
   },
   {
    "comp": "breaker_block",
-   "part": "r46_breaker_block_827",
+   "part": "r46_breaker_block_817",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -2128,7 +2196,7 @@
   },
   {
    "comp": "breaker_block",
-   "part": "r46_breaker_block_828",
+   "part": "r46_breaker_block_818",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -2145,7 +2213,7 @@
   },
   {
    "comp": "breaker_block",
-   "part": "r46_breaker_block_829",
+   "part": "r46_breaker_block_819",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -2162,7 +2230,7 @@
   },
   {
    "comp": "breaker_block",
-   "part": "r46_breaker_block_834",
+   "part": "r46_breaker_block_820",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -2179,7 +2247,7 @@
   },
   {
    "comp": "breaker_block",
-   "part": "r46_breaker_block_1794",
+   "part": "r46_breaker_block_830",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -2196,7 +2264,126 @@
   },
   {
    "comp": "breaker_block",
-   "part": "r46_breaker_block_1795",
+   "part": "r46_breaker_block_831",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "breaker_block",
+   "part": "r46_breaker_block_832",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "breaker_block",
+   "part": "r46_breaker_block_836",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "breaker_block",
+   "part": "r46_breaker_block_837",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "breaker_block",
+   "part": "r46_breaker_block_838",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "breaker_block",
+   "part": "r46_breaker_block_845",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "breaker_block",
+   "part": "r46_breaker_block_1805",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 4,
+   "offset": [
+    0.1,
+    0,
+    0.42
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "breaker_block",
+   "part": "r46_breaker_block_1806",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 4,
@@ -2230,7 +2417,7 @@
   },
   {
    "comp": "drive_bridge",
-   "part": "r46_drive_bridge_235",
+   "part": "r46_drive_bridge_237",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 2,
@@ -2247,7 +2434,7 @@
   },
   {
    "comp": "drive_bridge",
-   "part": "r46_drive_bridge_1885",
+   "part": "r46_drive_bridge_1896",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 2,
@@ -2264,7 +2451,7 @@
   },
   {
    "comp": "lane_parts",
-   "part": "r46_lane_parts_819",
+   "part": "r46_lane_parts_827",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 9,
@@ -2281,7 +2468,7 @@
   },
   {
    "comp": "lane_parts",
-   "part": "r46_lane_parts_820",
+   "part": "r46_lane_parts_828",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 9,
@@ -2298,7 +2485,7 @@
   },
   {
    "comp": "lane_parts",
-   "part": "r46_lane_parts_2073",
+   "part": "r46_lane_parts_2090",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 9,
@@ -2315,7 +2502,7 @@
   },
   {
    "comp": "lane_parts",
-   "part": "r46_lane_parts_2074",
+   "part": "r46_lane_parts_2091",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 9,
@@ -2332,7 +2519,7 @@
   },
   {
    "comp": "lane_parts",
-   "part": "r46_lane_parts_2075",
+   "part": "r46_lane_parts_2092",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 9,
@@ -2349,7 +2536,7 @@
   },
   {
    "comp": "lane_parts",
-   "part": "r46_lane_parts_2081",
+   "part": "r46_lane_parts_2098",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 9,
@@ -2357,74 +2544,6 @@
     0,
     0,
     0.2
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "wheel_brackets",
-   "part": "r46_wheel_brackets_259",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 2,
-   "offset": [
-    0,
-    0,
-    -0.12
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "wheel_brackets",
-   "part": "r46_wheel_brackets_260",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 2,
-   "offset": [
-    0,
-    0,
-    -0.12
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "wheel_brackets",
-   "part": "r46_wheel_brackets_261",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 2,
-   "offset": [
-    0,
-    0,
-    -0.12
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "wheel_brackets",
-   "part": "r46_wheel_brackets_262",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 2,
-   "offset": [
-    0,
-    0,
-    -0.12
    ],
    "robot_meshes": 1,
    "exploded_meshes": 1,
@@ -2467,8 +2586,76 @@
    "mismatch": []
   },
   {
+   "comp": "wheel_brackets",
+   "part": "r46_wheel_brackets_265",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "wheel_brackets",
+   "part": "r46_wheel_brackets_266",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "wheel_brackets",
+   "part": "r46_wheel_brackets_267",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "wheel_brackets",
+   "part": "r46_wheel_brackets_268",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 2,
+   "offset": [
+    0,
+    0,
+    -0.12
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
    "comp": "rear_tower",
-   "part": "r46_rear_tower_2116",
+   "part": "r46_rear_tower_2133",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2485,7 +2672,7 @@
   },
   {
    "comp": "rear_tower",
-   "part": "r46_rear_tower_2135",
+   "part": "r46_rear_tower_2152",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2502,7 +2689,7 @@
   },
   {
    "comp": "rear_tower",
-   "part": "r46_rear_tower_2136",
+   "part": "r46_rear_tower_2153",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2519,7 +2706,7 @@
   },
   {
    "comp": "contactors",
-   "part": "r46_contactors_46",
+   "part": "r46_contactors_48",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2536,7 +2723,7 @@
   },
   {
    "comp": "contactors",
-   "part": "r46_contactors_47",
+   "part": "r46_contactors_49",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2553,7 +2740,7 @@
   },
   {
    "comp": "safety_relay",
-   "part": "r46_safety_relay_39",
+   "part": "r46_safety_relay_41",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2570,7 +2757,7 @@
   },
   {
    "comp": "safety_relay",
-   "part": "r46_safety_relay_355",
+   "part": "r46_safety_relay_359",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2706,7 +2893,7 @@
   },
   {
    "comp": "distribution_rail",
-   "part": "r46_distribution_rail_40",
+   "part": "r46_distribution_rail_42",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2723,7 +2910,7 @@
   },
   {
    "comp": "distribution_rail",
-   "part": "r46_distribution_rail_267",
+   "part": "r46_distribution_rail_271",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2740,7 +2927,7 @@
   },
   {
    "comp": "distribution_rail",
-   "part": "r46_distribution_rail_500",
+   "part": "r46_distribution_rail_506",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2757,7 +2944,7 @@
   },
   {
    "comp": "distribution_rail",
-   "part": "r46_distribution_rail_501",
+   "part": "r46_distribution_rail_507",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2774,7 +2961,7 @@
   },
   {
    "comp": "distribution_rail",
-   "part": "r46_distribution_rail_530",
+   "part": "r46_distribution_rail_536",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2791,7 +2978,7 @@
   },
   {
    "comp": "distribution_rail",
-   "part": "r46_distribution_rail_531",
+   "part": "r46_distribution_rail_537",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2808,7 +2995,7 @@
   },
   {
    "comp": "distribution_rail",
-   "part": "r46_distribution_rail_532",
+   "part": "r46_distribution_rail_538",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2825,7 +3012,7 @@
   },
   {
    "comp": "distribution_rail",
-   "part": "r46_distribution_rail_533",
+   "part": "r46_distribution_rail_539",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2842,7 +3029,7 @@
   },
   {
    "comp": "distribution_rail",
-   "part": "r46_distribution_rail_534",
+   "part": "r46_distribution_rail_540",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2859,7 +3046,7 @@
   },
   {
    "comp": "distribution_rail",
-   "part": "r46_distribution_rail_535",
+   "part": "r46_distribution_rail_541",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2876,7 +3063,7 @@
   },
   {
    "comp": "distribution_rail",
-   "part": "r46_distribution_rail_623",
+   "part": "r46_distribution_rail_631",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2893,7 +3080,7 @@
   },
   {
    "comp": "regen_resistor",
-   "part": "r46_regen_resistor_41",
+   "part": "r46_regen_resistor_43",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2910,7 +3097,7 @@
   },
   {
    "comp": "regen_resistor",
-   "part": "r46_regen_resistor_266",
+   "part": "r46_regen_resistor_270",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2961,7 +3148,7 @@
   },
   {
    "comp": "rear_tower_parts",
-   "part": "r46_rear_tower_parts_38",
+   "part": "r46_rear_tower_parts_40",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2978,7 +3165,7 @@
   },
   {
    "comp": "rear_tower_parts",
-   "part": "r46_rear_tower_parts_268",
+   "part": "r46_rear_tower_parts_272",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -2995,7 +3182,7 @@
   },
   {
    "comp": "rear_tower_parts",
-   "part": "r46_rear_tower_parts_672",
+   "part": "r46_rear_tower_parts_680",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -3012,7 +3199,7 @@
   },
   {
    "comp": "rear_tower_parts",
-   "part": "r46_rear_tower_parts_2106",
+   "part": "r46_rear_tower_parts_2123",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -3029,7 +3216,7 @@
   },
   {
    "comp": "rear_tower_parts",
-   "part": "r46_rear_tower_parts_2107",
+   "part": "r46_rear_tower_parts_2124",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -3046,7 +3233,7 @@
   },
   {
    "comp": "rear_tower_parts",
-   "part": "r46_rear_tower_parts_2108",
+   "part": "r46_rear_tower_parts_2125",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -3063,7 +3250,7 @@
   },
   {
    "comp": "rear_tower_parts",
-   "part": "r46_rear_tower_parts_2109",
+   "part": "r46_rear_tower_parts_2126",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 3,
@@ -3318,7 +3505,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_536",
+   "part": "r46_panel_parts_542",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3335,7 +3522,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_673",
+   "part": "r46_panel_parts_681",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3352,7 +3539,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_674",
+   "part": "r46_panel_parts_682",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3369,7 +3556,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_675",
+   "part": "r46_panel_parts_683",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3386,7 +3573,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_734",
+   "part": "r46_panel_parts_742",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3403,7 +3590,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_735",
+   "part": "r46_panel_parts_743",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3420,7 +3607,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_739",
+   "part": "r46_panel_parts_747",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3437,7 +3624,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_751",
+   "part": "r46_panel_parts_759",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3454,7 +3641,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_756",
+   "part": "r46_panel_parts_764",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3471,7 +3658,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_760",
+   "part": "r46_panel_parts_768",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3488,7 +3675,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_761",
+   "part": "r46_panel_parts_769",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3505,7 +3692,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_762",
+   "part": "r46_panel_parts_770",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3522,7 +3709,7 @@
   },
   {
    "comp": "panel_parts",
-   "part": "r46_panel_parts_800",
+   "part": "r46_panel_parts_808",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 1,
@@ -3539,7 +3726,7 @@
   },
   {
    "comp": "panel_inserts",
-   "part": "r46_panel_inserts_680",
+   "part": "r46_panel_inserts_688",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 5,
@@ -3556,7 +3743,7 @@
   },
   {
    "comp": "panel_inserts",
-   "part": "r46_panel_inserts_737",
+   "part": "r46_panel_inserts_745",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 5,
@@ -3573,7 +3760,7 @@
   },
   {
    "comp": "panel_inserts",
-   "part": "r46_panel_inserts_738",
+   "part": "r46_panel_inserts_746",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 5,
@@ -3590,7 +3777,7 @@
   },
   {
    "comp": "panel_inserts",
-   "part": "r46_panel_inserts_740",
+   "part": "r46_panel_inserts_748",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 5,
@@ -3607,24 +3794,7 @@
   },
   {
    "comp": "panel_inserts",
-   "part": "r46_panel_inserts_741",
-   "robot_drawn": true,
-   "exploded_drawn": true,
-   "stage": 5,
-   "offset": [
-    0.18,
-    0,
-    0.36
-   ],
-   "robot_meshes": 1,
-   "exploded_meshes": 1,
-   "same_transform": true,
-   "hidden_option": false,
-   "mismatch": []
-  },
-  {
-   "comp": "panel_inserts",
-   "part": "r46_panel_inserts_750",
+   "part": "r46_panel_inserts_749",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 5,
@@ -3658,7 +3828,7 @@
   },
   {
    "comp": "panel_inserts",
-   "part": "r46_panel_inserts_759",
+   "part": "r46_panel_inserts_766",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 5,
@@ -3675,7 +3845,7 @@
   },
   {
    "comp": "panel_inserts",
-   "part": "r46_panel_inserts_788",
+   "part": "r46_panel_inserts_767",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 5,
@@ -3692,7 +3862,7 @@
   },
   {
    "comp": "panel_inserts",
-   "part": "r46_panel_inserts_789",
+   "part": "r46_panel_inserts_796",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 5,
@@ -3709,7 +3879,24 @@
   },
   {
    "comp": "panel_inserts",
-   "part": "r46_panel_inserts_801",
+   "part": "r46_panel_inserts_797",
+   "robot_drawn": true,
+   "exploded_drawn": true,
+   "stage": 5,
+   "offset": [
+    0.18,
+    0,
+    0.36
+   ],
+   "robot_meshes": 1,
+   "exploded_meshes": 1,
+   "same_transform": true,
+   "hidden_option": false,
+   "mismatch": []
+  },
+  {
+   "comp": "panel_inserts",
+   "part": "r46_panel_inserts_809",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 5,
@@ -3743,7 +3930,7 @@
   },
   {
    "comp": "lift_foot_cover",
-   "part": "r46_lift_foot_cover_2208",
+   "part": "r46_lift_foot_cover_2220",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3760,7 +3947,7 @@
   },
   {
    "comp": "lift_foot_cover",
-   "part": "r46_lift_foot_cover_2209",
+   "part": "r46_lift_foot_cover_2221",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3777,7 +3964,7 @@
   },
   {
    "comp": "lift_foot_cover",
-   "part": "r46_lift_foot_cover_2210",
+   "part": "r46_lift_foot_cover_2222",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3794,7 +3981,7 @@
   },
   {
    "comp": "lift_foot_cover",
-   "part": "r46_lift_foot_cover_2211",
+   "part": "r46_lift_foot_cover_2223",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3811,7 +3998,7 @@
   },
   {
    "comp": "lift_foot_cover",
-   "part": "r46_lift_foot_cover_2212",
+   "part": "r46_lift_foot_cover_2224",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3828,7 +4015,7 @@
   },
   {
    "comp": "lift_foot_cover",
-   "part": "r46_lift_foot_cover_2213",
+   "part": "r46_lift_foot_cover_2225",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3845,7 +4032,7 @@
   },
   {
    "comp": "lift_foot_cover",
-   "part": "r46_lift_foot_cover_2214",
+   "part": "r46_lift_foot_cover_2226",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3862,7 +4049,7 @@
   },
   {
    "comp": "lift_foot_cover",
-   "part": "r46_lift_foot_cover_2215",
+   "part": "r46_lift_foot_cover_2227",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3879,7 +4066,7 @@
   },
   {
    "comp": "lift_foot_cover",
-   "part": "r46_lift_foot_cover_2216",
+   "part": "r46_lift_foot_cover_2228",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3896,7 +4083,7 @@
   },
   {
    "comp": "lift_node",
-   "part": "r46_lift_node_2149",
+   "part": "r46_lift_node_2166",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3913,7 +4100,7 @@
   },
   {
    "comp": "lift_node",
-   "part": "r46_lift_node_2221",
+   "part": "r46_lift_node_2239",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3930,7 +4117,7 @@
   },
   {
    "comp": "lift_node",
-   "part": "r46_lift_node_2222",
+   "part": "r46_lift_node_2240",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3947,7 +4134,7 @@
   },
   {
    "comp": "lift_node",
-   "part": "r46_lift_node_2224",
+   "part": "r46_lift_node_2242",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3964,7 +4151,7 @@
   },
   {
    "comp": "lift_node",
-   "part": "r46_lift_node_2225",
+   "part": "r46_lift_node_2243",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3981,7 +4168,7 @@
   },
   {
    "comp": "lift_node",
-   "part": "r46_lift_node_2226",
+   "part": "r46_lift_node_2244",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -3998,7 +4185,7 @@
   },
   {
    "comp": "lift_node",
-   "part": "r46_lift_node_2227",
+   "part": "r46_lift_node_2245",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -4015,7 +4202,7 @@
   },
   {
    "comp": "lift_node",
-   "part": "r46_lift_node_2228",
+   "part": "r46_lift_node_2246",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -4032,7 +4219,7 @@
   },
   {
    "comp": "lift_node",
-   "part": "r46_lift_node_2229",
+   "part": "r46_lift_node_2247",
    "robot_drawn": true,
    "exploded_drawn": true,
    "stage": 7,
@@ -4126,8 +4313,8 @@
     0,
     0.2
    ],
-   "robot_meshes": 175,
-   "exploded_meshes": 175,
+   "robot_meshes": 181,
+   "exploded_meshes": 181,
    "same_transform": true,
    "hidden_option": false,
    "mismatch": []
@@ -4143,8 +4330,8 @@
     0,
     0.2
    ],
-   "robot_meshes": 167,
-   "exploded_meshes": 167,
+   "robot_meshes": 172,
+   "exploded_meshes": 172,
    "same_transform": true,
    "hidden_option": true,
    "mismatch": []

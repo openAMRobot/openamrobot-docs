@@ -1,57 +1,57 @@
 cable,description,cable_type,od_mm,class,from,to,route_mm,route_and_loops_mm_without_end_allowance
 C00,power series link,25 mm2,,P,left 4S tray,right 4S tray,355.1,355.1
 C01,power,25 mm2,,P,PWR-001 8S pack,-F0 class T fuse 110 A,59.9,59.9
-C02,power,25 mm2,,P,-F0 class T fuse 110 A,-QS1 disconnect,235.1,235.1
-C03,power,25 mm2,,P,-QS1 disconnect,feed block -X1 WPD 100,571.4,571.4
-C04a,negative,4 AWG,,P,PWR-001 8S pack,PWR-002 Daly BMS,124.8,124.8
-C04b,negative,4 AWG,,P,PWR-002 Daly BMS,PWR-017 P- bar,349.1,449.1
-C05,power zone 1,6 mm2,,P,-Q16,-K1,640.7,640.7
+C02,power,25 mm2,,P,-F0 class T fuse 110 A,-QS1 disconnect,228.7,228.7
+C03,power,25 mm2,,P,-QS1 disconnect,-X1 power terminal Weidmueller WPD 230 (2502610000),526.6,526.6
+C04a,negative,4 AWG | 21 mm2,,P,PWR-001 8S pack,PWR-002 Daly BMS,124.8,124.8
+C04b,negative,4 AWG | 21 mm2,,P,PWR-002 Daly BMS,PWR-017 P- bar,345.3,395.3
+C05,power zone 1,6 mm2,,P,-Q16,-K1,373.0,373.0
 C06,power traction feed pair,2 x 6 mm2,,P,-K2,-U1 ZLAC8015D,172.4,172.4
-C07,power arm L pair,BOM proposal v5.6 line WIR-CHAIN-A prints: 6 mm2; to confirm by the electrical lead,,P,-K2,J-ARM-L,2199.2,2199.2
-C09,power arm R pair,BOM proposal v5.6 line WIR-CHAIN-A prints: 6 mm2; to confirm by the electrical lead,,P,-Q19,J-ARM-R,2713.2,2713.2
+C07,power arm L pair,BOM proposal v5.6 line WIR-CHAIN-A prints: 6 mm2; to confirm by the electrical lead,,P,-K2,J-ARM-L,2200.0,2200.0
+C09,power arm R pair,BOM proposal v5.6 line WIR-CHAIN-A prints: 6 mm2; to confirm by the electrical lead,,P,-Q19,J-ARM-R,2459.1,2459.1
 C11,power charge pair,2 x 6 mm2,,P,-Q17,PWR-019 charge inlet SB50,12.6,"62.6 without the stretch that is not in the model (open, electrical lead)"
-C14,power compute feed pair,2 x 12 AWG,,P,-Q14,J-CMP-F,326.2,326.2
-C14a,power compute feed pair,2 x 12 AWG,,P,J-CMP-P,J-PWR-L,109.8,109.8
-C16,power lift pair,2 x 2.5 mm2,,P,-Q20,-A11 IFX007T shield,1084.4,"1084.4 without the stretch that is not in the model (open, electrical lead)"
+C14,power compute feed pair,12 AWG,,P,-Q14,J-CMP-F,464.3,464.3
+C14a,power compute feed pair,12 AWG,,P,J-CMP-P,J-PWR-L,109.8,109.8
+C16,power lift pair,2 x 0.75 mm2,,P,-Q20,-A11 IFX007T shield,854.7,"854.7 without the stretch that is not in the model (open, electrical lead)"
 C18,emergency stop,4 x 0.5,,S,-S1 emergency stop front,J-STOP-F,855.6,855.6
 C19,emergency stop,BOM proposal v5.6 line WIR-CHAIN-STOP prints: 4 x 0.5 mm2; to confirm by the electrical lead,,S,-S2 emergency stop upper,J-STOP-R,2206.9,2256.9
 C20,safety RESET,6 x 0.5,,S,-S3 RESET,J-STOP-F,863.5,863.5
-C22,CAN 1,BOM proposal v5.6 line EB-011 prints: 2 x 2 x 0.34 mm2; to confirm by the electrical lead,,S,control cartridge,-U1 ZLAC8015D,762.1,762.1
-C24,CAN 3 and lift logic supply,2 x 0.5,,S,control cartridge,CTL-017-CAN and -A10 NUCLEO-G491RE,1073.2,1123.2
-C26,USB base camera,"open, electrical lead",,S,-A1 computer,CAM-001 base camera,406.8,406.8
-C29f,sensor front insert,14 x 0.25,,S,front sensor insert,control cartridge,393.7,393.7
-C29r,sensor rear insert,14 x 0.25,,S,rear sensor insert,control cartridge,745.5,745.5
-C31,power screen supply pair,2 x 1.5 mm2,,P,-Q13,UI-SW screen switch,2718.2,2718.2
-C32,power hub supply pair,2 x 1.5 mm2,,P,-Q12,CMP-009 USB hub,2602.6,2602.6
-C33,power fan supply pair,2 x 1.5 mm2,,P,-Q13,CMP-006 chassis fan,no body in the model,"open, electrical lead: no length without a body"
-C34,power 5 V supply input pair,2 x 1.5 mm2,,P,-Q12,PWR-007 RSD-60G-5,229.7,229.7
-C37,power 5 V rail,2 x 1.5 mm2,,P,PWR-007 RSD-60G-5,control cartridge,211.9,211.9
-C38,signal 5 V for the LiDAR adapter,2 x 0.75 mm2,,S,control cartridge,NAV-003 LiDAR adapter,186.8,186.8
+C22,CAN 1,4 x 0.25 mm2,,S,control cartridge,-U1 ZLAC8015D,742.6,742.6
+C24,CAN 3 and lift logic supply,2 x 0.5,,S,control cartridge,CTL-017-CAN and -A10 NUCLEO-G491RE,1074.5,1124.5
+C26,USB base camera,to confirm by the maker of the lead,,S,-A1 computer,CAM-001 base camera,406.8,406.8
+C29f,sensor front insert,14 x 0.25 mm2 | 0.25 mm2,,S,front sensor insert,control cartridge,393.4,393.4
+C29r,sensor rear insert,14 x 0.25 mm2 | 0.25 mm2,,S,rear sensor insert,control cartridge,732.5,732.5
+C31,power screen supply pair,2 x 1.5 mm2,,P,-Q13,UI-SW screen switch,2828.6,2828.6
+C32,power hub supply pair,2 x 1.5 mm2,,P,"TB Q12, terminals after breaker -Q12 (TB +Q12 and TB -Q12)",CMP-009 USB hub EXSYS EX-1274HMV,2646.1,2646.1
+C33,power fan supply pair,not for build,,P,-Q13,CMP-006 chassis fan,no body in the model,"open, electrical lead: no length without a body"
+C34,power 5 V supply input pair,2 x 1.5 mm2,,P,"TB Q12, terminals after breaker -Q12 (TB +Q12 and TB -Q12)",PWR-007 RSD-60G-5,230.4,230.4
+C37,power 5 V rail,2 x 1.5 mm2,,P,PWR-007 RSD-60G-5,control cartridge,210.2,210.2
+C38,signal 5 V for the LiDAR adapter,to confirm by the maker of the lead,,S,control cartridge,NAV-003 LiDAR adapter,186.8,186.8
 C39,RESET contact to the controller (J-IO),2 x 0.34,,S,RESET push button XB4BA31,control cartridge,no body in the model,"open, electrical lead: no length without a body"
-C40,USB hub uplink,"open, electrical lead",,S,-A1 computer,CMP-009 USB hub,2561.9,2561.9
-C41,signal LiDAR lead,"open, electrical lead",,S,NAV-001 LiDAR,J-LDR adapter socket,47.4,47.4
-C42,USB LiDAR adapter,"open, electrical lead",,S,NAV-003 LiDAR adapter,-A1 computer,293.6,293.6
-C45,CAN arm L,"open, electrical lead",,S,-A1 computer,arm L CAN FD,2522.9,"2572.9 without the stretch that is not in the model (open, electrical lead)"
-C46,CAN arm R,"open, electrical lead",,S,-A1 computer,arm R CAN FD,2531.5,"2581.5 without the stretch that is not in the model (open, electrical lead)"
-C53,power head light,"open, electrical lead",,P,-A11 IFX007T shield,AUX-001 head light,1423.6,"1473.6 without the stretch that is not in the model (open, electrical lead)"
-C56,power screen lead,"open, electrical lead",,P,screen supply,tablet,no body in the model,"open, electrical lead: no length without a body"
-C61,power feed of the pin busbar of the breaker row (node P1),"open, electrical lead",,P,feed block -X1 WPD 100,"pin busbar of the breaker row, node P1",446.9,446.9
-C62,power zone 2,6 mm2,,P,-Q15,-K1,659.9,659.9
-C63,power zone 3,6 mm2,,P,-Q18,-K1,613.2,613.2
-C64,power zone 3 return,"open, electrical lead",,P,-K2,"pin busbar of -Q19 and -Q20, node P2",645.3,645.3
+C40,USB hub uplink,to confirm by the maker of the lead,,S,-A1 computer,CMP-009 USB hub EXSYS EX-1274HMV,2498.4,2498.4
+C41,signal LiDAR lead,to confirm by the maker of the lead,,S,NAV-001 LiDAR,NAV-003 LiDAR adapter,47.4,47.4
+C42,USB LiDAR adapter,to confirm by the maker of the lead,,S,NAV-003 LiDAR adapter,-A1 computer,292.4,292.4
+C45,CAN arm L,A1: 4 x 0.25 mm2; B1: to confirm by the maker of the lead,,S,-A1 computer,A1: left arm lead U13; B1: to confirm by the electrical lead,2527.4,"2577.4 without the stretch that is not in the model (open, electrical lead)"
+C46,CAN arm R,A1: 4 x 0.25 mm2; B1: to confirm by the maker of the lead,,S,-A1 computer,A1: right arm lead U13; B1: to confirm by the electrical lead,2536.0,"2586.0 without the stretch that is not in the model (open, electrical lead)"
+C53,power head light,to confirm by the maker of the lead,,P,"head light supply, not chosen",AUX-001 head light,1421.4,"1471.4 without the stretch that is not in the model (open, electrical lead)"
+C56,power screen lead,to confirm by the maker of the lead,,P,PWR-008 Getac GAD6X4,UI-001 tablet,no body in the model,"open, electrical lead: no length without a body"
+C61,power feed of the pin busbar of the breaker row (node P1),"open, electrical lead",,P,feed block -X1 WPD 100,"pin busbar of the breaker row, node P1",195.3,195.3
+C62,power zone 2,6 mm2,,P,-Q15,-K1,758.3,758.3
+C63,power zone 3,6 mm2,,P,-Q18,-K1,394.9,394.9
+C64,power zone 3 return,"open, electrical lead",,P,-K2,"pin busbar of -Q19 and -Q20, node P2",279.1,279.1
 C65,power link,"open, electrical lead",,P,K1 terminal 2,K2 terminal 1,no body in the model,"open, electrical lead: no length without a body"
 C66,power link,"open, electrical lead",,P,K1 terminal 4,K2 terminal 3,no body in the model,"open, electrical lead: no length without a body"
 C67,power link,"open, electrical lead",,P,K1 terminal 6,K2 terminal 5,no body in the model,"open, electrical lead: no length without a body"
-C68,power control supply,2 x 1.5 mm2,,P,-Q11,-T1 SD-50B-24 and -K10,680.4,680.4
-C69,power 24 V regulated,1.5 mm2,,P,-T1 SD-50B-24,-K2,152.8,152.8
-C70,power brake supply,"open, electrical lead",,P,wire 1: device -K1; wire 2: device -U1 ZLAC8015D,wire 1: device -U1 ZLAC8015D; wire 2: 0 V 24,133.6,133.6
-C71,"CAN 2 battery management system, lead of the BMS","open, electrical lead",,S,PWR-002 Daly BMS,joint to C105 in the rear tower,no body in the model,"open, electrical lead: no length without a body"
-C72,power screen supply,"open, electrical lead",,P,UI-SW screen switch,PWR-008 USB-C PD supply,no body in the model,"open, electrical lead: no length without a body"
-C73,power computer lead,"open, electrical lead",,P,J-PWR-L,-A1 computer,no body in the model,"open, electrical lead: no length without a body"
-C74,signal IMU,"open, electrical lead",,S,controller,IMU,no body in the model,"open, electrical lead: no length without a body"
-C75,power lift motor,"open, electrical lead",,P,lift driver,lift actuator,no body in the model,"open, electrical lead: no length without a body"
-C76,signal lift Hall,"open, electrical lead",,S,lift actuator,lift controller,no body in the model,"open, electrical lead: no length without a body"
-C77,power feed of breaker Q18,"open, electrical lead",,P,feed block -X1 WPD 100,-Q18,491.0,491.0
+C68,power control supply,2 x 1.5 mm2,,P,-Q11,-T1 SD-50B-24 and -K10,1327.9,1327.9
+C69,power 24 V regulated,1.5 mm2,,P,-T1 SD-50B-24,-K2,287.9,287.9
+C70,power brake supply,"open, electrical lead",,P,wire 1: device -K1; wire 2: device -U1 ZLAC8015D,wire 1: device -U1 ZLAC8015D; wire 2: 0 V 24,117.3,117.3
+C71,"CAN 2 battery management system, lead of the BMS",26 AWG,,S,PWR-002 Daly BMS,"J-BMS, joint in the rear tower",no body in the model,"open, electrical lead: no length without a body"
+C72,power screen supply,2 x 1.5 mm2,,P,"UI-SW, screen switch Pololu 2812 in lift box A",PWR-008 Getac GAD6X4,no body in the model,"open, electrical lead: no length without a body"
+C73,power computer lead,A1: 16 AWG; B1: to confirm by the maker of the lead,,P,"A1: J-PWR-L, fixed half; B1: J-PWR-L",A1: -A1 computer; B1: computer,no body in the model,"open, electrical lead: no length without a body"
+C74,signal IMU,0.25 mm2,,S,-A3 controller NUCLEO-H723ZG,IMU-001 EV_ICM-42688-P,no body in the model,"open, electrical lead: no length without a body"
+C75,power lift motor,16 AWG | 0.75 mm2,,P,"lift column plug, 2 m lead of the DOLD column",-A11 IFX007T shield,421.4,"421.4 without the stretch that is not in the model (open, electrical lead)"
+C76,signal lift Hall,16 AWG | 0.75 mm2,,S,"lift column plug, 2 m lead of the DOLD column","DFR0060 screw shield, lift box B",no body in the model,"open, electrical lead: no length without a body"
+C77,power feed of breaker Q18,25 mm2,,P,-X1 power terminal Weidmueller WPD 230 (2502610000),-Q18,241.4,241.4
 C78,safety control loom,BOM proposal v5.6 line EB-007 prints: 0.75 mm2; to confirm by the electrical lead,,S,-K10 PNOZ s3,-K2,43.4,43.4
 C86,signal status of the stop relay,"open, electrical lead",,S,-K10 PNOZ s3,Finder 38.91.7.024.9024 on rail R2,49.8,49.8
 C87,0 V of the 24 V supply,"open, electrical lead",,P,-T1 SD-50B-24,0 V 24,no body in the model,"open, electrical lead: no length without a body"
@@ -67,12 +67,14 @@ C96,coil return of -K1,"open, electrical lead",,P,-K1,L-,no body in the model,"o
 C13,power charge line (id printed on the line of sheet 1),6 mm2,,P,-Q17,PWR-019 charge inlet SB50,no body in the model,"open, electrical lead: no length without a body"
 C36a,24 V brake supply to the left brake lead,"open, electrical lead",,P,"replaced by C69, C92, C70","replaced by C69, C92, C70",no body in the model,"open, electrical lead: no length without a body"
 C36b,24 V brake supply to the right brake lead,"open, electrical lead",,P,"replaced by C69, C92, C70","replaced by C69, C92, C70",no body in the model,"open, electrical lead: no length without a body"
-C99,power charge tap for breaker Q17,"open, electrical lead",,P,"battery side of -QS1 between -F0 and -QS1, node P0",-Q17,no body in the model,"open, electrical lead: no length without a body"
+C99,power charge tap for breaker Q17,25 mm2,,P,"-F0 fuse, robot side, same stud as C02",-Q17,442.2,442.2
 C100,"signal status of the stop relay, relay output to the controller","open, electrical lead",,S,Finder 38.91.7.024.9024 on rail R2,"wire 1: node N = terminal block PT 2,5-TG with the pull-up 2.2 kOhm to 3V3 and device -A3 NUCLEO-H723ZG; wire 2: device -A3 NUCLEO-H723ZG",no body in the model,"open, electrical lead: no length without a body"
 C101,return of the Y32 input of the relay,"open, electrical lead",,P,Finder 38.91.7.024.9024 on rail R2,0 V of the PNOZ supply (node of C91),no body in the model,"open, electrical lead: no length without a body"
-C102,power supply of the 3.3 V converter of the sonar rail,"open, electrical lead",,P,source and its protective device: to confirm by the electrical lead,Mean Well DDR-15G-3.3 on the breaker rail of the front bay,no body in the model,"open, electrical lead: no length without a body"
-C103,power 3.3 V rail of the ultrasonic sensors,"open, electrical lead",,P,Mean Well DDR-15G-3.3 on the breaker rail of the front bay,3.3 V rail of the ultrasonic sensors in the front and the rear sensor insert,no body in the model,"open, electrical lead: no length without a body"
-C104,"signal bus voltage sense for PA3, divider 47 kOhm / 3.9 kOhm","open, electrical lead",,S,source (node A of the bus) and its protective device: to confirm by the electrical lead,"two terminal blocks PT 2,5-TG with P-CO (47 kOhm and 3.9 kOhm) on the breaker rail of the front bay, then device -A3 NUCLEO-H723ZG",no body in the model,"open, electrical lead: no length without a body"
-C105,"CAN 2 battery management system, joint to the fourth CAN board",2 x 2 x 0.34 mm2,,S,joint to C71 in the rear tower,fourth CAN board KAmod CAN TJA1051 (CAN 2) at device -A3 NUCLEO-H723ZG in the control cartridge,no body in the model,"open, electrical lead: no length without a body"
-C106,signal Ethernet host link,"open, electrical lead",,S,-A1 computer,-A3 controller NUCLEO-H723ZG,517.5,517.5
-C107,"power charger output lead, off the robot","open, electrical lead",,P,PWR-005 charger (off the robot),SB50 plug that mates the charge inlet PWR-019 (key and colour as the inlet: to confirm by the electrical lead),no body in the model,"open, electrical lead: no length without a body"
+C102,power supply of the 3.3 V converter of the sonar rail,0.75 mm2,,P,"TB Q12, terminals after breaker -Q12 (TB +Q12 and TB -Q12)",Mean Well DDR-15G-3.3 on the breaker rail of the front bay,no body in the model,"open, electrical lead: no length without a body"
+C103,power 3.3 V rail of the ultrasonic sensors,0.75 mm2,,P,Mean Well DDR-15G-3.3 on the breaker rail of the front bay,"J-FS and J-RS, fixed halves",no body in the model,"open, electrical lead: no length without a body"
+C104,"signal bus voltage sense for PA3, divider 47 kOhm / 3.9 kOhm",0.75 mm2 | 0.25 mm2,,S,"TB Q12, terminal after breaker -Q12 (TB +Q12)","two terminal blocks PT 2,5-TG with P-CO (47 kOhm and 3.9 kOhm) on the breaker rail of the front bay, then device -A3 NUCLEO-H723ZG",no body in the model,"open, electrical lead: no length without a body"
+C105,"CAN 2 battery management system, joint to the fourth CAN board",4 x 0.25 mm2,,S,"J-BMS, joint in the rear tower",fourth CAN board KAmod CAN TJA1051 (CAN 2) at device -A3 NUCLEO-H723ZG in the control cartridge,no body in the model,"open, electrical lead: no length without a body"
+C106,signal Ethernet host link,to confirm by the maker of the lead,,S,-A1 computer,-A3 controller NUCLEO-H723ZG,517.1,517.1
+C107,"power charger output lead, off the robot",12 AWG,,P,PWR-005 charger (off the robot),SB50 plug that mates the charge inlet PWR-019 (key and colour as the inlet: to confirm by the electrical lead),no body in the model,"open, electrical lead: no length without a body"
+C114,power feed of breaker Q16,25 mm2,,P,-X1 power terminal Weidmueller WPD 230 (2502610000),-Q16,185.1,185.1
+C27,USB head camera,to confirm by the maker of the lead,,S,CMP-009 USB hub EXSYS EX-1274HMV,head camera ZED Mini,349.4,"349.4 without the stretch that is not in the model (open, electrical lead)"

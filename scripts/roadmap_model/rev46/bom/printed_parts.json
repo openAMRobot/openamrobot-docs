@@ -101,10 +101,10 @@
 },
 {
 "pn": "MEC-024-B",
-"rev": "S",
+"rev": "T",
 "title": "Lift box body",
 "qty": "1",
-"mass_each": "199",
+"mass_each": "211",
 "mass_unit": "g",
 "state": "preliminary",
 "configuration": "all"
@@ -281,12 +281,12 @@
 },
 {
 "pn": "UPR-J01-R",
-"rev": "A",
+"rev": "B",
 "title": "Lift-top enclosure rear module",
 "qty": "1",
-"mass_each": "268",
+"mass_each": "327",
 "mass_unit": "g",
-"state": "released",
+"state": "preliminary",
 "configuration": "all"
 },
 {
@@ -301,12 +301,12 @@
 },
 {
 "pn": "UPR-J01-LID-R",
-"rev": "A",
+"rev": "B",
 "title": "Lift-top enclosure rear lid",
 "qty": "1",
-"mass_each": "109",
+"mass_each": "154",
 "mass_unit": "g",
-"state": "released",
+"state": "preliminary",
 "configuration": "all"
 },
 {
@@ -330,6 +330,26 @@
 "configuration": "all"
 },
 {
+"pn": "LFS-04",
+"rev": "A",
+"title": "Plug seat",
+"qty": "1",
+"mass_each": "27",
+"mass_unit": "g",
+"state": "preliminary",
+"configuration": "all"
+},
+{
+"pn": "LFS-05",
+"rev": "A",
+"title": "Lead bar",
+"qty": "1",
+"mass_each": "23",
+"mass_unit": "g",
+"state": "preliminary",
+"configuration": "all"
+},
+{
 "pn": "MEC-024-D",
 "rev": "A",
 "title": "Terminal frame",
@@ -341,10 +361,10 @@
 },
 {
 "pn": "MEC-024-C",
-"rev": "A",
+"rev": "B",
 "title": "Shield retainer",
 "qty": "1",
-"mass_each": "6",
+"mass_each": "19",
 "mass_unit": "g",
 "state": "preliminary",
 "configuration": "all"
