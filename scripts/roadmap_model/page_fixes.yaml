@@ -2,31 +2,42 @@
 # rev46_pages.py applies the list at every run. The pages are never edited by hand: add a row here.
 #
 # Each row: page; in (id of the section, optional); old and new (exact text of the page); count (how often the old text stands
-# there, default 1); why. The run stops when neither the old nor the new text stands there as often as stated, so a sentence
-# that somebody changes on a page is noticed. A second run changes nothing.
+# there, default 1); was (optional list: the new texts of earlier issues, replaced by the new text when they stand on the page);
+# why. The run stops when neither the old, a was nor the new text stands there as often as stated, so a sentence that somebody
+# changes on a page is noticed. A second run changes nothing.
 #
 # BOM rows of hardware.html are not listed here: their texts are PAGE_OVERRIDE and HISTORY_OVERRIDE in bom717f.py.
 fixes:
   # ---------------------------------------------------------------- the current hardware first; what search engines show
   - page: hardware.html
     old: 'as the row and drawing record</h1><p class="small"><!--R4:pbom-->'
-    new: 'as the row and drawing record</h1><p class="banner phys">Current hardware: rev 4.6 issue 7 of 28 Dec 2026, interim, PRELIMINARY, not for build. Released, PRELIMINARY and HOLD parts, payload limits and files: <a href="#rev46">Hardware rev 4.6 issue 7</a>. The text above that section is the record of 8 December 2026 and keeps the state of that day, except where a sentence names a later date or hardware rev 4.6; where it differs, the parts and drawings of rev 4.6 issue 7 are the newer record, and the electrical lead decides the wiring.</p><p class="small"><!--R4:pbom-->'
+    new: 'as the row and drawing record</h1><p class="banner phys">Current hardware: rev 4.6 issue 8 of 30 Dec 2026, interim, PRELIMINARY, not for build. Released, PRELIMINARY and HOLD parts, payload limits and files: <a href="#rev46">Hardware rev 4.6 issue 8</a>. The text above that section is the record of 8 December 2026 and keeps the state of that day, except where a sentence names a later date or hardware rev 4.6; where it differs, the parts and drawings of rev 4.6 issue 8 are the newer record, and the electrical lead decides the wiring.</p><p class="small"><!--R4:pbom-->'
+    was:
+      - 'as the row and drawing record</h1><p class="banner phys">Current hardware: rev 4.6 issue 7 of 28 Dec 2026, interim, PRELIMINARY, not for build. Released, PRELIMINARY and HOLD parts, payload limits and files: <a href="#rev46">Hardware rev 4.6 issue 7</a>. The text above that section is the record of 8 December 2026 and keeps the state of that day, except where a sentence names a later date or hardware rev 4.6; where it differs, the parts and drawings of rev 4.6 issue 7 are the newer record, and the electrical lead decides the wiring.</p><p class="small"><!--R4:pbom-->'
     why: the page began with the BOM documents of 3 and 7 Dec 2026, and the current hardware stood far below them
   - page: hardware.html
     old: 'content="OpenAMRobot 2.0 hardware: procurement BOM of 7 Dec 2026 and BOM 7.17-F, a design issue of 3 Dec 2026: Option A parts,'
-    new: 'content="OpenAMRobot 2.0 hardware: rev 4.6 issue 7 of 28 Dec 2026 (interim, PRELIMINARY, not for build), and as the earlier record the procurement BOM of 7 Dec 2026 and BOM 7.17-F, a design issue of 3 Dec 2026: Option A parts,'
+    new: 'content="OpenAMRobot 2.0 hardware: rev 4.6 issue 8 of 30 Dec 2026 (interim, PRELIMINARY, not for build), and as the earlier record the procurement BOM of 7 Dec 2026 and BOM 7.17-F, a design issue of 3 Dec 2026: Option A parts,'
+    was:
+      - 'content="OpenAMRobot 2.0 hardware: rev 4.6 issue 7 of 28 Dec 2026 (interim, PRELIMINARY, not for build), and as the earlier record the procurement BOM of 7 Dec 2026 and BOM 7.17-F, a design issue of 3 Dec 2026: Option A parts,'
     why: the description that search engines show names the current hardware
   - page: index.html
     old: 'at a glance, snapshot 8 Dec 2026: system map with delivery and verification levels, rc.1 published, rc.2 dates and milestones to v2.0.0, and what to do next.'
-    new: 'at a glance, snapshot 29 Dec 2026: hardware rev 4.6 issue 7 (interim), system map with delivery and verification levels, rc.1 and rc.2 published, milestones to v2.0.0, and what to do next.'
+    new: 'at a glance, snapshot 1 Jan 2027: hardware rev 4.6 issue 8 (interim), system map with delivery and verification levels, rc.1 and rc.2 published, milestones to v2.0.0, and what to do next.'
+    was:
+      - 'at a glance, snapshot 29 Dec 2026: hardware rev 4.6 issue 7 (interim), system map with delivery and verification levels, rc.1 and rc.2 published, milestones to v2.0.0, and what to do next.'
     why: the description that search engines show names the snapshot of the page label
   - page: architecture.html
     old: 'OpenAMRobot 2.0 architecture at 8 Dec 2026: what is connected to what,'
-    new: 'OpenAMRobot 2.0 architecture, snapshot 29 Dec 2026: the changes of hardware rev 4.6 issue 7 (interim), what is connected to what,'
+    new: 'OpenAMRobot 2.0 architecture, snapshot 1 Jan 2027: the changes of hardware rev 4.6 issue 8 (interim), what is connected to what,'
+    was:
+      - 'OpenAMRobot 2.0 architecture, snapshot 29 Dec 2026: the changes of hardware rev 4.6 issue 7 (interim), what is connected to what,'
     why: the description that search engines show names the snapshot of the page label
   - page: progress.html
     old: 'progress with evidence, snapshot 14 Dec 2026: capability coverage with delivery and verification, what changed since 8 Dec, rc.1 published, rc.2 dates, firmware'
-    new: 'progress with evidence, snapshot 29 Dec 2026: hardware rev 4.6 issue 7 (interim), capability coverage with delivery and verification, what changed since 8 Dec, rc.1 and rc.2 published, firmware'
+    new: 'progress with evidence, snapshot 1 Jan 2027: hardware rev 4.6 issue 8 (interim), capability coverage with delivery and verification, what changed since 8 Dec, rc.1 and rc.2 published, firmware'
+    was:
+      - 'progress with evidence, snapshot 29 Dec 2026: hardware rev 4.6 issue 7 (interim), capability coverage with delivery and verification, what changed since 8 Dec, rc.1 and rc.2 published, firmware'
     why: the description that search engines show names the snapshot of the page label
   # The sentence of the build stages also stands in model/exploded.json (list "files" below) and as STAGES_NOTE in check_roadmap.py: change all three together.
   - page: exploded.html
@@ -92,7 +103,9 @@ fixes:
     why: the words of the owner plan
   - page: exploded.html
     old: 'No fasteners, cables or wiring routes are shown; none are documented for 2.0. The battery is a cell-group envelope, provisional, dimensions not released.'
-    new: 'The cables drawn are the PRELIMINARY routes of hardware rev 4.6 issue 7, not confirmed by the electrical lead. The fastener list is in openamr-platform-hw. The battery is drawn as 4 + 4 cells in two side trays, as envelopes.'
+    new: 'The cables drawn are the PRELIMINARY routes of hardware rev 4.6 issue 8, not confirmed by the electrical lead. The fastener list is in openamr-platform-hw. The battery is drawn as 4 + 4 cells in two side trays, as envelopes.'
+    was:
+      - 'The cables drawn are the PRELIMINARY routes of hardware rev 4.6 issue 7, not confirmed by the electrical lead. The fastener list is in openamr-platform-hw. The battery is drawn as 4 + 4 cells in two side trays, as envelopes.'
     why: the view draws the harness and the two battery trays, and the package documents routes and fasteners
   - page: exploded.html
     old: 'items outside tolerance are marked with a drift chip, and the check becomes blocking after rc.2.'
@@ -105,39 +118,57 @@ fixes:
   # ---------------------------------------------------------------- the 3D view: parts that hardware rev 4.6 replaced
   - page: robot.html
     old: 'no harness cut, power-on or motion release. Model source: the chassis in this view'
-    new: 'no harness cut, power-on or motion release. <b>The 3D view has changed since that date:</b> the battery, the compute unit, the base controller, the boards, the rear tower, the lift boxes and the cables are now drawn from hardware rev 4.6 issue 7, see the card "Model" below. The sentences on the model that follow are the record of 8 Dec 2026. Model source: the chassis in this view'
+    new: 'no harness cut, power-on or motion release. <b>The 3D view has changed since that date:</b> the battery, the compute unit, the base controller, the boards, the rear tower, the lift boxes and the cables are now drawn from hardware rev 4.6 issue 8, see the card "Model" below. The sentences on the model that follow are the record of 8 Dec 2026. Model source: the chassis in this view'
+    was:
+      - 'no harness cut, power-on or motion release. <b>The 3D view has changed since that date:</b> the battery, the compute unit, the base controller, the boards, the rear tower, the lift boxes and the cables are now drawn from hardware rev 4.6 issue 7, see the card "Model" below. The sentences on the model that follow are the record of 8 Dec 2026. Model source: the chassis in this view'
     why: the text describes the model of 8 Dec 2026; the view now draws parts of hardware rev 4.6 issue 7
   - page: robot.html
     old: '<p>Base: chassis parts from the full-robot CAD of 6 Dec 2026 (before this snapshot'
-    new: '<p><b>This paragraph and the next one are the record of the model of 8 Dec 2026;</b> the card "Model" above says what the view now draws from hardware rev 4.6 issue 7. Base: chassis parts from the full-robot CAD of 6 Dec 2026 (before this snapshot'
+    new: '<p><b>This paragraph and the next one are the record of the model of 8 Dec 2026;</b> the card "Model" above says what the view now draws from hardware rev 4.6 issue 8. Base: chassis parts from the full-robot CAD of 6 Dec 2026 (before this snapshot'
+    was:
+      - '<p><b>This paragraph and the next one are the record of the model of 8 Dec 2026;</b> the card "Model" above says what the view now draws from hardware rev 4.6 issue 7. Base: chassis parts from the full-robot CAD of 6 Dec 2026 (before this snapshot'
     why: the section describes the model of 8 Dec 2026, without wiring and with the earlier battery place
   - page: robot.html
     old: 'with the chassis and upper body of the full-robot CAD of 6 Dec 2026 and the owner decisions of 7 and 8 Dec 2026; the Gazebo model'
-    new: 'with the chassis and upper body of the full-robot CAD of 6 Dec 2026, the owner decisions of 7 and 8 Dec 2026 and the parts of hardware rev 4.6 issue 7; the Gazebo model'
+    new: 'with the chassis and upper body of the full-robot CAD of 6 Dec 2026, the owner decisions of 7 and 8 Dec 2026 and the parts of hardware rev 4.6 issue 8; the Gazebo model'
+    was:
+      - 'with the chassis and upper body of the full-robot CAD of 6 Dec 2026, the owner decisions of 7 and 8 Dec 2026 and the parts of hardware rev 4.6 issue 7; the Gazebo model'
     why: the view now draws parts of hardware rev 4.6 issue 7
   - page: robot.html
     old: 'the component envelopes in the base are those built on 9 Nov 2026 (openamr-platform-sw 131e500). No bench result'
-    new: 'the component envelopes in the base are those built on 9 Nov 2026 (openamr-platform-sw 131e500), except the parts that hardware rev 4.6 issue 7 replaced. No bench result'
+    new: 'the component envelopes in the base are those built on 9 Nov 2026 (openamr-platform-sw 131e500), except the parts that hardware rev 4.6 issue 8 replaced. No bench result'
+    was:
+      - 'the component envelopes in the base are those built on 9 Nov 2026 (openamr-platform-sw 131e500), except the parts that hardware rev 4.6 issue 7 replaced. No bench result'
     why: battery, compute, base controller and other parts now come from hardware rev 4.6 issue 7
   - page: robot.html
     old: 'in 3D at the 7 Dec 2026 snapshot, with configuration IDs'
-    new: 'in 3D with the parts of hardware rev 4.6 issue 7, with configuration IDs'
+    new: 'in 3D with the parts of hardware rev 4.6 issue 8, with configuration IDs'
+    was:
+      - 'in 3D with the parts of hardware rev 4.6 issue 7, with configuration IDs'
     why: the description that search engines show names the model of now
   - page: exploded.html
     old: '<dt>Model source</dt><dd>The chassis in this view'
-    new: '<dt>Model source</dt><dd><b>The 3D view has changed since 8 Dec 2026:</b> the battery, the compute unit, the base controller, the boards, the rear tower, the lift boxes and the cables are now drawn from hardware rev 4.6 issue 7, see the card "Model" below. The rest of this entry is the record of 8 Dec 2026. The chassis in this view'
+    new: '<dt>Model source</dt><dd><b>The 3D view has changed since 8 Dec 2026:</b> the battery, the compute unit, the base controller, the boards, the rear tower, the lift boxes and the cables are now drawn from hardware rev 4.6 issue 8, see the card "Model" below. The rest of this entry is the record of 8 Dec 2026. The chassis in this view'
+    was:
+      - '<dt>Model source</dt><dd><b>The 3D view has changed since 8 Dec 2026:</b> the battery, the compute unit, the base controller, the boards, the rear tower, the lift boxes and the cables are now drawn from hardware rev 4.6 issue 7, see the card "Model" below. The rest of this entry is the record of 8 Dec 2026. The chassis in this view'
     why: the text describes the model of 8 Dec 2026; the view now draws parts of hardware rev 4.6 issue 7
   - page: exploded.html
     old: '<dt>Geometry</dt><dd>Chassis parts are CAD-derived (full-robot CAD of 6 Dec 2026; before this snapshot CAD v0.2 of openamr-platform-hw); base components are simplified envelopes shaped from their datasheet dimensions (the battery as eight LF105 cell boxes inside the cell-group envelope);'
-    new: '<dt>Geometry</dt><dd>The parts of hardware rev 4.6 issue 7 are boxes, or shapes built from the boxes of its CAD. Chassis parts are CAD-derived (full-robot CAD of 6 Dec 2026; before this snapshot CAD v0.2 of openamr-platform-hw); the other base components are simplified envelopes shaped from their datasheet dimensions;'
+    new: '<dt>Geometry</dt><dd>The parts of hardware rev 4.6 issue 8 are boxes, or shapes built from the boxes of its CAD. Chassis parts are CAD-derived (full-robot CAD of 6 Dec 2026; before this snapshot CAD v0.2 of openamr-platform-hw); the other base components are simplified envelopes shaped from their datasheet dimensions;'
+    was:
+      - '<dt>Geometry</dt><dd>The parts of hardware rev 4.6 issue 7 are boxes, or shapes built from the boxes of its CAD. Chassis parts are CAD-derived (full-robot CAD of 6 Dec 2026; before this snapshot CAD v0.2 of openamr-platform-hw); the other base components are simplified envelopes shaped from their datasheet dimensions;'
     why: battery and electronics of the base now come from the CAD boxes of hardware rev 4.6 issue 7
   - page: exploded.html
     old: 'Model build of 7 and 8 Dec 2026, unchanged by this snapshot.'
-    new: 'Model build of 7 and 8 Dec 2026, with the parts of hardware rev 4.6 issue 7 added in this snapshot.'
+    new: 'Model build of 7 and 8 Dec 2026, with the parts of hardware rev 4.6 issue 8 added in this snapshot.'
+    was:
+      - 'Model build of 7 and 8 Dec 2026, with the parts of hardware rev 4.6 issue 7 added in this snapshot.'
     why: this snapshot changed the model
   - page: exploded.html
     old: 'from the shared roadmap model at the 7 Dec 2026 snapshot: numbered components'
-    new: 'from the shared roadmap model with the parts of hardware rev 4.6 issue 7: numbered components'
+    new: 'from the shared roadmap model with the parts of hardware rev 4.6 issue 8: numbered components'
+    was:
+      - 'from the shared roadmap model with the parts of hardware rev 4.6 issue 7: numbered components'
     why: the description that search engines show names the model of now
   # ---------------------------------------------------------------- charging: owner ruling of 27 Dec 2026
   - page: index.html
@@ -400,12 +431,16 @@ fixes:
   - page: hardware.html
     in: pbom-a
     old: '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">3</td><td class="small"></td>'
-    new: '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Superseded: Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">3</td><td class="small">Superseded by the board KAmod CAN TJA1051 (KamamiLabs), decided by the electrical lead and approved by the owner on 27 Dec 2026. Hardware rev 4.6 issue 7 holds four of them per robot.</td>'
+    new: '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Superseded: Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">3</td><td class="small">Superseded by the board KAmod CAN TJA1051 (KamamiLabs), decided by the electrical lead and approved by the owner on 27 Dec 2026. Hardware rev 4.6 issue 8 holds four of them per robot.</td>'
+    was:
+      - '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Superseded: Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">3</td><td class="small">Superseded by the board KAmod CAN TJA1051 (KamamiLabs), decided by the electrical lead and approved by the owner on 27 Dec 2026. Hardware rev 4.6 issue 7 holds four of them per robot.</td>'
     why: new CAN board (PAGE_NOTE and SPEC_LABEL in bom_procurement_2026_12_07.py)
   - page: hardware.html
     in: pbom-b
     old: '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">2</td><td class="small"></td>'
-    new: '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Superseded: Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">2</td><td class="small">Superseded by the board KAmod CAN TJA1051 (KamamiLabs), decided by the electrical lead and approved by the owner on 27 Dec 2026. Hardware rev 4.6 issue 7 holds four of them per robot.</td>'
+    new: '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Superseded: Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">2</td><td class="small">Superseded by the board KAmod CAN TJA1051 (KamamiLabs), decided by the electrical lead and approved by the owner on 27 Dec 2026. Hardware rev 4.6 issue 8 holds four of them per robot.</td>'
+    was:
+      - '<td>CAN transceiver boards</td><td class="small">Shared A/B</td><td class="small">Superseded: Waveshare SN65HVD230 CAN Board / SKU 3945; 3.3 V logic</td><td class="small">2</td><td class="small">Superseded by the board KAmod CAN TJA1051 (KamamiLabs), decided by the electrical lead and approved by the owner on 27 Dec 2026. Hardware rev 4.6 issue 7 holds four of them per robot.</td>'
     why: new CAN board (PAGE_NOTE and SPEC_LABEL in bom_procurement_2026_12_07.py)
   - page: progress.html
     in: refresh-7dec
@@ -634,7 +669,9 @@ files:
     why: the assembly guide rev 4.6 exists (the same sentence as on exploded.html and in check_roadmap.py)
   - path: docs/assets/roadmap/model/exploded.json
     old: 'the 10 mm adapter plate rev G on the lift top (425 x 100 mm, top face 834 mm above the floor) with the junction box'
-    new: 'the 10 mm adapter plate MEC-004 on the lift top (425 x 100 mm, top face 834 mm above the floor; rev L in hardware rev 4.6 issue 7, drawn with the shape of rev G; its joint to the lift is not confirmed until the maker of the lift has answered six questions, OP-503 to OP-508) with the junction box'
+    new: 'the 10 mm adapter plate MEC-004 on the lift top (425 x 100 mm, top face 834 mm above the floor; rev L in hardware rev 4.6 issue 8, drawn with the shape of rev G; its joint to the lift is not confirmed until the maker of the lift has answered six questions, OP-503 to OP-508) with the junction box'
+    was:
+      - 'the 10 mm adapter plate MEC-004 on the lift top (425 x 100 mm, top face 834 mm above the floor; rev L in hardware rev 4.6 issue 7, drawn with the shape of rev G; its joint to the lift is not confirmed until the maker of the lift has answered six questions, OP-503 to OP-508) with the junction box'
     why: the plate is rev L, released; its joint to the lift is not confirmed
   - path: docs/assets/roadmap/model/exploded.json
     old: 'The 60 x 60 arm post on the adapter plate (owner decision of 7 Dec 2026; the CAD of 6 Dec 2026 still shows 60 x 120; a changed CAD is requested and none was issued when read on 8 Dec 2026)'
@@ -655,9 +692,23 @@ files:
     why: hardware rev 4.6 issue 7 draws its own parts
   - path: docs/assets/roadmap/model/model.js
     old: '"purpose": "Stop and main power parts of BOM 7.17-F (3 Dec 2026'
-    new: '"purpose": "Record of 8 Dec 2026. Hardware rev 4.6 issue 7 draws its own parts in the rear tower: contactors K1 and K2, safety relay, distribution rail and power section. Stop and main power parts of BOM 7.17-F (3 Dec 2026'
+    new: '"purpose": "Record of 8 Dec 2026. Hardware rev 4.6 issue 8 draws its own parts in the rear tower: contactors K1 and K2, safety relay, distribution rail and power section. Stop and main power parts of BOM 7.17-F (3 Dec 2026'
+    was:
+      - '"purpose": "Record of 8 Dec 2026. Hardware rev 4.6 issue 7 draws its own parts in the rear tower: contactors K1 and K2, safety relay, distribution rail and power section. Stop and main power parts of BOM 7.17-F (3 Dec 2026'
     why: the same
   - path: docs/assets/roadmap/model/placement.json
     old: 'manual charging (Daly 28.4 V / 20 A charger)'
     new: 'manual charging (Daly 27.6 V / 20 A charger)'
     why: charger voltage 27.6 V (record of a superseded part)
+  - path: docs/assets/roadmap/model/model.js
+    old: 'Hardware rev 4.6 issue 7: rev L, released, with six screws M8 x 35 into the lift top. Its joint to the lift is not confirmed until the maker of the lift has answered six questions (OP-503 to OP-508).'
+    new: 'Hardware rev 4.6 issue 8: rev L, released, with six screws M8 x 35 into the lift top. Its joint to the lift is not confirmed until the maker of the lift has answered the questions OP-503 to OP-508 and named the torque of the six screws (OP-535).'
+    why: the text of the adapter plate MEC-004 in the model named issue 7 as the current hardware
+  - path: docs/assets/roadmap/model/model.js
+    old: 'Revision and joint: hardware rev 4.6 issue 7'
+    new: 'Revision and joint: hardware rev 4.6 issue 8'
+    why: the source line of the adapter plate in the model named issue 7 as the current hardware
+  - path: docs/assets/roadmap/model/model.js
+    old: 'State of the joint: hardware rev 4.6 issue 7'
+    new: 'State of the joint: hardware rev 4.6 issue 8'
+    why: the source line of the arm post in the model named issue 7 as the current hardware

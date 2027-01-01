@@ -167,7 +167,7 @@ PAGE_OVERRIDE = {
 
 # Rows of the history tab: the disposition on this page where a later owner ruling is stronger than "next cycle".
 SUPERSEDED = "Superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
-RELAY = ("Not fitted in BOM 7.17-F. The wire list of hardware rev 4.6 issue 7 holds no charge relay (KCHG), "
+RELAY = ("Not fitted in BOM 7.17-F. The wire list of hardware rev 4.6 issue 8 holds no charge relay (KCHG), "
          "no start line and no fault line; none was created. Receiver not fitted (wireless charging removed, owner ruling of 27 Dec 2026)")
 HISTORY_OVERRIDE = {"WCH-001": SUPERSEDED, "WCH-002": SUPERSEDED, "WCH-003": SUPERSEDED, "WCH-004": RELAY, "WCH-005": RELAY,
                     "WCH-006": SUPERSEDED, "WCH-007": SUPERSEDED}

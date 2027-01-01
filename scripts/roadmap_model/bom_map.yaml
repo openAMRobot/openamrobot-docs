@@ -145,8 +145,8 @@ UI-003: {by: inside:getac_tablet, cls: not drawn, reason: "tablet speaker, part 
 WCH-001: {by: none, cls: not drawn, reason: "superseded: owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later"}
 WCH-002: {by: none, cls: not drawn, reason: "superseded: owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later"}
 WCH-003: {by: none, cls: not drawn, reason: "superseded: owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later"}
-WCH-004: {by: none, cls: not drawn, reason: "not drawn; the wire list of hardware rev 4.6 issue 7 holds no row of a charge relay or of its start and fault lines, and none was created; receiver not fitted (wireless charging removed, owner ruling of 27 Dec 2026)"}
-WCH-005: {by: none, cls: not drawn, reason: "not drawn; the wire list of hardware rev 4.6 issue 7 holds no row of a charge relay or of its start and fault lines, and none was created; receiver not fitted (wireless charging removed, owner ruling of 27 Dec 2026)"}
+WCH-004: {by: none, cls: not drawn, reason: "not drawn; the wire list of hardware rev 4.6 issue 8 holds no row of a charge relay or of its start and fault lines, and none was created; receiver not fitted (wireless charging removed, owner ruling of 27 Dec 2026)"}
+WCH-005: {by: none, cls: not drawn, reason: "not drawn; the wire list of hardware rev 4.6 issue 8 holds no row of a charge relay or of its start and fault lines, and none was created; receiver not fitted (wireless charging removed, owner ruling of 27 Dec 2026)"}
 WCH-006: {by: none, cls: not drawn, reason: "superseded: owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later"}
 WCH-007: {by: none, cls: not drawn, reason: "superseded: owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later"}
 WIR-001: {by: harness, cls: proposed, geo: "cable tubes", pos: "harness route", mass: 2.2, msrc: "computed from route lengths (cable_list.csv)"}

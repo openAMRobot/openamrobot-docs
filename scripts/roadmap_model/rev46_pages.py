@@ -385,13 +385,15 @@ def text_fixes(s, page):
         if f["page"] != page:
             continue
         a, b = section_span(s, f["in"], page) if f.get("in") else (0, len(s))
-        t, old, new, want = s[a:b], f["old"], f["new"], f.get("count", 1)
-        if t.count(old) == want * new.count(old) and t.count(new) == want:
+        t, new, want = s[a:b], f["new"], f.get("count", 1)
+        olds = [f["old"]] + list(f.get("was", []))                         # "was": earlier new texts of this row (older issues)
+        if t.count(new) == want and all(t.count(o) == want * new.count(o) for o in olds):
             continue                                                       # done in an earlier run
-        if t.count(old) != want:
+        src = next((o for o in olds if t.count(o) == want), None)
+        if src is None:
             raise SystemExit("rev46_pages.py: page_fixes.yaml, %s%s: the old text stands %d times (expected %d), the new text %d times: %.90s"
-                             % (page, " #" + f["in"] if f.get("in") else "", t.count(old), want, t.count(new), old))
-        s = s[:a] + t.replace(old, new) + s[b:]
+                             % (page, " #" + f["in"] if f.get("in") else "", t.count(f["old"]), want, t.count(new), f["old"]))
+        s = s[:a] + t.replace(src, new) + s[b:]
     return s
 
 
@@ -403,10 +405,14 @@ def file_fixes():
         p = os.path.join(REPO, *f["path"].split("/"))
         with open(p, encoding="utf-8", newline="") as h:
             t = h.read()
-        if t.count(f["old"]) == t.count(f["new"]) * f["new"].count(f["old"]):
+        olds = [f["old"]] + list(f.get("was", []))
+        if all(t.count(o) == t.count(f["new"]) * f["new"].count(o) for o in olds):
             continue
+        for o in olds:
+            if t.count(o) != t.count(f["new"]) * f["new"].count(o):
+                t = t.replace(o, f["new"])
         with open(p, "w", encoding="utf-8", newline="") as h:
-            h.write(t.replace(f["old"], f["new"]))
+            h.write(t)
         n += 1
     return n
 

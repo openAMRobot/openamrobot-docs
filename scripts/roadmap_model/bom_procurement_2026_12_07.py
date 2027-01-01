@@ -72,7 +72,7 @@ PAGE_NOTE = {
     "DOLD lifting column": "Order code as in BOM 7.17-F row MEC-018. Supplied directly from the battery bus (owner decision of 7 Dec 2026).",
     "Option B isolated traction supply": "Option B only. It is not the brake converter of Option A.",
     "CAN transceiver boards": "Superseded by the board KAmod CAN TJA1051 (KamamiLabs), decided by the electrical lead and approved by the owner "
-                              "on 27 Dec 2026. Hardware rev 4.6 issue 7 holds four of them per robot.",
+                              "on 27 Dec 2026. Hardware rev 4.6 issue 8 holds four of them per robot.",
     "Traction battery and charging": "Charger voltage: 27.6 V (input of the electrical lead of 24 Dec 2026; "
                                      "openamr-platform-hw, 12_Electrical_drafts/Battery_pack_BMS_and_charger_specification_rev4.6.md); "
                                      "the voltage that the list names is superseded.",
