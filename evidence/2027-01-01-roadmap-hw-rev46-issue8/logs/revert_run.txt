@@ -1,0 +1,6 @@
+revert run: scripts/roadmap_model/rev46_pack.py of main with the tests of this branch
+ERROR: test_each_part_has_a_name_and_the_state_of_the_revision_table (test_rev46_pack.PackOnDisk.test_each_part_has_a_name_and_the_state_of_the_revision_table)
+ERROR: test_removed_part_needs_no_bom_line (test_rev46_pack.PartStates.test_removed_part_needs_no_bom_line)
+FAIL: test_revision_table_reads_removed_rows (test_rev46_pack.PartStates.test_revision_table_reads_removed_rows)
+Ran 32 tests in 0.191s
+FAILED (failures=1, errors=2)

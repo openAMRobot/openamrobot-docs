@@ -9,6 +9,9 @@ description: Where every electronic part of OpenAMRobot 2.0 sits in hardware rev
 
 This page is for builders and integrators who want to see where every electronic part of OpenAMRobot 2.0 sits and how it is connected.
 
+!!! note "Record of issue 7: hardware rev 4.6 issue 8 is newer"
+    Hardware rev 4.6 issue 8 of 30 December 2026 replaces issue 7. This page and the folder `Electronics_and_wiring` of the package stay the record of issue 7 and were not updated. Where they differ from the issue 8 papers in `12_Electrical_drafts` and from the BOM exports, those papers hold. Known differences: the USB hub is the EXSYS EX-1274HMV on the rear box UPR-J01-R rev B; the screw shield of lift box B is the DFRobot DFR0060; breaker -Q20 is the 5SY4110-7 (10 A) with cable C16 of 2 x 0.75 mm2; new cables C99 (fuse F0 to breaker -Q17, 25 mm2) and C114 (PRELIMINARY); the chassis fan and cable C33 are removed. The six warnings of issue 8 for anyone who works with a robot are in the [release statement](https://github.com/openAMRobot/openamr-platform-hw/blob/main/mechanical/cad/OpenAMRobot_2.0_rev4.6/RELEASE.md).
+
 !!! warning "PRELIMINARY: not for building or wiring"
     These are working documents of 28 December 2026 for the final rev 4.6 round. Nothing was cut, printed, built, wired, powered or measured by the design team. The safety chain is shown as the sources list it; the electrical lead decides it. Do not cut a cable, order a part or connect a device from this page. Role names in these documents are roles of the AI-assisted design team (Claude); no person has reviewed this issue yet.
 

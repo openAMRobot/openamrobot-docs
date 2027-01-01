@@ -1,7 +1,7 @@
-# Hardware rev 4.6 issue 7 of 28 Dec 2026: input of the roadmap model
+# Hardware rev 4.6 issue 8 of 30 Dec 2026: input of the roadmap model
 
 This folder holds the data that the roadmap model reads from the public extract of the OpenAMRobot 2.0 hardware package
-rev 4.6 issue 7 of 28 Dec 2026. The package files are in openamr-platform-hw, folder `mechanical/cad/OpenAMRobot_2.0_rev4.6`. `SOURCE.txt` names
+rev 4.6 issue 8 of 30 Dec 2026. The package files are in openamr-platform-hw, folder `mechanical/cad/OpenAMRobot_2.0_rev4.6`. `SOURCE.txt` names
 every file that was read, with its SHA-256. `rev46_pack.py` writes this folder; never edit it by hand.
 
 Status of everything here: CAD and documents. Nothing was cut, printed, built, wired, powered or measured by the design team.

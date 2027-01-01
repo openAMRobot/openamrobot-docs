@@ -32,6 +32,7 @@ E = html.escape
 F = yaml.safe_load(open(os.path.join(HERE, "facts.yaml"), encoding="utf-8"))
 R = F["rev46"]
 NAME = "%s %s" % (R["rev"], R["issue"])          # rev 4.6 issue N
+PICS = R.get("pictures_name") or NAME            # issue of the model that the stills of media/hardware show
 SNAP = R["snapshot"]                             # date of this hardware update of the pages
 KEPT = F["snapshot"]                             # snapshot of all text that this update does not replace
 STATUS = R["status"]
@@ -78,7 +79,7 @@ def hw_url(path="", kind="tree"):
 
 
 def state_cell(state):
-    return '<b>%s</b>' % E(state) if state in ("preliminary", "hold") else E(state)
+    return '<b>%s</b>' % E(state) if state in ("preliminary", "hold", "removed") else E(state)
 
 
 def block(name, sid, title, body):
@@ -125,14 +126,15 @@ def pictures():
         big, small = "media/hardware/%s.jpg" % p["name"], "media/hardware/thumbs/%s.jpg" % p["name"]
         if not (os.path.isfile(os.path.join(ROOT, big)) and os.path.isfile(os.path.join(ROOT, small))):
             continue
-        cap = "%s. CAD model, %s." % (p["caption"], NAME)
+        cap = "%s. CAD model, %s." % (p["caption"], PICS)
         out.append('<figure class="fig"><a href="%s"><img src="%s" width="640" height="360" loading="lazy" alt="%s" '
                    'style="display:block;width:100%%;height:auto"></a><figcaption class="small">%s</figcaption></figure>'
                    % (big, small, E(cap, quote=True), E(cap)))
     if not out:
         return ""
+    older = (' The model of %s is not rendered again: these pictures show %s.' % (E(NAME), E(PICS))) if PICS != NAME else ''
     return ('<h3>Pictures of the CAD model</h3><p class="small">Renders of the roadmap model built from the %s CAD. They are not photographs: '
-            'no robot of this revision exists. Each picture opens at 1920 x 1080.</p><div class="grid3">%s</div>' % (E(NAME), "".join(out)))
+            'no robot of this revision exists.%s Each picture opens at 1920 x 1080.</p><div class="grid3">%s</div>' % (E(PICS), older, "".join(out)))
 
 
 def configurations(summary, mass, counts):
@@ -200,8 +202,8 @@ def release_status():
     rows = [[E(r["kind"]), E(r["part"]), E(r["revision"]), state_cell(r["state"]), E(r["change"])] for r in rev]
     extra = [[E(x["item"]), state_cell(x["state"]), E(x["why"])] for x in R.get("not_released") or []]
     return ('<h3>Release status</h3><p>Revision table of %s: %s. States: released (this single part passed the digital checks; the release as a '
-            'whole stays interim, PRELIMINARY, not for build), preliminary (drawn, input still open) and hold (not to be made before the named '
-            'check). A made part without a row in this table is released and keeps its revision of package rev 4.5.</p>'
+            'whole stays interim, PRELIMINARY, not for build), preliminary (drawn, input still open), hold (not to be made before the named '
+            'check) and removed (no longer a part of the robot; not made). A made part without a row in this table is released and keeps its revision of package rev 4.5.</p>'
             % (E(NAME), E(", ".join("%d %s" % (n[k], k) for k in sorted(n)))) +
             table(["Group", "Part", "Revision", "State", "Change against package rev 4.5"], rows) +
             ('<p><b>Preliminary or on hold, with the reason</b></p>' + table(["Item", "State", "Why"], extra) if extra else "") +

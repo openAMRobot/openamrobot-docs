@@ -17,15 +17,15 @@ description: The OpenAMRobot 2.0 electronics, compute, base controller, drives, 
 
 **Applies to:** OpenAMRobot 2.0, development cycle 2. For the robot that has been built and driven, see the [current hardware architecture](../openamr-platform-hw/concepts.md).
 
-!!! warning "Hardware rev 4.6 issue 7 (28 December 2026): interim release, PRELIMINARY, not for build"
-    CAD and documents. Nothing was cut, printed, built, wired, powered or measured by the design team. The stop circuit is not approved, so no powered work is allowed. Compute: configuration A1, the standard build, is a Jetson Orin on the J401 carrier (Seeed reComputer Robotics J4011 in the model; D-01 named the Orin NX 8 GB; module and carrier SKU to be confirmed) on the carrier CAR-01; configuration B1 is the Jetson AGX Thor Developer Kit with an RSD-300B-24 converter; never both in one robot. Host link: Ethernet, cable C106. All field buses are CAN. Charging is manual only, through the SB50 inlet; there is no wireless charging now or later (owner ruling of 27 December 2026). The Thor option kit (rear USB, Ethernet, DisplayPort, external Wi-Fi antennas) is a separate option on B1 and is on hold. The release status table and the payload limits are on the [Hardware roadmap page](/assets/roadmap/hardware.html#rev46), devices and wiring on [Electronics and wiring, rev 4.6 issue 7 (PRELIMINARY)](electronics-and-wiring.md); the table below is history.
+!!! warning "Hardware rev 4.6 issue 8 (30 December 2026): interim release, PRELIMINARY, not for build"
+    CAD and documents. Nothing was cut, printed, built, wired, powered or measured by the design team. The stop circuit is not approved, so no powered work is allowed. The arms have no holding brakes: both stay supported and without power until the electrical lead has confirmed their joint limits and they are set; no voltage goes on the lift plug before its motor pins are measured. The six warnings of issue 8 are in the [release statement](https://github.com/openAMRobot/openamr-platform-hw/blob/main/mechanical/cad/OpenAMRobot_2.0_rev4.6/RELEASE.md). Compute: configuration A1, the standard build, is the Seeed reComputer Robotics J4011 with Jetson Orin NX 8 GB on the carrier CAR-01; configuration B1 is the Jetson AGX Thor Developer Kit with an RSD-300B-24 converter; never both in one robot. Host link: Ethernet, cable C106. All field buses are CAN. Charging is manual only, through the SB50 inlet; there is no wireless charging now or later (owner ruling of 27 December 2026). The Thor option kit (rear USB, Ethernet, DisplayPort, external Wi-Fi antennas) is a separate option on B1 and is on hold. The release status table and the payload limits are on the [Hardware roadmap page](/assets/roadmap/hardware.html#rev46), devices and wiring on [Electronics and wiring, rev 4.6 issue 7 (PRELIMINARY)](electronics-and-wiring.md); the table below is history.
 
-**Current state (29 December 2026)**
+**Current state (1 January 2027)**
 
 | Area | State | Next |
 |---|---|---|
 | Software | v2.0.0-rc.2 was published on 28 December 2026 as a [pre-release](https://github.com/openAMRobot/openamrobot-release/releases/tag/v2.0.0-rc.2) in openamrobot-release | v2.0.0 |
-| Hardware | rev 4.6 issue 7, interim release, PRELIMINARY, not for build | the final rev 4.6 round with the electrical lead's wiring |
+| Hardware | rev 4.6 issue 8 of 30 December 2026, interim release, PRELIMINARY, not for build | the next issue with the answers of the electrical lead (joint limits, lift plug, SB50 colours, energy chain, breaker access) and of the makers |
 
 Milestones (owner plan of 30 November 2026; the plan of 5 December 2026 has the same dates): M1, 8 January 2027: first physical drive of the base. M2, 15 January 2027: whole robot with arms and lift. v2.0.0 target: 22 January 2027 (at the latest 29 January 2027). OpenAMRobot 2.0 Pro with four-wheel swerve drive: planned, ready by mid-April 2027.
 

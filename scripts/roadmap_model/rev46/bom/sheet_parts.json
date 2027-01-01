@@ -161,12 +161,12 @@
 },
 {
 "pn": "ZB-01",
-"rev": "K",
+"rev": "L",
 "title": "Drive bridge",
 "qty": "1",
 "mass_each": "0.298",
 "mass_unit": "kg",
-"state": "released",
+"state": "hold",
 "configuration": "all"
 },
 {
@@ -177,16 +177,6 @@
 "mass_each": "0.158",
 "mass_unit": "kg",
 "state": "released",
-"configuration": "all"
-},
-{
-"pn": "HSP-01",
-"rev": "B",
-"title": "Hub plate",
-"qty": "1",
-"mass_each": "0.052",
-"mass_unit": "kg",
-"state": "hold",
 "configuration": "all"
 },
 {
@@ -201,10 +191,10 @@
 },
 {
 "pn": "QB-01",
-"rev": "B",
+"rev": "C",
 "title": "Breaker rail bracket",
 "qty": "1",
-"mass_each": "0.191",
+"mass_each": "0.197",
 "mass_unit": "kg",
 "state": "preliminary",
 "configuration": "all"

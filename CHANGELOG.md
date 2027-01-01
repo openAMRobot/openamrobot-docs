@@ -2,6 +2,14 @@
 
 All notable changes to the OpenAMRobot documentation site are recorded here. The format follows Keep a Changelog; the site has no version numbers, so entries are dated.
 
+## 2027-01-01
+
+### Changed
+
+- Roadmap pages: hardware rev 4.6 issue 8 of 30 December 2026, an interim release, PRELIMINARY, not for build. The hardware sections of the six pages and the 3D model follow the public extract of the package in openamr-platform-hw (draft pull request 57): six warnings for anyone who works with a robot, payload limits 8.2 kg (A1), 5.8 kg (B1) and 4.3 kg (B1 with the Thor option kit) with 120 kg per motor wheel pair as the maker confirmed in writing, the drive bridge ZB-01 and the lift plug on HOLD, the new USB hub EXSYS EX-1274HMV, lift box B for the DFR0060, the new parts LFS-04 and LFS-05, the hub plate HSP-01 removed. The six stills and the static picture of the exploded view still show issue 7, and their captions say so.
+- `scripts/roadmap_model/rev46_pack.py`: a row of the revision table whose new revision is "removed" gives the state "removed" and needs no BOM line. `rev46_pages.py`: the captions of the stills name the issue that they show (`facts.yaml` `rev46.pictures_name`); the release status names the state "removed".
+- Page "Electronics and wiring": a note that it stays the record of issue 7, with the known differences to issue 8. `hardware-architecture.md`, `reference/openamrobot-2/index.md` and `roadmap.md` name hardware rev 4.6 issue 8.
+
 ## 2026-12-29
 
 ### Added
