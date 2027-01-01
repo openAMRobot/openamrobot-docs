@@ -14,11 +14,17 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "roadmap_model"))
 sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import bom_procurement_2026_12_07 as Q  # noqa: E402
+import sample_names  # noqa: E402
 
 PAGE = os.path.abspath(os.path.join(HERE, "..", "..", "docs", "assets", "roadmap", "hardware.html"))
 HEAD = list(Q.HEAD)
-EVIDENCE = "Shop X: 12 in stock at $9.99; quote AN123; ask Evans"
+EVIDENCE = "Shop X: 12 in stock at $9.99; quote AN123; ask " + sample_names.ELECTRICAL
+
+
+def setUpModule():
+    unittest.addModuleCleanup(sample_names.install())
 
 
 def row(k, fn, option=Q.SHARED, spec="M8 screw", qty="1", importance="High"):
@@ -76,7 +82,7 @@ class Publication(unittest.TestCase):
         a, b, _rep = self.merged()
         self.assertEqual(sorted(a[0]), sorted(["No", "Importance", "Function", "Option", "Specification", "Qty", "Note"]))
         text = " ".join(v for r in a + b for v in r.values())
-        for bad in ("stock", "$", "quote", "Evans", "Shop X"):
+        for bad in ("stock", "$", "quote", sample_names.ELECTRICAL, "Shop X"):
             self.assertNotIn(bad, text, bad)
 
     def test_purchasing_and_allocation_clauses_are_dropped_from_the_specification(self):

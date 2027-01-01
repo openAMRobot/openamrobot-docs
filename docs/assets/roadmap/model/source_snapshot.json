@@ -185,7 +185,7 @@
     0.075,
     0.102
    ],
-   "status": "prepared, installed later"
+   "status": "superseded, not in the design"
   },
   "lift_rear": {
    "sensor_axis_x": -0.148,

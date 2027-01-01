@@ -7,6 +7,9 @@ platform plus Option A or Option B; the workbook gives a complete quantity colum
 The page shows Option A (the depicted robot) and keeps Option B (the existing lab robot, M1-Legacy bench path) in its
 own section. The workbook is not in the repository (internal plan-set file); pass its path.
 
+The workbook is not read again when an owner decision changes a row: rev46_pages.py calls override_texts(), which writes the
+texts of PAGE_OVERRIDE and HISTORY_OVERRIDE into the records and the tables of the page.
+
 What is written (idempotent, a second run changes nothing):
   PARTS    one record per BOM row: ID, Subsystem, Component / assembly, Model / order code, Variant, Qty (Option A, a
            number or empty), Qty A, Qty B, Unit, Scope, Selection status (the engineering disposition), Release boundary.
@@ -28,7 +31,7 @@ import re
 import sys
 
 from bom714 import obj_span
-from bom715 import STOCK_RX, public, script_json
+from bom715 import STOCK_RX, private_names, public, script_json
 
 ISSUE = "7.17-F"
 ISSUE_DATE = "3 Dec 2026"
@@ -58,7 +61,6 @@ OFF_ROBOT = ("Capture station", "Validation fixture", "Commissioning tools", "Be
              "Lift fallback only", "B planning allocation")
 FORBIDDEN = re.compile(
     r"[€$£]\s?\d|\b(?:USD|EUR|GBP)\b|[\w.+-]+@[\w-]+\.\w|—|"
-    r"\b(?:Alex|Anushka|Cuma|Pragati|Majd|Kunal|Mohamed|Karthikeyan|Evans|Satya|Anand)\b|"
     r"\b(?:Digi-?Key|Mouser|Farnell|Conrad|Reichelt|AliExpress|Amazon)\b")
 
 
@@ -120,7 +122,8 @@ def read_bom(path):
         hi = next(i for i, r in enumerate(hr) if r and r[0] == "ID")
         for r in hr[hi + 1:]:
             if r and r[0]:
-                hist.append({"ID": str(r[0]).strip(), "Item": public717(str(r[1] or "")), "Disposition": public717(str(r[3] or ""))})
+                k = str(r[0]).strip()
+                hist.append({"ID": k, "Item": public717(str(r[1] or "")), "Disposition": HISTORY_OVERRIDE.get(k, public717(str(r[3] or "")))})
     return bom, hist
 
 
@@ -135,14 +138,39 @@ PAGE_OVERRIDE = {
                                       "the lens line; pitch 15 to 35 degrees down in 5 degree steps, baseline 30 degrees down (hp30). Lens "
                                       "60 mm ahead of the arm mount point (owner decision of 8 Nov 2026); the BOM 7.17-F row text still "
                                       "gives an older, superseded lens position."},
+    # CAN boards: decided by the electrical lead, approved by the owner (27 Dec 2026)
+    "CTL-003": {"Model / order code": "KAmod CAN TJA1051 (KamamiLabs), not isolated. CAN1 → ZLAC node 0x01; 500 kbit/s proposed. Decided by the "
+                                      "electrical lead, approved by the owner (27 Dec 2026); the board named in BOM 7.17-F is superseded."},
+    "CTL-015": {"Model / order code": "Base end of CAN3: KAmod CAN TJA1051 (KamamiLabs); proposed 500 kbit/s / remote node 0x10. Decided by the "
+                                      "electrical lead, approved by the owner (27 Dec 2026); the board family named in BOM 7.17-F is superseded."},
+    "CTL-017-CAN": {"Model / order code": "KAmod CAN TJA1051 (KamamiLabs), lift end of CAN3; shared with either drivetrain. Decided by the "
+                                          "electrical lead, approved by the owner (27 Dec 2026); the board named in BOM 7.17-F is superseded."},
+    # compute wording: module and carrier SKU to be confirmed (conflicts.yaml, compute carrier)
+    "CMP-007": {"Model / order code": "Wi-Fi kit compatible with the J401 carrier, or external access point"},
+    # charging: owner ruling of 27 Dec 2026
+    # charger voltage: input of the electrical lead of 24 Dec 2026
+    "PWR-005": {"Model / order code": "Daly charger, 27.6 V / 20 A, through rear SB50 and F-CHG. Voltage: input of the electrical lead of 24 Dec 2026 "
+                                      "(openamr-platform-hw, 12_Electrical_drafts/Battery_pack_BMS_and_charger_specification_rev4.6.md); "
+                                      "the voltage named in BOM 7.17-F is superseded.",
+                "Release boundary": "Label: Switch the robot off before charging. Manual charging only; there is no wireless charging now or later (owner ruling of 27 Dec 2026)."},
+    "B-PWR": {"Release boundary": "29.2 V pack > 28.8 V published limit. Bound deceleration voltage, BMS isolation and current sink path. Charger "
+                                  "voltage 27.6 V, see PWR-005; the charger profile named in BOM 7.17-F is superseded. Re-evaluate combined precharge."},
     "MEC-006": {"Release boundary": "All electronics remain inside the mobile platform. The lift carriage carries the arms and head "
                                     "camera. Position of the second stop button: open (BOM 7.17-F row SAF-001 and drawings sheet 01); "
                                     "the row text still names an older, superseded position."},
     "DOC-001": {"Release boundary": "2.0 positioning demonstration only: docked means accepted pose and stability within approved "
-                                    "docking tolerances, not charge confirmation. Wireless charging is not fitted in this cycle."},
+                                    "docking tolerances, not charge confirmation. There is no wireless charging now or later (owner ruling of 27 Dec 2026)."},
     "DOC-002": {"Release boundary": "2.0 positioning demonstration only: docked means accepted pose and stability within approved "
-                                    "docking tolerances, not charge confirmation. Wireless charging is not fitted in this cycle."},
+                                    "docking tolerances, not charge confirmation. There is no wireless charging now or later (owner ruling of 27 Dec 2026)."},
 }
+
+
+# Rows of the history tab: the disposition on this page where a later owner ruling is stronger than "next cycle".
+SUPERSEDED = "Superseded: no wireless charging now or later (owner ruling of 27 Dec 2026)"
+RELAY = ("Not fitted in BOM 7.17-F. The wire list of hardware rev 4.6 issue 7 holds no charge relay (KCHG), "
+         "no start line and no fault line; none was created. Receiver not fitted (wireless charging removed, owner ruling of 27 Dec 2026)")
+HISTORY_OVERRIDE = {"WCH-001": SUPERSEDED, "WCH-002": SUPERSEDED, "WCH-003": SUPERSEDED, "WCH-004": RELAY, "WCH-005": RELAY,
+                    "WCH-006": SUPERSEDED, "WCH-007": SUPERSEDED}
 
 
 def record(k, row):
@@ -156,9 +184,10 @@ def record(k, row):
            "Selection status": DISPOSITION.get(row["Engineering disposition"], public717(row["Engineering disposition"])),
            "Release boundary": public717(row["Connection / release boundary"])}
     rec.update(PAGE_OVERRIDE.get(k, {}))
-    bad = {f: v for f, v in rec.items() if FORBIDDEN.search(v) or (f != "Scope" and STOCK_RX.search(v))}
+    bad = {f: v for f, v in rec.items() if FORBIDDEN.search(v) or private_names.hits(v, required=True) or (f != "Scope" and STOCK_RX.search(v))}
     if bad:
-        raise BomError("%s: text not fit for publication after cleaning: %r" % (k, bad))
+        raise BomError("%s: text not fit for publication after cleaning, fields %s, strings %s of the private list"
+                       % (k, sorted(bad), sorted({i for v in bad.values() for i in private_names.hits(v, required=True)}) or "none"))
     return rec
 
 
@@ -199,6 +228,8 @@ BLOCK_ROWS = {
     "upper": ["MEC-018", "MEC-019", "MEC-022", "LFT-008", "MEC-003", "MEC-004", "CTL-017", "CTL-017-BRIDGE", "CTL-017-CAN", "ARM-001",
               "ARM-003", "ARM-004", "ARM-005", "ARM-006", "ARM-009", "ARM-010", "ARM-011", "AUX-001", "AUX-002", "AUX-003"]}
 DIAGRAM_OFF_ROBOT = ("PWR-005",)   # the offboard charger is drawn in the charging block as the source of the charge path
+# The page holds newer notes for six blocks (BMETA) and newer labels for six edges (EDGES) than this script (owner decisions of
+# 7 Dec 2026, snapshots of 8 and 14 Dec 2026). Take them over from the page before the workbook is imported again.
 BMETA = {
     "power": {"name": "Power", "delivery": "DOCUMENTED ONLY",
               "note": "BOM 7.17-F and its drawings sheet 01, a design issue: no harness cut, power-on or motion release. One battery bus at 22.4 to 29.2 V (8S LiFePO4, 25.6 V nominal) feeds the compute, both arms, the lift power stage, the 5 V supply, the panel, the hub and the fan through the fuse block FB-A. There is no regulated 24 V rail and no 24 V converter. Open: pack, fuse and cable coordination at F0, the second fuse block FB-B and its protection (hold point 2)."},
@@ -215,8 +246,15 @@ BMETA = {
     "upper": {"name": "Upper body", "delivery": "MERGED AND TESTED",
               "note": "Delivery status of the combined model as audited on 9 Nov 2026 (simulation only); not re-audited for this snapshot. BOM 7.17-F: the inductive lift stop sensors and the flag rod are not fitted; how the lift finds its reference is open (the two Hall inputs of the column are on hold until the supplier confirms them). The lift controller CTL-017 firmware is on an open pull request (openamr-upperbody-fw 21, everything except lift motion). The lift supply voltage is unconfirmed by the electrical owner."},
     "charging": {"name": "Charging", "delivery": "DOCUMENTED ONLY",
-                 "note": "Manual charging through the rear SB50 connector with the offboard charger, main disconnect off. Wireless charging is not fitted on the current robots; the space is reserved for later. Open: the charge tap and backfeed review (hold point 4)."},
+                 "note": "Manual charging only, through the rear SB50 connector with the offboard charger, main disconnect off. WARNING: the charge inlet and breaker -Q17 can be live with key switch -QS1 off. The cables that stay live also with fuse F0 out are listed on the page Electronics and wiring. There is no wireless charging now or later (owner ruling of 27 Dec 2026). Open: the charge tap and backfeed review (hold point 4)."},
 }
+
+
+def note_html(note):
+    """The note of a block as HTML. The page Electronics and wiring becomes a link; the data of the diagram (BMETA) keeps plain text."""
+    return H.escape(note).replace("the page Electronics and wiring", 'the page <a href="../../reference/openamrobot-2/electronics-and-wiring/">Electronics and wiring</a>')
+
+
 EDGE_COLOUR = {"battery": "#ad531c", "actuator": "#cf2525", "5V": "#16884d", "charge": "#a63bab", "safety": "#ae164d",
                "CAN1": "#126eb4", "CAN3": "#0b6f8b", "CANFD": "#0b8f9b", "USB3": "#3158ca", "USB2": "#6577ad",
                "Ethernet": "#168372", "SPI": "#59610c", "GPIO": "#75495c", "UART": "#5d6b2f"}
@@ -252,7 +290,7 @@ EDGES = [  # (a, b, layer, label): 7.17-F drawings sheet 01 (power), sheet 04 (s
     ("KR-RESET", "SAF-004", "safety", "KR contact in the Kpre coil path"),
     ("SAF-006", "SAF-003", "safety", "auxiliary contacts of K1 and K2: hold and sequence, no weld detection"),
     ("SAF-005", "CTL-001", "GPIO", "RESET contact 2: 5 s reboot timing input, pin not assigned"),
-    ("PWR-005", "SB50-MATE", "charge", "offboard charger 28.4 V, 20 A"), ("SB50-MATE", "PWR-019", "charge", "rear SB50 inlet"),
+    ("PWR-005", "SB50-MATE", "charge", "offboard charger 27.6 V, 20 A (battery specification of hardware rev 4.6)"), ("SB50-MATE", "PWR-019", "charge", "rear SB50 inlet"),
     ("PWR-019", "PWR-022", "charge", "charge branch, 30 A fuse"),
     ("PWR-022", "PWR-003", "charge", "lands on the load side of F0, before QS1; backfeed review open"),
     ("PWR-007", "CTL-001", "5V", "5 V to the NUCLEO-H723ZG"), ("PWR-007", "IMU-001", "5V", "5 V to the IMU board"),
@@ -265,8 +303,8 @@ EDGES = [  # (a, b, layer, label): 7.17-F drawings sheet 01 (power), sheet 04 (s
     ("MEC-018", "CTL-017", "GPIO", "two Hall signals: not wired until the supplier confirms them"),
     ("CTL-001", "IMU-001", "SPI", "SPI4, mode 0"), ("SNS-002", "CTL-001", "UART", "four serial outputs, 9600 8N1, one trigger each"),
     ("SNS-001", "CTL-001", "UART", "two UARTs, 115200 8N1"),
-    # 8 Dec 2026: the firmware under review (fw6/integration-ab at 27ca0e6) uses the USART3 serial port; sheets 03 and 04 mark Ethernet UDP unimplemented
-    ("CTL-001", "CMP-002", "Ethernet", "micro-ROS over UDP (HOST-ETH): planned, not implemented; the firmware under review uses the board serial port"),
+    # owner ruling of 27 Dec 2026: Ethernet; superseded for the hardware, record of 8 Dec 2026: the USART3 serial port of the firmware under review
+    ("CTL-001", "CMP-002", "Ethernet", "cable C106, micro-ROS over UDP (HOST-ETH): not implemented yet; the board serial port of the firmware under review is superseded for the hardware"),
     ("NAV-001", "NAV-003", "UART", "LiDAR serial, 1 Mbaud"), ("NAV-003", "CMP-002", "USB2", "USB to UART adapter"),
     ("CAM-001", "CMP-002", "USB3", "base camera"), ("ARM-003", "CMP-002", "USB3", "head camera"),
     ("CMP-009", "CMP-002", "USB3", "hub data uplink"), ("ARM-004", "CMP-009", "USB3", "two wrist cameras"),
@@ -368,6 +406,7 @@ def tr(p):
                                                  e(p["Qty A"]), e(p["Selection status"]), e(p["Release boundary"]))
 
 
+HISTORY_ROW = '<tr><td><code>%s</code></td><td>%s</td><td class="small">%s</td></tr>'
 THEAD = ('<thead><tr><th>BOM ID</th><th>Component</th><th>Part number or configuration</th><th>Qty (Option A)</th>'
          '<th>Engineering disposition</th><th>Release boundary</th></tr></thead>')
 
@@ -429,11 +468,11 @@ def sections(parts, hist):
     if hist:
         o.append('<section class="card" id="not-fitted"><h2>Not fitted in this cycle (BOM %s history tab)</h2><p class="small mute">'
                  'Rows that earlier issues carried and BOM %s lists as not fitted: %d rows. They include the safety relay unit, the '
-                 '24 V converters, the wireless charging set, the lift stop sensors with the flag rod, the CAN2 path to the BMS '
+                 '24 V converters, the wireless charging set (superseded, no wireless charging now or later: owner ruling of 27 Dec '
+                 '2026), the lift stop sensors with the flag rod, the CAN2 path to the BMS '
                  'and the bus-voltage monitor.</p><div class="tbl"><table><thead><tr><th>ID</th><th>Item</th><th>Disposition</th>'
                  '</tr></thead><tbody>%s</tbody></table></div></section>'
-                 % (ISSUE, ISSUE, len(hist), "".join('<tr><td><code>%s</code></td><td>%s</td><td class="small">%s</td></tr>'
-                                                     % (e(h["ID"]), e(h["Item"]), e(h["Disposition"])) for h in hist)))
+                 % (ISSUE, ISSUE, len(hist), "".join(HISTORY_ROW % (e(h["ID"]), e(h["Item"]), e(h["Disposition"])) for h in hist)))
     return "".join(o)
 
 
@@ -477,13 +516,39 @@ def apply(s, parts, hist):
         head = ('<details id="b-%s" data-st="%s"><summary>%s <span class="chip %s" data-st="%s"><svg class="ic" aria-hidden="true">'
                 '<use href="#%s"/></svg>%s</span> <span class="phy" style="--pc:#5b6770" title="Physical acceptance: none recorded">'
                 '<svg class="ic" aria-hidden="true"><use href="#ic-phys"/></svg>physical: none recorded</span></summary>'
-                '<div class="in"><p>%s</p>' % (bid, st, H.escape(name), st, st, icon, label, H.escape(BMETA[bid]["note"])))
+                '<div class="in"><p>%s</p>' % (bid, st, H.escape(name), st, st, icon, label, note_html(BMETA[bid]["note"])))
         s = s[:d] + head + table([parts[k] for k in blk_rows[bid]]) + s[t1:]
     s = between(s, "sections", sections(parts, hist))
     c = counts(parts)
     s = between(s, "counts", "BOM %s of %s has %d component rows: %d shared by both options, %d shared with a recheck on Option B, "
                 "%d Option A only and %d Option B only. %d rows are fitted on an Option A robot." % (
                     ISSUE, ISSUE_DATE, c["total"], c["shared"], c["recheck_b"], c["a_only"], c["b_only"], c["option_a_on_robot"]))
+    return s
+
+
+def override_texts(s):
+    """Write PAGE_OVERRIDE and HISTORY_OVERRIDE into the page without the workbook: the records (PARTS), every table row made
+    from a record (Option A, blocks, off robot, Option B) and the rows not fitted. BomError when a row is not on the page."""
+    a, b = obj_span(s, "var PARTS")
+    old = json.loads(s[a:b])
+    lost = sorted(k for k in PAGE_OVERRIDE if k not in old)
+    new = {k: dict(p, **PAGE_OVERRIDE.get(k, {})) for k, p in old.items()}
+    s = s[:a] + script_json(new) + s[b:]
+    for k in PAGE_OVERRIDE:
+        if k in lost:
+            continue
+        for q in ("Qty A", "Qty B"):   # the Option B tables print Qty B in the quantity column
+            s = s.replace(tr(dict(old[k], **{"Qty A": old[k][q]})), tr(dict(new[k], **{"Qty A": new[k][q]})))
+        q = "Qty B" if new[k]["Variant"] == "B only" else "Qty A"   # a row of Option B only stands in the Option B tables alone
+        if tr(dict(new[k], **{"Qty A": new[k][q]})) not in s:
+            lost.append(k)
+    for k, disposition in HISTORY_OVERRIDE.items():
+        s, n = re.subn(HISTORY_ROW % (re.escape(k), "((?:(?!</td>).)*)", "(?:(?!</td>).)*"),
+                       lambda m: HISTORY_ROW % (k, m.group(1), H.escape(disposition)), s)
+        if n != 1:
+            lost.append(k)
+    if lost:
+        raise BomError("override for a row that is not on the page: %s" % ", ".join(lost))
     return s
 
 

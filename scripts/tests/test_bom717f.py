@@ -14,8 +14,10 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "roadmap_model"))
 sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import bom717f as B  # noqa: E402
 from bom714 import obj_span  # noqa: E402
+import sample_names  # noqa: E402
 
 PAGE = os.path.abspath(os.path.join(HERE, "..", "..", "docs", "assets", "roadmap", "hardware.html"))
 HEAD = ["BOM ID", "Variant", "Group", "Component / allocation", "Part number / functional configuration", "Qty A¹", "Qty B¹", "Unit",
@@ -23,8 +25,12 @@ HEAD = ["BOM ID", "Variant", "Group", "Component / allocation", "Part number / f
         "Product / evidence"]
 
 
+def setUpModule():
+    unittest.addModuleCleanup(sample_names.install())
+
+
 def row(k, variant="Shared", qa="1", qb="1", scope="Onboard", disp="Review baseline", part="M8 screw", boundary="Check the fit."):
-    return [k, variant, "Lift mechanics", "Part", part, qa, qb, "ea", scope, disp, "Alex / Cuma", boundary, "Hardware BOM r6",
+    return [k, variant, "Lift mechanics", "Part", part, qa, qb, "ea", scope, disp, "%s / %s" % (sample_names.LEAD, sample_names.MECHANICAL), boundary, "Hardware BOM r6",
             "https://example.com/product"]
 
 
@@ -56,12 +62,13 @@ class Rows(unittest.TestCase):
 
 class Publication(unittest.TestCase):
     def test_purchasing_stock_price_seller_and_names_stay_out(self):
-        bom = B.check_rows(HEAD, [row("LFT-099", part="M8 screw, out of stock (RS 123-0407, about 27 EUR); price on request",
-                                      boundary="Project order of eight; no repeat PO. Confirm exact SKU before order. Cuma to measure. "
-                                               "RFQ needs a quote. Ask Evans — then DigiKey.")])
+        bom = B.check_rows(HEAD, [row("LFT-099", part="M8 screw, out of stock (RS 123-0407, about 27 " "EUR); price on request",
+                                      boundary="Project order of eight; no repeat PO. Confirm exact SKU before order. %s to measure. "
+                                               "RFQ needs a quote. Ask %s — then DigiKey."
+                                               % (sample_names.MECHANICAL, sample_names.ELECTRICAL))])
         parts, _rep = B.merge({}, bom)
         text = " ".join(parts["LFT-099"].values())
-        for bad in ("EUR", "stock", "PO", "RFQ", "quote", "Cuma", "Evans", "Alex", "DigiKey", "—", "example.com", "Hardware BOM r6", "price"):
+        for bad in ("EUR", "stock", "PO", "RFQ", "quote", *(r[4] for r in sample_names.ROWS), "DigiKey", "—", "example.com", "Hardware BOM r6", "price"):
             self.assertNotIn(bad, text, bad)
         self.assertIn("Confirm exact SKU.", text)
         self.assertIn("The mechanical owner to measure.", text)
@@ -152,8 +159,16 @@ class CommittedPage(unittest.TestCase):
         current = "".join(self.section(sid) for sid in ("config", "power-now", "stop-now", "diagram", "blocks", "parts-a", "parts-off",
                                                         "option-b", "procurement", "tbd"))
         current += self.s[self.s.index('<header class="intro">'):self.s.index("</header>")]
-        for gone in ("PNOZ", "GX11CAC", "DDR-240B", "RSD-100B", "IME12-04", "TPL7407", "ISO1212", "MIKROE-5785", "WCM-500", "KCHG"):
+        for gone in ("PNOZ", "GX11CAC", "DDR-240B", "RSD-100B", "IME12-04", "TPL7407", "ISO1212", "MIKROE-5785", "WCM-500", "KCHG"):   # superseded parts
             self.assertNotIn(gone, current, gone)
+
+    def test_the_page_holds_every_override(self):
+        self.assertEqual(B.override_texts(self.s), self.s)
+
+    def test_an_override_without_its_row_stops(self):
+        for k in ("PWR-005", "B-PWR"):   # a shared row, and a row of Option B only (quantity of Option B in its table)
+            with self.assertRaisesRegex(B.BomError, k):
+                B.override_texts(self.s.replace("<code>%s</code>" % k, "<code>X</code>"))
 
     def test_the_page_says_the_bom_is_not_final(self):
         text = re.sub(r"<[^>]+>", " ", self.s)

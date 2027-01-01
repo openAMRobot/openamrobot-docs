@@ -1,5 +1,8 @@
 """Rear power module layout (GI-080, GI-126, GI-129, GI-130): explicit positions, studs, busbars and 25 mm² routes.
 
+Superseded layout: the base interior that this file describes (front bay, rear section, receiver space, harness routes) is replaced by
+hardware rev 4.6 (rev46.py). The wireless charging receiver in it is superseded for good (owner ruling of 27 Dec 2026: manual charging only, through the SB50 inlet; no wireless charging now or later).
+
 Status 7 Dec 2026: this layout was made on 2 Nov 2026 for the earlier part set. BOM 7.17-F (3 Dec 2026, a design issue, not
 final) removes the safety relay unit, the GX11CAC contactors, the charge relay and the brake suppression part, and makes FB-A a
 second SafetyHub 150. Those parts and their busbars are removed here. FB-A, K1 and K2 (Albright SW80A-182 candidates), the Kpre and

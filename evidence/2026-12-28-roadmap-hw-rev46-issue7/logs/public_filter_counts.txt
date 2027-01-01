@@ -1,0 +1,3 @@
+check_public_extract.py of openAMRobot/.github, with its allowlist on main. Numbers of findings only.
+this branch: 106
+main (0d2d593): 106

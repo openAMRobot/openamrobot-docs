@@ -9,18 +9,18 @@ hide:
 
 > **One promise, three doors.** Make Embodied AI unprecedentedly simple for domain experts – from reading and assembly to configuration, training, operation and maintenance.
 
-OpenAMRobot is an open-source robot platform with a mobile base, a lift and two arms. It is for learners, developers and teams building robot applications. Today you can install the rc.1 Digital Twin on Ubuntu 24.04 and try the documented driving, lifting and left-arm grasp demonstrations in simulation, without robot hardware.
+OpenAMRobot is an open-source robot platform with a mobile base, a lift and two arms. It is for learners, developers and teams building robot applications. Today you can install the rc.2 Digital Twin (published on 28 December 2026) on Ubuntu 24.04 and run it in simulation, without robot hardware. rc.1 stays available.
 
-[Try the rc.1 Digital Twin (simulation)](reference/openamrobot-2/digital-twin/rc1/quick-start.md){ .md-button .md-button--primary }
+[Install the rc.2 Digital Twin (simulation)](reference/openamrobot-2/digital-twin/rc2/installation.md){ .md-button .md-button--primary }
 
-Before you start, read what does not work yet: [Known issues and limitations](reference/openamrobot-2/digital-twin/rc1/limitations.md).
+Before you start, read what rc.2 contains and what does not work yet: [rc.2 release information](reference/openamrobot-2/digital-twin/rc2/release.md#known-limitations). For the rc.1 route, see the [rc.1 quick start](reference/openamrobot-2/digital-twin/rc1/quick-start.md) and its [known issues](reference/openamrobot-2/digital-twin/rc1/limitations.md).
 
 ![Rendering of the OpenAMRobot 2.0 design: mobile base with lift column and two arms, seen from the front](assets/robot/openamrobot-2-front-three-quarter.png){ width="360" }
 
 *Rendering of the OpenAMRobot 2.0 design (14 December 2026): a mobile base, a lift column and two OpenArm 2.0 arms. It is a rendering of the design, not a photograph; the robot is not built yet.*
 
-!!! tip "Want to understand rc.1 before you install it?"
-    Read the [rc.1 overview](reference/openamrobot-2/digital-twin/rc1/index.md): what it contains, what it needs and what it does not do yet.
+!!! tip "Want to understand the Digital Twin before you install it?"
+    Read the [overview](reference/openamrobot-2/digital-twin/rc1/index.md) (written for rc.1, still the best introduction): what it contains, what it needs and what it does not do yet.
 
 New to the terminology? Read the [plain-English glossary](foundations/glossary.md). Something unclear, wrong or missing? [Tell us](community/feedback.md).
 

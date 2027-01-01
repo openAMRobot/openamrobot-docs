@@ -29,7 +29,7 @@ import os
 import re
 import sys
 
-from bom715 import STOCK_RX, public
+from bom715 import private_names, STOCK_RX, public
 from bom717f import FORBIDDEN, PURCHASE_RX, BomError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -71,7 +71,16 @@ PAGE_NOTE = {
     "Emergency stop": "BOM 7.17-F row SAF-001 left the order code open and named a 19.2 mm panel design.",
     "DOLD lifting column": "Order code as in BOM 7.17-F row MEC-018. Supplied directly from the battery bus (owner decision of 7 Dec 2026).",
     "Option B isolated traction supply": "Option B only. It is not the brake converter of Option A.",
+    "CAN transceiver boards": "Superseded by the board KAmod CAN TJA1051 (KamamiLabs), decided by the electrical lead and approved by the owner "
+                              "on 27 Dec 2026. Hardware rev 4.6 issue 7 holds four of them per robot.",
+    "Traction battery and charging": "Charger voltage: 27.6 V (input of the electrical lead of 24 Dec 2026; "
+                                     "openamr-platform-hw, 12_Electrical_drafts/Battery_pack_BMS_and_charger_specification_rev4.6.md); "
+                                     "the voltage that the list names is superseded.",
 }
+# Rows whose part a later decision replaces: the label in front of the specification of the list.
+SPEC_LABEL = {"CAN transceiver boards": "Superseded: "}
+# A superseded value inside a specification: (text of the list, text of the page); the note of the row gives the value of now.
+SPEC_TEXT = {"Traction battery and charging": ("28.4 V CC/CV", "CC/CV")}
 
 # What the list changes against BOM 7.17-F: (item, BOM 7.17-F, procurement BOM, state). [A:Function] and [B:Function]
 # become the row number of that function on the Option A or Option B tab; a function that is not there stops the import.
@@ -107,10 +116,11 @@ CHANGES = [
      "No converter for the lift",
      "Agrees with the owner decision of 7 Dec 2026: the lift is supplied directly from the battery bus. The row gives the order code "
      "only, no length"),
-    ("Battery, BMS and charger", "Rows PWR-001, PWR-002 and PWR-005: 8S1P EVE LF105; BMS order suffix open; 28.4 V, 20 A charger",
+    ("Battery, BMS and charger", "Rows PWR-001, PWR-002 and PWR-005: 8S1P EVE LF105; BMS order suffix open; charger 20 A, its voltage is superseded",
      "[A:Traction battery and charging]: EVE LF105 x 8 in 8S1P; DALY DL-R25A-F08S100ATJ 8S common-port 100 A BMS; DALY 1000 W charger, "
-     "28.4 V CC/CV, 20 A maximum; two 4-cell compression trays and a protected series link",
-     "BMS code named. Manual charging, as decided on 28 Nov 2026; the list has no wireless charging row"),
+     "CC/CV, 20 A maximum, its voltage is superseded; two 4-cell compression trays and a protected series link",
+     "BMS code named. Manual charging, as decided on 28 Nov 2026; the list has no wireless charging row. Charger voltage now: 27.6 V (input of the "
+     "electrical lead of 24 Dec 2026; openamr-platform-hw, 12_Electrical_drafts/Battery_pack_BMS_and_charger_specification_rev4.6.md)"),
     ("Charging tap and connector", "Rows PWR-022, F-CHG-H, PWR-019 and SB50-MATE: 30 A MIDI fuse with holder on the charge branch; SB50 inlet and mate, code open",
      "[A:W13 charging tap and fuse holder]: a Blue Sea 5112 / 5007100 fuse and holder set at the tap. [A:Branch-fuse and holder set]: "
      "Blue Sea 7720 charger MIDI holder and 30 A MIDI fuses. [A:SB50 charger connector]: Anderson 992 grey SB50 housings with 5952 contacts",
@@ -195,12 +205,14 @@ def check_rows(option, head, rows):
 
 def record(option, row):
     """The public page record of one row. The commercial evidence column is not read."""
+    old, new = SPEC_TEXT.get(row["Function"], ("", ""))   # replacing an empty text by an empty text changes nothing
     rec = {"No": row["Component Index"], "Importance": row["Importance"], "Function": public_text(row["Function"]),
-           "Option": row["Option"], "Specification": public_text(row["Component / Specification"]),
+           "Option": row["Option"], "Specification": SPEC_LABEL.get(row["Function"], "") + public_text(row["Component / Specification"]).replace(old, new),
            "Qty": public_text(row["Qty per Robot"]), "Note": PAGE_NOTE.get(row["Function"], "")}
-    bad = {f: v for f, v in rec.items() if FORBIDDEN.search(v) or STOCK_RX.search(v)}
+    bad = {f: v for f, v in rec.items() if FORBIDDEN.search(v) or STOCK_RX.search(v) or private_names.hits(v, required=True)}
     if bad or not rec["Specification"] or not rec["Qty"]:
-        raise BomError("%s %s: text not fit for publication after cleaning: %r" % (TABS[option][0], rec["No"], bad or rec))
+        raise BomError("%s %s: text not fit for publication after cleaning, fields %s, strings %s of the private list"
+                       % (TABS[option][0], rec["No"], sorted(bad) or "Specification or Qty is empty", sorted({i for v in bad.values() for i in private_names.hits(v, required=True)}) or "none"))
     return rec
 
 
@@ -272,7 +284,7 @@ def counts_text(rep):
 def sections(a, b, rep):
     e = H.escape
     o = ['<section class="card" id="pbom-changes"><h2>Procurement BOM of %s: what it changes against BOM 7.17-F</h2>'
-         '<p class="small"><b>What this shows:</b> the newest BOM document. The electrical owner issued it on %s as a purchasing list '
+         '<p class="small"><b>What this shows:</b> the newest BOM document as of 8 Dec 2026. The electrical owner issued it on %s as a purchasing list '
          'under the title "%s". It has one list per drive option, no row ids, no drawings, no disposition column and no mechanical '
          'rows, and it states no harness cut, power-on or motion release. %s and its drawings stay the row and drawing record of this '
          'page: the diagrams, the block tables and the row ids below are those of BOM 7.17-F. Where a row of the list differs from an '
